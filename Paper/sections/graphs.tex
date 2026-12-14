@@ -1,0 +1,61 @@
+\section{From intersection to graph isomorphism}\label{sec:graphs}
+
+Rooted comparisons of connected components use strings on vertices and pairs of incidence flags. We keep the entire stabilizer after each filter so that a final root transporter gives a witness.
+
+\begin{proposition}\label{prop:flags}
+Graph isomorphism with a witness reduces deterministically to at most $12n^2$ string stabilizations on explicit actions of groups in $\widehat\Gamma_{\max(5,d)}$. Each call returns generators of the full stabilizer, compressed in the given faithful permutation representation. The instance lengths and the remaining work are polynomial in $n+2$.
+\end{proposition}
+
+\begin{proof}
+We use the layer method of \citet[Sections~2.1 and~3.1]{Luks82}. The case $n=0$ is immediate. To compare two components of the same positive size, take disjoint labeled copies, even for a self-comparison. Fix a root in the first and try each root in the second. An automorphism exchanging the roots sends the entire first component onto the second by preservation of paths, so its restriction is a rooted isomorphism. Conversely a rooted isomorphism and its inverse together exchange the roots. Thus one of the choices succeeds whenever the components are isomorphic.
+
+Color vertices by their original degrees. Let $X_i$ consist of the vertices at distance at most $i$ from the root pair and let $H_i$ be the full group of color-preserving automorphisms of the induced graph on $X_i$ preserving the pair as a set. Since $X_0$ consists of two nonadjacent roots, $H_0$ consists of the permutations preserving their colors. A shortest path to the pair from any vertex of $X_i$ stays in $X_i$, so distances to the pair are unchanged in the induced graph. In particular every element of $H_{i+1}$ restricts to an element of $H_i$.
+
+To extend the action to $X_{i+1}$, give each $a\in X_i$ a set $F_a$ of flags $(a,y)$, one for each neighbor $y$ outside $X_i$. Every such neighbor lies in the next layer. The number of flags at $a$ is its original degree minus its induced degree in $X_i$, so $H_i$ preserves these counts. Number each $F_a$ separately and lift $g\in H_i$ to $\widetilde g$ by matching equal numbers in $F_a$ and $F_{a^g}$. These lifts respect multiplication. Any other lift followed by $\widetilde g^{-1}$ fixes $X_i$ pointwise and permutes each $F_a$ internally. Thus the lifted generators of $H_i$ together with the kernel $\prod_{a\in X_i}\Sym(F_a)$ generate all bijections respecting the old action and the first endpoints.
+
+The flag counts alone would allow $(a,y)$ and $(b,y)$ to move to flags with different second endpoints. We therefore stabilize the binary string on ordered pairs of flags recording equality of the second endpoints. The value one keeps each class together and the value zero prevents distinct classes from merging. Since each new vertex occurs in at least one flag, the classes are precisely the new vertices. Pass to the induced action on $X_i$ and these classes. It preserves crossing edges, since a class meets $F_a$ precisely when its vertex is adjacent to $a$.
+
+Stabilize two more strings, the original degrees on the new vertices and the adjacency bits on ordered pairs of new vertices. The surviving group preserves the old graph by construction, the crossing edges by the flag classes and the new edges by the last test. It also preserves the colors and the root pair. Conversely, every element of $H_{i+1}$ restricts to $H_i$ and acts on flags by moving both endpoints. This lift passes all three tests, so we have obtained the full group $H_{i+1}$. Once the next layer is empty, scan the generators for one exchanging the roots. If none does, all generators fix the first root and hence so does the whole group.
+
+The starting group has order at most two, each extension has kernel a product of symmetric groups of degrees at most $d$, and each filter or passage to classes takes a subgroup or an image. Thus Lemma~\ref{lem:presentations-section} puts every group in $\widehat\Gamma_{\max(5,d)}$. Keep the faithful action on vertices or on vertices and flags throughout. When a string action has a kernel, every kernel element passes the test, so we take the full preimage of the image stabilizer before applying the next filter. Otherwise we could lose an element needed for the root exchange.
+
+For disconnected inputs compare all pairs of components of equal size within and between the two graphs. Path connectivity is invariant under isomorphism, so each resulting isomorphism class must have equal multiplicities in the two graphs. If these counts agree, pair the components within each class and take the union of the stored isomorphisms. Their domains and images partition the respective vertex sets, and no edge joins different components. The union is therefore an isomorphism.
+
+Index the component occurrences in both inputs by $i$, with sizes $m_i$ summing to $2n$. An ordered pair $(i,j)$ of equal sizes gives $m_j$ choices of the second root. Every shortest path has at most $m_i-1$ edges, so each choice gives at most $m_i-1$ nonempty extensions and one final check for an empty layer. Each layer uses at most three filters, and unequal sizes require none. Including self-comparisons, the number of calls is at most
+\begin{equation}\label{eq:filter-count}
+  3\sum_{i,j\,:\,m_i=m_j} m_i m_j
+  \Le 3\Bigl(\sum_i m_i\Bigr)^2
+  =12n^2.
+\end{equation}
+
+The actions in these calls also have polynomial descriptions. There are at most $2n$ vertices and $2n^2$ flags at one time, and the ordered-pair domains have polynomial size. In faithful degree $v$, retain at most $v^2$ generators by Lemma~\ref{lem:presentations-sift}. At the next extension the lifted list grows by at most the square of the number of flags, since the kernel is generated by transpositions within individual flag sets. Compute the induced actions by Lemma~\ref{lem:presentations-maps} and compress again. Thus each list and each action table has size polynomial in $n+2$ independently of the layer number. The total work outside the string filters is polynomial in $n+2$.
+\end{proof}
+
+\phantomsection\label{proof:main}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each filter in Proposition~\ref{prop:flags}, we form a table as in Definition~\ref{def:presentations-table}. Let $H$ be the current group and $c$ the string on the given domain. Compute the orbit of each position $i$, its stabilizer $H_i$ and one element $z_{ij}$ sending $i$ to each position $j$ of the orbit. Set
+\begin{equation}\label{eq:flag-table}
+  T_{ij}=
+  \begin{cases}
+  H_i z_{ij} & \text{if } j\in i^H \text{ and } c(i)=c(j),\\
+  \varnothing & \text{otherwise}.
+  \end{cases}
+\end{equation}
+The first condition in \eqref{eq:compatibility} holds by construction. For the second, if three entries $T_{ij},T_{i'j},T_{i'j'}$ are nonempty, then $c(i)=c(j)=c(i')=c(j')$. Multiplying a choice from the first entry by the inverse of a choice from the second and then a choice from the third sends $i$ to $j'$. The product therefore belongs to $T_{ij'}$.
+
+A match of \eqref{eq:flag-table} is exactly a group element preserving the string. The identity is always a match, so the full solution coset is the stabilizer subgroup. Apply Theorem~\ref{thm:quotient} with degree parameter $\max(5,d)$. Each table returns the entire stabilizer, so the final root test and component assembly of Proposition~\ref{prop:flags} recover an isomorphism whenever one exists. The algorithm can read the degree bound from the two input graphs by taking the larger maximum degree.
+
+For a test on $t$ positions in faithful degree $v$, the vertex, flag and pair domains give $t=O((n+2)^4)$ and $v=O((n+2)^2)$. Store the compressed list of at most $v^2$ generators of $H_i$ once per row of \eqref{eq:flag-table}, so each entry needs only a representative or an empty flag. Counting the $t$ shared lists, the $t^2$ entries and at most $v^2$ ambient generators with their actions on both domains, we obtain a record length in bits of
+\begin{equation}\label{eq:graph-record}
+  O\bigl((t(v+1)^3+t^2(v+1)+(v+1)^2(v+t+1))\log(n+2)\bigr),
+\end{equation}
+since each point label or list index uses $O(\log(n+2))$ bits. This is $O((n+2)^{10}\log(n+2))$.
+
+By \eqref{eq:filter-count} we make at most $12n^2$ calls on records of the size in \eqref{eq:graph-record}. Writing $N_*$ for the maximum of these lengths and one, we have $N_*=(n+2)^{O(1)}$. Theorem~\ref{thm:quotient} and the polynomial work of building the actions and assembling the witness give, for $n\Ge1$,
+\begin{equation*}
+  T(n,d)
+    \Le (n+2)^{O(1)}+12n^2\,2^{O(\max(5,d))}N_*^{O(1)}
+    \Le 2^{O(d)}n^{O(1)}.
+\end{equation*}
+All exponents are absolute. This proves \eqref{eq:main-bound}, including vertices of degree zero and graphs with several components.
+\end{proof}

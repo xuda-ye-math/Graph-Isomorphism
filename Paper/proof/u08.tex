@@ -1,0 +1,93 @@
+\subsection{Invariant operator spaces and a common change of basis}
+
+One change of basis may have to intertwine a large family of operators. We would like to impose just enough equations to reduce the algebra of possible corrections. Selecting a single operator outside a given subalgebra $J$ need not help, since the permutation labels can move it. We first bound the dimension of an invariant family that still contains an operator outside $J$.
+
+\begin{lemma}\label{lem:transport-8-escape}
+Let $C,J$ be unital $F$-subalgebras with the same identity in an explicit finite-dimensional algebra, $C$ semisimple and $C\nsubseteq J$. Suppose $H\Le S_s$ acts by $F$-algebra automorphisms on $C$. Write $a=\dim_F J$. In deterministic time $2^{O(s)}N^{O(1)}$ one can construct an $H$-invariant linear subspace $T\Le C$, with its induced action, such that
+\begin{equation}\label{eq:small-operator-space}
+  1\in T,\qquad T\nsubseteq J,\qquad
+               \dim_F T\Le2^{O(s)}a^3.
+\end{equation}
+No action on $J$ or on the ambient algebra is required.
+\end{lemma}
+
+\begin{proof}
+Compute the simple factors and primitive central idempotents of $C$ by Proposition~\ref{prop:fields-field-cost}. Suppose $i_0\notin J$ is such an idempotent with orbit $I$. Take the equivariant vectors $t_i$ of Corollary~\ref{cor:transport-3-labels} in a module $U$ for $I$. Identifying each $i$ with its idempotent, form the invariant space
+\begin{equation*}
+  \Bigl\{\sum_{i\in I}\phi(t_i)i:\phi\in U^*\Bigr\}.
+\end{equation*}
+Compute a spanning list from a basis of $U^*$. If the space lay in $J$, take one element with coefficient one at $i_0$. For every other $i$ multiply it by an element from $\phi_i$ with $\phi_i(t_i)=0$ and $\phi_i(t_{i_0})=1$, possible since the lines are distinct. Orthogonality makes multiplication coordinatewise, giving $i_0\in J$, a contradiction. Adjoin the identity and return.
+
+Otherwise all these idempotents lie in $J$, so there are at most $a$ of them by linear independence. Choose $e$ with $eC\nsubseteq J$ and identify $eC$ with $\Mat_n(K)$. Its stabilizer has index at most $a$.
+Let $G_0$ be the kernel of the action there on $Ke$. The field image is cyclic and has order at most $2^s$ by Lemma~\ref{lem:transport-6-abelian}. If $Ke\nsubseteq J$, choose a field element outside $J$. It is fixed by $G_0$ and its $H$-span has dimension at most $a2^s$. Adjoin the identity.
+
+Now $Ke\subseteq J$, so $[K:F]\Le a$. Each $g\in G_0$ acts on the corner by conjugation by $u_g\in\GL_n(K)$, determined up to scalar by Lemma~\ref{lem:transport-7-inner}. Membership of $u_g$ in $J$ is independent of this choice. Let $R_0$ be generated inside $G_0$ by the permutations supported on at most $3\sqrt s$ letters. Use Corollary~\ref{cor:transport-1-short} for the list and index bound.
+
+If one listed $u_g$ lies outside $J$, take its $H$-span. The $G_0$-translates are $K$-proportional to implementers of conjugates of $g$, by the projective product law. The support count of Corollary~\ref{cor:transport-1-short} bounds the number of such conjugates by $2^{O(s)}$. This gives $F$-dimension at most $2^{O(s)}a$ before passing to the at most $a2^s$ cosets of $G_0$.
+
+If every listed implementer belongs to $J$, the product rule gives $u_g\in J$ for all $g\in R_0$. Inverses in the finite corner group are positive powers, and all corner scalars belong to $J$. Choose any $z\in eC$ outside $J$. The $R_0$-orbit belongs to the span of the $bzc$ for $b,c\in J$, of dimension at most $a^2$ by expanding two bases. Use $[H:R_0]\Le a2^{O(s)}$ and adjoin the identity to the $H$-span.
+In both implementer cases compute spans by closing under generators. Stabilizers of idempotents and of field bases use orbit search. The bounds on the indices, support lists and all linear operations give the asserted time, without enumerating a field multiplicative group.
+\end{proof}
+
+There is a second issue. The two-unit problem \eqref{eq:two-units} allows independent corrections on the left and right, whereas a change of basis must use inverse matrices. We can enforce this relation by including the identity operator in the family. Evaluation there gives the following coordinate.
+
+\begin{definition}\label{def:transport-8-anchor}
+Let $C=\Mat_p(F)$ act on both sides of $V$, with commuting unital actions $vL_b=bv$ and $vR_a=va$. Let $\rho$ be a genuine right action of $H\Le S_s$ commuting with both. An identity coordinate is a linear map $\lambda:V\to C$ such that
+\begin{equation}\label{eq:identity-coordinate}
+  \lambda(bva)=b\lambda(v)a,\qquad
+  \lambda(v\rho(h))=\lambda(v),\qquad
+  \lambda(x)=\lambda(y)=1.
+\end{equation}
+We seek pairs $(h,S)$ satisfying $S^{-1}(x\rho(h))S=y$ with $S\in C^\times$. The source equation uses $x$ in place of $y$.
+
+A full relaxation gives a subgroup of $H\times C^\times$ projecting onto $H$ and containing all source solutions, and a right coset of that subgroup containing all target solutions. Supply lifts of the generators and a target lift at the identity. The kernel is $\{1\}\times D^\times$ for a specified unital $D\Le C$, normalized by all source lifts. Require $D$ to contain every $a$ with $xa=ax$, including singular matrices.
+\end{definition}
+
+\begin{proposition}\label{prop:transport-8-anchor}
+Suppose $H$ is normalized with $\delta=1/12$. One can reject, return a proper coset of labels containing all solutions, or give a full relaxation with $D<C$. The sole exception returns all pairs when they actually solve both equations. There is at most one recursive restriction, for a known non-full two-unit instance on at most $2s/3$ letters, with genuine lifts over $F$ and dimension at most $m=\dim_F V$. All other work is polynomial.
+\end{proposition}
+
+\begin{proof}
+Applying \eqref{eq:identity-coordinate} to a two-unit witness $b(x\rho(h))a=y$ gives $ba=1$. Thus $S=a=b^{-1}$, and $S\mapsto L_{S^{-1}}$ is multiplicative. If all generator actions are scalar, each is the identity by $\lambda(x)=1$. Use Lemma~\ref{lem:transport-2-specified} at the identity and the algebra $D=\{a:xa=ax\}$. This gives the exact answer with trivial source lifts. When $D=C$ and a target witness exists, $y=x$ and all pairs work.
+
+When some generator acts nonscalarly, choose the strict split of Proposition~\ref{prop:transport-7-descent} for the right and left multiplication algebras. With $X,Y$ the two sides, put
+\begin{equation}\label{eq:strict-anchor}
+  U=\langle R_C,\rho(X)\rangle_F,\qquad
+  T=\langle L_C,\rho(Y)\rangle_F,\qquad
+  M=xU\cap xT,\qquad \dim M<m.
+\end{equation}
+For $h=(\sigma,\tau)$ impose separately
+\begin{equation}\label{eq:transport-8-sides}
+  (xT)\rho(\sigma)R_S=yT,\qquad
+  (xU)\rho(\tau)L_{S^{-1}}=yU.
+\end{equation}
+These are the necessary conditions \eqref{eq:transport-6-projections} for the two multiplication algebras. Apply Lemma~\ref{lem:transport-6-project}, stopping at the first failure. Keep actual source lifts and identity target passes when both projections are full.
+
+The source kernels of \eqref{eq:transport-8-sides} in the variable $S$ are the unit groups of
+\begin{equation*}
+  D_1=\{a\in C:xR_a\in M\},\qquad
+  D_2=\{b\in C:xL_b\in M\}.
+\end{equation*}
+Indeed the first membership means $(xT)R_a\subseteq xT$, and the second means $(xU)L_b\subseteq xU$. Inclusion becomes equality for invertible matrices and inverses then preserve the same subspace. Each algebra contains all $a$ with $xR_a=xL_a$.
+
+If one algebra is proper, keep its test alone, allowing arbitrary omitted labels. Source lifts normalize the algebra itself, since conjugation by a stabilizing bijection preserves the subspace condition and the permutation action commutes with the coefficients. This argument does not require the kernel units to span the algebra. Save one witness for each permutation generator, the linear equations of the kernel algebra and one identity-label target pass. Two witnesses over the same label differ by a kernel unit, so these data describe the source subgroup and target coset without generators of $D_i^\times$.
+
+If $D_1=D_2=C$, every coefficient unit preserves the source subspace in its own test. For the first test an identity target pass gives $(xT)R_S=yT$, so $xT=yT$. Similarly $xU=yU$, and $y$ lies in $M$. For a source pass $(xT)\rho(\sigma)R_S=xT$, multiply by $R_S^{-1}$ to get $(xT)\rho(\sigma)=xT$. This holds for every $\sigma\in X$. The other test gives invariance of $xU$ under $\rho(Y)$.
+Hence $xT$ is stable under $U$ and $xU$ under $T$. Both contain $x$, so
+\begin{equation*}
+  M=xT=xU.
+\end{equation*}
+Restrict $V$, the two actions, $\rho$ and $\lambda$ to $M$. All equations, including those for singular source intertwiners, are unchanged on $x,y$. By \eqref{eq:strict-anchor} this lowers dimension. At most $m$ such reductions are possible, with fresh bases over the original field and one terminating request at the first failure.
+\end{proof}
+
+\begin{corollary}\label{cor:transport-8-operators}
+For linear maps $\eps,\eps':D_0\to C$ on a genuine $H$-module of dimension $a$, with a common fixed vector evaluating to the identity, the equations
+\begin{equation}\label{eq:transport-8-operators}
+  \eps(v)S=S\eps'(v^h),
+\end{equation}
+admit Proposition~\ref{prop:transport-8-anchor} under its group hypothesis with $m=ap^2$.
+\end{corollary}
+
+\begin{proof}
+Take $V=\Hom_F(D_0,C)$ with pointwise multiplications, $x=\eps$, $y=\eps'$, and $(z\rho(h))(v)=z(v^{h^{-1}})$. Evaluation at the fixed vector is the required identity coordinate. Substitute $v^h$ for $v$ in the resulting conjugation equation.
+\end{proof}

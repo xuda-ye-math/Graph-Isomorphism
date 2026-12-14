@@ -1,0 +1,169 @@
+\subsection{Choosing a batch of active factors}
+
+We return to the mixed problem \eqref{eq:mixed-target} on the group in \eqref{eq:mixed-wreath}. There are two different counts to control. On one batch $B$, the number of local coordinate changes is bounded by the product of their group orders. We can afford this product in the work at one node if $\sum_{v\in B}\ell_v=O(d)$. A recursive call for every such choice could incur the same cost many times along a path.
+
+We therefore solve the subspace condition of \eqref{eq:batch-entry} for the entire batch before recursing. This gives a single coset to be used in the remaining tests. Its computation uses Theorem~\ref{thm:auxiliary}. To bound the number of batches themselves, we choose them in one fixed hierarchy on the original positions and keep the hierarchy when the acting group changes.
+
+\begin{lemma}\label{lem:entries-choose}
+Let $R\in\Gamma_d$ act on $D_0\Ge1$ points, with $d\Ge5$. From generators build a single hierarchy and assign to each $K\Le R$ an integer $\Phi(K)$ that is monotone under inclusion and lies between $1$ and $2^{291D_0}$. If $E$ is $K$-invariant and $1\Le b\Le\min(d,|E|)$, one can select $F\subseteq E$ with $b\Le |F|\Le2b$ so that
+\begin{equation}\label{eq:select-batch}
+  |F^K|\Phi(J)\Le D_0\,Q(d,b)\,2^{|B|}\Phi(K),
+  \qquad Q(d,b)=\sum_{i=0}^b\binom di,
+\end{equation}
+whenever $B$ contains a $K$-translate of $F$ and $J\Le K$ preserves $B$. Building the hierarchy and selecting $F$ take polynomial time. The algorithm need not evaluate $\Phi$.
+\end{lemma}
+
+\begin{proof}
+On the initial orbits use Lemma~\ref{lem:presentations-blocks} repeatedly. At each level transport one primitive partition to all translates. Add a root with the orbits as children, even if there is a single orbit. All leaves are points. Each internal node except the added root has at least two children. Counting edges bounds total arity by $3D_0$.
+
+At a node $v$ of arity $m_v$ let $K[v]$ be the image of its setwise stabilizer in $K$ on the children. Put
+\begin{equation}\label{eq:hierarchy-product}
+  \Phi(K)=\prod_{v:\,m_v>d}|K[v]|.
+\end{equation}
+The root image is trivial. At any other node with $m_v>d$, the primitive image $R[v]$ cannot contain $A_{m_v}$. This would give a nonabelian simple section of order at least $(d+1)!/2>d!$, contradicting Lemma~\ref{lem:presentations-section}. The primitive order estimate used in the proof of Lemma~\ref{lem:sections-primitive} gives $|R[v]|\Le4^{m_v}\Le 2^{97m_v}$. Also $K[v]\Le R[v]$, and inclusion of groups gives inclusion at each node. The total arity bound now gives $\log\Phi(K)\Le97\cdot3D_0$ and proves monotonicity.
+
+Descend while a child contains more than $b$ points of $E$. The current node always contains at least $b$ such points, and the extra root covers the one-point case. At the stopping node take children meeting $E$ in a fixed order until at least $b$ points are covered. Let $F$ be their union intersected with $E$. At most $b$ children are needed. The last adds at most $b$ points to at most $b-1$ already covered, so $b\Le |F|\Le2b-1$.
+
+We estimate the cost of the selected children at the translated node $v$ realizing a translate $F'\subseteq B$. The orbit of $v$ has size at most $D_0$, since nodes at its level are disjoint. Its stabilizer acts on the possible sets $F'$ through $K[v]$, by invariance of $E$. If $m_v\Le d$ there are at most $Q(d,b)$ possibilities there.
+
+Otherwise let $K_v$ and $J_v$ be the stabilizers of the node. An element of $K_v$ fixing all children setwise fixes $F'$ because it preserves $E$. Hence we can count its images via $K[v]$. Split that local group into cosets of $J[v]$. With a right action use the cosets $J[v]t$, so that the images in a coset form a translate of the $J[v]$-orbit. This latter orbit has size at most $2^{|B|}$, since $J_v$ preserves $B$ and $F'\subseteq B$.
+The local index is at most $\Phi(K)/\Phi(J)$ by \eqref{eq:hierarchy-product}, since all other factors are monotone. Multiplying by the at most $D_0$ node images proves the inequality, also in the small-arity case where the ratio of potentials is at least one.
+\end{proof}
+
+\subsection{The table inside a batch}
+
+\begin{definition}\label{def:entries-oracle}
+In the setting of Definition~\ref{def:batches-mixed} assume $d\Ge5$, $D\Le d^{10}$, $\ell_v\Le10^5 r^2$ at every position and position image in $\Gamma_d$. The symbol $N$ measures the explicit input including the listed local groups and the characteristic by value. Keep
+\begin{equation}\label{eq:position-threshold}
+  t=\max\Bigl(1,\lceil\log(D+1)\rceil,\max_v\lceil\ell_v\rceil\Bigr),
+\end{equation}
+fixed throughout, omitting the last term on an empty domain. The auxiliary test uses one subspace on each side, a commuting algebra and a faithful permutation group on the batch letters. The bound on its degree will be $O(d)$, so Theorem~\ref{thm:auxiliary} applies.
+\end{definition}
+
+\begin{lemma}\label{lem:entries-supports}
+Use Definition~\ref{def:entries-oracle}. In one aligned branch suppose we have the entire coset for the span condition on $M_B$. Then we can compute the relaxed entry in that branch with
+\begin{equation}\label{eq:support-count}
+  \begin{aligned}
+   &2^{O(r^4)} &&\text{recursive vector calls},\\
+   &2^{O(D+d)}N^{O(1)} &&\text{additional bit operations}.
+  \end{aligned}
+\end{equation}
+No external intersections are needed. The vector space dimension never increases in the recursive calls.
+\end{lemma}
+
+\begin{proof}
+Use the branch $H_B^\circ h_0$ as in Lemma~\ref{lem:batches-entry-coset}. Multiply the target by $\rho(h_0)^{-1}$ on the right. Take a batch representative $g_0$ of the span coset, rejecting if empty. Find its correcting unit $c_0$ by Lemma~\ref{lem:lifts-unit-test}. Set $z=y\rho(h_0)^{-1}(\rho(g_0)c_0)^{-1}$ in $U=U_B$.
+
+Temporarily work on the full product $P_B\times Y_B$, retaining $A_B$ and the maps $s(g)$ of \eqref{eq:span-coefficients}. By Lemma~\ref{lem:batches-compatible}, the independent test is \eqref{eq:reduced-batch} with target $z$. We seek all pairs $(g,v)$ with
+\begin{equation*}
+  x s(g)\rho(v) f=z,\qquad f\in D_{*,B}^\times.
+\end{equation*}
+Here $P_B$ is the subgroup part of the span answer before translation by $g_0$. Obtain the algebra $A_B$ by imposing $Uc\subseteq U$ on the coefficients of $c\in C$ and restricting a basis of the solution space to $U$. For $g\in P_B$ the required $c_g$ in the definition of $s(g)$ is obtained by a single unit test. We need these lifts only for specified elements.
+
+After alignment, use a triple $(I,U_0,J)$ from Definition~\ref{def:lifts-tests} with $\varnothing\ne I\subseteq B$ and $|I|\Le t$. Write $L=L(I,U_0,J)$ inside $P_B$. Keep different rows even when they have equal kernels. Relabeling all three subsets by $g$ carries $L$ to $L'=g^{-1}Lg$. Require the prescribed row image and
+\begin{equation}\label{eq:row-condition}
+  (xD_L)s(g)\rho(v)=zD_{L'}.
+\end{equation}
+Indeed $s(g)^{-1}D_Ls(g)=D_{L'}$ by the lift rules, and $\rho(v)$ commutes with all these maps. A different lift contributes a unit in the preserving algebra, hence in every test algebra. Thus the action on a row and a cyclic subspace respects products and inverses. This gives the compatibility condition \eqref{eq:compatibility}.
+
+For each target row $q$ enumerate the left cosets $g_1L'$ in $P_B$ by membership in $L'$, inverting representatives if the search returns right cosets. Since $L'$ stabilizes $q$, every $g=g_1l$ in such a coset has the same source row $q^{g^{-1}}=q^{l^{-1}g_1^{-1}}=q^{g_1^{-1}}$. This determines the entry without a prior isomorphism between rows.
+
+The number of marked regular identity points is at most $t+1=O(r^2)$, with at most $D2^t$ images apiece. By \eqref{eq:point-test} there are also at most $p(|B|)=O(r^3)$ watched positions, each with at most $D$ possible images. Thus the logarithm of the number of jobs, including the enumeration of the triples, is
+\begin{equation}\label{eq:support-jobs}
+  O\bigl((t+1)(t+\log(D+1))+p(|B|)\log(D+1)\bigr)=O(r^4).
+\end{equation}
+
+By Lemma~\ref{lem:lifts-units}, the cyclic subspace test \eqref{eq:row-condition} asks for $xs(g)\rho(v)f_{L'}=z$ for a unit of $D_{L'}$. By \eqref{eq:constant-lifts}, throughout $g_1L'$ the coset $s(g)D_{L'}^\times$ is constant. Make one recursive vector call in $Y_B$ with coefficient algebra $D_{L'}$, source $xs(g_1)$ and target $z$. It uses the space $U$ and the restricted action of the full complementary ambient group. Pair its answer with $g_1L'$ and merge the pieces of the same entry by Lemma~\ref{lem:presentations-cosets}.
+
+Obtain Schreier generators of $L'$ during the coset search. Start with the induced rows for $A_B$ and lifts of those generators and their inverses. All lie in $D_{L'}$. Conversely, for $l\in L'$ a word in the lifted generators gives $s(l)a$ with $a\in A_B^\times$. Multiplying by $a^{-1}$ recovers $s(l)$, so the generated algebra contains every summand $s(l)A_B$. To compute it, reduce to a basis, append pairwise products and reduce again until the span is stationary. At most $1+(\dim U)^2$ rounds suffice by dimension. Canonical row reduction in the ambient matrix coordinates makes the basis independent of the list.
+
+To enforce all rows simultaneously, apply Lemma~\ref{lem:labels-subsets} on the invariant family of triples. Intersections are computed by Lemma~\ref{lem:ordinary-equalizer} on at most $D$ positions, first in $P_B\times Y_B$ for the row tests and later in $M_B\times Y_B$ to restore the original constraint. The regular domains have size at most $D2^t$. There is at most one recursive call per choice counted in \eqref{eq:support-jobs}. The entire additional cost is $2^{O(D+d)}N^{O(1)}$, using $r^4=O(d)$.
+
+For a fixed surviving pair put $w=xs(g)\rho(v)$. By \eqref{eq:span-coefficients} and the invariance of \eqref{eq:complement-span}, both $s(g)$ and $\rho(v)$ are invertible on $U$, and $s(g)$ commutes with all complementary ambient matrices. Since multiplication by $v$ permutes the ambient labels, up to scalar on their lifts, the vectors $w\rho(a)$ for $a\in\widehat Y_B$ span $U$. If $f_1,f_2$ are the correcting units for two rows, then
+\begin{equation*}
+  w\rho(a) f_1=z\rho(a)=w\rho(a) f_2
+         \quad(a\in\widehat Y_B).
+\end{equation*}
+Thus $f_1=f_2$ on $U$. As the row permutation is bijective, every target row occurs in \eqref{eq:row-condition}. The common map and its inverse lie in all $D_{L'}$ and hence give an element of $D_{*,B}^\times$ by \eqref{eq:test-algebras}. Conversely one such unit passes every row.
+
+Denote the independent answer by $Q\subseteq P_B\times Y_B$, identifying pairs with their products on disjoint domains. Because $g_0$ commutes with $Y_B$, the candidates before the final branch condition are $Q g_0 h_0$. The relaxed answer in this branch is
+\begin{equation*}
+  \bigl((Q g_0)\cap H_B^\circ\bigr)h_0.
+\end{equation*}
+This removes the common right factor $h_0$ before taking the intersection. Both sets in the parentheses are inside $M_B\times Y_B$. The intersection enforces exactly the original relation between the two coordinates by Lemma~\ref{lem:batches-entry-coset}.
+\end{proof}
+
+\begin{proposition}\label{prop:entries-mixed}
+For inputs of Definition~\ref{def:entries-oracle} the entire exact mixed transporter is computable without external requests in
+\begin{equation}\label{eq:mixed-cost}
+  2^{O(\omega+d)}N^{O(1)},
+\end{equation}
+bit operations.
+\end{proposition}
+
+\begin{proof}
+Write $D_0$ for the initial degree. For $D_0=0$ compare cyclic subspaces. Otherwise build the hierarchy in Lemma~\ref{lem:entries-choose} once on the initial position image $R$. Keep the original names of all remaining positions. For the analysis each node carries a subgroup $K\Le R$ preserving the retained set and inducing exactly the current position image on that set. Start with $K=R$.
+
+With the weights in \eqref{eq:active-weight}, select any nonempty class $E$ of width $a$ in the current domain and let $b=\max(1,\lfloor d/a\rfloor)$. Take $F=E$ if $|E|<b$. Otherwise use Lemma~\ref{lem:entries-choose}. Use as batches the unions of a translate of $F$ with a nonempty subset of at most $t$ positions of the current domain. This gives a batch family in the sense of Definition~\ref{def:batches-batch}. Since $t=O(r^2)$ by \eqref{eq:position-threshold} and $a\Le t$, each batch $B$ satisfies
+\begin{equation}\label{eq:batch-size}
+  |B|\Le 2b+t=O(d),\qquad
+  \sum_{v\in B}\ell_v\Le 2ba+t^2=O(d+r^4).
+\end{equation}
+
+For any child at $B$, restrict $K$ to the inverse image of the position image of $H_B^\circ$ in the current domain. Call this subgroup $J$. It preserves $B$ and the retained complement, and induces the child's exact position image there by Lemma~\ref{lem:batches-products}. This tracks the subgroup even if some discarded positions still move. Selection uses only the current class and the original hierarchy.
+The extra information can be kept explicitly. Store the fixed hierarchy on all $D_0$ points once, together with compressed generators of $K$ at the current node. The restriction $K\to R_{\mathrm{cur}}$ to the current positions is onto by induction.
+
+The position image of $H_B^\circ$ is given inside $R_{\mathrm{cur}}$. Compute its inverse image by taking the restriction kernel and lifts of those generators. This is $J$. Its action on the next retained set is onto the next position image. Use $J$ as the next $K$ even if some part now acts only on discarded positions. The selection rule can be run on the original hierarchy with $E$ a subset of the original points.
+
+To align the spans in $M_B$, take the subgroup with identity local maps at every position. It acts faithfully on $B$. If $g,g'$ have the same array of local maps indexed by source positions, $g^{-1}g'$ moves a point above $i^g$ back to $i$ and then forward by $g'$, cancelling the two local maps. Thus the index is at most the number of arrays, bounded by the product of the local group orders in $B$. Compute a transversal and generators by coset search and Schreier's method.
+
+For each right coset move the target back by the representative. Use \eqref{eq:list-transport} with one subspace, the span in \eqref{eq:complement-span}. One call of Theorem~\ref{thm:auxiliary} on the faithful subgroup gives the entire contribution of this coset to the span transporter. Use the original coefficient algebra. Combine the answers by ternary closure of the span condition. By \eqref{eq:batch-size} there are at most $2^{O(d+r^4)}$ cosets. Since $|B|=O(d)$ and $r^4=O(d)$, the total cost of all these tests for this batch pair is
+\begin{equation}\label{eq:span-cost}
+  2^{O(d+r^4)}\,2^{O(|B|)}N^{O(1)}
+      = 2^{O(d)}N^{O(1)}.
+\end{equation}
+The full span answer enters Lemma~\ref{lem:entries-supports} once regardless of how many cosets succeeded. In particular, the transversal is internal to this node. Its size does not multiply the number of children.
+
+We can now bound the number of recursive calls. The number of batches is at most $|F^K|(D_0+1)^t$. For the number $m$ of recursive calls at the current node, charge pairs of batches, the at most $48^{|B|}$ branches per pair from Lemma~\ref{lem:batches-products}, and the recursive calls in \eqref{eq:support-count}. Since $|B|\Le |F|+t$, for every child $J$ we obtain
+\begin{equation}\label{eq:orbit-charge}
+  m\,\Phi(J)^2\Le 2^{O(|F|h(a)+r^4)}\,\Phi(K)^2.
+\end{equation}
+Here the square accounts for the two batch indices. If $F=E$ its orbit is trivial. Otherwise $J$ preserves a batch containing a translate of $F$, so \eqref{eq:select-batch} applies. Padding a subset of size $i\Le b$ with $b-i$ copies of an extra symbol embeds the family in the size-$b$ multisets over $d+1$ symbols. Thus $Q(d,b)\Le\binom{d+b}{b}\Le(e(1+2a))^b$ since $d\Le2ab$, giving $\log Q(d,b)=O(bh(a))$. The two factors of $D_0$, ordered extensions and support tests cost $2^{O(r^4)}$, and $48^{|B|}\Le2^{O(|F|+t)}$.
+
+At a full step $|F|\Ge b\Ge d/(2a)$ and $a\Le 10^5 r^2$. Thus $r^4=O(|F|)$ using $r^6=O(d)$. A shorter step removes the entire class. With at most $10^5r^2$ distinct integer widths, these shorter steps contribute $O(r^6)=O(d)$ on a path. Every child discards a translate of $F$, so the sum of $|F|h(a)$ along the path is at most $\omega$.
+
+Place mass one at the root and at each branching divide the mass equally among the actual child occurrences. Use $\Phi(R)^2\Le2^{582D_0}$ with $D_0\Le\omega$.
+For a path with successive groups $K_i$ and positive branching numbers $m_i$, multiply \eqref{eq:orbit-charge} for the chosen child at each step to get
+\begin{equation}\label{eq:batch-product}
+  \prod_i m_i
+  \Le \frac{\Phi(R)^2}{\Phi(K_{\mathrm{last}})^2}
+       2^{O(\sum_i |F_i|h(a_i)+\sum_i r^4)}
+  \Le 2^{O(\omega+d)}.
+\end{equation}
+The share of a leaf is $1/\prod_i m_i$, at least $2^{-O(\omega+d)}$. All shares sum to one, so the depth bound $D_0\Le\omega$ gives at most $2^{O(\omega+d)}$ nodes, including repetitions. This calculation uses the potential of the subgroup on the original points at every step. Restarting the hierarchy on each smaller position set would lose the cancellation.
+
+To recover the answer on the original points, generate the translates and their transporters by orbit search. There are at most $2^{D_0}$ distinct batches. Assemble the outer table and restore exactness by Proposition~\ref{prop:batches-exact}. The intersection algorithm of Lemma~\ref{lem:ordinary-equalizer} applies also to these outer requests. This gives at most $2^{O(\omega+d)}$ requests in total, including auxiliary calls and restoration.
+
+Each node handles at most $2^{2D_0}$ ordered pairs of batches. By Lemma~\ref{lem:entries-supports} and Lemma~\ref{lem:ordinary-equalizer}, the support tables and position intersections, including generation of all lists, cost $2^{O(D_0+d)}N^{O(1)}$ there. The span cost \eqref{eq:span-cost} is included in this estimate for each pair. Since $D_0\Le\omega$, the number of nodes bounded using \eqref{eq:batch-product} gives the claimed total \eqref{eq:mixed-cost}.
+
+For a recursive call pass the original hierarchy and the compressed subgroup on the original points, along with the actual subgroup on the retained positions, the ambient generator matrices, the new coefficient basis and two vectors. All matrices act on subspaces of the original vector space over the original field. The record size stays polynomial in the original input and explicit regular domains, independently of depth. Induction on the remaining positions gives correctness, using Proposition~\ref{prop:batches-exact} after the child calls at each node. Summing the local costs gives the claimed estimate.
+\end{proof}
+
+\subsection{The weighted recursion}
+
+\begin{proposition}\label{prop:entries-leaf}
+Let $\Omega$ bound $\omega$ in every mixed call from this leaf with $\log m\Le d^5$, taking $\Omega=0$ if there are none. The ordinary vector transporter uses one table on the actual group, with size polynomial in $N$. Outside the table solver it costs at most
+\begin{equation*}
+  2^{O(\Omega)} F_d^{O(1)}N^{O(1)},
+\end{equation*}
+bit operations and makes no external requests.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:coordinates-coordinate}. If $\log m\Le d^5$, the parameters \eqref{eq:coordinate-parameters} and the position group of Proposition~\ref{prop:coordinates-reduce} allow the use of \eqref{eq:mixed-cost}. Its input has size $P^{O(1)}N^{O(1)}$. If $\log m>d^5$, all positions are local and their number is at most $\log m$. Their log orders are at most $2\eta$ and the position image is a section of the acting group by Lemma~\ref{lem:coordinates-formal}. Apply Proposition~\ref{prop:ordinary-local} with $\ell=2\eta$. Now $\eta^3=O(d^5)=O(\log m)$, so \eqref{eq:local-runtime} is polynomial in $N$. The fields have polynomial degree by Lemma~\ref{lem:slots-common-field}. Each entry on the original cover keeps only a compressed coset.
+
+Take $x^{\otimes4}$ and $y^{\otimes4}$ for the two vectors. The coordinate maps in \eqref{eq:genuine-coordinate} compose and invert, so the computed entries have the ternary closure \eqref{eq:compatibility}. Matching them all is equivalent to carrying the full fourth powers to one another by the injection \eqref{eq:fourth-injection}. There are at most $m^{264}$ entries. The action on their labels and the entry records are explicit.
+
+Treat zero directly. If $v^{\otimes4}=y^{\otimes4}$ for nonzero vectors, choose a linear functional $\lambda$ with $\lambda(v)\ne0$ and contract the last three tensor factors. This gives $\lambda(v)^3v=\lambda(y)^3y$. Thus $\lambda(y)\ne0$ and $v,y$ span the same line. The argument works also in characteristic two.
+In particular the subgroup part of the fourth-power answer preserves the source line. Move the target back by its representative in the original action. As in \eqref{eq:line-correction}, impose the required multiplier by Lemma~\ref{lem:solvable-scalar-preimage} on that subgroup and restore the representative. The fourth power alone could identify two different vectors differing by a fourth root of unity. This final test restores exact vector equality. Field extension preserves and reflects the original equality.
+\end{proof}

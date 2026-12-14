@@ -1,0 +1,163 @@
+\subsection{The two stages of the intersection}
+
+Suppose we have chosen a normal subgroup $F$ of the kernel. Equality modulo $F$ and equality of the conjugation maps on $F$ detect equality of two lifts when $F$ is centerless. In fact their difference then lies in $F\cap C_H(F)=Z(F)$. The difficulty is to impose both equalities on the \emph{same pair} of lifts. A second intersection above $F$ enforces this requirement. If $F$ also has an abelian direct factor, the remaining discrepancy lies there and can be handled by an affine equation.
+
+For the local factors in \eqref{eq:product-kernel}, a proper subgroup can have the same height as the original group. In that case we will need a fixed fractional loss of mass. Taking a logarithm turns this fraction into an additive decrease, so we can use one potential for both kinds of progress.
+
+\begin{definition}\label{def:layers-potential}
+For a nontrivial group $X$ write $\varphi(X)=h(X)+\log\tau(X)$. Treat the trivial group as absent from maxima. At a task C with nontrivial kernel put
+\begin{equation}\label{eq:factor-potential}
+  \begin{aligned}
+  j_i&=h(P_i),\qquad F_i=D_{j_i-1}(P_i),\\
+  \Phi&=\max_i\varphi(P_i),\qquad m_{\mathrm{C}}=\sum_i\tau(P_i).
+  \end{aligned}
+\end{equation}
+By \eqref{eq:residual}, Proposition~\ref{prop:closure-height} and minimality of $j_i$, each $F_i$ is a nontrivial characteristic witness. In particular $h(P_i/F_i)\Le j_i-1$. Compute the witnesses by Proposition~\ref{prop:closure-compute}. Section monotonicity applies to both components of $\varphi$. Set
+\begin{equation}\label{eq:drop-constants}
+  \delta=1/32,\qquad \epsilon_1=\log(1+2^{-13}),\qquad
+  \Delta_0=2^{-15}.
+\end{equation}
+\end{definition}
+
+\begin{definition}\label{def:layers-schedule}
+Write $\prod_i F_i=F_a\times F_b\times F_{\mathrm{ab}}$, with $F_b$ the product of alternating type II factors, $F_a$ the remaining nonabelian factors, and $F_{\mathrm{ab}}$ abelian. All three are normal in $H$ by the characteristic choices and transport of coordinates.
+\begin{itemize}[leftmargin=1.8em,topsep=4pt,itemsep=3pt,parsep=0pt]
+\item First process $F=F_a$ when it is nontrivial. Use two upper intersections as described by the layer operation below. Each of these upper intersections is solved by processing the remaining $F_b\times F_{\mathrm{ab}}$ or its corresponding copies.
+\item In that second stage use the images of the original remaining layers. If $F_a=1$, begin directly with the second stage. Upper calls out of this stage become new ordinary tasks C. When a stage has a trivial layer it is skipped.
+\item Projected intersection calls arising from the nonabelian image of either stage are separate ordinary children. The abelian procedure acts only on the remaining abelian discrepancy.
+\end{itemize}
+Both stages use the values $j_i,P_i,F_i,\Phi$ of the original parent in \eqref{eq:factor-potential}. A second-stage kernel factor may already be a quotient by its first-stage layer and can be repeated in the paired quotient. The first layer centralizes the remaining layers, so it does not change their conjugation actions.
+\end{definition}
+
+For example, a nontrivial $F_a$ gives a first upper computation on $H/F_a$ and can give a second one on pairs with the same top. The first uses one copy of each remaining layer in that quotient. The paired computation uses two. Both computations handle the remaining layer using its original witness data. Thus a two-stage path can end with at most four copies of a given original factor in one upper child. Distinct upper children are counted separately.
+
+\subsection{The two upper intersections}
+
+\begin{definition}\label{def:layers-aligned}
+In a current stage write $F=F_{\mathrm{na}}\times F_{\mathrm{ab}}$ for its nonabelian and abelian parts, either possibly trivial. Use $H$ and $S_H$ for the group and its top kernel at this stage. The first upper intersection is the intersection of the two projected cosets in $H/F$. An empty answer settles the problem. Otherwise restrict to the common projected coset and lift one of its elements separately. Right translate both inputs by the inverse of its first lift. By Lemma~\ref{lem:matching-pair} this leaves
+\begin{equation}\label{eq:upper-aligned}
+  A\cap Bu,\qquad u\in F,\qquad
+  AF/F=BF/F=\bar D\Le H/F.
+\end{equation}
+Let $Q_0\Le Q_H$ be the top image of $\bar D$, let $\bar\Gamma$ be its kernel over $Q_0$, let $D$ be its preimage in $H$, and set $S_0=D\cap S_H$. Both $A$ and $B$ project onto $Q_0$, and $S_0$ contains $F$.
+\end{definition}
+
+To check the normalization in Definition~\ref{def:layers-aligned}, let the common upper answer be $\bar D\bar c$. Choose lifts $a,b$ of $\bar c$ in the two given cosets. The inverse images of the common answer inside those cosets are $A a$ and $B b$, where $A,B$ are the respective source subgroups restricted to the inverse image of $\bar D$. They still map onto $\bar D$. Multiplying both cosets by $a^{-1}$ gives $A$ and $B u$ with $u=b a^{-1}\in F$. After solving the aligned problem restore $a$ on the right.
+
+\begin{lemma}\label{lem:layers-rows}
+Suppose $F_{\mathrm{na}}\ne1$. Take the $\bar\Gamma$-orbits $O$ of its simple direct factors inside each original kernel factor. These are also the orbits of $S_0$. They are permuted by $D$ through $Q_0$. For $F_O=T^O$ let $P_O$ be the conjugation image of $S_0$ on $F_O$. Then for a parent $i$,
+\begin{equation}\label{eq:row-bounds}
+  \begin{gathered}
+     F_O\cong\Inn(F_O)\Le P_O\Le\Aut(T)\wr S_O,
+        \qquad P_O\text{ is a section of }P_i,\\
+     |O|\tau(T)\Le\tau(P_O)\Le4|O|\tau(T),\qquad
+     \tau(P_O)\Le\tau(P_i),\qquad |O|\Le \log |P_i|\Le M_0 .
+  \end{gathered}
+\end{equation}
+The group $F_O$ is the unique minimal normal subgroup of $P_O$. The height of $P_O/F_O$ is at most $j_i-1$. For type I this quotient has height at most $j_i-\omega(T)$, and for type II this last bound holds on the position action on $O$.
+\end{lemma}
+
+\begin{proof}
+The action of $F$ is inner and so fixes every position. Normality of $S_0$ in $D$ gives the transported orbits. On the indicated coordinates $S_0$ acts through the projection to the original kernel factor or its quotient. The presence of $F_O$ and transitivity imply minimal normality of its inner copy by the normal subgroup description in Lemma~\ref{lem:closure-sections}. A normal subgroup meeting the inner product trivially would centralize it. An automorphism commuting with all inner automorphisms of a centerless group fixes every group element. This proves uniqueness.
+
+The lower mass bound comes from the subgroup $F_O$. The upper bound comes from the wreath estimate of Lemma~\ref{lem:prices-size}. The product of $|O|$ simple groups has log order at least $|O|$, and all these groups occur in $P_i$. This gives the slot bound. For the quotient by inner automorphisms, the $i$-coordinate of $S_0$ acts on the factors in $O$ and each element of $F_i$ acts there by inner automorphisms. It follows that the induced outer action is a section of $P_i/F_i$.
+
+For a type I group restrict the action specified in Definition~\ref{def:prices-height-data} to the stabilizer of $O$ and then to those positions. Its image has height at most $j_i-\omega(T)$ by Proposition~\ref{prop:closure-height}. The kernel of the action of $P_O$ modulo inner maps is exactly $F_O$. For type II the same procedure only gives that stronger estimate on the permutation of the positions. The first-stage quotient does not change these actions, since the part already divided out centralizes all remaining factors.
+\end{proof}
+
+\begin{lemma}\label{lem:layers-projection}
+In the aligned problem \eqref{eq:upper-aligned} with $F_{\mathrm{na}}\ne 1$, take the joint map
+\begin{equation}\label{eq:conjugation-test}
+  \rho:D\longrightarrow Q_0\times\Aut(F_{\mathrm{na}}),
+\end{equation}
+given by the top and conjugation. Adjoining the $P_O$ independently to $\rho(D)$ gives a group with kernel $\prod_O P_O$ over $Q_0$. Retain $\rho(A)$ and $\rho(Bu)$ as the two original images. Write $A_O$ and $B_O$ for the projections at $O$ of the respective homogeneous top kernels. Then
+\begin{equation}\label{eq:rows-full}
+  A_OF_O=B_OF_O=P_O.
+\end{equation}
+The stabilizer of a row in the enlarged group induces a local group on its simple positions.
+\end{lemma}
+
+\begin{proof}
+A row fiber is the disjoint union of the domains $\Delta(T)$ of its simple factors. Conjugation gives bijections of fibers, which we identify in each orbit by actual transporters. The automorphism actions are faithful. The independent product is normalized by $\rho(D)$ and contains its top kernel. Adjoining it changes only the ambient group, leaving the correlated cosets intact.
+
+For $s\in S_0$ choose $a\in A$ with $aF=sF$ by the common upper image. Then $a$ has trivial top, giving $s\in(A\cap S_H)F$. The reverse inclusion follows from $A\Le D$ and $F\Le S_0$. Thus $S_0=(A\cap S_H)F=(B\cap S_H)F$. Taking conjugation images at one row gives the displayed equalities.
+
+At a fixed row the stabilizer image contains $P_O$, normal there. Hence it contains all inner automorphisms and is transitive on positions. The quotient above $P_O$ comes from a subgroup of $Q_0$, so the entire local group belongs to $\widehat\Gamma_d$ by Lemma~\ref{lem:presentations-section}. This proves the local group condition \eqref{eq:local-group}, and \eqref{eq:row-bounds} gives the position limit \eqref{eq:local-limit}. The concrete actions and factor identifications can be computed by Proposition~\ref{prop:closure-compute} and the factor actions of Lemma~\ref{lem:services-basic}.
+\end{proof}
+
+\begin{proposition}\label{prop:layers-layer}
+Given the intersection of the projected cosets of Lemma~\ref{lem:layers-projection}, a single further upper intersection suffices to compute the coset of all pairs in $A\times Bu$ agreeing modulo $F_{\mathrm{ab}}$. For $F_{\mathrm{na}}=1$ the first upper intersection already gives the required pairs. With $F_{\mathrm{ab}}=1$ projection of the paired answer gives the desired intersection in the current group.
+\end{proposition}
+
+\begin{proof}
+For $F_{\mathrm{na}}=1$ use Lemma~\ref{lem:matching-pair} directly on the first upper answer. Otherwise form the paired coset of \eqref{eq:paired-lifts} for the map $\rho$ in \eqref{eq:conjugation-test}. Their projected coset in $(H/F)^2$ lies in the group
+\begin{equation}\label{eq:paired-upper}
+  \{(x,y)\in(H/F)^2:\pi(x)=\pi(y)\},
+\end{equation}
+where $\pi$ is the top projection. Its top is $Q_H$. In $H/F$ the top kernel is $\prod_i P_i^{\mathrm{cur}}/(P_i^{\mathrm{cur}}\cap F)$, where $P_i^{\mathrm{cur}}$ denotes the current copy of each kernel factor. The two entries in \eqref{eq:paired-upper} vary independently at top identity. Generate the group by both copies of this kernel and simultaneous lifts of the top generators. Separate local parts for each copy preserve the pointwise condition.
+
+The first upper intersection determines the common projected values, but agreement under $\rho$ need not pair equal values. Use the second upper call to intersect the projected pair coset with the diagonal. Pull back inside the coset already constrained by $\rho$ using Lemma~\ref{lem:presentations-cosets}.
+
+After this comparison the two elements differ by an element of
+\begin{equation}\label{eq:abelian-gap}
+  F\cap C_H(F_{\mathrm{na}})=F_{\mathrm{ab}}.
+\end{equation}
+The equality holds since $F_{\mathrm{na}}$ has trivial center and commutes with $F_{\mathrm{ab}}$. Conversely a pair agreeing modulo $F_{\mathrm{ab}}$ agrees in both projections. Thus no solution has been lost and every surviving pair has precisely the required property. Equal pairs project to the answer when the abelian discrepancy is trivial, with the initial translation undone.
+
+Under the schedule, the final upper groups have only copies of local quotients $P_i/F_i$. The bound $h(P_i/F_i)\Le j_i-1$ and monotonicity of the mass give potential at most $\Phi-1$ in \eqref{eq:factor-potential} for each nontrivial copy. This statement concerns the final upper children. The two other types of work, the projected intersections and abelian discrepancies, have been kept separate.
+\end{proof}
+
+\subsection{First-stage rows}
+
+Proposition~\ref{prop:layers-layer} reduces agreement of lifts to a comparison of conjugation actions and the abelian difference in \eqref{eq:abelian-gap}. We next solve the comparison of conjugation actions. A row is an orbit of simple factors, and a choice on one row can determine the action on another through a diagonal subgroup. We first treat rows for which a proper projection alone guarantees a decrease.
+
+\begin{lemma}\label{lem:layers-proper}
+For a row $O$ of simple type $T$ in the first stage, if $1<A_O<P_O$ then $\varphi(A_O)\Le \Phi-\delta$. The same holds on the second side.
+\end{lemma}
+
+\begin{proof}
+To verify the height bound, recall that the first stage processes $F_a$, so by Definition~\ref{def:layers-schedule} the type $T$ is type I or nonalternating type II. By \eqref{eq:rows-full} we have $A_OF_O=P_O$. Since $F_O$ fixes each position, $A_O$ permutes the positions of $O$ transitively. Write $R=A_O\cap F_O$. Since $R$ is normal in $A_O$, its simple-coordinate projections are either all proper or all full.
+
+If all projections are proper and $T$ is of type I, then $h(R)\Le\tau_0(T)-1$ by the integral mass bound on the proper projections, product and subgroup closure (Proposition~\ref{prop:closure-height}). The quotient $A_O/R$ is isomorphic to $P_O/F_O$, of height at most $j_i-\omega(T)$ by Lemma~\ref{lem:layers-rows}. This gives $h(A_O)\Le j_i-1$.
+
+For nonalternating type II let $K$ be the position kernel in $A_O$. Then $K/R$ embeds in $\Out(T)^O$, solvable by Lemma~\ref{lem:sections-outer}. At each coordinate $u$, the quotient $\pi_u(K)/\pi_u(R)$ is therefore solvable. If $\pi_u(K)$ contained $T$, perfection would force $T\Le\pi_u(R)$, contradicting properness. Thus Lemma~\ref{lem:linear-proper-nonalt} bounds each coordinate height by $\omega(T)-1$, and $K$ embeds in their product. The position image costs at most $j_i-\omega(T)$, again giving $h(A_O)\Le j_i-1$. In both cases $\tau(A_O)\Le\tau(P_i)$, so the potential drops by at least one.
+
+If all projections are full, $R$ is a product of diagonals by Lemma~\ref{lem:sections-diagonals}, of common width by transitivity. Width one would give $R=F_O$ and $A_O=P_O$. Thus $\tau(R)\Le\tau(F_O)/2$. Since $A_O/R\simeq P_O/F_O$, the mass lost is $\tau(F_O)-\tau(R)$, giving by \eqref{eq:row-bounds}
+\begin{equation}\label{eq:diagonal-loss}
+  \tau(A_O)\Le\tau(P_O)-|O|\tau(T)/2\Le(7/8)\tau(P_O).
+\end{equation}
+Height cannot increase under sections. Hence the potential drops by at least $\log(8/7)>\delta$. Interchanging the sides proves the other assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:layers-minimal}
+Let $K$ be a subgroup of a product with projections onto the displayed coordinate groups, and denote the projection kernels by $N_i$. Group the coordinates with equal kernels. Suppose $N_i$ is minimal by inclusion and its image group $P_i$ has a unique minimal normal subgroup $F_i$ which is perfect. Then $K$ contains an independent copy of $F_i$ on the entire equal-kernel class, identified diagonally by the quotient isomorphisms and trivial on every other coordinate.
+\end{lemma}
+
+\begin{proof}
+For one representative $j$ of each other class, the image of $N_j$ in $P_i$ is a nontrivial normal subgroup by minimality and inequality of kernels. Thus it contains $F_i$. Each intersection of two such kernels has image containing $F_i$, since their commutator maps onto a subgroup containing $[F_i,F_i]=F_i$. Iterate, taking $K$ itself for the empty intersection.
+
+Let $N$ be the intersection just constructed. It kills all coordinates outside the chosen class. For any member $k$ of that class the rule $\pi_i(g)\mapsto\pi_k(g)$ is a well-defined isomorphism because the two projections have equal kernels. Thus $\pi_i$ is injective on $N$, since a trivial $i$-value there forces every coordinate to be trivial. Its image contains $F_i$. Take the inverse image of $F_i$ in $N$. This subgroup is a copy of $F_i$, supported on the selected class and identified diagonally by these isomorphisms.
+\end{proof}
+
+\subsection{Restoring the original cosets}
+
+\begin{definition}\label{def:layers-selected}
+Write $K_A$ for the top kernel of $\rho(A)$. Group rows by equality of the projection kernels of $K_A\to A_O$. Select a whole class when the kernel is minimal by inclusion and every member has $A_O=P_O$. Keep all other rows as singletons. Write $\widehat K_A$ for the product of the respective projections on these parts and $\widehat A=\widehat K_A\rho(A)$. Make the corresponding choices for $B$.
+
+The partition is invariant under the top. Indeed conjugation transports the kernels and the condition of being the full row group. The product is normalized by $\rho(A)$ and contains its top kernel, so is precisely the enlarged top kernel.
+\end{definition}
+
+\begin{proposition}\label{prop:layers-first}
+The first-stage projected intersection $\rho(A)\cap\rho(Bu)$ reduces to the independent linked-parts algorithm and at most two ordinary C children with top $Q_0$. Each nontrivial child kernel factor is a section of an original kernel factor and has potential at most $\Phi-\delta$. Each projected child's mass is at most four times the sum of the parent masses of the participating copies.
+\end{proposition}
+
+\begin{proof}
+In each class selected in Definition~\ref{def:layers-selected}, the top-kernel projection is determined by any member. By Lemma~\ref{lem:layers-rows} its full row group has unique minimal normal subgroup $F_O$. Apply Lemma~\ref{lem:layers-minimal} to obtain the independent diagonal copy of $F_O$ in $K_A$ on the class. Their product $Y_A$ is normal in $\widehat A$ since the enlarged kernel acts through the class projections and $\rho(A)$ transports the copies. It is contained in $\rho(A)$. Define $Y_B$ likewise.
+Compute $\widehat A\cap\widehat B\rho(u)$ by Proposition~\ref{prop:matching-diagonal} in the ambient rows of Lemma~\ref{lem:layers-projection}. Each selected part satisfies the required injectivity and each singleton satisfies it automatically.
+
+To restore membership in $\rho(A)$ intersect the projected answer with $\rho(A)/Y_A$ by one ordinary task in $\widehat A/Y_A$. Pull back inside the answer. A candidate $a$ of the same image as $a'\in\rho(A)$ satisfies $a(a')^{-1}\in Y_A\Le\rho(A)$, proving exactness. Multiply by $\rho(u)^{-1}$ on the right, impose membership in $\rho(B)$ similarly in $\widehat B/Y_B$, then translate back. Each quotient has a product kernel over $Q_0$ with factors $P_O/F_O$ for selected representatives and $A_O$ or $B_O$ for other singletons.
+
+A selected representative has a strict height drop by Lemma~\ref{lem:layers-rows}, and a proper singleton satisfies Lemma~\ref{lem:layers-proper}. For a full singleton $A_O=P_O$ outside the selection, write $N_O$ for the projection kernel in $K_A$. If $N_O$ is minimal, some proper projection has the same kernel. Otherwise choose $N_{O'}<N_O$. In either case $K_A/N_{O'}$ surjects onto $K_A/N_O$. A proper $A_{O'}$ gives the drop by Lemma~\ref{lem:layers-proper}. For full $A_{O'}$ the nontrivial kernel $N_O/N_{O'}$ contains the unique minimal normal subgroup $F_{O'}$, so the quotient factors through $P_{O'}/F_{O'}$. The two rows can come from different parent factors, which is why the bound uses the maximum $\Phi$.
+
+The total mass estimate follows by summing the upper bound in \eqref{eq:row-bounds} over disjoint rows, since all of their simple factors occur in the original witnesses. On each selected part its union of old fibers can be kept as a single local part. A lift fixing it pointwise fixes the representative value, so the pointwise condition survives the quotient.
+\end{proof}

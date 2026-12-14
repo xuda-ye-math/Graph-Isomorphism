@@ -1,0 +1,11 @@
+\section{Conclusion}\label{sec:conclusion}
+
+Theorem~\ref{thm:main} gives a single deterministic algorithm that decides graph isomorphism and finds a witness in $2^{O(d)}n^{O(1)}$ time. In particular it runs in polynomial time throughout the range $d=O(\log(n+2))$. Two estimates keep the polynomial exponent independent of $d$. Within one reduction, \eqref{eq:quartic-split} controls the total cost of the homogeneous vector tasks. Across reductions, the coefficient in \eqref{eq:degree-recurrence} counts only requests passing \eqref{eq:recurse-test}. Each reduces the faithful degree from $s$ to at most $s^{3/4}$, so \eqref{eq:path-degree} bounds the entire recursion tree by a polynomial in $s$. Summing the local costs over this tree incurs the exponential factor only once.
+
+The linear exponent in $d$ also depends on Theorem~\ref{thm:auxiliary}. For a section of a permutation group on $s$ letters it finds all labels transporting a list of subspaces with a common correction in $2^{O(s)}N^{O(1)}$ bit operations. Keeping the action on the same letters through successive subgroup restrictions bounds the product of the enumerated coset indices along each path by $2^{O(s)}$. Proposition~\ref{prop:entries-mixed} uses this estimate within a batch, where comparing subspaces separately could lose a shared coefficient.
+
+Can the dependence on $d$ be made subexponential while retaining an absolute polynomial exponent on $n$? In our algorithm the transport procedure can enumerate exponentially many cosets on a batch of order $d$, and the tests matching different copies of a simple group also have a singly exponential allowance. Any improvement along this route must also control the number of requests passed to the next stage.
+
+\subsection*{Declaration of AI use}
+
+The authors used GPT-6.3~Astra to develop the algorithm and its proof, prepare this manuscript and write Lean~4 code. The Lean formalization is in progress and does not certify Theorem~\ref{thm:main}. The authors take full responsibility for the paper.

@@ -1,0 +1,84 @@
+\subsection{Equality on a product of small or cyclic groups}
+
+A top of small logarithmic order, apart from a cyclic normal subgroup, can be treated directly. To avoid a circular call to the general intersection algorithm we first handle short requests over an irreducible linear group of small dimension.
+
+\begin{lemma}\label{lem:small-layers}
+Consider a coset of pairs $(a,b)$ in a presented group with a known normal kernel $J^h$ whose coordinates and their projections are available. Conjugation permutes its factors by isomorphisms. Suppose the pairs agree modulo this kernel.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.1em,topsep=4pt,itemsep=3pt,parsep=0pt]
+\item If $J$ is listed, agreement can be imposed by binary string transport on $h|J|$ points and polynomial preparation.
+\item If $J$ is cyclic with prime divisors at most $d$, it suffices to use at most $\log|J|$ string tests on domains of size at most $hd$, with polynomial preparation on the covers.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $J=1$ there is nothing to test. Otherwise each pair agreeing modulo $J^h$ acts on the kernel by
+\begin{equation}\label{eq:agree-action}
+  z\longmapsto a^{-1}zb=z^a(a^{-1}b).
+\end{equation}
+Indeed $c^{-1}(a^{-1}zb)d=(ac)^{-1}z(bd)$, so this is a right action. To realize it on the disjoint union of the $h$ copies of $J$, put $e=a^{-1}b$ and let $\theta_{i,a}:J_i\to J_{i^a}$ denote conjugation by $a$. The bijection $(i,x)\mapsto(i^a,\theta_{i,a}(x)e_{i^a})$ sends the set of identity points to the graph of the tuple $e$. Thus the binary coloring that marks these points is preserved exactly when $a=b$. The representative and all subgroup generators of the pair coset act in this way, since differences of agreeing pairs still agree modulo $J^h$. Pulling back the full coloring coset therefore retains all solutions, including any correlations imposed on the pairs.
+
+For the cyclic case, choose a prime $l$ dividing the common order and take the subgroup of $l$-th powers in every copy. These characteristic subgroups are transported to one another. In a cyclic group the power map has kernel of size $l$ and image of index $l$. Power the given generators, using commutativity, and enumerate only the quotient of order $l$ in each coordinate. Use part 1 on these quotient copies. The surviving paired coset agrees modulo the smaller direct product, so repeat with that product.
+
+Compute the order on a cover by its subgroup and denominator orders. If the common permutation cover has degree $s$, all its prime divisors are at most $s$ by Lagrange's theorem. Trial division up to $\min(d,s)$ thus suffices under the stated prime bound. In particular this preparation is polynomial in the cover data even for a large supplied $d$. Each step reduces $|J|$ by a factor of at least two, giving at most $\log|J|$ steps.
+\end{proof}
+
+\subsection{The linear image}
+
+\begin{lemma}\label{lem:small-irreducible}
+Suppose a permutation quotient $L\in\widehat\Gamma_d$ is given with a faithful irreducible representation of dimension $m$ over $\F_p$, where
+\begin{equation}\label{eq:small-module}
+  m,p\Le(d+2+\log N)^{O(1)}.
+\end{equation}
+Every short request over $L$ can be solved in $F_d^{O(1)}N^{O(1)}$ time without a recursive intersection routine.
+\end{lemma}
+
+\begin{proof}
+Begin with one summand and the full group. On the stabilizer image of a representative summand use the construction of Lemma~\ref{lem:homogeneous-cyclic} with trivial top and this very image as the kernel. If it gives a nonhomogeneous restriction, use Definition~\ref{def:homogeneous-blocks} and carry the decomposition to the other summands by transporters. A different transporter differs by a stabilizer which permutes the new summands. Thus the resulting direct sum is permuted transitively by the original group. The new stabilizer image on a summand is irreducible, since translates of a proper nonzero submodule would give a proper nonzero submodule of the preceding space.
+
+Continue on one representative summand, whose dimension at least halves at each split. Suppose we end with $b\Le m$ summands of dimension $u=m/b$, and let $J$ be the stabilizer image on the first. Choose $r_j$ taking the first summand to the $j$-th, with $r_1=1$. The transition of $g$ from $j$ to $j^g$ is the image of $r_j g r_{j^g}^{-1}$ in $J$. Intermediate transporters cancel in a product, giving a homomorphism $L\to J\wr S_b$. Its kernel fixes every summand pointwise and hence is trivial by faithfulness on their direct sum.
+
+To obtain a small permutation action, keep the cyclic normal subgroup $A\Le J$, its centralizer $D=C_J(A)$, and the subgroups $B_i$ constructed at the final step of Lemma~\ref{lem:homogeneous-cyclic}. Here $[J:D]\Le u$, each $B_i$ is normal in $J$, and $C_D(A\prod_i B_i)=A$. The two estimates \eqref{eq:elementary-product} and \eqref{eq:nonabelian-rank} give
+\begin{equation*}
+  \prod_{B_i/A\ \mathrm{elementary}} |B_i/A|\Le u^2,
+  \qquad \sum_{B_i/A=T_i^{a_i}\ \mathrm{nonabelian}}a_i\Le\log u.
+\end{equation*}
+
+Let $J$ act on the cosets of $D$ and by conjugation on the layers $B_i/A$, using the elements of each elementary layer and $a_i$ copies of $\Delta(T_i)$ for each nonabelian layer as in Lemma~\ref{lem:services-basic}. The degree, allowing a dummy point, is at most
+\begin{equation}\label{eq:small-action}
+  u+u^2+P^{512}\log u+1.
+\end{equation}
+The sum of the orders of the nontrivial elementary factors is bounded by their product, with the empty sum treated as zero.
+Let $E$ be the kernel of this joint action. Since $A$ is central in $D$ and $D$ is normal in $J$, one has $A\Le E\Le D$.
+
+For $g\in E$ and $b_0\in B_i$, put $\delta_g(b_0)=b_0^{-1}b_0^g\in A$. Centrality of $A$ in $B_i$ gives $\delta_g(b_0 b_1)=\delta_g(b_0)\delta_g(b_1)$, and $E$ fixes $A$ pointwise, so $\delta_g$ factors through $B_i/A$. Since $\delta_{gh}(b_0)=\delta_h(b_0)\delta_g(b_0)^h$ and $h\in E$ fixes the last factor, these maps give a homomorphism $E\to\prod_i\Hom(B_i/A,A)$ with kernel $C_D(A\prod_i B_i)=A$. Perfect layers contribute only the trivial map, and an elementary layer contributes at most its order because $A$ is cyclic. Hence $|E/A|\Le u^2$, and we can list this quotient by orbit search on the generator images.
+
+To test equality in $(L\times Z)\wr S_q$, use the embedding above with $bq$ copies of $J$. First take full preimages of the two input cosets and act on the outer block labels, the summand labels, the faithful domains of the $Z$ components and the $bq$ domains for $J/E$. Map the product of the two cosets into the square of this permutation image, intersect with the diagonal and pull back the entire coset of pairs. A surviving pair has the same outer and summand permutations and the same $Z$ components. Its difference therefore lies in $E^{bq}$ in the ambient wreath product. The embedding computes conjugation and translation on these coordinates even when the original group realizes only some tuples in $E^{bq}$.
+
+Next impose equality modulo $A^{bq}$ by part 1 of Lemma~\ref{lem:small-layers} on the copies of $E/A$. Finish by part 2 on the cyclic copies of $A$. The prime divisor assumption follows from Lemma~\ref{lem:presentations-section}, since $J$ is a section of $L$. Both tests act on the pairs retained by the preceding test.
+
+In the first test the degree is at most $q$ times the sum of the $Z$-degree, the $b$ summand labels, one outer label and $b$ copies of the domain bounded in \eqref{eq:small-action} for $J/E$. In the next tests the degrees are at most $bq u^2$ and $bq d$. All these quantities and their squares are $P^{O(1)}(1+\log N)^{O(1)}$ by \eqref{eq:small-module}, since $bu=m$ and $q\Le d$. The number of tests is polynomial since $\log|A|$ is bounded by the log order of the cover. Apply Lemma~\ref{lem:services-basic} and retain the coupled pair at every step.
+\end{proof}
+
+\subsection{Wreath products over a small quotient}
+
+\begin{proposition}\label{prop:small-small}
+Suppose $H\in\widehat\Gamma_d$ has a supplied cyclic normal subgroup $A$, possibly trivial, with
+\begin{equation}\label{eq:small-quotient}
+  \log |H/A|\Le (d+2+\log N)^{O(1)}.
+\end{equation}
+Internal intersection in $H$ and all short requests over $H$ take $F_d^{O(1)}N^{O(1)}$ time.
+\end{proposition}
+
+\begin{proof}
+We first solve ordinary intersection when $A=1$. Begin with the direct product of the two input cosets. Use a chief series of $H$ from Lemma~\ref{lem:services-basic}. At every step keep exactly the coset of pairs agreeing modulo the current normal subgroup $D$, and descend to the next term $D'$.
+
+If $D/D'=T^b$ is nonabelian, the pairs agree modulo $D'$ exactly when they induce identical conjugation on $D/D'$. Indeed $a^{-1}b_0\in D$ for a retained pair $(a,b_0)$, and $D/D'$ is centerless. The faithful action on $b$ copies of $\Delta(T)$ gives a small diagonal test by Lemma~\ref{lem:services-basic}, since $b\Le\log|H|$.
+
+If $D/D'$ is elementary abelian, the pair action \eqref{eq:agree-action} on the layer is affine over a prime field with $p\Le d$. Pull the identity target back through the paired representative. On the homogeneous subgroup take one simple linear quotient and the translation image of its linear kernel, as in Lemma~\ref{lem:affine-simple-quotients} and Lemma~\ref{lem:affine-translation-kernel}. A full translation image gives a direct correction. For zero translation image the affine action descends to the faithful irreducible linear image $L$.
+
+As a section of the paired subgroup, $L$ belongs to $\widehat\Gamma_d$, and its dimension is at most $\log|H|$. Use the small dimension alternative of Proposition~\ref{prop:vector} and answer its short requests over $L$ by Lemma~\ref{lem:small-irreducible}. This avoids a circular call because the lemma uses only the linear decomposition, binary string tests and cyclic quotients. Pull the full answer back to the paired coset and continue in the remaining submodule with the resulting subgroup. The dimensions used along the series sum to at most $\log|H|$. Finally project the agreeing pairs onto either member, keeping all lists compressed on the original covers.
+
+For general $A$, first impose agreement in $(H/A)\wr S_q$, including agreement of the block permutations. Since $q\Le d$, the log order of this quotient is at most $d\log|H/A|+d\log(d+1)$, polynomial in $d+2+\log N$ by \eqref{eq:small-quotient}. Thus the case just proved applies. Lift the representative and subgroup generators in pairs and adjoin the kernels of the two individual projections. The remaining differences lie in $A^q$, so part 2 of Lemma~\ref{lem:small-layers} gives agreement in $H\wr S_q$.
+
+In a short request split off $Z\wr S_q$ using Lemma~\ref{lem:services-paired}. Its diagonal test uses Lemma~\ref{lem:services-basic}. This preserves the coupling, covers all sections by full preimages, and includes ordinary intersection by choosing $q=1$, $Z=1$. The number and sizes of the inner calls are polynomial in $N$ and $P$. Enlarging $N$ to $P^{O(1)}N^{O(1)}$ in a bound on a logarithm keeps it polynomial in $d+2+\log N$. This gives the asserted cost.
+\end{proof}

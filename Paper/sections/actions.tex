@@ -1,0 +1,174 @@
+\subsection{Direct products of simple groups}
+
+Products of simple groups arise in two roles. Their normal subgroups and diagonal identifications control correlations between coordinates. Their point stabilizers give tests supported on short lists of points.
+
+\begin{lemma}\label{lem:sections-normal-images}
+Let $\psi:J\to T$ be onto a perfect group. If each of a finite collection of normal subgroups of $J$ maps onto $T$, so does their intersection. Consequently any surjection from a subgroup of a direct product onto a nonabelian simple group factors through one coordinate projection.
+\end{lemma}
+
+\begin{proof}
+For two normal subgroups their commutator is contained in the intersection and maps onto $[T,T]=T$. Repeat, with the empty intersection interpreted as $J$. In a subgroup of a direct product the projection kernels have trivial intersection. Their images in a simple quotient are either trivial or the whole quotient. At least one must be trivial, giving the asserted factorization.
+\end{proof}
+
+\begin{lemma}\label{lem:sections-diagonals}
+A subgroup projecting onto each of a finite list of nonabelian simple groups is a direct product of diagonals. In a diagonal, the coordinate copies are identified by isomorphisms. If $D\Le T^r$ for a nonabelian simple $T$, then the action on the coordinates with full projection splits off as a direct factor of $D$ from the remaining coordinates. For subgroups of a product of nonabelian simple groups and an abelian group, the full simple projections together split off from the abelian projection when all simple projections are full.
+\end{lemma}
+
+\begin{proof}
+Add one full coordinate at a time. The kernel of projection to the preceding coordinates is normal in the new simple coordinate, hence is either full or trivial. In the latter case the new coordinate is a surjective image of the preceding product. Exactly one independent simple factor maps onto it, by Lemma~\ref{lem:sections-normal-images} and simplicity. This proves the diagonal description.
+
+To separate the full coordinates from the remaining ones, consider a subgroup $D$ of $A\times B$ projecting onto both factors. The subgroups
+\begin{equation*}
+  A_0=\{a:(a,1)\in D\},\qquad B_0=\{b:(1,b)\in D\},
+\end{equation*}
+are normal and $A/A_0$ and $B/B_0$ are isomorphic by following pairs. A nontrivial quotient of the full simple projection has a simple factor of its displayed types because every normal subgroup of a direct product of nonabelian simple groups is a subproduct. Indeed, taking commutators with a coordinate where the normal subgroup projects nontrivially puts that full coordinate in the subgroup.
+
+In the equal-type case let $A$ be the projection on the full coordinates and $B$ the projection on all remaining ones. Each coordinate of $B$ has order strictly below $|T|$. Successively projecting onto one coordinate and taking its kernel gives a series in $B$ whose links embed in those proper coordinate groups. No link can have $T$ as a composition factor. But any nontrivial quotient of $A$, a product of copies of $T$, would have such a factor. Hence the common quotient of these two projections is trivial, giving $D=A\times B$. For an abelian remaining projection the same argument uses the absence of nonabelian factors.
+\end{proof}
+
+\begin{lemma}\label{lem:sections-transitive-product}
+Let $M=T^r$ act faithfully and transitively on $b$ points, with $T$ nonabelian simple. Put $\mu(T)=\min_{J<T}[T:J]$. For a point $x$ the full coordinate projections of $M_x$ are in diagonal blocks of width at least two. One has
+\begin{equation}\label{eq:transitive-factors}
+  2^r\Le b,\qquad \mu(T)^{r/2}\Le b.
+\end{equation}
+If a transitive overgroup normalizes $M$ and permutes its factors transitively, the projections of $M_x$ are either all proper or all full.
+\end{lemma}
+
+\begin{proof}
+A direct factor inside $M_x$ would be a nontrivial normal subgroup of $M$ fixing every point. Therefore Lemma~\ref{lem:sections-diagonals} excludes singletons among the full projections. Each proper projection costs at least $\mu(T)\Ge 2$ in the index. Each diagonal of width $w\Ge2$ costs $|T|^{w-1}\Ge\max(2^w,\mu(T)^{w/2})$. Multiply these estimates. The overgroup equals the product of its point stabilizer and $M$, by transitivity of $M$. Since $M$ fixes the factor indices, the point stabilizer still permutes the factors transitively.
+\end{proof}
+
+\subsection{Automorphisms and short point tests}
+
+\begin{lemma}\label{lem:sections-outer}
+The outer automorphism group of a nonabelian finite simple group has derived length at most four. For $t\Ge7$ the automorphisms of $A_t$ are exactly those induced by permutations of its natural letters.
+\end{lemma}
+
+\begin{proof}
+The classification of finite simple groups leaves the alternating, Lie-type and sporadic cases, with the Tits group treated separately here. For alternating and Lie-type simple groups \citet[Theorem~A.5]{BT26} records derived length at most three for the outer group. For each sporadic group and the Tits group its order is at most two by the \emph{Atlas} and its online tables~\citep{Atlas85,AtlasWeb}. Hence four derived steps always suffice. The stronger statement about natural letters will be proved directly.
+
+For the natural-letter assertion, among elements of order three the three-cycles have strictly largest centralizer. Indeed the order in $A_t$ for $j$ disjoint three-cycles is $3^j j!(t-3j)!/2$. There is an odd element in the symmetric centralizer by swapping unused letters for $j=1$ or two cycles otherwise. For $j=2$ use $(t-3)(t-4)(t-5)>6$. For $j\Ge3$ use
+\begin{equation*}
+  (t-3)!/(t-3j)!\ \Ge\ (3j-3)!\ >\ 3^{j-1}j!,
+\end{equation*}
+where the last inequality follows at $j=3$ and then by induction.
+
+The cyclic subgroups generated by three-cycles thus recover the triples. Disjoint triples give commuting subgroups. Triples meeting in two points generate $A_4$ on their union, since conjugating one cycle by powers of the other supplies the remaining triples. If they meet in one point, a cycle and its conjugate by the other meet in two points and give $A_4$. Translating a triple through the remaining point under this $A_4$ supplies all the other three-cycles, giving $A_5$. Thus automorphisms preserve two-point intersections of triples.
+
+The largest families of mutually adjacent triples consist of all triples through a fixed pair. Indeed, any triple adjacent to two given adjacent triples contains their common pair or lies in their four-element union. If it omits a member of the pair, the whole family lies in that union and has size at most $4<t-2$. This recovers pairs and their adjacency by intersection of the corresponding families. The largest families of pairwise intersecting pairs are the stars at individual letters, larger than a triangle. After removing the induced letter permutation, an automorphism fixes every triple subgroup. Conjugation by $g\in A_t$ and by its image then agree on triples and hence on letters, proving the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:sections-short-points}
+Let $Y\Le S_b$ and let $f:Y\to T$ be onto a nonabelian simple group. There is a nonempty set of at most $1+\lfloor\log b\rfloor$ points whose pointwise stabilizer has proper image in $T$. This bound is independent of the orders of all the composition factors.
+\end{proposition}
+
+\begin{proof}
+In an intransitive action choose one orbit projection through which $f$ factors by Lemma~\ref{lem:sections-normal-images}. For a transitive imprimitive group let $J$ be the kernel on a nontrivial block system. If $f(J)=1$, use the induced group on the blocks and lift a chosen set by taking one point per block.
+
+If $f(J)=T$, the map on $J$ factors through the action on one block $B$. Let $D$ denote the pointwise stabilizer of $B$ in $Y$. We have $D\cap J\Le\ker f$ by this factorization.
+Both $D$ and $J$ are normal in the setwise stabilizer $Y_B$, so $[D,J]\Le D\cap J$. Applying $f$ shows that $f(D)$ centralizes $f(J)=T$, and $Z(T)=1$.
+Since $J\Le Y_B$, the restriction to $Y_B$ is onto $T$ and factors through its action on $B$. A permutation fixing one point in $B$ must preserve the block containing it. Thus a \emph{nonempty} point test inside $B$ also works in $Y$. Each reduction strictly decreases the degree without increasing the number of selected points. The process must reach a primitive action since degree one cannot have a nontrivial quotient.
+
+We can now assume the action is primitive. Choose a minimal nontrivial normal subgroup $M$ of $Y$. It is transitive since its orbits form an invariant partition. If $M$ is elementary abelian, it is regular, because stabilizers of an abelian transitive group are trivial in a faithful action. A point $x$ together with $x^{m_i}$ for a generating set of size at most $\log b$ of $M$ is a base. An element fixing them conjugates each $m_i$ to itself by regularity, hence fixes all points.
+
+Otherwise $M=S^r$ for $S$ nonabelian simple. If $f(M)=T$, precisely one factor survives and the factors are permuted transitively by minimality. Thus $r=1$ and $f|_M$ is an isomorphism. For nontrivial $M_x$, the group $f(Y_x)$ normalizes the nontrivial proper subgroup $f(M_x)$, and is therefore proper. For regular $M$ take $x$ and $x^m$ for any $m\ne1$. Their stabilizer centralizes $m$ and has proper image.
+
+Suppose $f(M)=1$. The group $C=C_Y(M)$ is semiregular, since any of its elements fixing $x$ fixes the orbit $x^M$. If $f(C)=T$, choose $c\in C$ with $f(c)\ne1$. An element fixing $x$ and $x^c$ centralizes $c$ by semiregularity and normality of $C$. Its image lies in a proper centralizer. This settles that case.
+
+In the remaining case $f$ kills $MC$. The kernel of the permutation on the $r$ factors, modulo $MC$, embeds in $\Out(S)^r$. Its image in $T$ is solvable by Lemma~\ref{lem:sections-outer} and normal, hence trivial. Thus $f$ factors through the action on the $r$ indices.
+Indeed, conjugation on $M$ has kernel $C$. In the kernel of the factor permutation it takes values in $\Aut(S)^r$. An element inducing an inner automorphism in every coordinate differs from a member of $M$ by an element of $C$. This identifies exactly the kernel $MC$ after passing to outer automorphisms. Its quotient is solvable regardless of the number of factors.
+
+For each $i$ choose a nonidentity $g_i$ in the $i$-th factor $S_i$. If $M_x$ has proper projection there, choose $g_i$ outside that projection. Keep $x$ and all $y_i=x^{g_i}$. For $j\ne i$ the relation $y_i\in x^{S_j}$ would put $g_i g_j'^{-1}$ in $M_x$ for some $g_j'\in S_j$. This is impossible at a proper projection. At a full projection Lemma~\ref{lem:sections-transitive-product} and Lemma~\ref{lem:sections-diagonals} imply it can occur only when $i,j$ are the two members of the same width-two diagonal.
+An element fixing $x$ and all $y_i$ can therefore permute indices only within disjoint pairs. Its group has abelian permutation image, so its image under $f$ is proper. The number of chosen points is at most $1+r\Le1+\lfloor\log b\rfloor$ by \eqref{eq:transitive-factors} of Lemma~\ref{lem:sections-transitive-product}.
+\end{proof}
+
+\subsection{Primitive and completely reducible actions}
+
+\begin{lemma}\label{lem:sections-primitive}
+A primitive permutation group $P$ of degree $b\Ge2$ has composition length at most $3\log b$. The product of the orders of its abelian composition factors is at most $b^4$. If $\eta(P)\Le\eta$, then
+\begin{equation}\label{eq:primitive-order}
+  \log|P|\Le 14\eta\log b,\qquad
+  \log|P|\Le 100b+\eta.
+\end{equation}
+A general permutation group with this parameter has log order at most $14\eta(b-1)$ for $b\Ge1$. A faithful completely reducible linear group with this parameter on a vector space of size $v$ has log order at most $14\eta\log v$.
+\end{lemma}
+
+\begin{proof}
+First suppose the action is primitive. Denote the composition length by $c(P)$ and the product of the orders of the abelian factors by $a(P)$. The length estimate of \citet[Theorem~1.3]{GPRV18} and the primitive-group estimate of \citet[Corollary~6.7]{GMP17} give
+\begin{equation*}
+  c(P)\Le(8\log b-4)/3\Le3\log b,\qquad
+  a(P)\Le 24^{-1/3}b^{1+\log_9(48\cdot24^{1/3})}\Le b^4.
+\end{equation*}
+For the latter estimate choose any prime divisor $p$ of $b$, possible since $b\Ge2$. The cited upper bound on the product over all $p$-solvable factors bounds $a(P)$ as well. Each nonabelian factor contributes at most $\eta$ to the logarithm of the order. Consequently
+\begin{equation*}
+  \log|P|\Le\log a(P)+c(P)\eta
+               \Le(4+3\eta)\log b\Le14\eta\log b.
+\end{equation*}
+
+For the second bound, if $A_b$ is absent then $\log|P|\Le2b$ by \citet[Corollary~1.2]{Maroti02}. If $A_b$ is present and $b\Ge5$, it contributes one nonabelian factor and the index is at most two. Thus $\log|P|\Le\eta+1$. For $b<5$ the factorial bound suffices.
+
+For the general permutation bound, induct on $b$, starting with the trivial group in degree one. In an intransitive action project onto one orbit of size $s$ and let the kernel act faithfully on its complement. This costs at most $14\eta((s-1)+(b-s-1))$ in log order. For $k$ blocks of size $s$ charge the block action and then the successive kernel projections supported on the blocks. The corresponding sum is bounded by $14\eta((k-1)+k(s-1))=14\eta(b-1)$. Every group charged is a section, so its parameter is at most $\eta$. In the primitive case use $\log b\Le b-1$.
+
+For the linear bound, first let a linear group $L$ act irreducibly over the prime field on a nonzero space $V$. Adjoin all translations. A block containing zero is stable under $L$. Translating that block by the negative of any member gives another block containing zero and hence the same block. It is closed under differences, so it is a prime-field subspace. Irreducibility makes this affine action primitive. The translations introduce only abelian factors, and the primitive estimate \eqref{eq:primitive-order} gives $\log|L|\Le14\eta\log |V|$.
+
+For an irreducible module over a larger field, choose a nonzero simple prime-field submodule. Multiplication by each nonzero scalar carries it isomorphically onto another simple prime-field submodule. Their sum is a nonzero submodule over the larger field and is therefore everything. A sum of simple submodules is semisimple, by adjoining a summand only when its intersection with the previous sum is zero.
+Apply this to the original simple summands. On the resulting prime-field summands $V_i$ the images act irreducibly and their joint action is faithful. Adding the bounds gives $14\eta\sum_i\log |V_i|=14\eta\log v$. For the zero space the faithful group is trivial.
+\end{proof}
+
+\subsection{Point tests without the outer automorphism bound}
+
+\begin{lemma}\label{lem:sections-double}
+Let $Y\Le S_n$ be doubly transitive with $A_n\nleq Y$. Put $h=1+\lfloor\log n\rfloor$ and $k=2^{194}+(64h)^2$. A set of at most $12hk$ points has trivial pointwise stabilizer in $Y$.
+\end{lemma}
+
+\begin{proof}
+For the stabilizer-chain method and the splitting argument see \citet{Pyber93} and \citet[Section~1.5]{HS14}. We derive the constants here from the exponential order bound in Lemma~\ref{lem:sections-primitive}. Choose a nonidentity $a$ of minimum support size $m$. We have $m\Ge4$, since the translates of a support of size two or three are connected by primitivity. Overlapping transpositions generate the symmetric group on the union, and overlapping triples generate the alternating group there. For triples meeting in one point, conjugating the second cycle by the first gives two triples meeting in two points.
+
+Fix a moved point $x$ and conjugate $a$ by a uniform member of $Y_x$ to obtain $b$. The intersection $I$ of their supports has expected size $1+(m-1)^2/(n-1)$. The products $ab$ and $ba$ can differ only on $I\cup I^{a^{-1}}\cup I^{b^{-1}}$, so the commutator moves at most $3|I|$ points. With probability $1-(m-1)/(n-1)$, $b$ fixes $x^a$ while moving $x$. It then fails to commute with $a$, so the commutator moves at least $m$ points. Taking expectations gives
+\begin{equation*}
+  \begin{aligned}
+     m\Bigl(1-\frac{m-1}{n-1}\Bigr)
+        &\Le3\Bigl(1+\frac{(m-1)^2}{n-1}\Bigr),\\
+     (n-1)(m-3)&\Le(m-1)(4m-3).
+  \end{aligned}
+\end{equation*}
+Since $m-3\Ge m/4$ and $4m-3<4m$, we get $n-1<16(m-1)$ and hence $n\Le16m$.
+
+This support estimate also controls element orders. For $g\in Y$ of order $q$, every prime $p\mid q$ gives a nonidentity power $g^{q/p}$. Each point it moves has period under $g$ divisible by the full $p$-part of $q$. There are at least $n/16$ such points. Taking valuations at all primes gives
+\begin{equation*}
+  q^n\mid\Bigl(\prod_x |x^{\langle g\rangle}|\Bigr)^{16},
+  \qquad q\Le n^{16}.
+\end{equation*}
+
+The element order bound passes to all sections of $Y$. No such section contains $A_v$ for $v\Ge(64h)^2$. In that degree use disjoint cycles of lengths $2,\ldots,64h$ and square their product to obtain an even permutation. Its order is at least half of $\lcm(1,\ldots,64h)$, hence exceeds $n^{16}$. Indeed every $\binom{u}{j}$ divides $\lcm(1,\ldots,u)$ by the factorial valuation formula, since each power of a prime contributes at most one to that valuation. Thus $2^u\Le(u+1)\lcm(1,\ldots,u)$, and $64h+1\Le2^{32h}$.
+
+Every faithful permutation representation of a section on $v\Ge1$ points has order at most $k^{v-1}$. For a primitive image containing $A_v$ use $v!\Le v^{v-1}$ and $v\Le k$. For any other primitive image the coarse estimate $2^{97v}\Le k^{v-1}$ suffices for $v\Ge2$. Pass to arbitrary actions by the orbit and block argument of Lemma~\ref{lem:sections-primitive}.
+
+We now select the points. While the pointwise stabilizer of the chosen set has an orbit of size greater than $n/2$, add a point of that orbit. After $j$ additions denote the pointwise and setwise stabilizers by $D$ and $E$. The orbit-stabilizer formula at successive steps bounds $[Y:D]$ from below. The image $E/D$ acts faithfully on the chosen $j$ points. For $j\Ge1$, the order bound on this action gives
+\begin{equation*}
+  (n/2)^j\Le[Y:D]=[Y:E][E:D]\Le\binom nj k^j\Le n^j k^j/j!.
+\end{equation*}
+Thus $(j/3)^j\Le j!\Le(2k)^j$, so $j\Le6k$. This also holds if no point was needed.
+
+At termination an orbit partition with sizes $s_i\Le n/2$ has at most $\sum_i s_i(s_i-1)\Le n(n/2-1)$ ordered pairs of distinct elements within its parts. By double transitivity every fixed ordered pair therefore stays together under a random translate with probability at most $1/2$.
+Intersect the stabilizers of $2h$ independent translates. A pair in one orbit of this intersection stays together for every translate. The expected number of such pairs is bounded by $n(n-1)2^{-2h}<1$. Some choice has none. Its union is a base of size at most $2h\cdot6k$. This is an existence argument and requires no random choices in the algorithms.
+\end{proof}
+
+\begin{proposition}\label{prop:sections-cubic}
+Let $Y\Le S_n$ map onto a nonabelian simple group $T$ by $f$. A nonempty set of at most
+\begin{equation}\label{eq:point-test}
+  p(n)=12(2^{194}+4096)(1+\lfloor\log n\rfloor)^3+1,
+\end{equation}
+points has pointwise stabilizer with proper image in $T$. This proof uses no estimate on outer automorphisms.
+\end{proposition}
+
+\begin{proof}
+Use the orbit and block reductions at the start of the proof of Proposition~\ref{prop:sections-short-points}, which require only Lemma~\ref{lem:sections-normal-images}. They decrease the degree without adding points. In a primitive action, if a point stabilizer already has proper image, take that point. Otherwise every $Y_x$ maps onto $T$.
+
+If the action is not doubly transitive, choose a nondiagonal orbit of ordered pairs of minimum valency. Both it and its reverse have the same valency $v\Le n/2$. For every point $x$ choose a normal subgroup $J_x$ of $Y_x$ minimal among those mapping onto $T$. Any normal subgroup of $J_x$ mapping onto $T$ equals $J_x$. Indeed intersect its $Y_x$-conjugates, all normal in $J_x$, and use Lemma~\ref{lem:sections-normal-images} and minimality.
+
+For the action of $Y_x$ on either neighbor set, its kernel is killed by $f$ or contains $J_x$, again by Lemma~\ref{lem:sections-normal-images}. If a kernel is killed, use induction on those $v$ neighbors, adding $x$. This fits because $p(v)+1\Le p(n)$.
+Otherwise for every adjacent $x,y$, the groups $J_x,J_y$ each fix both points, so normalize each other. Their intersection maps onto $T$ because it contains their commutator. The minimality argument gives $J_x=J_y$. By primitivity the underlying graph is connected. The common subgroup fixes every point, a contradiction.
+
+Take the entire set for $n<5$. For $n\Ge5$ and $A_n\Le Y$, any nontrivial normal subgroup contains $A_n$ by simplicity and its trivial centralizer. Thus $f$ is injective and one point suffices. Otherwise use Lemma~\ref{lem:sections-double}, adding one point if necessary. The bound follows from $h\Ge1$.
+\end{proof}

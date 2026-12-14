@@ -1,0 +1,165 @@
+\subsection{Rectangular components and allowed requests}
+
+We return to \eqref{eq:transport-7-comparison} with one label shared by both systems. There are two reasons to distinguish the space of vectors under comparison from the ambient algebra. A vector may be supported on only a few rectangles, and the matrix realization of its operators may be much larger than the space containing that vector. We bound the recursive dimensions using the smaller space.
+
+\begin{definition}\label{def:transport-14-component}
+Use Definition~\ref{def:transport-7-systems} on $W$. Let $H\Le S_s$ be a direct product on three disjoint parts each with between $s/4$ and $s/2$ letters and a large alternating series, allowing trivial factors. Let $V\Le W$ be an $F$-linear subspace stable under right $A$ and left $B$, with
+\begin{equation}\label{eq:component-space}
+  r_h^{-1} V p_h=V,\qquad
+  m=\dim_F V\Ge\max(\dim_F A,\dim_F B).
+\end{equation}
+Use this $m$ for all charges, even when $W$ is larger. For $x,y\in V$ compare
+\begin{equation}\label{eq:transport-14-comparison}
+  x a p_h=b r_h y,\qquad a\in A^\times,\quad b\in B^\times.
+\end{equation}
+Write $\Pi_A=\{(h,a p_h):h\in H,\ a\in A^\times\}$ and similarly $\Pi_B$ with $b r_h$.
+
+A side restriction on $A$ gives a subgroup of $\Pi_A$ projecting onto $H$ and a right coset with representative over the identity. They contain the right-side pairs of all source and target solutions respectively. Its kernel is $A_1^\times$ for an explicit proper unital subalgebra $A_1<A$ normalized by the matrices of the subgroup. Give lifts over the generators and the identity target representative. Use the same definition on $B$. This output retains actual pairs and can therefore be used when additional constraints remain.
+
+\end{definition}
+
+There are two different kinds of progress. A proper coset of labels excludes at least one permutation and can be handed to a solver for labels. A side restriction may leave \emph{every} permutation available. Its progress is a strict drop of the dimension of an algebra. The promise to retain the actual matrices is what permits reuse of this restriction in another equation.
+
+\begin{definition}\label{def:transport-14-requests}
+With $s$ letters, group $H$, base field $F$ and dimension budget $m$, allow at most one of the following families. Measure dimensions over $F$, including extension degrees. Exact requests return the entire projected coset or emptiness. A non-full restriction suffices only where explicitly specified.
+\begin{itemize}[leftmargin=1.8em,topsep=4pt,itemsep=3pt,parsep=0pt]
+\item \emph{Single.} One known non-full vector restriction on $H$ in dimension at most $m$ over $F$.
+\item \emph{Orbit.} For one $t\Ge2$, at most $t^2$ exact comparisons on right translates of stabilizers of index $t$ in $H$. For any further right translate of a subgroup of the stabilizer having a large alternating series, the entry must reduce to one projective vector problem over $F$ in dimension at most $m/\sqrt t$.
+\item \emph{Many smaller spaces.} For one $b\Ge2^{Cs}$, at most $b^3$ exact two-unit requests on subgroups of $H$ in dimension at most $m/b^{1/16}$. The threshold constant $C$ may be required to exceed any fixed lower bound.
+\item \emph{Fewer letters.} At most $2^{O(s)}$ requests on groups on at most $3s/4$ letters in dimension at most $2^{O(s)}m$. In this comparison these requests are exact.
+\end{itemize}
+Only rejection or a proper containing coset can require recursion. A single request may reach dimension $m$ here. The final restriction procedure uses it only after a strict dimension decrease.
+\end{definition}
+
+\subsection{Independent rectangles}
+
+For a fixed label, projecting \eqref{eq:transport-14-comparison} onto each rectangle gives necessary conditions. We first drop the requirement that a unit chosen for one rectangle be used on all rectangles sharing the same endpoint. A failed test then concerns a single orbit of rectangles. The sum of their dimensions is at most $m$.
+
+\begin{lemma}\label{lem:transport-14-individual}
+One can either obtain a non-full restriction using the single or orbit family, or establish full success of all individual rectangles, with witnesses for the source generators and for identity to target.
+\end{lemma}
+
+\begin{proof}
+With primitive central idempotents $f_j,e_i$ put
+\begin{equation*}
+  V_{ji}=f_j V e_i,\qquad x_{ji}=f_j x e_i,
+   \qquad y_{ji}=f_j y e_i.
+\end{equation*}
+These spaces sum directly to $V$. Conjugation permutes the idempotents genuinely because defects act by inner automorphisms. The maps $v\mapsto r_h^{-1}v p_h$ identify the moved spaces. For $z=(j,i)$ impose
+\begin{equation}\label{eq:transport-14-entry}
+  x_{ji} a_i p_h=b_j r_h y_{j^h,i^h},
+\end{equation}
+with fresh units at its endpoints, and similarly to the source. Such units extend by identities on the other factors. Composing the physical matrices and inverting them on reversed comparisons proves ternary closure for each orbit table with its prescribed index movements.
+
+For each rectangle, test \eqref{eq:transport-14-entry} at the identity with target $y$ and at the source generators with target $x$, pulling back the destination in each test. These checks are equivalent to fullness by composition and inversion. Apply Lemma~\ref{lem:transport-2-specified} on the rectangle, treating zero spaces directly. On an orbit of size $t$ each dimension is at most $m/t$. On a translate of a subgroup fixing a pair with the specified series use Proposition~\ref{prop:transport-7-rectangle} on $V_{ji}$.
+
+All corrections and adjusted lifts preserve the required subspace by \eqref{eq:component-space}, so the same proof applies. If $t=1$, the group itself has the series by concatenation. Request the single non-full restriction. Otherwise request the $t^2$ exact entries and apply Lemma~\ref{lem:transport-2-tables}. Either failure terminates. On full success the nonzero support is invariant and agrees for $x$ and $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:transport-14-endpoints}
+After full individual success consider the homogeneous algebra on a nonzero rectangle $z$,
+\begin{equation}\label{eq:endpoint-kernel}
+  \cK_z=\{(b_j,a_i): b_j x_{ji}=x_{ji}a_i\}.
+\end{equation}
+On either endpoint its projection, when proper, gives the cosets of Definition~\ref{def:transport-11-cosets} on the whole rectangle orbit. The word convention applies even if the two projections are treated separately.
+\end{lemma}
+
+\begin{proof}
+For a word $g$ take products $p_g,r_g$ of the given lifts. At each vertex choose semilinear implementing maps $s_{i,g}$ for conjugation on the simple factor by transporting matrix units as in Lemma~\ref{lem:transport-7-inner}. Take products along words and inverses on reversed steps.
+Field motions are genuine on labels. A right pair with matrix $a p_g$ gives maps $a_i s_{i,g}$, and the left pair with matrix $b r_g$ gives $b_j s_{j,g}$. For fixed word these are independently arbitrary invertible maps with the required field motions before imposing the comparisons.
+
+For instance, at a right vertex the maps for the concatenated word $gh$ satisfy
+\begin{equation*}
+  (a_i s_{i,g})(a'_{i^g}s_{i^g,h})
+   =a_i(s_{i,g} a'_{i^g} s_{i,g}^{-1})s_{i,gh}.
+\end{equation*}
+The parenthesis is the $i$-component of $p_g a' p_g^{-1}$, exactly the coefficient transported in collecting $a p_g a' p_h$ against $p_{gh}$. For an identity word $d$ take $a=p_d^{-1}$ and $b=r_d^{-1}$. The physical identities induce maps centralizing all local matrices, hence scalars shared by all occurrences of each vertex, regardless of surjectivity in \eqref{eq:endpoint-kernel}.
+
+The units of $\cK_z$ are exactly the homogeneous invertible comparisons at the empty word. They project onto the units of each projected algebra by Lemma~\ref{lem:transport-2-lift}. An actual comparison conjugates the homogeneous algebras onto their counterparts, including singular elements, by substitution and inverse transport.
+For a fixed word all passes are a left unit multiple of one witness. The projected source cosets compose with equality by composing comparisons and then using the inverse of a witness. Target cosets differ by the identity target witness at the destination. Properness is transported throughout the orbit. The scalars just constructed give the simultaneous condition of Definition~\ref{def:transport-11-cosets}.
+\end{proof}
+
+\subsection{Repeated endpoints}
+
+\begin{lemma}\label{lem:transport-14-proper}
+If one endpoint projection in Lemma~\ref{lem:transport-14-endpoints} is proper, one can obtain a terminating non-full restriction without recursion or a transitive family of simultaneous leaf cosets retaining all true center maps. For $v$ total leaves and center rank and field degree $p,\ell$ these obey
+\begin{equation}\label{eq:endpoint-budget}
+  \ell p^2\Le m,\qquad
+  \ell p^2\sqrt v\Le2^{Ds}m,
+\end{equation}
+for an absolute $D$.
+\end{lemma}
+
+\begin{proof}
+Use the chosen endpoints of the rectangle orbit as $u$ centers with $w$ incidences per center. Each corresponding nonzero $V_{ji}$ is a sum of $r\Ge1$ copies of the natural row module on the right or column module on the left. Indeed the diagonal units split the module and the off-diagonal units identify those images over the center field. The multiplicity is constant on the orbit. Thus
+\begin{equation}\label{eq:transport-14-multiplicity}
+  u w\ell p r\Le m,\qquad u\ell p^2\Le m.
+\end{equation}
+The second inequality follows from the coefficient dimensions in \eqref{eq:component-space}. If $r\Ge p$, take $v=uw$ and use the projected cosets of Lemma~\ref{lem:transport-14-endpoints} directly, including their common scalars on words. Then $\ell p^2v\Le m$.
+
+Suppose instead that $r<p$. On a right center use the row span $Y_z$ of the component in the $r$ natural copies. Its dimension is between one and $r$. Intrinsically it consists of the rows killed by every matrix in the right annihilator of $x_{ji}$. Indeed all matrices killing the row span are in the annihilator, and a vector outside is separated by such a matrix.
+On a left center use the common kernel on rows of the $r$ columns of $x_{ji}$. Its codimension lies between one and $r$. It is the sum of the row images of the left annihilator, since every matrix with image in this kernel belongs to that annihilator.
+
+Form the target spaces from $y$. For physical changes $P,R$ satisfying $x_{ji}P=R y_{j^h,i^h}$ in \eqref{eq:transport-14-entry}, a matrix $a$ annihilates $x_{ji}$ on the right exactly when $P^{-1}aP$ annihilates $y_{j^h,i^h}$ there. The semilinear vertex map thus transports the common kernel of these annihilators. On the left conjugation by $R$ transports the sum of their row images. Both subspaces move independently of the multiplicity coordinates.
+
+To keep the sums of the small subspaces proper, put $L=w r/p$ and $R=\lceil2^{s+1}\max(1,L)\rceil$. For $R\Le w$ use \eqref{eq:cover-size} at a center stabilizer with $k\Le s^2R$ indices per center and at most $2^s w/R$ leaves at each. Otherwise use singletons, $k=w$. Take sums of the $Y_z$ on the right or intersections on the left. The resulting subspaces are nonzero proper. The dimension on the right or codimension on the left is positive and at most $2^s w r/R\Le p/2$ for the cover, and at most $r<p$ for singletons.
+
+Compare the aggregate dimensions by a color table using Lemma~\ref{lem:transport-2-tables}. Return if non-full. Otherwise all dimensions agree by transitivity. Comparisons of the subspaces with prescribed field motion give unit cosets of proper $K_i$-linear preserving algebras. Find witnesses by completing bases. They conjugate the whole preserving algebras. These cosets contain the required maps and their scalars, with
+\begin{equation*}
+  v=uk,\qquad
+  \ell p^2v\Le s^2 2^{s+2}u\ell p^2\max(1,L)
+                   \Le s^2 2^{s+2}m.
+\end{equation*}
+To check both bounds used here, $k\Le s^2 R$ even for the singleton choice, since that choice has $k=w<R$. Rounding up gives $R\Le 2^{s+2}\max(1,L)$. The remaining inequality follows from \eqref{eq:transport-14-multiplicity}, since
+\begin{equation*}
+  u\ell p^2\max(1,L)
+   =\max(u\ell p^2,uw\ell p r)\Le m.
+\end{equation*}
+Since $v\Ge1$, the same upper bound holds with $\sqrt v$ in place of $v$.
+\end{proof}
+
+\begin{lemma}\label{lem:transport-14-full}
+If the individual comparisons are full and both algebra projections on every nonzero rectangle are full, one can resolve the comparison, return a non-full restriction using at most the single or orbit family, or supply leaf cosets with $\ell p^2\sqrt v\Le m$ as in Lemma~\ref{lem:transport-14-proper}.
+\end{lemma}
+
+\begin{proof}
+Apply Proposition~\ref{prop:transport-10-paths}. Use $m$ for the dimension charge there. The injective multiplication from a simple block into an incident nonzero rectangle in Lemma~\ref{lem:transport-10-edge} lands inside $V_{ji}$ since $V$ is stable under the coefficients. Thus \eqref{eq:transport-10-charge} holds with the sum bounded by $\dim_F V$. Summing over disjoint incident edges gives \eqref{eq:path-dimension}. Thus a path table of size $t$ has entry and first endpoint dimensions at most $m/\sqrt t$.
+
+Handle certification and rejection directly, and solve a non-full marked-set condition by Lemma~\ref{lem:transport-2-tables}. For a path table test fullness as in Proposition~\ref{prop:transport-10-paths}. On failure request a single non-full restriction when $t=1$, using the series for $H$, or the orbit entries for $t\Ge2$. Return the resulting restriction.
+
+On full success take the first endpoints as centers and the $v=t$ ordered pairs as leaves. Their projected homogeneous algebras are proper by Lemma~\ref{lem:transport-10-pair}. Keep the maps for actual words, including the fixed target transfer. Their coset and conjugation laws hold on words. The simultaneous scalars from Lemma~\ref{lem:transport-14-endpoints} satisfy the path identities \eqref{eq:transport-10-option-identity}. Therefore Definition~\ref{def:transport-11-cosets} applies. The first-endpoint condition retains every true solution even if the path repeats intermediate vertices or the two endpoints belong to the same coefficient algebra.
+\end{proof}
+
+\begin{lemma}\label{lem:transport-14-return}
+A full relaxation on the selected vertex orbit, retaining the simultaneous scalars for identity words, gives a side restriction containing all corresponding physical pairs.
+\end{lemma}
+
+\begin{proof}
+Take the right side for notation. Retain all maps of the prescribed field types off the selected orbit. At the empty word the product kernel is $A_1^\times$ for a proper unital subalgebra $A_1<A$, using the returned algebras on the orbit and the unaltered simple blocks elsewhere. Admit the physical pair $(h,a p_g)$ for a word $g$ of permutation $h$ when the maps $a_i s_{i,g}$ from Lemma~\ref{lem:transport-14-endpoints} lie in the retained source sets.
+
+To check word independence, prepend an identity-permutation word $d$. Its physical identity gives
+\begin{equation*}
+  (1,p_d^{-1}p_d)(h,a p_g)=(h,(a p_d^{-1})p_{dg})=(h,a p_g).
+\end{equation*}
+The new coefficient is $a p_d^{-1}$ and the vertex maps change by exactly the simultaneous scalars retained over $d$. Thus admission is preserved for both source and target, with the reverse implication given by the inverse word. This relates any two words for $h$ up to cancellation.
+
+This independence of the word lets us pass back to the original group. Products and inverses of physical pairs agree with the operations on their vertex maps. The admitted pairs therefore form a subgroup onto $H$, since over each word all choices of semilinear maps with the required field types are independently realizable. Its matrices normalize $A_1$ by conjugation of the retained algebras.
+At the empty word the physical matrices in this subgroup have precisely the retained units on the selected orbit and arbitrary units elsewhere. This gives $A_1^\times$ even when some of the smaller algebras happen to have the same units as their ambient blocks. One strict block dimension decrease suffices for $A_1<A$.
+
+Recover the generator lifts by removing $s_{i,g}$ on the right and using the linear block coordinates. Target passes give the subgroup times the recovered representative over identity. True pairs survive since the corresponding vertex maps do. On the other side use $b r_g$ throughout, with the same multiplication law.
+\end{proof}
+
+\begin{proposition}\label{prop:transport-14-component}
+One can return a restriction on the permutation labels or a side restriction. Recursion uses at most one family of Definition~\ref{def:transport-14-requests}, and occurs only on returning a non-full permutation restriction. The remaining deterministic bit cost is $2^{O(s)}N^{O(1)}$, including the explicit algebra data and returned lists.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:transport-14-individual}, then Lemma~\ref{lem:transport-14-proper} or Lemma~\ref{lem:transport-14-full} as applicable. The zero support gives full success once the individual comparisons pass. Otherwise we have a transitive family on $v$ leaves satisfying \eqref{eq:endpoint-budget}, directly in the proper case and with $D=0$ by \eqref{eq:path-dimension} in the path case. No recursive request has occurred on this path.
+Since $v=uw$, this is precisely the hypothesis \eqref{eq:transport-13-budget} with $M=2^{Ds}m$. Apply Proposition~\ref{prop:transport-13-sync} with this budget and threshold constant at least $16D$ as well as any desired lower bound. For a large level \eqref{eq:large-decrease} bounds the charged dimension by
+\begin{equation}\label{eq:many-spaces}
+  \frac{2^{Ds}m}{b^{1/8}}\Le \frac{m}{b^{1/16}}.
+\end{equation}
+
+The constant $D$ in this application is obtained from the multiplicity and covering argument before choosing the synchronization threshold. Since $\log b\Ge Cs\Ge16Ds$, we can spend a factor $b^{1/16}$ to absorb $2^{Ds}$ and still save $b^{1/16}$. No choice of the threshold here changes the earlier multiplicity bound.
+The other alternative has degree at most $3s/4$ and charged dimension at most $2^{O(s)}\ell p^2\Le2^{O(s)}m$. The full answer gives Lemma~\ref{lem:transport-14-return} without requests. All specified tests and the decompositions and witness recoveries are linear and algebra operations in explicit coordinates, with the bounded permutation searches of the preceding results. This proves the asserted cost.
+\end{proof}

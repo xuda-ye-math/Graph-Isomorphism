@@ -1,0 +1,210 @@
+\documentclass{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[amsmath,thmmarks,framed]{ntheorem}
+\usepackage{authblk}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+\usepackage[colorlinks=true,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Graph Isomorphism at Bounded Maximum Degree is FPT},
+  pdfauthor={Xuda Ye, Deming Chu and Guang Lin}
+}
+
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theorembodyfont{\normalfont}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\unskip\nobreak\hfill\enskip\mbox{$\square$}\par\medskip}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\card}[1]{\lvert #1 \rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\CI}{\operatorname{CI}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\emergencystretch=1em
+
+\title{Graph Isomorphism at Bounded Maximum Degree is FPT}
+\author[1]{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
+\author[2]{Deming Chu\thanks{\href{mailto:chu292@purdue.edu}{\texttt{chu292@purdue.edu}}}}
+\author[1]{Guang Lin\thanks{\href{mailto:guanglin@purdue.edu}{\texttt{guanglin@purdue.edu}}}}
+\affil[1]{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\affil[2]{Department of Computer Science, Purdue University, West Lafayette, IN 47907, USA}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a uniform deterministic algorithm for deciding isomorphism of two simple undirected graphs on $n$ vertices of maximum degree at most $d$. It returns an isomorphism whenever one exists, and its worst-case running time in bit operations is
+\begin{equation*}
+  2^{O(d)}\,n^{O(1)}.
+\end{equation*}
+The proof reduces coset intersection to groups of smaller permutation degree and gives a singly exponential algorithm for transporting a list of subspaces by a common change of coordinates.
+
+\medskip
+\noindent\textbf{Keywords:} graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 05C60, 68Q27, 68W40, 20B40, 20C20.
+\end{abstract}
+
+\begingroup
+\hypersetup{linkcolor=black,linktoc=all}
+\small
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.3em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\input{sections/introduction}
+\input{sections/groups}
+\input{sections/actions}
+\input{sections/services}
+\input{sections/mass}
+\input{sections/algebra}
+\input{sections/solvable}
+\input{sections/tables}
+\input{sections/wreath}
+\input{sections/supports}
+\input{sections/lifts}
+\input{sections/batches}
+\input{sections/ordinary}
+
+\section{Subspace transport and permutation groups}\label{sec:corrections}
+\input{proof/u01}
+\input{proof/u02}
+
+\section{Encoding projective actions}\label{sec:encoding}
+\input{proof/u03}
+\input{proof/u04}
+\input{proof/u05}
+
+\section{Two correcting algebras}\label{sec:twosides}
+\input{proof/u06}
+\input{proof/u07}
+
+\section{Prescribed maps and comparisons along paths}\label{sec:paths}
+\input{proof/u08}
+\input{proof/u09}
+\input{proof/u10}
+
+\section{Simultaneous conditions at a common endpoint}\label{sec:synchronization}
+\input{proof/u11}
+\input{proof/u12}
+\input{proof/u13}
+
+\section{Comparing semisimple components}\label{sec:components}
+\input{proof/u14}
+
+\section{Lifting through the radical}\label{sec:layers}
+\input{proof/u15}
+\input{proof/u16}
+
+\section{The cost of subspace transport}\label{sec:transport}
+\input{proof/u17}
+\input{proof/u18}
+
+\input{sections/slots}
+\input{sections/alternating}
+\input{sections/coordinates}
+\input{sections/sources}
+\input{sections/entries}
+\input{sections/affine}
+\input{sections/prices}
+\input{sections/linear}
+\input{sections/height}
+\input{sections/matching}
+\input{sections/kernel}
+\input{sections/alignment}
+\input{sections/components}
+\input{sections/equations}
+\input{sections/homogeneous}
+\input{sections/preliminary}
+\input{sections/tasks}
+\input{sections/reduction}
+\input{sections/small}
+\input{sections/intersection}
+\input{sections/graphs}
+\input{sections/conclusion}
+
+\appendix
+\input{sections/appendix}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

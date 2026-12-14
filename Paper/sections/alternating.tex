@@ -1,0 +1,66 @@
+\subsection{A small set of letters for an alternating group}
+
+For an alternating group on many letters we need a family of small quotients of a projective module. The construction uses a dual line fixed projectively by an alternating group on the discarded letters. Both the label count and the number of retained letters will be controlled by the dimension.
+The first proof works directly with projective matrices in all characteristics. Over an algebraic closure we prove that a suitable line exists. Over the input field we find one by linear equations, without enumerating weights or constructing an extension. Appendix~\ref{sec:tabloid} gives a second proof of the bound using the tabloid form.
+
+\begin{proposition}\label{prop:alternating-short}
+Let $X$ be an absolutely simple projective $A_j$-module over a finite field, with $j\Ge7$ and $h=\dim X\Ge2$. One can compute an integer $u$ and a line of $X^*$ invariant under the alternating group on the complement of a prescribed $u$-set, with
+\begin{equation}\label{eq:alternating-line}
+  0\Le u\Le j,\qquad
+  u=j\ \text{or}\ j-u\Ge5,\qquad
+  u+\log\binom{j}{u}\Le32\log h.
+\end{equation}
+The search takes polynomially many group and linear operations in the generator data and $j$.
+\end{proposition}
+
+\begin{proof}
+For $j<15$ take $u=j$. The cost is at most $14\log h$. Otherwise put $k=\lfloor j/5\rfloor\Ge3$. Use $k$ disjoint ordered blocks of five letters, leaving fewer than five extra letters. Calculations until the final search are on the dual over the algebraic closure.
+In each block choose the same cycle $\sigma_i$ of odd prime order $\ell$ distinct from the characteristic, and the same involution $\tau_i$ inverting it. Outside characteristic five take $(1\,2\,3\,4\,5)$ and $(2\,5)(3\,4)$. In characteristic five take $(1\,2\,3)$ and $(2\,3)(4\,5)$. Both choices lie in the block's alternating group.
+
+Lifts on disjoint blocks commute as matrices. Indeed their commutator is scalar because the underlying permutations commute. Fixing one lift gives a well-defined multiplicative character on the alternating group of the other block, since scalar commutators multiply and rescaling a lift has no effect. This character is trivial by perfectness of $A_5$. The same argument works for a block and any element supported off it.
+
+As in the normalization of three-cycles in \eqref{eq:normalize-three}, require the involution to invert the chosen matrix lift. For one block let $U,R$ represent $\sigma_i,\tau_i$. For nonzero scalars $c,q$ we have
+\begin{equation*}
+  U^\ell=cI,\qquad R^{-1}UR=qU^{-1},\qquad q^\ell=c^2.
+\end{equation*}
+The last equality follows by raising the middle identity to the $\ell$-th power. Set $z=q^{(\ell-1)/2}/c$. Then $z^2 q=1$ and $z^\ell c=1$. Thus $X_i=zU$ satisfies
+\begin{equation}\label{eq:normalized-lifts}
+  X_i^\ell=I,\qquad R^{-1}X_iR=X_i^{-1}.
+\end{equation}
+This lift is unique. A further multiplier would have square and $\ell$-th power both one. Changing the scalar of $R$ does not change either identity. Consequently every even permutation of the ordered blocks carries the $X_i$ to the corresponding $X_{i'}$ by conjugation, with no residual scalar. This normalization is needed because we will count eigenvalues equal to one.
+
+Since the $X_i$ commute and $x^\ell-1$ has simple roots, decompose the dual into simultaneous eigenspaces. Call each list of eigenvalues a weight and its nonidentity entries its support. Choose a weight of maximum support size $a$. Even block permutations move its support to every $a$-subset, since an odd transporter can be corrected by a transposition within the target subset or its complement for $k\Ge3$. By \eqref{eq:normalized-lifts} each active $\tau_i$ independently inverts one eigenvalue, changing it because its order is odd. Distinct weights give disjoint summands of positive dimension, whence
+\begin{equation}\label{eq:weight-count}
+  h\Ge 2^a\binom{k}{a}.
+\end{equation}
+
+We use the support to choose the letters to retain. If $a=k$, take $u=j$. Then $j\Le5a+4\Le9\log h$. Suppose $a<k$. Retain the union $B$ of the $a$ active blocks and put $u=5a$. Let $W$ be the common eigenspace obtained by prescribing the chosen eigenvalues \emph{only on the active blocks}. This space contains the chosen weight space. It is stable under the alternating group on the remaining letters, since lifts supported off an active block commute with its $X_i$.
+
+Every unused $X_i$ acts as the identity on $W$. Indeed the simultaneous decomposition of $W$ could otherwise be refined to exhibit a weight with more than $a$ active blocks. The projective action on $W$ of the complementary alternating group therefore has a nonidentity cycle in its kernel. At least five letters remain. Simplicity makes the whole complementary group act by scalars on $W$. Every line of $W$ is consequently invariant. This assertion concerns the restriction to $W$.
+
+If $a=0$ the same argument gives an invariant line under $A_j$ itself, impossible by absolute simplicity and $h\Ge2$. For $1\Le a<k$, use $j<5(k+1)\Le10k$ and $\binom{k}{a}\Ge(k/a)^a$. With $\mathrm e$ the base of the natural logarithm,
+\begin{equation*}
+  \begin{aligned}
+    u+\log\binom{j}{u}
+      &\Le 5a\bigl(1+\log(\mathrm e j/(5a))\bigr)\\
+      &\Le 5a(1+\log(2\mathrm e))+5\log\binom{k}{a}\\
+      &\Le 18\bigl(a+\log\binom{k}{a}\bigr)\Le18\log h .
+  \end{aligned}
+\end{equation*}
+The final inequality uses \eqref{eq:weight-count}. The binomial lower bound follows by comparing each $(k-i)/(a-i)$ with $k/a$. For the upper bound use $u!\Ge(u/\mathrm e)^u$. Thus all branches satisfy \eqref{eq:alternating-line}. Transitivity of $A_j$ on subsets of fixed size lets us prescribe the retained set.
+
+To find the line over the given field try every $u$ with empty complement or at least five complementary letters. In the latter case take all three-cycles $s$ on the complement. A transposition in its support times a transposition on two further complementary letters is an even involution $t$ inverting $s$, so $[s,t]=s^{-1}t^{-1}st=s$. Express $s,t$ in the supplied generators by Lemma~\ref{lem:presentations-sift} and evaluate their dual lifts. Their commutator lifts $s$ independently of both scalars and fixes every invariant line pointwise. Conversely a common nonzero fixed vector spans an invariant line, since the three-cycles generate.
+
+Stack the linear fixed-vector equations over the given field. Matrix rank does not change on extending scalars. Thus an invariant line over the algebraic closure forces a nonzero solution over the given field. With empty complement simply choose any line. Among successful tests minimize the integer $2^u\binom{j}{u}$. This compares the costs exactly, and there are at most $j+1$ tests of at most $j^3$ cycles each.
+\end{proof}
+
+\begin{corollary}\label{cor:alternating-quotients}
+Suppose the action in Proposition~\ref{prop:alternating-short} extends projectively to $A_j\Le J\Le S_j$. With the same choice of $u$ there are surjections $\pi_B:X\to W_B$, indexed by all $u$-subsets, whose sum map into $\bigoplus_B W_B$ is injective. The kernels are transported by $J$. The projective action of $J_B$ on $W_B$ factors through its permutations on $B$ and at most one sign on the complement. All maps are obtainable by orbit searches and linear algebra on at most $h^{32}$ labels.
+\end{corollary}
+
+\begin{proof}
+At one $B$ take the span $W_B^*\subseteq X^*$ of the orbit under $J_B$ of a line from Proposition~\ref{prop:alternating-short}. Compute it by closure under generators. All translated lines are invariant under the same complementary alternating subgroup by normality. The commutator matrices used in the proposition fix all these lines pointwise, so this subgroup acts projectively trivially on the span. This includes the empty complement.
+To obtain the family of quotients, translate this span to the other subsets, which form a single orbit under $A_j$. Two transporters from $B$ to the same subset differ on the left by $J_B$, so the translated span is well defined. The sum of the translated spans is a nonzero invariant subspace of the simple dual. It is therefore the whole dual.
+
+The map to $W_B$ is evaluation against the functionals in $W_B^*$. Its kernel is their common annihilator, so the intersection of the translated kernels is zero. This proves injectivity of the joint map. The letter action on $B$ and the sign on its complement have joint kernel the complementary alternating subgroup in $J_B$. The commutators fixing $W_B^*$ pointwise show that this kernel acts projectively trivially on the dual quotient $W_B$. The number of labels is at most $h^{32}$ by \eqref{eq:alternating-line}. All quotient maps induced by one lift on $X$ inherit its same scalar choice.
+\end{proof}

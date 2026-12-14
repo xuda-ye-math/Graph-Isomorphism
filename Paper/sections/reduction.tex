@@ -1,0 +1,116 @@
+\subsection{Sizes and top groups in one reduction}
+
+The weights in a vector computation depend on the current permutation cover, including the independent copies in \eqref{eq:copied-parts}. We bound the size of this cover in terms of the original input before estimating the number and size of the requests that leave the reduction.
+
+\begin{definition}\label{def:reduction-pass}
+For $H\in\widehat\Gamma_d$ with initial top $Q$, local log order bound $M_0$ and input measure $N$, run the task tree of Definition~\ref{def:tasks-scale} using the covers of Lemma~\ref{lem:tasks-covers}. We call the computation up to the requests of Definition~\ref{def:matching-available} one \emph{structural reduction}. Each \emph{external request} is an ordinary intersection in a section of
+\begin{equation}\label{eq:external-request}
+  (J\times B\times Z)\wr S_q,\qquad 1\Le q\Le d.
+\end{equation}
+Here $J$ is a current top or a section used at such a top, $B$ is a product of a bounded number of local groups on at most $M_0$ positions each, and $Z$ has the size bound of Definition~\ref{def:services-wreath}. We permit trivial factors. For a request in a section of a current top one can use full preimages and choose the entire current top as $J$.
+\end{definition}
+
+\begin{lemma}\label{lem:reduction-data}
+The actual groups and the ambient groups in \eqref{eq:external-request} lie in $\widehat\Gamma_d$. The number of structural tasks is polynomial in $N$. Each compressed record supplied to a relative algorithm and each external request has size $P^{O(1)}N^{O(1)}$. One may take
+\begin{equation}\label{eq:top-order}
+  \log |J|\Le\log|Q|+(d+2+\log N)^{O(1)}+M_0.
+\end{equation}
+For $Q=1$ such a $J$ has a computable cyclic normal subgroup $A$, possibly trivial, with $\log|J/A|\Le(d+2+\log N)^{O(1)}$.
+\end{lemma}
+
+\begin{proof}
+The actual groups in Lemma~\ref{lem:tasks-covers} arise by subgroups, images, products and extensions. Lemma~\ref{lem:presentations-section} thus preserves the restriction on cyclic factors as well. This concerns the quotient groups requested for intersection. The denominators of their auxiliary covers may be unrestricted.
+
+At a small-domain reset the group on a simple layer is an actual stabilizer image with the specified conjugation maps. Each $B_i$ uses at most $M_0$ copies of $\Delta(T)$ by Lemma~\ref{lem:tasks-path}. The auxiliary $Z$ of Proposition~\ref{prop:wreath-tables} is a section of a product of actual groups. A wreath product extends its direct product base by $S_q$ with $q\Le d$, preserving the class under subsequent sections. Larger formal groups used inside mixed calculations are never passed as actual groups.
+
+Let $s$ be the largest local part size and $m$ the current mass. By Lemma~\ref{lem:tasks-count} the task count and each mass are polynomial in $N$. At a reset each nonabelian position contributes at least one to the participating layer mass. In a nonprincipal affine reset the elementary layer dimension bounds the position count and is covered by the abelian charges. Each position uses constantly many copies even in paired upper groups, each with at most $P^{512}$ points of $\Delta(T)$ or the natural alternating domain. Grouping positions adds their sizes. Thus $sm\Le P^{O(1)}N^{O(1)}$ immediately after a reset and at the root.
+
+Between resets a C or R edge satisfies $s'm'\Le2^{12}sm$. Ordinary quotients keep the part size and increase mass by at most $2048$ by the estimates in Lemma~\ref{lem:tasks-count}. For a principal equation with $j$ supporters per type, apply the incidence bound \eqref{eq:type-incidences} to the entire elementary layer. Its charge is at most $2048m$, so
+\begin{equation}\label{eq:layer-copy}
+  jzu\log p\Le2048m.
+\end{equation}
+This includes the central case by Corollary~\ref{cor:preliminary-charges}. By \eqref{eq:copied-parts} each new part uses at most $j$ old parts, hence has size at most $js$. Thus \eqref{eq:layer-copy} gives $s'm'\Le(js)(zu\log p)\Le2048sm$ for an R child. A V child omits $z$ from its mass. The incidence estimate charges all supporters to their layer even when the simple quotient in the current equation is much smaller.
+
+A V-to-V edge keeps one local part and reduces mass. An attached R copies that part separately, keeping the maximum size and at most the old mass. Thus $sm$ never increases on V edges. Multiplying between resets across $k$ nodes of types C and R gives
+\begin{equation}\label{eq:copy-mass}
+  s_{\mathrm{end}} m_{\mathrm{end}}
+  \Le 2^{12k}s_{\mathrm{start}}m_{\mathrm{start}}.
+\end{equation}
+By Lemma~\ref{lem:tasks-path}, $k=O(\log N)$. Only the latest reset enters this estimate, so the multiplier is polynomial in $N$. Each retained part has charge or mass at least one, hence $sm$ bounds the total local degree. Top additions use only $b\Le u$ points per split over polynomially many tasks.
+
+Consequently degrees, squared degrees, field characteristics, dimensions and actual record lengths are $P^{O(1)}N^{O(1)}$. Presentations with arbitrary denominators have compressed generator lists on these same domains. An internal prime divides the order of the current cover and is at most its degree. Elementary dimensions are at most its squared degree and V edges do not increase the vector dimension. In a short request $q\Le d$ and replacing $N$ by $P^{O(1)}N^{O(1)}$ changes the domain bound for $Z$ only by adjusting its absolute exponents. A wreath lift therefore preserves this bit-size estimate.
+
+Restrictions cannot increase the log order of the top, and V-to-V edges keep the old top by Proposition~\ref{prop:homogeneous-split}. An attached R uses the images in \eqref{eq:block-images} with orders bounded by \eqref{eq:block-image-order}. Its new top $L/K'$ extends $K/K'$ by the preceding top $L/K$. The kernel acts on the primitive block system of size $b$, at cost at most $32\eta\log b$ by Lemma~\ref{lem:matching-primitive-kernel}. Since $b\Le u$ and the V mass is $u\log p$, $\log b=O(\log N)$. There are only $O(\log N)$ R nodes on the path, so the total increase is $(d+2+\log N)^{O(1)}$.
+
+A terminal homogeneous computation can use the entire terminal group as the last top. Its additional kernel $K$ is a section of an initial local factor by Lemma~\ref{lem:tasks-path}, so $\log|K|\Le M_0$. By Lemma~\ref{lem:homogeneous-cyclic} it contains a cyclic subgroup $A$ normal in the terminal group, with index bounded by \eqref{eq:cyclic-index}. This accounts for the last term in \eqref{eq:top-order}. The structural recursion stops here.
+When $Q=1$, use this $A$ or the trivial group before any terminal extension. Under a subgroup restriction take the intersection with $A$ by taking a kernel of the quotient map, and under a quotient take its image. These give exactly the asserted size bounds.
+\end{proof}
+
+\subsection{Sources and service calls}
+
+The cover bound \eqref{eq:copy-mass} controls a second cost. A vector arising low in a sequence of restrictions may see more permutation letters than any one of the original factors. Its weight depends logarithmically on the number of letters from which its module arose. We must therefore trace the module back to a cover whose size is measured in the original input, even if the vector has already passed through several restrictions.
+
+\begin{proposition}\label{prop:reduction-origin}
+Use a structural reduction of input measure $N$. The homogeneous leaves in its relative vector computations arise from elementary normal sections on at most $P^{O(1)}N^{O(1)}$ points. At a leaf of dimension $m$ with $\log m\Le d^5$, every mixed computation on a coordinate of the fourth tensor power satisfies
+\begin{equation}\label{eq:reduction-weight}
+  \omega=O(\log(N+2)+r^2).
+\end{equation}
+The bound applies separately to each computation.
+\end{proposition}
+
+\begin{proof}
+Consider a layer \eqref{eq:elementary-layer} when it is processed. In Definition~\ref{def:equations-layer} the top transports the local abelian subgroups as a family, and the filtration uses whole top orbits, primary parts and prime powers. Thus both groups of each elementary step $E/E'$ are normal in the current group $H$, also for the central subgroups of a preliminary task. For the current permutation cover $\sigma:\widetilde H\to H$, their full preimages are normal and contain the denominator. Consequently $\sigma$ identifies $\sigma^{-1}(E)/\sigma^{-1}(E')$ with $E/E'$ and respects conjugation.
+
+By Lemmas~\ref{lem:tasks-covers} and~\ref{lem:reduction-data} the cover has degree at most $P^{O(1)}N^{O(1)}$. If an earlier task introduced independent copies, use the resulting cover directly, without embedding their product in the earlier group. The cover may change between equations but stays fixed along all descendants of one equation.
+
+The description persists through all three uses of vector transport. In Proposition~\ref{prop:equations-equation} the linear action on the defect is conjugation by the first entry of the pair. Lift the first projection to a subgroup of the cover. Taking a simple quotient, restricting after an answer, and lifting a subgroup of a linear image back to its preimage all preserve the description of Definition~\ref{def:sources-source}. Translations do not affect this description.
+\begin{itemize}[leftmargin=1.8em,topsep=4pt,itemsep=3pt,parsep=0pt]
+\item \emph{Trivial kernel action.} The linear part then descends to the restricted top. Lift any further restriction through that top.
+\item \emph{Nonprincipal case.} In Proposition~\ref{prop:equations-nonprincipal} the summand $V_O$ is invariant under the stabilizer of $O$. The action through $B_O$ pulls back to this summand.
+\item \emph{Principal case.} In Proposition~\ref{prop:homogeneous-principal} take $V_\alpha$ under its stabilizer and then the joint image on the top and component. The vector children in Proposition~\ref{prop:homogeneous-split} use further stabilizers, summands and joint images. Thus the linear action in the terminal cyclic case still pulls back, including a trivial kernel.
+\end{itemize}
+
+These are all the relative vector calls of the structural algorithm. Preliminary intersection tasks start their own structural steps. Within the relative solver of Proposition~\ref{prop:vector}, simple quotients and linear kernels have the same pullback property. A principal cocycle changes only the input vectors. The decomposition in Lemma~\ref{lem:slots-chief-split} uses scalar extension and invariant summands under stabilizers. This gives the required source for every homogeneous leaf before taking a tensor power.
+
+To estimate the weight, apply the source conclusion of Proposition~\ref{prop:vector} with the actual degree just established and relative input length at most $P^{O(1)}N^{O(1)}$. Its proof bounds the original slot contributions by Proposition~\ref{prop:sources-cost} and the remaining letters by $128\log m$ from Proposition~\ref{prop:coordinates-reduce}. Writing $a$ for the source degree and $N'$ for the current record bound, we have
+\begin{equation*}
+  \omega=O(\log(a+2)+\log N')
+        =O(1+\log P+\log N)
+        =O(\log(N+2)+r^2).
+\end{equation*}
+The estimate is applied individually to each call. The next proposition sums their costs using a separate bound on the number of calls.
+\end{proof}
+
+\begin{proposition}\label{prop:reduction-pass}
+One structural reduction requires at most
+\begin{equation}\label{eq:pass-cost}
+  F_d^{O(1)}N^{O(1)}\ \text{work outside external requests},
+  \qquad P^{O(1)}N^{O(1)}\ \text{external requests}.
+\end{equation}
+Each request may be given by full preimages in \eqref{eq:external-request} with the size and order bounds of Lemma~\ref{lem:reduction-data}.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:closure-compute} on the actual groups. These computations use no external requests. The maximal support searches and comparisons of potentials in Proposition~\ref{prop:common-second} are polynomial in the presented domains apart from the height calculations.
+
+For nonabelian layers use Proposition~\ref{prop:layers-layer}, Proposition~\ref{prop:layers-first} and Proposition~\ref{prop:common-second}. The external operations are intersections and table matches in the top and products with local groups. In Lemma~\ref{lem:matching-propagate} a parameter consists of a top value and one root map. At a further row the top and proposed map are a homomorphic image of the row stabilizer. Compare two proposals by one diagonal in the square of the endpoint group and pull back each answer before the next test. Thus previously examined rows do not accumulate as group coordinates.
+
+Proposition~\ref{prop:alignment-align} treats main-letter constraints in the same way on induced sections, using the original side's full row projection after alignment. A local diagonal uses one ordinary intersection in a product of two local groups. Thus an absolute constant bounds the local factor count per ambient request.
+
+For the abelian layers, the discrepancy is given by \eqref{eq:pair-cocycle}. In Proposition~\ref{prop:equations-equation} a trivial kernel action uses affine transport in a restricted top. The independent copies use the top table of Lemma~\ref{lem:equations-copies}. Nonprincipal equations use affine transport on one local stabilizer image by Proposition~\ref{prop:equations-nonprincipal}. Principal equations give Proposition~\ref{prop:homogeneous-principal}, followed by Proposition~\ref{prop:homogeneous-split}. In its cyclic case use ordinary vector transport in the terminal top itself.
+
+The preliminary procedures of Lemma~\ref{lem:preliminary-direct} and Lemma~\ref{lem:preliminary-aggregate} use top and local intersections. In the aggregate case one local image contains the action on all $ba$ simple positions of the split, where $a$ is the number per summand. Its total is bounded by $M_0$. The original coupled subgroups remain the input cosets, even when the ambient action has been enlarged. The preliminary children and the doubled quotient comparisons belong to the structural tree already counted in Lemma~\ref{lem:reduction-data}.
+
+To put all requests in the form \eqref{eq:external-request}, submit every direct intersection on an available product as it stands, with $q=1$ and $Z=1$. For table and vector computations substitute Proposition~\ref{prop:wreath-tables} and Proposition~\ref{prop:vector}. Lift sections to full preimages before taking the wreath product. There is a single wreath operation per request. All top intersections use the request convention of Lemma~\ref{lem:matching-top}.
+
+It remains to count how often we invoke these procedures. Store the immediate generator images on the current domains. Recompute images of new generators by membership programs, keeping consecutive quotient maps separately. This avoids repeated expansion of words through an entire history.
+\begin{itemize}[leftmargin=1.8em,topsep=4pt,itemsep=3pt,parsep=0pt]
+\item \emph{Propagation.} For Lemma~\ref{lem:matching-propagate} count component pairs, root images, radii, row pairs and pairs of proposals with their images. With $k$ rows a proposal carries either $(\sigma,i,P_0,j)$ for a side, starting row, incident part and endpoint, or $(\mathrm{old},j)$ for a previously assigned value. There are at most $2k^2+k$ proposal indices, since each row has only one incident part per side. Taking pairs and their prescribed images uses at most $(2k^2+k)^4$ combinations before any consistency test. The side labels remain distinct even if the two partitions agree.
+\item \emph{Alignment.} For Lemma~\ref{lem:alignment-one} count classes, root images, row pairs and lifts. Each strict round in Proposition~\ref{prop:alignment-align} or Lemma~\ref{lem:common-stabilize} at least halves one group order. The sum of squared degrees bounds the number of such rounds.
+\item \emph{Abelian layers.} At an abelian step count elementary layers, composition factors, supporter comparisons, types, blocks and their images. Both loops of Lemma~\ref{lem:homogeneous-cyclic} have at most the squared degree many strict changes. The candidate search of Proposition~\ref{prop:preliminary-heavy} uses at most this many minimal normal subgroups.
+\end{itemize}
+
+These are a fixed number of nested scans of polynomial lists at each task. Each uses the record bounds of Lemma~\ref{lem:reduction-data}. They include calls on already computed table entries, with the construction of each entry charged separately. Thus there are $P^{O(1)}N^{O(1)}$ direct or relative calls in all. The enumeration and recursion inside a mixed transport and the isolated searches for prices issue no structural requests.
+
+Proposition~\ref{prop:reduction-origin} bounds the weight of each individual computation. By \eqref{eq:reduction-weight} every weight entering the maximum $\Omega$ is $O(\log(N+2)+r^2)$. Hence the factor $2^{O(\Omega)}$ in \eqref{eq:affine-cost} is $P^{O(1)}N^{O(1)}$. Since $r^2=O(d)$, work per relative call is consequently $F_d^{O(1)}N^{O(1)}$. The short request count per call is $P^{O(1)}N^{O(1)}$ independently of this larger work estimate. Summing over the bounded number of calls preserves these two different bounds. In particular, only the smaller request count can multiply the time for solving external instances.
+\end{proof}

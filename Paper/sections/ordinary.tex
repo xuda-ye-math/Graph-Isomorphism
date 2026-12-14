@@ -1,0 +1,73 @@
+\subsection{Local actions and equality at positions}
+
+We specify the two subspace problems, solve agreement on regular fibers and use batches for large lists of local groups of bounded log order. These routines need no auxiliary subspace solver.
+
+\begin{definition}\label{def:ordinary-tasks}
+Let $G$ be given on $s$ letters and let $H$ be a quotient of $G$. Matrix lifts of generators specify a projective action $\rho$ of $H$ on an $m$-dimensional space $V$ over a finite field $F$. Let $\mathbf U,\mathbf U'$ be ordered lists of equal length of subspaces of $V$. Require the entire coset of $h\in H$ satisfying
+\begin{equation}\label{eq:ordered-lists}
+  U_i\rho(h)c=U'_i\qquad\text{for every }i.
+\end{equation}
+In ordinary transport $c=1$. In auxiliary transport one may use any one common unit $c$ of a unital algebra $C\Le\End_F(V)$ commuting with the lifts. The lists may have one member. All subspaces are given by bases. The explicit input length $N$ includes the characteristic by value and bounds $s,m$.
+\end{definition}
+
+\begin{lemma}\label{lem:ordinary-equalizer}
+Suppose a group $S$ acts faithfully by position permutations and local maps on $D$ positions, with the local groups given on their regular domains. Intersecting two cosets in $S$ takes at most $2^{6D}$ recursive visits and $2^{O(D)}$ times polynomial work in the explicit domains and generator lists. The same bound applies to two independent factors supported on disjoint position sets of total size at most $D$.
+\end{lemma}
+
+\begin{proof}
+In the product of the two input cosets seek pairs $g=(g_1,g_2)$ with $\delta(g)=g_1g_2^{-1}=1$. On a subset $I$ require $\delta(g)\in L_I$, the subgroup fixing its positions with all local maps trivial. Equivalently, $g_1,g_2$ give the same image of the identity point in every regular fiber indexed by $I$.
+
+The recursive input is a right coset $Kz$ with $K\Le S\times S$ whose first projection preserves $I$ setwise. For successful pairs $g,h,k$, $a=g_1h_1^{-1}$ lies in that projection since $gh^{-1}\in K$. It normalizes $L_I$, so
+\begin{equation*}
+  \delta(gh^{-1}k)=a\bigl(\delta(k)\delta(h)^{-1}\bigr)a^{-1}\delta(g)
+     \in L_I.
+\end{equation*}
+This gives ternary closure without a condition on the second projection.
+
+The closure property allows us to solve the two halves in succession. Choose $J\subseteq I$ of size $\lfloor|I|/2\rfloor$. Split the coset using the orbit of $J$ under the first projection of $K$. This gives at most $2^{|I|}$ right cosets of the subgroup preserving both halves. In each, solve on $J$ first. If it succeeds, solve on $I\setminus J$ within the answer. Its subgroup still preserves the second half in the first projection. Merge all successes by Lemma~\ref{lem:presentations-cosets}.
+
+An empty subset needs no test. For a singleton use the orbit of the pair of identity points under $K$. For each orbit point apply the two coordinates of $z$ and check equality of the resulting points. The transporter to the orbit point is a coset of the pair stabilizer. Append $z$ and merge the successful cosets by the ternary closure just proved. The orbit size is at most the square of the total regular degree. Equality at the identity point determines the local map because the local action is regular.
+
+Compress generator lists on both entry and return by Lemma~\ref{lem:presentations-sift}. At size $v\Ge2$, with $j=\lfloor v/2\rfloor$, the number of visits is at most
+\begin{equation*}
+  1+2^v(2^{6j}+2^{6(v-j)})\Le 2^{6v}.
+\end{equation*}
+The orbit, Schreier and merge operations at each visit take $2^{O(D)}$ times polynomial work. Agreement on all positions forces equality by faithfulness. Project to the first coordinate. For disjoint factors use the faithful action on the union of the two domains.
+\end{proof}
+
+\begin{proposition}\label{prop:ordinary-local}
+For mixed transport with only local positions, let $R$ be the position image of $H$ and choose an integer $\ell\Ge\max(\{\eta(R)\}\cup\{\ell_v:v\text{ a position}\})$. The input measure $N\Ge16$ includes generators of the groups, the explicit regular domains, matrices, vectors, a basis of the coefficient algebra, the field data and the characteristic by value. With the field and input conventions of Definition~\ref{def:ordinary-tasks}, we find the exact coset in
+\begin{equation}\label{eq:local-runtime}
+  2^{O(D+\ell^3)}N^{O(1)},
+\end{equation}
+bit operations, without intersection requests to an outside group.
+\end{proposition}
+
+\begin{proof}
+Use the original $D$ to set $t=\ell+\lceil\log(D+1)\rceil$ and $b=t^2$ throughout. With zero positions compare the cyclic subspaces. With at most $b$ positions left take all as one batch. Otherwise choose $b$ positions as follows. Take whole orbits whenever possible in a fixed order. In the partially used orbit take whole children of its tree from Definition~\ref{def:support-forest}, descending into just one child at each level until the required size is reached.
+
+Fixing the children setwise at each node on this partial path preserves the chosen set. The index of doing so is bounded by the product of the primitive orders on that path. The position images stay sections of $R$ by Lemma~\ref{lem:batches-products}. Since the child counts multiply to at most $D$, Lemma~\ref{lem:sections-primitive} bounds the orbit length of the chosen set by $2^{14\ell\log(D+1)}$.
+
+Denote the chosen $b$-set by $B_0$ and the current position image by $R'$. Form all unions of a translate of $B_0$ and a nonempty subset of at most $t$ current positions. The resulting family is invariant and covers every required set by containment. In particular the extra subset may lie inside the chosen translate. The number of batches is at most
+\begin{equation*}
+  |B_0^{R'}|\sum_{j=1}^{t}\binom Dj
+       \Le (D+1)^{14\ell+t}=2^{O(t^2)}.
+\end{equation*}
+The last bound encodes each extra subset by its increasing list padded to length $t$ with zeros. Even the number of batch pairs is $2^{O(t^2)}$. Find the batches and transporters by generator search.
+
+In a batch of size $v\Le t^2+t$ each test in Definition~\ref{def:lifts-tests} fixes at most $t+1$ regular identity points and watches $O((1+\log v)^3)$ additional positions. Only the former cost local choices. The log of the number of tests and the log of each index are both
+\begin{equation*}
+  O\bigl((t+1)(t+\log(v+1))+(1+\log(v+1))^4\bigr)=O(t^2).
+\end{equation*}
+
+Lemma~\ref{lem:batches-entry-coset} needs only one child per test coset and batch pair. There are no letter signs. Thus each node has at most $2^{O(t^2)}=2^{O(b)}$ children. Each nonfinal batch removes at least $b$ positions and the final one removes all remaining positions. For $D>0$ the depth is at most $\lceil D/b\rceil$, giving $2^{O(b\lceil D/b\rceil)}\Le2^{O(D+b)}$ nodes. Computing the entries from the smaller answers and applying Proposition~\ref{prop:batches-exact} proves correctness by induction on the number of positions.
+
+It remains to bound the work at a node. The batch group has at most
+\begin{equation*}
+  2^{(b+t)(\ell+\log(b+t))}=2^{O(t^3)},
+\end{equation*}
+elements. Its enumeration for alignment, construction of lifts and recombination multiplies only local work. The ambient group and all independent products in a split have faithful degree at most $D2^\ell$. By Lemma~\ref{lem:ordinary-equalizer} their intersections take $2^{O(D+\ell)}$ times polynomial work. This also supplies all table requests in Proposition~\ref{prop:batches-exact}.
+
+The dimensions never increase. Store a basis of each algebra, fresh matrices for the full complement generators and compressed cosets on the current domain. The field is unchanged. These records have size polynomial in $N+D2^\ell$ independently of depth. The tests, tables and solvable transports therefore fit $2^{O(D+t^3)}N^{O(1)}$ per node.
+The node count adds $O(D+b)$ to the exponent. Since $b=t^2$ and $t^3=O(\ell^3+\log^3(D+1))=O(\ell^3+D)$, the claimed bound follows.
+\end{proof}

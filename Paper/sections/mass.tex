@@ -1,0 +1,43 @@
+\subsection{A linear bound on subgroup chains}
+
+The logarithm of the order can be as large as $s\log s$ on $s$ letters. We will count strict subgroup restrictions by a smaller additive quantity. Its integral version also controls changes of simple sections.
+
+\begin{definition}\label{def:prices-mass}
+For a simple group $T$ put
+\begin{equation}\label{eq:mass-simple}
+  \tau(T)=
+  \begin{cases}
+    \min\{\log|A_t|,10(t-1)-3\},&T\cong A_t,\quad t\Ge5,\\
+    \log|T|,&\text{otherwise}.
+  \end{cases}
+\end{equation}
+For a finite group $P$ sum these contributions over a composition series with multiplicities to define $\tau(P)$. Define $\tau_0(P)$ by summing $\lfloor\tau(T)\rfloor$ over the same factors. Both sums are zero on the trivial group.
+
+The distinction between the two quantities matters. For example, $A_t$ can have logarithmic order proportional to $t\log t$ but costs at most $10(t-1)-3$. The integer version rounds each factor separately, so it remains exactly additive across a normal subgroup and its quotient.
+\end{definition}
+
+\begin{lemma}\label{lem:prices-size}
+Both masses are additive in normal extensions. One has
+\begin{equation}\label{eq:mass-order}
+  \tau_0(P)\Le\tau(P)\Le\log|P|.
+\end{equation}
+Each mass is monotone on sections and decreases by at least one at every proper subgroup. For $P\Le S_b$ with $b\Ge2$ we have $\tau(P)\Le10(b-1)-2$. For $P\Le\Aut(T)\wr S_r$ with $T$ nonabelian simple we have $\tau(P)\Le 4r\tau(T)$.
+\end{lemma}
+
+\begin{proof}
+Jordan--H\"older gives well-definedness and additivity of both sums. Multiplying the factor orders gives the upper bound. Each nontrivial factor contributes at least one to the integral mass.
+
+We first bound the mass of a permutation group by induction on its degree $b$, using only additivity. In degree one the mass is zero. For $b\Ge2$ a primitive group containing $A_b$ has mass at most $10(b-1)-2$ by \eqref{eq:mass-simple} and the possible index two for $b\Ge5$, or by the factorial bound for $b<5$. Other primitive groups have logarithmic order at most $2b$ by the Praeger--Saxl estimate~\citep[Corollary~1.2]{Maroti02}.
+
+In the intransitive case projection onto an orbit of size $a$ leaves a kernel acting on the complement, at total cost at most $10(a-1)+10(b-a-1)=10(b-1)-10$. For a transitive imprimitive group with $k$ blocks of size $u$, project the block kernel successively onto the blocks. Since $k,u\Ge2$, induction on the top and on each successive image gives
+\begin{equation*}
+  10(k-1)-2+k(10(u-1)-2)=10(b-1)-2(k+1).
+\end{equation*}
+
+For a proper subgroup of $A_b$ with $b\Ge5$, the primitive case containing $A_b$ disappears. The bound $2b$ and the two preceding savings give mass at most $10(b-1)-4$, while the logarithmic order is at most $\log|A_b|-1$. Thus both caps in \eqref{eq:mass-simple} drop by at least one. For every other simple type the order alone gives this drop.
+
+Intersect a composition series with a subgroup. Each induced factor embeds in the corresponding simple factor, with some inclusion strict for a proper subgroup by the order formula. The same argument works for $\tau_0$, since $H<T$ with $T$ simple gives $\tau_0(H)\Le\lfloor\tau(H)\rfloor\Le\lfloor\tau(T)\rfloor-1$. Additivity gives quotient monotonicity.
+
+For the wreath product bound, fix a generating pair of $T$ by \citet{GK00}. Its two images determine an automorphism, so $|\Aut(T)|\Le |T|^2$. This gives $\tau(\Aut(T))\Le2\tau(T)$ whenever $\tau(T)=\log|T|$. When the alternating cap is strictly smaller, the degree is at least seven and Lemma~\ref{lem:sections-outer} gives an outer group of order two. Its contribution is one, so the same bound holds.
+The base of the wreath product contributes at most $2r\tau(T)$ and the position action at most $10r$. Since every nonabelian simple group has order at least $60$, we have $10r\Le2r\tau(T)$. Subgroup monotonicity now gives the same bound for the specified subgroup of the wreath product.
+\end{proof}

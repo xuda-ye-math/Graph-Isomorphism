@@ -1,0 +1,14 @@
+.*
+!/.gitignore
+
+# LaTeX build files. Keep the manuscript PDF.
+/Paper/*.aux
+/Paper/*.bbl
+/Paper/*.blg
+/Paper/*.fdb_latexmk
+/Paper/*.fls
+/Paper/*.log
+/Paper/*.out
+/Paper/*.synctex.gz
+/Paper/*.thm
+/Paper/*.toc

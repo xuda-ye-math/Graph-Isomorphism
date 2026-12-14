@@ -1,0 +1,50 @@
+\subsection{Vector and subspace transport}
+
+We can now determine the entire coset of solutions to \eqref{eq:two-units}. We check the three types of recursive requests separately, then return to the subspace equation \eqref{eq:two-bases}.
+
+\begin{proposition}\label{prop:transport-18-vectors}
+Let $H\Le S_s$ act projectively on a finite-dimensional space over a finite field by generator lifts commuting with two unital algebras $A,B$ which commute elementwise with each other. The entire set
+\begin{equation*}
+  \{h\in H:x\rho(h)ab=y
+           \text{ for some }a\in A^\times,\ b\in B^\times\},
+\end{equation*}
+can be found as the empty set or a right coset in deterministic time $2^{O(s)}N^{O(1)}$. For any specified successful label with a chosen lift, correcting units are recoverable in polynomial time.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:transport-16-restrict} and Definition~\ref{def:transport-14-requests}. A single restriction keeps the normalized group, strictly decreases dimension and ends the parent restriction. For a failed orbit of size $t\Ge2$ set $b=t$. There are at most $t^2\Le b^3$ translated entries of dimension at most $m/\sqrt t\Le m/b^{1/16}$ after conversion. Each entry is a coset or empty by the comparison laws. Convert only after Proposition~\ref{prop:transport-1-forest} supplies the alternating series on the normalized subgroup. This avoids assuming such a series on an arbitrary pair stabilizer, and \eqref{eq:forest-index} pays for the translates.
+In the other case of unchanged degree, \eqref{eq:many-spaces} gives at most $b^3$ exact requests of dimension at most $m/b^{1/16}$. Both alternatives thus meet Definition~\ref{def:transport-17-contract}.
+
+Every other request has degree at most $3s/4$, including the terminating side restriction on at most $2s/3$ letters. Their number and dimension growth are at most $2^{cs}$ for a sufficiently large absolute $c$. The storage and local work bounds of Proposition~\ref{prop:transport-16-restrict} complete the contract. Apply Proposition~\ref{prop:transport-17-recursion}. Recover a lift by Lemma~\ref{lem:transport-2-words} and the units by Lemma~\ref{lem:transport-2-specified}. Any scalar change of the chosen lift can be absorbed in the first correction.
+\end{proof}
+
+\begin{theorem}\label{thm:auxiliary}
+Let a section $H$ of a permutation group on $s$ letters act projectively on an explicit finite-dimensional $F$-space $V$. Let $C\Le\End_F(V)$ be any unital algebra commuting with the lifts. For ordered lists of subspaces $U_i,U'_i$, the entire set
+\begin{equation}\label{eq:list-transport}
+  \{h\in H:\text{there exists }c\in C^\times
+          \text{ with } U_i\rho(h)c=U'_i\text{ for all }i\},
+\end{equation}
+is computable as the empty set or a right coset in deterministic bit time
+\begin{equation*}
+  2^{O(s)}N^{O(1)}.
+\end{equation*}
+On success we give a common correcting unit for the representative. The exponent of $N$ is independent of $s$, all ranks, the field degrees and the algebra. We count the characteristic by value as in Definition~\ref{def:ordinary-tasks}.
+\end{theorem}
+
+\begin{proof}
+Work on the permutation cover of the section. Reject mismatched lengths or unequal corresponding dimensions. Form the two direct sums of the listed subspaces in separate copies of $V$, using the same lift and the diagonal image of $C$ on all copies. Projection to copy $i$ recovers $U_i\rho(h)c=U'_i$, so equality of the sums is exactly simultaneous transport with one common $c$, even if some original subspaces coincide or intersect. Empty lists and zero total rank accept every label with the identity unit.
+
+For common total rank $r>0$ and enlarged dimension $m$, let $X,Y$ be row bases of the sums. The $r$-by-$m$ matrices carry the projective action by right multiplication with the same scalar discrepancy. The diagonal right coefficient algebra commutes with all left multiplications $D_L$. With right-acting operators $XD_LD_{L'}=L'LX=XD_{L'L}$, giving the opposite algebra on the row index. Both algebras commute with the action and act faithfully, as is seen on matrices with one nonzero entry.
+
+With the diagonal matrices denoted by the original symbols, \eqref{eq:two-bases} is the resulting equation, with $L\in\GL_r(F)$ and $c\in C^\times$. Indeed, if the transported rows span the target, they are a basis and the invertible change of row basis carries them to $Y$. Conversely, an invertible $L$ preserves row space, giving \eqref{eq:list-transport} on projecting to the separate copies. Apply Proposition~\ref{prop:transport-18-vectors} for the label coset. For its chosen representative $h$, recover a common unit directly by Lemma~\ref{lem:transport-2-transport} on the two lists $U_i\rho(h)$ and $U'_i$. The dimension $rm\Le m^2$ and the explicit lengths grow by a fixed polynomial only once.
+
+Finally return to the given section. The denominator acts by scalar matrices and therefore preserves every subspace. The cover answer is saturated under the denominator. Return its image by Lemma~\ref{lem:presentations-maps}. A chosen lift of the representative still works with the recovered unit because the extra scalar does not change the image subspaces.
+\end{proof}
+
+\begin{corollary}\label{cor:transport-18-ordinary}
+Ordinary transport of an ordered list under a projective action of a permutation section on $s$ letters has deterministic bit cost $2^{O(s)}N^{O(1)}$.
+\end{corollary}
+
+\begin{proof}
+Take the scalar algebra in \eqref{eq:list-transport}. Its units fix every subspace, so the projected answer is unchanged.
+\end{proof}

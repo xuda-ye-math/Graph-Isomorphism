@@ -1,0 +1,39 @@
+\subsection{Scalar preimages and solvable transport}
+
+Two operations will end different recursions. An equation on a line reduces to a scalar preimage. The final subspace test after the support restrictions uses an explicit solvable group.
+
+\begin{definition}\label{def:solvable-solvable-data}
+Use a permutation group $G\Le S_s$ given by generators, with an explicit action over a field of characteristic $p$ and degree $e$. In Definition~\ref{def:presentations-presentation} and Definition~\ref{def:fields-field-data} charge $p$ by value. When an action is given on a quotient, its lifts act through the quotient. For a linear action write $\bar g$ for the matrix of $g$.
+
+The subspace problem asks for the coset of all $g$ carrying a specified subspace onto another. An affine action has the form $v^g=v\bar g+f(g)$ with $f(gh)=f(g)\bar h+f(h)$. The vector problem asks for the analogous transporter of a vector.
+\end{definition}
+
+\begin{lemma}\label{lem:solvable-scalar-preimage}
+With the input convention of Definition~\ref{def:solvable-solvable-data}, for a homomorphism on $G$ given by generator images, one can find the complete preimage of an element of the additive group of a prime-field space or of the multiplicative group of a given finite field. The cost is polynomial in the charged input length. Solvability of $G$ is unnecessary.
+\end{lemma}
+
+\begin{proof}
+For the additive calculation one may impose the coordinates successively. Each image has order at most the characteristic, so compute the kernel and a preimage by orbit search on this additive coordinate using Lemma~\ref{lem:presentations-sift} and translate the target after each choice.
+
+In the multiplicative calculation write $\chi$ for the homomorphism. The prime divisors of $|G|$ are at most $s$, so trial division gives its factorization. Find the order of each generator image by successively removing prime divisors from this order bound whenever the resulting power is one. For every prime contributing to the image take an element attaining the largest prime power in these orders, then raise it to the complementary part of its order in the image. Multiplying these lifts gives $a\in G$ such that $\chi(a)$ generates the image, by cyclicity of the multiplicative group. Let $t$ be this image order.
+
+A nonzero target lies in the image exactly when its $t$-th power is one. Find its exponent and those of all generator images relative to $\chi(a)$ by separating prime powers and using the successive digit calculation in Lemma~\ref{lem:fields-norm-preimage}. Each trial digit has at most $s$ possibilities. If the generator $g$ has exponent $j_g$, the kernel is the normal closure (Lemma~\ref{lem:presentations-maps}) in $G$ of
+\begin{equation*}
+  a^t,\qquad g a^{-j_g}\quad(g\text{ a generator}).
+\end{equation*}
+Indeed these elements lie in the kernel and the quotient by their normal closure is cyclic of order at most $t$. The required coset follows by the target exponent. This also works for $t=1$ with all exponents zero.
+\end{proof}
+
+\subsection{A polynomial terminal test}
+
+\begin{proposition}\label{prop:solvable-solvable-cost}
+If $G$ is solvable, its linear subspace transporters and affine vector transporters can be computed deterministically, with all solutions represented by a coset, in $U^{O(1)}$ bit operations.
+\end{proposition}
+
+\begin{proof}
+Restrict scalars before decomposing any module. For a prime-field basis $a_1,\ldots,a_e$ of the coefficient field and a basis $w_1,\ldots,w_b$ of a specified subspace, take the $eb$ vectors $a_iw_j$. Write each matrix in the expanded basis. The dimension grows by a factor $e$, but the underlying vector sets and their images, hence also the transporter, are unchanged.
+
+Apply the vector or subspace algorithm of \citet[Proposition~3.17, Problems 20 and 22]{LM11} to $G$. Every composition factor of the supplied solvable permutation group is cyclic of prime order. Thus the required fixed class is always $\Gamma_2$ by Definition~\ref{def:presentations-composition}, regardless of those primes. With $p$ charged by value the algorithm deterministically returns a witness and generators of the source stabilizer or certifies emptiness.
+Here solvability is required of the supplied cover, since its matrix image or a quotient alone gives no such guarantee. For an affine action compare vectors with last coordinate one under the linear action $(v,z)^g=(v\bar g+zf(g),z)$, which composes by the cocycle law.
+
+\end{proof}
