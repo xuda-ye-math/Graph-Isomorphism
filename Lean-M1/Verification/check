@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Verify the released M1 targets without referring to a sibling project.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "$*" in
+    ""|--active) ;;
+    *) echo "Usage: Verification/check [--active]" >&2; exit 2 ;;
+esac
+export PYTHONDONTWRITEBYTECODE=1
+# Limit concurrent Lean tasks by default. The program proofs include large imports.
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+logs=.lake/verification
+mkdir -p "$logs"
+Verification/graphiso-check
+Verification/tauceti-check
+python3 Verification/lean_source.py GIModel GITheory GIReduce GIMachine Isomorphism External/graph-iso-lean External/tau-ceti
+Verification/check_inputs --active > "$logs/inputs.sha256"
+lake --wfail build GIModel GITheory GIReduce GIMachine Isomorphism GraphIso TauCeti \
+    Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.GroupTheory.IsPerfect \
+    Mathlib.LinearAlgebra.Matrix.FiniteDimensional Mathlib.LinearAlgebra.Projectivization.PSL.PSL2 > "$logs/libraries.log" 2>&1 || {
+    tail -30 "$logs/libraries.log" >&2
+    exit 1
+}
+tail -1 "$logs/libraries.log"
+python3 Verification/build_record.py "$logs/inputs.sha256" "$logs/libraries.log"
+lake env python3 -B Verification/audit_batch "$logs"
+diff -u <(awk '$2 ~ /^Verification\/.*\.lean$/ {print "Checked " $2}' "$logs/inputs.sha256") "$logs/reports.txt"
+Verification/check_inputs --active | diff -u "$logs/inputs.sha256" -
+cat "$logs/AxiomAudit.log" "$logs/Inventory.log" "$logs/UpstreamAudit.log"
+Verification/status

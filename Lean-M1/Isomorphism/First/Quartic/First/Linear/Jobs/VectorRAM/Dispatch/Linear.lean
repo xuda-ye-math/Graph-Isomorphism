@@ -1,0 +1,29 @@
+import GITheory.FPT.Classification
+import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Dispatch.Seed
+import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Dispatch.Joined
+
+/-!
+# Reduction to the principal continuation and the projected table evaluator
+-/
+
+noncomputable section
+
+namespace GI.Quartic.Model.Reduced.Installed
+
+open GI.RAM GI.Quartic.OrdinaryRAM GI.Quartic.Large.Linear.Jobs
+open GI.Faithful.Ordinary.Frame.Quartic
+open GI.Faithful.Ordinary.Frame.Quartic.Model (plan width budgetGrants)
+open GI.Quartic.Model.Installed (localPlan)
+open GI.Vector.Homogeneous GI.Vector.Homogeneous.Terminal
+
+variable (main : GI.CFSG)
+
+open VectorRAM.Endgame
+
+theorem vector_of_linear (compute : GI.Quartic.TableRAM.Lifted.Computes)
+    (linear : Screen.LinearStage (Scene.setup (main := main))) :
+    ScriptFor main .vector :=
+  vector_of_stages main linear (Screen.Grid.seed (Screen.Grid.computes main compute))
+
+end GI.Quartic.Model.Reduced.Installed
+

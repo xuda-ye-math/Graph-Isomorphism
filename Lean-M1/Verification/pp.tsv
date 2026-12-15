@@ -1,0 +1,203 @@
+M1 section	anchor	Lean file	declaration	mathematics	construction	bit cost	open obligations	audit	original anchors
+0_model/1_target	0_model/1_target::def::instance	GIModel/Graph.lean	GI.Correct	defined	defined	n/a		FPTAudit	
+0_model/1_target	0_model/1_target::def::uniform	GIModel/FPT.lean	GI.uniform_fpt_iff_rows	defined	defined	defined	See GI.fpt_of_cfsg for existence under the explicit classification.	FPTAudit	
+0_model/1_target	0_model/1_target::as::classification	GITheory/FPT/Classification.lean	GI.CFSG	defined	n/a	n/a	The sole mathematical assumption allowed at M1.	CFSGAudit	
+0_model/1_target	0_model/1_target::lem::sporadic	GITheory/FPT/Sporadic.lean	GI.CFSG.Sporadic.aut_power	checked	n/a	n/a	For order and degree padding see GI.CFSG.Sporadic.order and GI.CFSG.uniform_fpt_of_padded.	CFSGAudit,CFSGEstimatesAudit	
+0_model/1_target	0_model/1_target::lem::accounting			open	open	open			
+1_groups/1_presentations	1_groups/1_presentations::def::graph_time			open	open	open	Recheck the revised statement against the earlier GI.uniform_quartic_iff_rows.		1_groups/1_presentations::def::graph_time
+1_groups/1_presentations	1_groups/1_presentations::def::presentation			open	open	open	Recheck the revised statement against the earlier GI.Cover.		1_groups/1_presentations::def::presentation
+1_groups/1_presentations	1_groups/1_presentations::def::intersection	GITheory/Bound/Intersection/Inputs.lean	GI.Faithful.Internal	defined	partial	partial	Input and output encodings checked. Solver open.	AxiomAudit	1_groups/1_model::def::intersection
+1_groups/1_presentations	1_groups/1_presentations::def::table			open	open	open	Recheck the revised statement against the earlier GI.Compatible.		1_groups/1_presentations::def::table
+1_groups/1_presentations	1_groups/1_presentations::lem::solution_coset			open	open	open	Recheck the revised statement against the earlier GI.matches_cosetAnswer.		1_groups/1_presentations::lem::solution_coset
+1_groups/1_presentations	1_groups/1_presentations::def::composition	GITheory/Group/Composition.lean	GI.CompositionChain.gammaHat_iff	checked	n/a	n/a	Also see gamma_iff.	AxiomAudit	1_groups/1_model::def::composition
+1_groups/1_presentations	1_groups/1_presentations::lem::section			open	open	open	Recheck the revised statement against the earlier GI.IsSection.embedsSym_perm.		1_groups/1_presentations::lem::section
+1_groups/1_presentations	1_groups/1_presentations::def::parameters	GITheory/Bound/Pass/LogSize.lean	GI.Bound.CurrentTop.eta	partial	n/a	n/a	For d at least five the maximum with two is redundant. Check the tighter cubic charge for eta.	AxiomAudit	1_groups/4_flags::def::parameters
+1_groups/1_presentations	1_groups/1_presentations::lem::sift			open	open	open	Recheck the revised statement against the earlier GI.Sift.fastCompress_correct.		1_groups/1_presentations::lem::sift
+1_groups/1_presentations	1_groups/1_presentations::lem::maps			open	open	open	Recheck the revised statement against the earlier GI.Cover.mapGenerators_correct.		1_groups/1_presentations::lem::maps
+1_groups/1_presentations	1_groups/1_presentations::lem::blocks	GITheory/Group/Blocks/Search.lean	GI.Blocks.search_primitive	checked	partial	open	Kernel computation is in Blocks.Kernel. Bound searches on the machine.	AxiomAudit	1_groups/4_flags::lem::blocks
+1_groups/1_presentations	1_groups/1_presentations::lem::cosets	GITheory/Table/Branches.lean	GI.GeneratorCoset.merge_correct	partial	partial	open	Alignments, pullbacks, merges and blocks have local correctness lemmas.	AxiomAudit	3_tables/1_operations::lem::cosets
+1_groups/1_presentations	1_groups/1_presentations::lem::product			open	open	open	Recheck the revised statement against the earlier GI.product_inter.		1_groups/1_presentations::lem::product
+1_groups/2_sections	1_groups/2_sections::lem::normal_images	GITheory/Group/Simple/NormalImages.lean	GI.Simple.normal_images	checked	n/a	n/a	The coordinate consequence is Simple.factors_coordinate.	AxiomAudit	1_groups/5_structure::lem::normal_images
+1_groups/2_sections	1_groups/2_sections::lem::diagonals			open	open	open	Recheck the revised statement against the earlier GI.Simple.diagonal_iff.		1_groups/2_sections::lem::diagonals
+1_groups/2_sections	1_groups/2_sections::lem::transitive_product	GITheory/Group/Simple/Transitive.lean	GI.Simple.transitive_product	checked	n/a	n/a	Independent check of conventions pending.	AxiomAudit	1_groups/5_structure::lem::transitive_product
+1_groups/2_sections	1_groups/2_sections::lem::outer			open	open	open	Recheck the revised statement against the earlier GI.Alternating.natural_automorphism.		1_groups/2_sections::lem::outer
+1_groups/2_sections	1_groups/2_sections::lem::automorphisms	GITheory/FPT/Estimates.lean	GI.CFSG.aut_power	conditional	n/a	n/a	This estimate assumes the stated classification and excludes the natural alternating case. Use conjugation on letters for that case.	CFSGAudit	
+1_groups/2_sections	1_groups/2_sections::lem::primitive			open	open	open	Recheck the revised statement against the earlier GI.RightAction.primitive_order.		1_groups/2_sections::lem::primitive
+1_groups/2_sections	1_groups/2_sections::thm::short_points			open	open	open			
+1_groups/3_services	1_groups/3_services::def::sizes			open	open	open	Recheck the revised statement against the earlier GI.Quartic.eta_cube.		1_groups/3_services::def::sizes
+1_groups/3_services	1_groups/3_services::lem::letters			open	open	open			
+1_groups/3_services	1_groups/3_services::lem::basic			open	open	open	Recheck the revised statement against the earlier GI.RAM.QuarticWindow.visible.		1_groups/3_services::lem::basic
+1_groups/4_mass	1_groups/4_mass::def::mass			open	open	open			
+1_groups/4_mass	1_groups/4_mass::lem::size			open	open	open			
+1_groups/5_agreement	1_groups/5_agreement::lem::equalizer			open	open	open			
+2_algebra/1_fields	2_algebra/1_fields::def::field_data			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.tableMul_correct.		2_algebra/1_fields::def::field_data
+2_algebra/1_fields	2_algebra/1_fields::lem::field_factors			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.cut_complete.		2_algebra/1_fields::lem::field_factors
+2_algebra/1_fields	2_algebra/1_fields::lem::field_extension			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.BuiltExtension.build_spec.		2_algebra/1_fields::lem::field_extension
+2_algebra/1_fields	2_algebra/1_fields::lem::norm_preimage			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.normPreimage_correct.		2_algebra/1_fields::lem::norm_preimage
+2_algebra/1_fields	2_algebra/1_fields::lem::radical			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.Radical.radicalBasis_correct.		2_algebra/1_fields::lem::radical
+2_algebra/1_fields	2_algebra/1_fields::lem::nonunit			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.Nonunit.run.		2_algebra/1_fields::lem::nonunit
+2_algebra/1_fields	2_algebra/1_fields::prop::module_factors			open	open	open			
+2_algebra/1_fields	2_algebra/1_fields::lem::module_isomorphism			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.Intertwiner.findIso_correct.		2_algebra/1_fields::lem::module_isomorphism
+2_algebra/1_fields	2_algebra/1_fields::thm::field_cost			open	open	open			
+2_algebra/2_solvable	2_algebra/2_solvable::def::solvable_data			open	open	open			
+2_algebra/2_solvable	2_algebra/2_solvable::lem::scalar_preimage			open	open	open			
+2_algebra/2_solvable	2_algebra/2_solvable::thm::solvable_cost	GIMachine/First/Quartic/Projection/Inflation/Solvable/Solver.lean	GI.RAM.First.Quartic.Inflation.Solvable.solver	partial	partial	partial	Verified full answer cosets and polynomial bit cost for the specified solvable Job interface. The general subspace and field input conversions in this PP theorem need separate arguments.	QuarticInflationSolvableAudit	2_algebra/2_solvable::thm::solvable_cost
+3_tables/1_labels	3_tables/1_labels::def::labels			open	open	open			
+3_tables/1_labels	3_tables/1_labels::lem::labels			open	open	open			
+3_tables/1_labels	3_tables/1_labels::lem::split			open	open	open			
+3_tables/1_labels	3_tables/1_labels::lem::terminal	GIReduce/Table/Label/TerminalPrice.lean	GI.Tables.Label.Point.solve_within	partial	partial	open	Abstract request and work prices. Supply the terminal group services and bit simulation.	AxiomAudit	3_tables/2_sparse::lem::terminal
+3_tables/1_labels	3_tables/1_labels::thm::sparse			open	open	open	Recheck the revised statement against the earlier GI.Tables.Label.solve_exact.		3_tables/1_labels::thm::sparse
+3_tables/2_wreath	3_tables/2_wreath::lem::fixed			open	open	open			
+3_tables/2_wreath	3_tables/2_wreath::def::columns	GIReduce/Table/Quartic/Width.lean	GI.Tables.Fixed.Radical.State.width_uniform	partial	partial	n/a	The radical-state implementation bounds the number of columns and separates the trivial-base case. Relate the whole recorded table to its bit representation.	QuarticTableAudit	14_short/2_tables::def::columns
+3_tables/2_wreath	3_tables/2_wreath::thm::tables	GIReduce/Table/Quartic/Service.lean	GI.Tables.Fixed.Quartic.tables_correct	partial	partial	partial	The listed reduction computes the exact match coset on a numbered base with correct replies. Its uniform abstract bounds and the direct and split packet adapters are checked separately. Supply the full physical traversal and relate each variant to the relevant base and price.	QuarticTableAudit,QuarticTablePortsAudit,QuarticTableSplitAudit,QuarticTableFoldAudit,QuarticTableOrbitAudit	3_tables/2_wreath::thm::tables
+3_tables/2_wreath	3_tables/2_wreath::cor::colors			open	open	open			
+4_positions/1_support	4_positions/1_support::def::slots			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.supportGenerators_correct.		4_positions/1_support::def::slots
+4_positions/1_support	4_positions/1_support::def::forest	GITheory/Position/Build/Forest.lean	GI.Position.LocalAction.Plan.forest	defined	partial	open	Block decompositions give the charged forest. Remaining work includes effective choices.	ResidualAudit	4_tensor/1_supports::def::forest
+4_positions/1_support	4_positions/1_support::lem::mark			open	open	open	Recheck the revised statement against the earlier GI.Position.Forest.index_mark.		4_positions/1_support::lem::mark
+4_positions/1_support	4_positions/1_support::lem::charge			open	open	open	Recheck the revised statement against the earlier GI.Position.Forest.series_bound.		4_positions/1_support::lem::charge
+4_positions/1_support	4_positions/1_support::def::threshold			open	open	open			
+4_positions/1_support	4_positions/1_support::lem::residual			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Domain.select.		4_positions/1_support::lem::residual
+4_positions/2_lifts	4_positions/2_lifts::def::tests			open	open	open	Recheck the revised statement against the earlier GI.Position.BudgetTest.test.		4_positions/2_lifts::def::tests
+4_positions/2_lifts	4_positions/2_lifts::lem::slot_points			open	open	open	Recheck the revised statement against the earlier GI.Position.BudgetTest.slot_points.		4_positions/2_lifts::lem::slot_points
+4_positions/2_lifts	4_positions/2_lifts::lem::orbits			open	open	open	Recheck the revised statement against the earlier GI.Position.BudgetTest.orbits.		4_positions/2_lifts::lem::orbits
+4_positions/2_lifts	4_positions/2_lifts::def::lifts	GITheory/Position/Algebra/Linear.lean	GI.Position.UnitSection.span_linear	defined	partial	open	The subalgebra and the additive and linear spans coincide. Verify conjugation and computational bounds.	AxiomAudit	4_tensor/2_separation::def::lifts
+4_positions/2_lifts	4_positions/2_lifts::lem::units			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.cyclic_eq_iff_orbit.		4_positions/2_lifts::lem::units
+4_positions/2_lifts	4_positions/2_lifts::lem::unit_test			open	open	open	Recheck the revised statement against the earlier GI.FiniteAlgebra.tensorUnit_correct.		4_positions/2_lifts::lem::unit_test
+4_positions/2_lifts	4_positions/2_lifts::thm::separate			open	open	open	Recheck the revised statement against the earlier GI.Position.BudgetTest.algebraic_separation.		4_positions/2_lifts::thm::separate
+4_positions/3_batches	4_positions/3_batches::def::projective			open	open	open			
+4_positions/3_batches	4_positions/3_batches::def::mixed			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Mixed.Layout.		4_positions/3_batches::def::mixed
+4_positions/3_batches	4_positions/3_batches::def::batch			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Mixed.Layout.batch.		4_positions/3_batches::def::batch
+4_positions/3_batches	4_positions/3_batches::lem::products			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Mixed.Layout.split_actual.		4_positions/3_batches::lem::products
+4_positions/3_batches	4_positions/3_batches::def::entry			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Family.cell.		4_positions/3_batches::def::entry
+4_positions/3_batches	4_positions/3_batches::lem::compatible			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Family.compatible.		4_positions/3_batches::lem::compatible
+4_positions/3_batches	4_positions/3_batches::lem::entry_coset			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Family.branch_iff.		4_positions/3_batches::lem::entry_coset
+4_positions/3_batches	4_positions/3_batches::prop::exact			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Family.outer_restore.		4_positions/3_batches::prop::exact
+4_positions/4_ordinary	4_positions/4_ordinary::thm::local			open	open	open	Recheck the revised statement against the earlier GI.Position.Batches.Mixed.effective_local_transport.		4_positions/4_ordinary::thm::local
+6_vectors/1_slots	6_vectors/1_slots::def::transport_data			open	open	open			
+6_vectors/1_slots	6_vectors/1_slots::def::chief_algebras			open	open	open			
+6_vectors/1_slots	6_vectors/1_slots::lem::chief_split			open	open	open	Recheck the revised statement against the earlier GI.Vector.Affine.Frame.Chief.descend.		6_vectors/1_slots::lem::chief_split
+6_vectors/1_slots	6_vectors/1_slots::cor::split_cost	GIReduce/Vector/Affine/Quartic/Capacity.lean	GI.Vector.Affine.Frame.Chief.Descent.cells	partial	partial	partial	The total number of ordered tests over all restricted leaves is at most the eighth power of the original weight. Complete the bit operations implementing each restriction.	QuarticChiefAudit	5_radical/1_simple::cor::split_cost
+6_vectors/1_slots	6_vectors/1_slots::lem::tensor_factors			open	open	open			
+6_vectors/1_slots	6_vectors/1_slots::lem::projective_section			open	open	open			
+6_vectors/1_slots	6_vectors/1_slots::prop::simple_slots			open	open	open	Recheck the revised statement against the earlier GI.Vector.Affine.Frame.Chief.refined_order.		6_vectors/1_slots::prop::simple_slots
+6_vectors/1_slots	6_vectors/1_slots::lem::isotropic_plane	GIReduce/Bound/Ordinary/TopPrincipal/Isotropic/Intrinsic.lean	GI.Vector.Coordinates.Isotropic.isotropic_plane_native	partial	open	open	An invariant character proves existence of the permuted line basis over the finite field of the module. The ordered spectral construction, its instruction count and the exact program output remain open.	IsotropicNativeAudit	
+6_vectors/1_slots	6_vectors/1_slots::lem::common_field	GIReduce/Bound/Ordinary/TopPrincipal/Isotropic/NativeSlot.lean	GI.Vector.Affine.Frame.Chief.intrinsic_lines	partial	partial	open	Each active abelian slot and each inactive slot has its lines over the same native field. The working extension in the installed quartic chart can be kept. Native ordered projectors still require a machine implementation.	IsotropicNativeAudit,QuarticVectorAudit	5_radical/2_homogeneous::lem::common_field
+6_vectors/3_coordinates	6_vectors/3_coordinates::def::leaf	GIReduce/Bound/Ordinary/TopPrincipal/Quartic/Scheme.lean	GI.Vector.Coordinates.Join.Quartic.ordered	partial	partial	n/a	The full fourth powers of moving slots and the fixed lines are realized in a direct sum, with polynomially many ordered tests.	QuarticVectorAudit	12_weighted/6_coordinates::def::leaf
+6_vectors/3_coordinates	6_vectors/3_coordinates::lem::labels			open	open	open	Generate the ordered joint projectors, identify their action on the actual fourth power and compute the numbered table in the same order.		
+6_vectors/3_coordinates	6_vectors/3_coordinates::lem::formal			open	open	open	Recheck the revised statement against the earlier GI.Vector.Affine.Frame.Coordinate.Chart.Action.Formal.localEntry.		6_vectors/3_coordinates::lem::formal
+6_vectors/3_coordinates	6_vectors/3_coordinates::lem::coordinate			open	open	open	Recheck the revised statement against the earlier GI.Vector.Affine.Frame.Coordinate.LocalTable.correct.		6_vectors/3_coordinates::lem::coordinate
+6_vectors/3_coordinates	6_vectors/3_coordinates::prop::leaf			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Elementary.Completion.Ticket.quartic_priced.		6_vectors/3_coordinates::prop::leaf
+6_vectors/6_affine	6_vectors/6_affine::def::affine_action			open	open	open			
+6_vectors/6_affine	6_vectors/6_affine::lem::simple_quotients			open	open	open	Recheck the revised statement against the earlier GI.Vector.Affine.Job.restore.		6_vectors/6_affine::lem::simple_quotients
+6_vectors/6_affine	6_vectors/6_affine::lem::translation_kernel			open	open	open			
+6_vectors/6_affine	6_vectors/6_affine::lem::commuting_restriction			open	open	open			
+6_vectors/6_affine	6_vectors/6_affine::lem::unique_minimal			open	open	open			
+6_vectors/6_affine	6_vectors/6_affine::lem::local_affine			open	open	open			
+6_vectors/6_affine	6_vectors/6_affine::thm::vector	Isomorphism/First/Quartic/Projection/Inflation/Affine/Concrete.lean	GI.RAM.QuarticProjection.Inflation.Affine.concrete_quartic	conditional	partial	partial	Under GI.CFSG the ordered leaf produces the full solution coset. The whole relative algorithm must still handle all reached queries.	QuarticAffineConcreteAudit	6_vectors/6_affine::thm::vector
+7_height/1_prices	7_height/1_prices::def::price			open	open	open	Recheck the revised statement against the earlier GI.Height.price.		7_height/1_prices::def::price
+7_height/1_prices	7_height/1_prices::lem::crossing			open	open	open			
+7_height/1_prices	7_height/1_prices::lem::nonalternating			open	open	open			
+7_height/1_prices	7_height/1_prices::def::height_data			open	open	open	Recheck the revised statement against the earlier GI.Height.At.		7_height/1_prices::def::height_data
+7_height/1_prices	7_height/1_prices::def::induction			open	open	open			
+7_height/2_linear	7_height/2_linear::lem::elementary			open	open	open			
+7_height/2_linear	7_height/2_linear::lem::perfect_lifts			open	open	open			
+7_height/2_linear	7_height/2_linear::lem::tensor_degree			open	open	open			
+7_height/2_linear	7_height/2_linear::thm::linear_height			open	open	open			
+7_height/2_linear	7_height/2_linear::def::large			open	open	open			
+7_height/2_linear	7_height/2_linear::lem::maximal			open	open	open			
+7_height/2_linear	7_height/2_linear::lem::index			open	open	open			
+7_height/2_linear	7_height/2_linear::lem::proper_nonalt	GITheory/FPT/Primitive.lean	GI.CFSG.proper_nonalt	partial	n/a	n/a	Under GI.CFSG a subgroup missing the inner group has strictly smaller height for the nonalternating type II case. This uses the Lean price and threshold. The PP uses a different price.	CFSGPrimitiveAudit	7_height/2_linear::lem::proper_nonalt
+7_height/2_linear	7_height/2_linear::lem::primitive_alt	GITheory/FPT/Primitive.lean	GI.CFSG.primitive_alt	partial	n/a	n/a	Assuming GI.CFSG, the larger integer price in the Lean construction gives a gap of three. The proof supplies the local outer estimates internally. Relate the two pricing systems before using this for the exact PP inequality.	CFSGPrimitiveAudit	6_height/3_proper::lem::primitive_alt
+7_height/2_linear	7_height/2_linear::lem::proper_alt			open	open	open	Recheck the revised statement against the earlier GI.Height.Alignment.proper_alt.		7_height/2_linear::lem::proper_alt
+7_height/3_closure	7_height/3_closure::lem::sections			open	open	open	Recheck the revised statement against the earlier GI.Height.height.section.		7_height/3_closure::lem::sections
+7_height/3_closure	7_height/3_closure::def::residual			open	open	open	Recheck the revised statement against the earlier GI.Height.residual.		7_height/3_closure::def::residual
+7_height/3_closure	7_height/3_closure::thm::height			open	open	open	Recheck the revised statement against the earlier GI.Height.height.perm_section.		7_height/3_closure::thm::height
+7_height/3_closure	7_height/3_closure::lem::formula			open	open	open	Recheck the revised statement against the earlier GI.Height.residual.mem_succ.		7_height/3_closure::lem::formula
+7_height/3_closure	7_height/3_closure::thm::compute			open	open	open	Recheck the revised statement against the earlier GI.Height.Compute.exact.		7_height/3_closure::thm::compute
+8_structure/1_matching	8_structure/1_matching::def::local			open	open	open			
+8_structure/1_matching	8_structure/1_matching::def::ordinary			open	open	open			
+8_structure/1_matching	8_structure/1_matching::def::available			open	open	open			
+8_structure/1_matching	8_structure/1_matching::lem::pair			open	open	open			
+8_structure/1_matching	8_structure/1_matching::lem::top			open	open	open			
+8_structure/1_matching	8_structure/1_matching::def::rows			open	open	open			
+8_structure/1_matching	8_structure/1_matching::lem::partial			open	open	open			
+8_structure/1_matching	8_structure/1_matching::lem::propagate			open	open	open			
+8_structure/1_matching	8_structure/1_matching::thm::diagonal			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Linked.Input.linked_exact.		8_structure/1_matching::thm::diagonal
+8_structure/2_layers	8_structure/2_layers::def::potential			open	open	open	Recheck the revised statement against the earlier GI.Height.potential.		8_structure/2_layers::def::potential
+8_structure/2_layers	8_structure/2_layers::def::schedule			open	open	open			
+8_structure/2_layers	8_structure/2_layers::def::aligned			open	open	open			
+8_structure/2_layers	8_structure/2_layers::lem::rows			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Frame.RowSource.core_unique.		8_structure/2_layers::lem::rows
+8_structure/2_layers	8_structure/2_layers::lem::projection			open	open	open			
+8_structure/2_layers	8_structure/2_layers::prop::layer			open	open	open			
+8_structure/2_layers	8_structure/2_layers::lem::proper			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Frame.RowSource.first_classified.		8_structure/2_layers::lem::proper
+8_structure/2_layers	8_structure/2_layers::lem::minimal			open	open	open			
+8_structure/2_layers	8_structure/2_layers::def::selected			open	open	open			
+8_structure/2_layers	8_structure/2_layers::prop::first			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Frame.Stage.rows_exact.		8_structure/2_layers::prop::first
+8_structure/3_alignment	8_structure/3_alignment::def::setting			open	open	open			
+8_structure/3_alignment	8_structure/3_alignment::lem::alternative			open	open	open	Recheck the revised statement against the earlier GI.Height.Alignment.alternative.		8_structure/3_alignment::lem::alternative
+8_structure/3_alignment	8_structure/3_alignment::def::main			open	open	open			
+8_structure/3_alignment	8_structure/3_alignment::lem::links			open	open	open			
+8_structure/3_alignment	8_structure/3_alignment::prop::expand			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Linked.Presented.Classes.expanded_iff.		8_structure/3_alignment::prop::expand
+8_structure/3_alignment	8_structure/3_alignment::def::restrictions			open	open	open			
+8_structure/3_alignment	8_structure/3_alignment::lem::one			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Linked.Iteration.fixed_exact.		8_structure/3_alignment::lem::one
+8_structure/3_alignment	8_structure/3_alignment::def::common			open	open	open			
+8_structure/3_alignment	8_structure/3_alignment::prop::align	Isomorphism/First/Quartic/Aligned/Joined/Physical.lean	GI.Quartic.Joined.physical_solver	conditional	partial	partial	Physical realization of the aligned comparison stage under raw tests, terminal and pricing conditions. The stage still needs those routines on its reached packets.	QuarticJoinedRAMAudit	8_structure/3_alignment::prop::align
+8_structure/4_common	8_structure/4_common::def::distinguished			open	open	open			
+8_structure/4_common	8_structure/4_common::lem::drop			open	open	open			
+8_structure/4_common	8_structure/4_common::lem::size			open	open	open			
+8_structure/4_common	8_structure/4_common::prop::propagation			open	open	open			
+8_structure/4_common	8_structure/4_common::def::projection			open	open	open			
+8_structure/4_common	8_structure/4_common::lem::stabilize			open	open	open			
+8_structure/4_common	8_structure/4_common::lem::pure			open	open	open			
+8_structure/4_common	8_structure/4_common::thm::second			open	open	open			
+9_abelian/1_equations	9_abelian/1_equations::def::parts			open	open	open			
+9_abelian/1_equations	9_abelian/1_equations::def::preliminary			open	open	open			
+9_abelian/1_equations	9_abelian/1_equations::lem::copies			open	open	open			
+9_abelian/1_equations	9_abelian/1_equations::def::layer			open	open	open			
+9_abelian/1_equations	9_abelian/1_equations::prop::equation			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Elementary.orders_bound.		9_abelian/1_equations::prop::equation
+9_abelian/2_homogeneous	9_abelian/2_homogeneous::def::types			open	open	open			
+9_abelian/2_homogeneous	9_abelian/2_homogeneous::lem::support			open	open	open	Recheck the revised statement against the earlier GI.Abelian.Types.Layer.weighted.		9_abelian/2_homogeneous::lem::support
+9_abelian/2_homogeneous	9_abelian/2_homogeneous::lem::no_translations			open	open	open			
+9_abelian/2_homogeneous	9_abelian/2_homogeneous::prop::blocks			open	open	open			
+9_abelian/3_preliminary	9_abelian/3_preliminary::def::heavy			open	open	open			
+9_abelian/3_preliminary	9_abelian/3_preliminary::lem::normalizer			open	open	open			
+9_abelian/3_preliminary	9_abelian/3_preliminary::thm::heavy			open	open	open			
+9_abelian/3_preliminary	9_abelian/3_preliminary::def::direct			open	open	open			
+9_abelian/3_preliminary	9_abelian/3_preliminary::lem::direct			open	open	open			
+9_abelian/3_preliminary	9_abelian/3_preliminary::cor::charges			open	open	open			
+10_bounds/1_tasks	10_bounds/1_tasks::def::scale			open	open	open			
+10_bounds/1_tasks	10_bounds/1_tasks::lem::path			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Frame.taskLabel_path.		10_bounds/1_tasks::lem::path
+10_bounds/1_tasks	10_bounds/1_tasks::lem::count			open	open	open	Recheck the revised statement against the earlier GI.Faithful.Ordinary.Frame.count_measure.		10_bounds/1_tasks::lem::count
+10_bounds/1_tasks	10_bounds/1_tasks::lem::covers			open	open	open			
+10_bounds/2_reduction	10_bounds/2_reduction::def::pass			open	open	open			
+10_bounds/2_reduction	10_bounds/2_reduction::lem::data			open	open	open			
+10_bounds/2_reduction	10_bounds/2_reduction::prop::pass	GIReduce/Bound/Ordinary/Enlarge/Quartic/Installed.lean	GI.Faithful.Ordinary.Frame.Quartic.Model.ordinary_priced	conditional	partial	partial	The installed solver has abstract cost bounds under GI.CFSG. The intermediate estimates differ from the PP route. Complete the execution and request costs.	QuarticInstalledAudit	10_bounds/2_reduction::prop::pass
+10_bounds/3_small	10_bounds/3_small::def::degree			open	open	open			
+10_bounds/3_small	10_bounds/3_small::lem::diagonal			open	open	open			
+10_bounds/3_small	10_bounds/3_small::lem::layers			open	open	open			
+10_bounds/3_small	10_bounds/3_small::lem::cyclic			open	open	open			
+10_bounds/3_small	10_bounds/3_small::prop::terminal			open	open	open			
+10_bounds/3_small	10_bounds/3_small::lem::direct			open	open	open			
+10_bounds/4_conversion	10_bounds/4_conversion::lem::series			open	open	open			
+10_bounds/4_conversion	10_bounds/4_conversion::lem::quadratic			open	open	open			
+10_bounds/4_conversion	10_bounds/4_conversion::thm::small			open	open	open			
+10_bounds/5_intersection	10_bounds/5_intersection::lem::cut			open	open	open			
+10_bounds/5_intersection	10_bounds/5_intersection::prop::children			open	open	open			
+10_bounds/5_intersection	10_bounds/5_intersection::thm::faithful			open	open	open			
+10_bounds/5_intersection	10_bounds/5_intersection::cor::quotient			open	open	open			
+11_graph/1_main	11_graph/1_main::thm::flags			open	open	open	Recheck the revised statement against the earlier GI.Graph.Rooted.trace.		11_graph/1_main::thm::flags
+11_graph/1_main	11_graph/1_main::thm::main	Isomorphism/FPT.lean	GI.fpt_of_cfsg	conditional	conditional	conditional	The only premise is GI.CFSG. The proof uses the installed program and the quartic estimate internally.	CFSGAudit,FPTAudit,CFSGCostAudit,CFSGTableIdentityAudit,QuarticProjectedLiftsAudit	11_graph/1_main::thm::main
+12_notes/1_prices	12_notes/1_prices::def::task			open	open	open			
+12_notes/1_prices	12_notes/1_prices::lem::alternating			open	open	open			
+12_notes/1_prices	12_notes/1_prices::lem::multipliers			open	open	open			
+12_notes/1_prices	12_notes/1_prices::cor::square			open	open	open			
+12_notes/1_prices	12_notes/1_prices::lem::dimension			open	open	open			
+12_notes/1_prices	12_notes/1_prices::thm::price			open	open	open			
+12_notes/2_marks	12_notes/2_marks::def::test	GITheory/Abelian/Heavy/Accept.lean	GI.Abelian.Heavy.Accept	partial	n/a	n/a	The Lean test uses integer mass and normal separation. The real mass variant is separate.	QuarticOrderedMarksAudit	
+12_notes/2_marks	12_notes/2_marks::lem::crossing	GITheory/Abelian/Heavy/Lift.lean	GI.Abelian.Heavy.Layer.complete	partial	partial	open	Layer.sound and Layer.complete cover integer mass with a perfect central lift on the cover. The displayed centralizer algorithm for both masses is not certified.	QuarticOrderedMarksAudit	
+12_notes/2_marks	12_notes/2_marks::cor::kernel	GIReduce/Abelian/Heavy/Central/Correct.lean	GI.Abelian.Heavy.Compute.Central.Board.centralizer_eq	partial	partial	open	The kernel of the marked action equals the preimage of the centralizer. Compare the chosen chief section and its generator tests separately.	QuarticOrderedMarksAudit	
+12_notes/2_marks	12_notes/2_marks::thm::marks	GIReduce/Abelian/Preliminary/Quartic/Match/Visible/Slots.lean	GI.Abelian.Preliminary.Cover.Chart.Valid.motion_marks	partial	partial	open	The slot action determines the destination of each row. Conjugation on the displayed factors determines the image of each mark. Supply a RAM routine with uniform cost. The exact numerical width in the note is separate.	QuarticOrderedMarksAudit	
+12_notes/3_annihilators	12_notes/3_annihilators::def::domain			open	open	open			
+12_notes/3_annihilators	12_notes/3_annihilators::lem::kernel	GIReduce/Position/Batches/Evaluation/Endomorphism.lean	GI.Position.Batches.Evaluation.end_separates	partial	partial	open	Equality of kernels implies equality of spans on the full endomorphism algebra, including the zero vector. The larger tensor algebra and its restriction map are separate.	QuarticEvaluationAudit	
+12_notes/3_annihilators	12_notes/3_annihilators::prop::test	GIReduce/Position/Batches/Evaluation/Equivalence.lean	GI.Position.Batches.Evaluation.mixed_preimage	partial	partial	open	Exact transporter preimage under equivariance, scalar compatibility and separation. The full endomorphism case verifies those inputs. No complexity estimate for producing the matrices is claimed.	QuarticEvaluationAudit	
+12_notes/3_annihilators	12_notes/3_annihilators::cor::restriction	GIReduce/Bound/Ordinary/TopPrincipal/Formal/Evaluation.lean	GI.Vector.Affine.Frame.Coordinate.Chart.Action.Formal.evaluationPreimage	partial	partial	open	Under the formal projective factorization the preimage agrees with the original line test. Both local entry variants preserve the request bound. Computing the action from the ordered generators remains open.	QuarticEvaluationAudit	
