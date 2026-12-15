@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有界最大度图同构是 FPT 的</title>
+<meta name="description" content="图同构的一个确定性算法，运行时间为 2^O(d) n^O(1)，其中 d 是最大度。论文、证明提纲与 Lean 4 形式化，作者叶胥达、Deming Chu、Guang Lin。">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism/zh.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism/">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism/zh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="有界最大度图同构是 FPT 的">
+<meta property="og:description" content="图同构的一个确定性算法，运行时间为 2^O(d) n^O(1)，其中 d 是最大度。">
+<meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/zh.html">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
+<style>
+:root{--ink:#1d3037;--quiet:#586b73;--edge:#d9e1e1;--wash:#f4f7f7;--teal:#08685e;--amber:#b7791f;
+  --serif:Charter,"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mix:Charter,"Iowan Old Style","Palatino Linotype",Georgia,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 var(--sans)}
+main,header,footer{max-width:760px;margin:0 auto;padding:0 24px}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding-top:28px;font-size:13px;color:var(--quiet);letter-spacing:.04em}
+h1{font:700 38px/1.25 var(--serif);margin:36px 0 18px}
+.sub{font:400 17px/1.4 var(--serif);color:var(--quiet);margin:-8px 0 18px}
+.authors{font-size:17px;margin:0}
+.affil{color:var(--quiet);font-size:14px;margin:4px 0 0}
+.lead{font-size:18px;line-height:1.75;margin:28px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.links a{display:inline-block;padding:9px 16px;border:1px solid var(--edge);border-radius:8px;font-weight:600;font-size:15px;color:var(--ink)}
+.links a:hover{border-color:var(--teal);text-decoration:none}
+.links a.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.links small{font-weight:400;opacity:.88;margin-left:4px}
+h2{font:700 25px/1.3 var(--serif);margin:64px 0 16px}
+p{margin:0 0 16px}
+main p,.lead,.thm,main td{font-family:var(--mix)}
+table.bounds{width:auto}
+table.bounds td,table.bounds th{padding-right:72px}
+sup{font-size:.7em;line-height:0}
+.thm{background:var(--wash);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:22px 26px;margin:20px 0;font-size:17px}
+.thm p:last-child{margin-bottom:0}
+.eq{text-align:center;font:23px/1.6 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;margin:14px 0 16px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
+th{font-weight:600;text-align:left;color:var(--quiet);font-size:13px;padding:8px 10px 8px 0;border-bottom:1px solid var(--edge)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--edge);vertical-align:top}
+td.b{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:17px;white-space:nowrap}
+tr.ours td{font-weight:600;border-bottom:0}
+tr.ours td:first-child{color:var(--teal)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0 0}
+.card{display:block;border:1px solid var(--edge);border-radius:10px;overflow:hidden;color:var(--ink)}
+.card:hover{border-color:var(--teal);text-decoration:none}
+.card img{display:block;width:100%;height:auto;aspect-ratio:936/622;border-bottom:1px solid var(--edge);background:var(--wash)}
+.card div{padding:14px 16px 16px}
+.card strong{display:block;font-size:16px}
+.card span{display:block;color:var(--quiet);font-size:14px;line-height:1.6;margin-top:4px}
+main p.fine{font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--quiet);margin:14px 0 0}
+pre{background:var(--wash);border:1px solid var(--edge);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 var(--mono);margin:0 0 18px}
+code{font-family:var(--mono);font-size:.9em}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.ok{background:var(--teal)}.part{background:var(--amber)}.no{border:1.5px solid var(--quiet)}
+td.s{white-space:nowrap}
+footer{margin-top:72px;padding-top:20px;padding-bottom:48px;border-top:1px solid var(--edge);color:var(--quiet);font-size:14px}
+@media (max-width:640px){
+  h1{font-size:30px}
+  .cards{grid-template-columns:1fr}
+  .thm{padding:18px 18px}
+  .eq{font-size:20px}
+  table.bounds{width:100%}
+  table.bounds td,table.bounds th{padding-right:16px}
+  pre{font-size:11.5px;padding:12px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top"><span>预印本 · 2026 年 12 月</span><a href="./" lang="en">English</a></div>
+  <h1>有界最大度图同构是 FPT 的</h1>
+  <p class="sub" lang="en">Graph Isomorphism at Bounded Maximum Degree is FPT</p>
+  <p class="authors"><a href="https://xuda-ye.com/">叶胥达（Xuda Ye）</a>、Deming Chu、Guang Lin</p>
+  <p class="affil">普渡大学</p>
+
+  <p class="lead">我们给出一个确定性算法：输入两个 <i>n</i> 个顶点、最大度不超过 <i>d</i> 的图，判断它们是否同构，同构时给出一个同构映射。算法用 2<sup><i>O</i>(<i>d</i>)</sup> <i>n</i><sup><i>O</i>(1)</sup> 次比特操作，所以图同构问题以最大度为参数是固定参数可解的。</p>
+
+  <div class="links">
+    <a class="main" href="Paper/main.pdf">论文 <small>PDF，171 页</small></a>
+    <a href="https://xuda-ye.com/graph-isomorphism-proof/">交互式证明</a>
+    <a href="Lean-M1/dependencies.html#proof/Main">Lean 证明</a>
+    <a href="https://github.com/xuda-ye-math/Graph-Isomorphism">GitHub</a>
+  </div>
+</header>
+
+<main>
+
+<h2>定理</h2>
+<div class="thm">
+  <p><b>定理.</b> 存在一个统一的确定性算法，对任意两个 <i>n</i> ≥ 1 个顶点、最大度不超过 <i>d</i> 的图判定是否同构，并在同构时输出一个同构映射。以比特操作计，它的最坏情形运行时间满足</p>
+  <p class="eq"><i>T</i>(<i>n</i>, <i>d</i>) ≤ 2<sup><i>O</i>(<i>d</i>)</sup> <i>n</i><sup><i>O</i>(1)</sup>.</p>
+  <p>两个隐含常数都是绝对常数。</p>
+  <p><b>推论.</b> 当 <i>d</i> = <i>O</i>(log(<i>n</i> + 2)) 时，同一个算法在多项式时间内完成。</p>
+</div>
+<p>图可以不连通，各顶点的度也可以不同。算法从邻接表里读出最大度。</p>
+
+<h2>已有的界</h2>
+<p>此前的界对固定的 <i>d</i> 都是多项式，但 <i>n</i> 的指数随 <i>d</i> 增长。</p>
+<table class="bounds">
+  <tr><th>来源</th><th>时间</th></tr>
+  <tr><td>Luks，1982</td><td class="b"><i>n</i><sup><i>O</i>(<i>d</i>)</sup></td></tr>
+  <tr><td>Babai、Kantor、Luks，1983</td><td class="b"><i>n</i><sup><i>O</i>(<i>d</i> / log <i>d</i>)</sup></td></tr>
+  <tr><td>Grohe、Neuen、Schweitzer，2018</td><td class="b"><i>n</i><sup><i>O</i>((log <i>d</i>)<sup><i>c</i></sup>)</sup></td></tr>
+  <tr><td>Hajiaghayi、JafariRaviz，2026 预印本</td><td class="b"><i>n</i><sup><i>O</i>(log <i>d</i>)</sup></td></tr>
+  <tr class="ours"><td>本文</td><td class="b">2<sup><i>O</i>(<i>d</i>)</sup> <i>n</i><sup><i>O</i>(1)</sup></td></tr>
+</table>
+<p><i>d</i> = Θ(<i>n</i>) 时，Babai 对一般图的拟多项式界更小。<i>d</i> = ⌈log <i>n</i>⌉ 时，本文给出多项式时间，而 <i>n</i><sup><i>O</i>(log <i>d</i>)</sup> 的指数仍会随 <i>n</i> 增长。</p>
+
+<h2>证明</h2>
+<p>从图到群的归约沿用 Luks 的方法。比较两个连通分支时，各取一个根，用字符串稳定子计算把匹配逐层向外延伸。对所有分支对和所有根的选取，总共只需要 <i>O</i>(<i>n</i><sup>2</sup>) 次稳定子计算，所在置换群的合成因子都能嵌入 max(5, <i>d</i>) 个字母上的对称群。每次计算返回完整的稳定子，所以比较成功时能直接得到顶点映射。</p>
+<p>核心问题是在这样的群里求两个陪集的交，群忠实地作用在 <i>s</i> 个点上。我们把每条轨道切成大小不超过 √<i>s</i> 的块，只在大小不超过 <i>s</i><sup>3/4</sup> 的定义域上递归。递归树的每个节点有 (<i>s</i> + 2)<sup><i>O</i>(1)</sup> 个子节点，度数的对数按几何级数下降，所以调用总数关于初始度数是多项式的。单个节点上的局部计算可能要花 2<sup><i>O</i>(<i>d</i>)</sup> 乘以一个多项式。我们把它和分支数分开计数，这样指数因子不会沿着递归路径逐层相乘。</p>
+<p>核的交换截段给出仿射向量方程。把一个向量送到另一个向量，归结为对一列子空间做同样的事：代数里的同一个单位要把每个子空间送到各自的目标。对 <i>s</i> 个字母上的这个问题，我们给出一个 2<sup><i>O</i>(<i>s</i>)</sup> <i>N</i><sup><i>O</i>(1)</sup> 的确定性算法，并把它用在每批 <i>O</i>(<i>d</i>) 个字母上。指数里对 <i>d</i> 的线性依赖就来自这里。</p>
+<p>证明用到有限单群分类定理，具体是外自同构群的界，以及单群作用在陪集上的次数的界。在小定义域上还调用了 Babai 的拟多项式字符串同构算法。</p>
+
+<div class="cards">
+  <a class="card" href="https://xuda-ye.com/graph-isomorphism-proof/">
+    <img src="assets/proof-graph.webp" width="936" height="622" alt="证明提纲的依赖图" loading="lazy">
+    <div><strong>交互式证明</strong><span>证明提纲的依赖图，共 54 个文件、360 条陈述。每条陈述都链接到它用到的结论和论文中的页码。</span></div>
+  </a>
+  <a class="card" href="Lean-M1/dependencies.html#proof/Main">
+    <img src="assets/lean-graph.webp" width="936" height="622" alt="Lean 证明的依赖图" loading="lazy">
+    <div><strong>Lean 证明</strong><span>从分类定理到主定理共 110 步，每一步都链接到对应的声明。</span></div>
+  </a>
+</div>
+<p class="fine">证明提纲比 PDF 新，部分论证和编号有出入。</p>
+
+<h2>Lean 形式化</h2>
+<p>第一阶段已经完成。Lean 4 验证了：有限单群分类定理蕴含图同构关于最大度是固定参数可解的。</p>
+<pre>theorem GI.fpt_of_cfsg (cfsg : GI.CFSG) :
+    GI.UniformFPTGI
+
+def UniformFPTGI : Prop :=
+  ∃ (p : RAM.Program) (f : ℕ → ℕ) (c : ℕ),
+    Computable f ∧ (∀ d, 0 &lt; f d) ∧
+    ∀ (n d : ℕ) (G H : SimpleGraph (Fin n))
+      (input : Bits),
+      DegreeBound G d → DegreeBound H d →
+      GraphEncoding G H input →
+      Answers p G H input (f d * (n + 2) ^ c)</pre>
+<p>同一个程序 <code>p</code>、同一个可计算函数 <code>f</code> 和同一个指数 <code>c</code> 对所有 <i>n</i> 和 <i>d</i> 成立。程序只能看到编码后的两个图。时间按确定性比特 RAM 计，每次访存按地址的每一位收费，读输入、计算和写输出都算在内。</p>
+<p>假设 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean"><code>GI.CFSG</code></a> 的内容是：每个有限单群都属于九族之一，即素数阶循环群、交错群、典型群、Suzuki 群、小 Ree 群、大 Ree 群、两族例外群，以及由表现给出的 26 个散在群。除这条假设外，定理只依赖 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code> 三条公理。</p>
+<table>
+  <tr><th>结论</th><th>Lean</th><th>说明</th></tr>
+  <tr><td>由分类定理推出 FPT</td><td class="s"><span class="dot ok"></span>已验证</td><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean"><code>GI.fpt_of_cfsg</code></a>，9,301 个源文件，462 项审计</td></tr>
+  <tr><td>不带假设的 FPT</td><td class="s"><span class="dot no"></span>未完成</td><td>需要分类定理本身的 Lean 证明</td></tr>
+  <tr><td>2<sup><i>O</i>(<i>d</i>)</sup> <i>n</i><sup><i>O</i>(1)</sup></td><td class="s"><span class="dot part"></span>见论文</td><td>Lean 证明用另一条路线得到 <i>C</i> · 2<sup><i>a</i><i>d</i><sup>4</sup></sup> (<i>n</i> + 2)<sup><i>b</i></sup></td></tr>
+</table>
+
+<h2>复验</h2>
+<p>在 <code>Lean-M1/</code> 目录下，用 Lean 4.37.0：</p>
+<pre>lake exe cache get
+LEAN_NUM_THREADS=2 lake --wfail build \
+  GIModel GITheory GIReduce GIMachine \
+  Isomorphism GraphIso TauCeti
+
+lake env lean --stdin &lt;&lt;'LEAN'
+import Isomorphism.FPT
+#check GI.fpt_of_cfsg
+#print GI.CFSG
+#print GI.UniformFPTGI
+#print axioms GI.fpt_of_cfsg
+LEAN</pre>
+<p>最后一段会打印出类型 <code>GI.CFSG → GI.UniformFPTGI</code>、两个定义和三条公理。<code>Verification/check</code> 会重跑全部审计。</p>
+
+<h2>引用</h2>
+<pre>@misc{YeChuLin2026,
+  author = {Ye, Xuda and Chu, Deming and Lin, Guang},
+  title  = {Graph Isomorphism at Bounded Maximum Degree is {FPT}},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/xuda-ye-math/Graph-Isomorphism}
+}</pre>
+<p>有问题或发现错误，请联系叶胥达：<a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>。</p>
+
+</main>
+
+<footer>叶胥达、Deming Chu、Guang Lin · 普渡大学 · 更新于 2026 年 12 月 15 日</footer>
+
+</body>
+</html>
