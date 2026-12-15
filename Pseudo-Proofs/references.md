@@ -5,7 +5,7 @@ imports: []
 
 # Sources
 
-The entries identify the version and the hypotheses used in the proofs. A background citation explains a method or notation. Bounds particular to this manuscript, including counts of recursive calls, are derived in the corresponding modules. Unless a base is displayed, logarithms in these notes have base two.
+The entries identify the version and the hypotheses used in the proofs. A background citation explains a method or notation. Bounds particular to this proof, including counts of recursive calls, are derived in the corresponding modules. Unless a base is displayed, logarithms in these notes have base two.
 
 <a id="references::ref::Luks"></a>`ref::Luks`
 
@@ -45,7 +45,7 @@ R. M. Guralnick and W. M. Kantor, [Probabilistic generation of finite simple gro
 
 E. M. Luks and T. Miyazaki, [Polynomial-time normalizers](https://dmtcs.episciences.org/articles/531), *Discrete Mathematics and Theoretical Computer Science* **13** (4) (2011), 61–96. [Lem. 3.2](https://dmtcs.episciences.org/articles/531/download#page=8) treats centralizers under normalization in permutation quotients. [Lem. 3.16](https://dmtcs.episciences.org/articles/531/download#page=14) finds the kernel of a linear representation of an arbitrary permutation group. See also Section 3.6 for representations of automorphism groups.
 
-[Prop. 3.17, Problems 20 and 22](https://dmtcs.episciences.org/articles/531/download#page=15), returns all vector and subspace transports for a fixed group class. For a deterministic bound, charge the characteristic by value. We use this result on an explicit solvable permutation group, so the class parameter is two. The invariant-subspace reduction in Section 5 provides background for a separate recursion in this manuscript.
+[Prop. 3.17, Problems 20 and 22](https://dmtcs.episciences.org/articles/531/download#page=15), returns all vector and subspace transports for a fixed group class. For a deterministic bound, charge the characteristic by value. We use this result on an explicit solvable permutation group, so the class parameter is two. The invariant-subspace reduction in Section 5 provides background for the auxiliary transport recursion.
 
 ---
 
@@ -83,7 +83,7 @@ L. Pyber, [On the orders of doubly transitive permutation groups, elementary est
 
 <a id="references::ref::Maroti"></a>`ref::Maroti`
 
-A. Maróti, [On the orders of primitive groups](https://users.renyi.hu/~maroti/primitive.pdf), *Journal of Algebra* **258** (2002), 631–640. See Thm. 1.1 for the product actions, Mathieu exceptions and remaining order bound. The introduction records the Praeger–Saxl bound $4^b$ in degree $b$ for groups missing $A_b$. [Cor. 1.2](https://users.renyi.hu/~maroti/primitive.pdf#page=3) gives the stronger bound $3^b$ under the same hypothesis.
+A. Maróti, [On the orders of primitive groups](https://users.renyi.hu/~maroti/primitive.pdf), *Journal of Algebra* **258** (2002), 631–640. See [Thm. 1.1](https://users.renyi.hu/~maroti/primitive.pdf#page=2) for the product actions, Mathieu exceptions and remaining order bound. The introduction records the Praeger–Saxl bound $4^b$ in degree $b$ for groups missing $A_b$. [Cor. 1.2](https://users.renyi.hu/~maroti/primitive.pdf#page=3) gives the stronger bound $3^b$ under the same hypothesis.
 
 ---
 
@@ -101,19 +101,19 @@ R. M. Guralnick, W. M. Kantor, M. Kassabov and A. Lubotzky, [Presentations of fi
 
 <a id="references::ref::Grizzard"></a>`ref::Grizzard`
 
-R. Grizzard, [Minimal degrees of finite simple groups of Lie type](https://sites.lafayette.edu/grizzarr/files/2017/10/table.pdf#page=2). We use only Table 1b for the exceptional families in its parameter ranges, and only coarse bounds on order and permutation degree. For the isolated groups we use the online Atlas below. In particular the order of the Tits group is taken from the Atlas, since the final prime in Table 2 is misprinted.
+R. Grizzard, [Minimal degrees of finite simple groups of Lie type](https://sites.lafayette.edu/grizzarr/files/2017/10/table.pdf#page=2). Table 1b gives background on the exceptional families. The price and height estimates here require no classification by Lie rank or tabulation of exceptional orders.
 
 ---
 
 <a id="references::ref::BT"></a>`ref::BT`
 
-H. Bradford and A. Thom, [Short laws for finite groups of Lie type](https://ems.press/content/serial-article-files/53103?nt=1), *Journal of the European Mathematical Society* **28** (2026), 4063–4103. Appendix A.1.1, Thm. A.1, records low-dimensional isomorphisms. [Thm. A.5](https://ems.press/content/serial-article-files/53103?nt=1#page=29) records the derived-length bound three for outer automorphism groups of finite simple groups of Lie type and alternating groups of degree at least five.
+H. Bradford and A. Thom, [Short laws for finite groups of Lie type](https://ems.press/content/serial-article-files/53103?nt=1), *Journal of the European Mathematical Society* **28** (2026), 4063–4103. [Thm. A.5](https://ems.press/content/serial-article-files/53103?nt=1#page=29) records the derived-length bound three for outer automorphism groups of finite simple groups of Lie type and alternating groups of degree at least five.
 
 ---
 
 <a id="references::ref::Atlas"></a>`ref::Atlas`
 
-J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, *Atlas of Finite Groups*, Oxford University Press (1985). For the order and outer group data we use the online ATLAS entries for the [sporadic groups](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/), including the [Monster](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/M/), [$G_2(3)$](https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/G23/), [$G_2(4)$](https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/G24/) and the [Tits group](https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/TF42/).
+J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, *Atlas of Finite Groups*, Oxford University Press (1985). For the outer automorphism bound we use the online ATLAS entries for the [sporadic groups](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/) and the [Tits group](https://brauer.maths.qmul.ac.uk/Atlas/v3/exc/TF42/).
 
 ---
 
