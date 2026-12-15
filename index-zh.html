@@ -101,18 +101,18 @@ window.MathJax = {
 
 <h2 id="lean">Lean M1 的验证范围</h2>
 <p>Lean 4 已验证蕴含关系 <code>GI.CFSG → GI.UniformFPTGI</code>。有限单群分类定理是显式假设。目前的形式化工作尚未在 Lean 中证明该假设，也未消除对它的依赖。</p>
-<pre>theorem GI.fpt_of_cfsg (cfsg : GI.CFSG) :
-    GI.UniformFPTGI</pre>
+<pre><code class="language-lean"><span class="kw">theorem</span> <span class="name">GI.fpt_of_cfsg</span> (cfsg : <span class="type">GI.CFSG</span>) :
+    <span class="type">GI.UniformFPTGI</span></code></pre>
 <details>
 <summary>展开 GI.UniformFPTGI 的定义</summary>
-<pre>def UniformFPTGI : Prop :=
-  ∃ (p : RAM.Program) (f : ℕ → ℕ) (c : ℕ),
-    Computable f ∧ (∀ d, 0 &lt; f d) ∧
-    ∀ (n d : ℕ) (G H : SimpleGraph (Fin n))
-      (input : Bits),
-      DegreeBound G d → DegreeBound H d →
-      GraphEncoding G H input →
-      Answers p G H input (f d * (n + 2) ^ c)</pre>
+<pre><code class="language-lean"><span class="kw">def</span> <span class="name">UniformFPTGI</span> : <span class="type">Prop</span> <span class="op">:=</span>
+  <span class="op">∃</span> (p : <span class="type">RAM.Program</span>) (f : <span class="type">ℕ</span> <span class="op">→</span> <span class="type">ℕ</span>) (c : <span class="type">ℕ</span>),
+    <span class="pred">Computable</span> f <span class="op">∧</span> (<span class="op">∀</span> d, <span class="num">0</span> &lt; f d) <span class="op">∧</span>
+    <span class="op">∀</span> (n d : <span class="type">ℕ</span>) (G H : <span class="type">SimpleGraph</span> (<span class="type">Fin</span> n))
+      (input : <span class="type">Bits</span>),
+      <span class="pred">DegreeBound</span> G d <span class="op">→</span> <span class="pred">DegreeBound</span> H d <span class="op">→</span>
+      <span class="pred">GraphEncoding</span> G H input <span class="op">→</span>
+      <span class="pred">Answers</span> p G H input (f d * (n + <span class="num">2</span>) ^ c)</code></pre>
 </details>
 <p>同一个确定性程序适用于所有 $n$ 和 $d$。程序只读取两个图的编码，判定是否同构，并在同构时给出同构映射。时间界 $f(d)\,(n+2)^c$ 包括确定性比特 RAM 上读取输入、执行计算和写出结果的开销，访存时按地址位数计费。M1 证明了 $f$ 可计算，尚未证明可以取 $f(d)=2^{O(d)}$。</p>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean">主定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/README.md#verification">M1 复验说明</a></p>
@@ -125,11 +125,11 @@ LEAN_NUM_THREADS=2 lake --wfail build \
   Isomorphism GraphIso TauCeti
 
 lake env lean --stdin &lt;&lt;'LEAN'
-import Isomorphism.FPT
-#check GI.fpt_of_cfsg
-#print GI.CFSG
-#print GI.UniformFPTGI
-#print axioms GI.fpt_of_cfsg
+<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.FPT</span>
+<span class="kw">#check</span> <span class="name">GI.fpt_of_cfsg</span>
+<span class="kw">#print</span> <span class="type">GI.CFSG</span>
+<span class="kw">#print</span> <span class="type">GI.UniformFPTGI</span>
+<span class="kw">#print axioms</span> <span class="name">GI.fpt_of_cfsg</span></code>
 LEAN</pre>
 <p>最后一段会打印出类型 <code>GI.CFSG → GI.UniformFPTGI</code>、两个定义和三条公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。<code>Verification/check</code> 会重跑全部审计。</p>
 

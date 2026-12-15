@@ -117,18 +117,18 @@ window.MathJax = {
 
 <h2 id="lean">What Lean verifies at M1</h2>
 <p>Lean 4 checks the implication <code>GI.CFSG → GI.UniformFPTGI</code>. The classification of finite simple groups is an explicit hypothesis. Proving it in Lean or removing the need for it remains open in this formalization.</p>
-<pre>theorem GI.fpt_of_cfsg (cfsg : GI.CFSG) :
-    GI.UniformFPTGI</pre>
+<pre><code class="language-lean"><span class="kw">theorem</span> <span class="name">GI.fpt_of_cfsg</span> (cfsg : <span class="type">GI.CFSG</span>) :
+    <span class="type">GI.UniformFPTGI</span></code></pre>
 <details>
 <summary>Definition of GI.UniformFPTGI</summary>
-<pre>def UniformFPTGI : Prop :=
-  ∃ (p : RAM.Program) (f : ℕ → ℕ) (c : ℕ),
-    Computable f ∧ (∀ d, 0 &lt; f d) ∧
-    ∀ (n d : ℕ) (G H : SimpleGraph (Fin n))
-      (input : Bits),
-      DegreeBound G d → DegreeBound H d →
-      GraphEncoding G H input →
-      Answers p G H input (f d * (n + 2) ^ c)</pre>
+<pre><code class="language-lean"><span class="kw">def</span> <span class="name">UniformFPTGI</span> : <span class="type">Prop</span> <span class="op">:=</span>
+  <span class="op">∃</span> (p : <span class="type">RAM.Program</span>) (f : <span class="type">ℕ</span> <span class="op">→</span> <span class="type">ℕ</span>) (c : <span class="type">ℕ</span>),
+    <span class="pred">Computable</span> f <span class="op">∧</span> (<span class="op">∀</span> d, <span class="num">0</span> &lt; f d) <span class="op">∧</span>
+    <span class="op">∀</span> (n d : <span class="type">ℕ</span>) (G H : <span class="type">SimpleGraph</span> (<span class="type">Fin</span> n))
+      (input : <span class="type">Bits</span>),
+      <span class="pred">DegreeBound</span> G d <span class="op">→</span> <span class="pred">DegreeBound</span> H d <span class="op">→</span>
+      <span class="pred">GraphEncoding</span> G H input <span class="op">→</span>
+      <span class="pred">Answers</span> p G H input (f d * (n + <span class="num">2</span>) ^ c)</code></pre>
 </details>
 <p>A single deterministic program works for all $n$ and $d$. It reads only the two encoded graphs, decides isomorphism and returns a witness on positive instances. The bound $f(d)\,(n+2)^c$ covers input, computation and output on a bit RAM, including the cost of every address bit. Here $c$ is an absolute constant. M1 proves that $f$ is computable. It does not establish $f(d)=2^{O(d)}$.</p>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean">Main theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/README.md#verification">M1 verification guide</a></p>
@@ -141,11 +141,11 @@ LEAN_NUM_THREADS=2 lake --wfail build \
   Isomorphism GraphIso TauCeti
 
 lake env lean --stdin &lt;&lt;'LEAN'
-import Isomorphism.FPT
-#check GI.fpt_of_cfsg
-#print GI.CFSG
-#print GI.UniformFPTGI
-#print axioms GI.fpt_of_cfsg
+<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.FPT</span>
+<span class="kw">#check</span> <span class="name">GI.fpt_of_cfsg</span>
+<span class="kw">#print</span> <span class="type">GI.CFSG</span>
+<span class="kw">#print</span> <span class="type">GI.UniformFPTGI</span>
+<span class="kw">#print axioms</span> <span class="name">GI.fpt_of_cfsg</span></code>
 LEAN</pre>
 <p>The last block prints the type <code>GI.CFSG → GI.UniformFPTGI</code>, both definitions and the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <code>Verification/check</code> reruns the full audit suite.</p>
 

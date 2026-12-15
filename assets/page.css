@@ -55,6 +55,12 @@ tr.ours td { font-weight:700; color:var(--teal) }
 .fine { margin:14px 0 0 }
 pre { background:var(--wash); border:1px solid var(--edge); border-radius:8px; padding:14px 16px; overflow-x:auto; font:14px/1.55 var(--mono); margin:0 0 18px }
 code { font-family:var(--mono); font-size:.87em; overflow-wrap:anywhere }
+pre .language-lean { font:inherit }
+.language-lean .kw, .language-lean .op { color:#7739a0 }
+.language-lean .kw, .language-lean .name { font-weight:600 }
+.language-lean .name, .language-lean .pred { color:#1e54a0 }
+.language-lean .type { color:var(--teal) }
+.language-lean .num { color:#984507 }
 summary { cursor:pointer; margin-bottom:14px; color:var(--teal); font-size:15px; font-weight:600 }
 footer { margin-top:64px; padding-top:20px; padding-bottom:44px; border-top:1px solid var(--edge); color:var(--quiet); font-size:14px }
 html:lang(zh-CN) body { font:17px/1.8 var(--sans) }
