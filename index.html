@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Isomorphism at Bounded Maximum Degree is FPT</title>
+<meta name="description" content="We give a deterministic graph isomorphism algorithm with a 2^O(d) n^O(1) bit bound. Lean verification currently covers only M1, uniform FPT assuming CFSG.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism/">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism/">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
+<meta name="citation_title" content="Graph Isomorphism at Bounded Maximum Degree is FPT">
+<meta name="citation_author" content="Ye, Xuda">
+<meta name="citation_author" content="Chu, Deming">
+<meta name="citation_author" content="Lin, Guang">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_pdf_url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Graph Isomorphism at Bounded Maximum Degree is FPT">
+<meta property="og:description" content="We give a deterministic graph isomorphism algorithm with a 2^O(d) n^O(1) bit bound. Lean verification currently covers only M1, uniform FPT assuming CFSG.">
+<meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle",
+ "headline":"Graph Isomorphism at Bounded Maximum Degree is FPT",
+ "author":[{"@type":"Person","name":"Xuda Ye","affiliation":"Purdue University","url":"https://xuda-ye.com/"},
+           {"@type":"Person","name":"Deming Chu","affiliation":"Purdue University"},
+           {"@type":"Person","name":"Guang Lin","affiliation":"Purdue University"}],
+ "datePublished":"2026-12-14",
+ "url":"https://xuda-ye-math.github.io/Graph-Isomorphism/",
+ "sameAs":"https://github.com/xuda-ye-math/Graph-Isomorphism",
+ "keywords":"graph isomorphism, bounded degree, maximum degree, fixed-parameter tractability, parameterized complexity, permutation group algorithms, coset intersection, Lean 4"}
+</script>
+<link rel="stylesheet" href="assets/page.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <span>Preprint · December 2026</span>
+    <a href="index-zh.html" lang="zh-CN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>Graph Isomorphism at Bounded Maximum Degree is FPT</h1>
+      <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a>, Deming Chu, Guang Lin</p>
+      <p class="affil">Purdue University</p>
+    </div>
+    <img src="assets/isomorphism.svg" width="292" height="140" alt="Two drawings of the cube graph, with corresponding vertices and their incident edges in gold.">
+  </div>
+  <nav class="links" aria-label="Project resources">
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 171 pages</small></a>
+    <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof outline</a>
+    <a href="Lean-M1/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M1 proof</a>
+    <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="thm">
+  <h2 class="label">Main theorem · Paper</h2>
+  <p>For two simple undirected graphs, each with $n \ge 1$ vertices and maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns an isomorphism whenever one exists. Its worst-case cost in bit operations satisfies</p>
+  <p class="eq">\[T(n,d) \le 2^{O(d)}\,n^{O(1)}.\]</p>
+  <p>The exponent of $n$ is independent of $d$, so graph isomorphism is fixed-parameter tractable in the maximum degree. Even when $d = O(\log n)$, the same algorithm runs in polynomial time.</p>
+</section>
+
+<section class="status">
+  <h2 class="label">Lean 4 · Only M1 is complete <a href="#lean">Verification details ↓</a></h2>
+  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies the uniform FPT bound $f(d)\,(n+2)^c$. <strong>The paper’s stronger $2^{O(d)}\,n^{O(1)}$ bound remains unverified in Lean.</strong></p>
+</section>
+
+<h2>How the bound compares</h2>
+<p>Earlier bounds give polynomial time for each fixed $d$, but the exponent of $n$ grows with $d$. Our bound puts the dependence on $d$ in a separate factor.</p>
+<table class="bounds">
+  <tr><th>Source</th><th>Time</th></tr>
+  <tr><td>Luks, 1982</td><td class="b">$n^{O(d)}$</td></tr>
+  <tr><td>Babai, Kantor and Luks, 1983</td><td class="b">$n^{O(d/\log d)}$</td></tr>
+  <tr><td>Grohe, Neuen and Schweitzer, 2018</td><td class="b">$n^{O((\log d)^c)}$</td></tr>
+  <tr><td>Hajiaghayi and JafariRaviz, 2026 preprint</td><td class="b">$n^{O(\log d)}$</td></tr>
+  <tr class="ours"><td>This paper</td><td class="b">$2^{O(d)}\,n^{O(1)}$</td></tr>
+</table>
+<p>For example, when $d=\lceil\log_2 n\rceil$, the factor $2^{O(d)}$ is polynomial in $n$, while $n^{O(\log d)}$ still allows an exponent of order $\log\log n$. When $d=\Theta(n)$, Babai’s quasipolynomial bound for general graphs is smaller.</p>
+
+<h2>Proof outline</h2>
+<p><b>From graphs to groups.</b> Following Luks, we compare connected components by choosing a root in each and extending the match one layer at a time. String stabilization keeps track of all matches that remain possible. Across all component pairs and root choices, we need only $O(n^2)$ stabilizations. Keeping the full stabilizer lets us recover a vertex map whenever the comparison succeeds.</p>
+<p><b>Keeping the polynomial exponent fixed.</b> The key step is to intersect two cosets in a permutation group acting faithfully on $s$ points. We recurse on domains of size at most $s^{3/4}$. Each node has at most $(s+2)^{O(1)}$ children, and the logarithm of the domain size decreases geometrically. This keeps the total number of calls polynomial in the original domain size. We count the local work separately, so its $2^{O(d)}$ factor does not multiply at every level.</p>
+<p><b>Obtaining the single-exponential bound.</b> Abelian sections of the kernel lead to a problem about subspaces. Can one invertible element of an algebra carry every subspace in a list to its prescribed target? We solve this problem deterministically in $2^{O(s)} N^{O(1)}$ time on $s$ letters with input length $N$. Applying the algorithm to batches of $O(d)$ letters gives the linear dependence on $d$ in the exponent.</p>
+<p>The proof uses the classification of finite simple groups to bound outer automorphism groups and degrees of coset actions. It also uses Babai’s quasipolynomial string isomorphism algorithm on small domains.</p>
+
+<div class="cards">
+  <a class="card" href="Pseudo-Proofs/dependencies.html">
+    <img src="assets/proof-graph.webp" width="936" height="622" alt="Dependency graph of the proof outline" loading="lazy">
+    <div><strong>Interactive proof outline</strong><span>The proof outline as a graph of 54 files and 360 statements. Each statement links to what it uses and to its page in the paper.</span></div>
+  </a>
+  <a class="card" href="Lean-M1/dependencies.html#proof/Main">
+    <img src="assets/lean-graph.webp" width="936" height="622" alt="Dependency graph of the Lean M1 proof" loading="lazy">
+    <div><strong>Lean M1 proof</strong><span>110 steps from CFSG to uniform FPT. Each step links to its declaration.</span></div>
+  </a>
+</div>
+<p class="fine">The proof outline is newer than the PDF, so some arguments and section numbers differ.</p>
+
+<h2 id="lean">What Lean verifies at M1</h2>
+<p>Lean 4 checks the implication <code>GI.CFSG → GI.UniformFPTGI</code>. The classification of finite simple groups is an explicit hypothesis. Proving it in Lean or removing the need for it remains open in this formalization.</p>
+<pre>theorem GI.fpt_of_cfsg (cfsg : GI.CFSG) :
+    GI.UniformFPTGI</pre>
+<details>
+<summary>Definition of GI.UniformFPTGI</summary>
+<pre>def UniformFPTGI : Prop :=
+  ∃ (p : RAM.Program) (f : ℕ → ℕ) (c : ℕ),
+    Computable f ∧ (∀ d, 0 &lt; f d) ∧
+    ∀ (n d : ℕ) (G H : SimpleGraph (Fin n))
+      (input : Bits),
+      DegreeBound G d → DegreeBound H d →
+      GraphEncoding G H input →
+      Answers p G H input (f d * (n + 2) ^ c)</pre>
+</details>
+<p>A single deterministic program works for all $n$ and $d$. It reads only the two encoded graphs, decides isomorphism and returns a witness on positive instances. The bound $f(d)\,(n+2)^c$ covers input, computation and output on a bit RAM, including the cost of every address bit. Here $c$ is an absolute constant. M1 proves that $f$ is computable. It does not establish $f(d)=2^{O(d)}$.</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean">Main theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/README.md#verification">M1 verification guide</a></p>
+
+<h2>Verify M1</h2>
+<p>From <code>Lean-M1/</code> with Lean 4.37.0, run the following commands.</p>
+<pre>lake exe cache get
+LEAN_NUM_THREADS=2 lake --wfail build \
+  GIModel GITheory GIReduce GIMachine \
+  Isomorphism GraphIso TauCeti
+
+lake env lean --stdin &lt;&lt;'LEAN'
+import Isomorphism.FPT
+#check GI.fpt_of_cfsg
+#print GI.CFSG
+#print GI.UniformFPTGI
+#print axioms GI.fpt_of_cfsg
+LEAN</pre>
+<p>The last block prints the type <code>GI.CFSG → GI.UniformFPTGI</code>, both definitions and the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <code>Verification/check</code> reruns the full audit suite.</p>
+
+<h2>Cite</h2>
+<pre>@misc{YeChuLin2026,
+  author = {Ye, Xuda and Chu, Deming and Lin, Guang},
+  title  = {Graph Isomorphism at Bounded Maximum Degree is {FPT}},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/xuda-ye-math/Graph-Isomorphism}
+}</pre>
+<p>Questions and corrections go to Xuda Ye, <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>.</p>
+
+</main>
+
+<footer>Xuda Ye, Deming Chu and Guang Lin · Purdue University · Updated 15 December 2026</footer>
+
+</body>
+</html>

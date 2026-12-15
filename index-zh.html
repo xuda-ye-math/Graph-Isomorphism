@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以最大度为参数的图同构问题属于 FPT</title>
+<meta name="description" content="论文给出图同构的确定性算法，时间上界为 2^O(d) n^O(1)。Lean 目前仅完成 M1，即在有限单群分类定理假设下验证统一 FPT 结论。">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism/">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="以最大度为参数的图同构问题属于 FPT">
+<meta property="og:description" content="论文给出图同构的确定性算法，时间上界为 2^O(d) n^O(1)。Lean 目前仅完成 M1，即在有限单群分类定理假设下验证统一 FPT 结论。">
+<meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
+<link rel="stylesheet" href="assets/page.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <span>预印本 · 2026 年 12 月</span>
+    <a href="index.html" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>以最大度为参数的<br>图同构问题属于 FPT</h1>
+      <p class="sub" lang="en">Graph Isomorphism at Bounded Maximum Degree is FPT</p>
+      <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a>, Deming Chu, Guang Lin</p>
+      <p class="affil">普渡大学</p>
+    </div>
+    <img src="assets/isomorphism.svg" width="292" height="140" alt="立方体图的两种画法，金色标出一对对应顶点及其关联边。">
+  </div>
+  <nav class="links" aria-label="项目资料">
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 171 页</small></a>
+    <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
+    <a href="Lean-M1/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M1 证明</a>
+    <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="thm">
+  <h2 class="label">论文主定理</h2>
+  <p>给定两个各有 $n \ge 1$ 个顶点、最大度均不超过 $d$ 的简单无向图，我们的确定性算法判定两图是否同构，并在同构时输出一个同构映射。以比特操作次数计，最坏情形下的运行时间满足</p>
+  <p class="eq">\[T(n,d) \le 2^{O(d)}\,n^{O(1)}.\]</p>
+  <p>由于 $n$ 的指数与 $d$ 无关，以最大度为参数的图同构问题是固定参数可解的（FPT）。即使最大度随顶点数增长到 $d = O(\log n)$，同一个算法仍能在多项式时间内完成计算。</p>
+</section>
+
+<section class="status">
+  <h2 class="label">Lean 4 目前仅完成 M1 <a href="#lean">查看验证范围 ↓</a></h2>
+  <p>在有限单群分类定理（CFSG）的假设下，Lean 已验证统一的 FPT 时间界 $f(d)\,(n+2)^c$，其中 $f$ 是可计算函数，$c$ 是绝对常数。<strong>论文中更强的单指数时间界 $2^{O(d)}\,n^{O(1)}$ 尚未通过 Lean 验证。</strong></p>
+</section>
+
+<h2>与已有时间界的比较</h2>
+<p>固定 $d$ 时，此前的时间界都是关于 $n$ 的多项式，但多项式的次数随 $d$ 增长。本文将对 $d$ 的依赖分离为一个独立的因子。</p>
+<table class="bounds">
+  <tr><th>来源</th><th>时间</th></tr>
+  <tr><td>Luks，1982</td><td class="b">$n^{O(d)}$</td></tr>
+  <tr><td>Babai、Kantor、Luks，1983</td><td class="b">$n^{O(d/\log d)}$</td></tr>
+  <tr><td>Grohe、Neuen、Schweitzer，2018</td><td class="b">$n^{O((\log d)^c)}$</td></tr>
+  <tr><td>Hajiaghayi、JafariRaviz，2026 预印本</td><td class="b">$n^{O(\log d)}$</td></tr>
+  <tr class="ours"><td>本文</td><td class="b">$2^{O(d)}\,n^{O(1)}$</td></tr>
+</table>
+<p>例如，当 $d=\lceil\log_2 n\rceil$ 时，$2^{O(d)}$ 是关于 $n$ 的多项式，而 $n^{O(\log d)}$ 中的指数仍可能达到 $\log\log n$ 的量级。当 $d=\Theta(n)$ 时，Babai 对一般图给出的拟多项式时间界更小。</p>
+
+<h2>证明思路</h2>
+<p><b>从图到群。</b>沿用 Luks 的方法，我们在两个连通分量中各选一个根，逐层向外扩展匹配。每一层都通过计算字符串稳定子保留所有仍有可能的匹配。对所有分量对和所有根的选择，总共只需 $O(n^2)$ 次稳定子计算。由于每次都保留完整的稳定子，匹配成功时就能恢复顶点之间的同构映射。</p>
+<p><b>如何固定多项式的次数？</b>关键是在忠实作用于 $s$ 个点的置换群中求两个陪集的交。每次递归都把作用域大小降到至多 $s^{3/4}$。每个节点至多有 $(s+2)^{O(1)}$ 个子节点，而作用域大小的对数按几何级数递减，因此调用总数是初始作用域大小的多项式。我们将节点上的局部计算与分支数分开计数，避免让局部计算中的 $2^{O(d)}$ 因子沿递归路径逐层相乘。</p>
+<p><b>单指数界从何而来？</b>处理核的阿贝尔截段时，需要求解一类子空间问题。能否找到代数中的同一个可逆元，把给定的一列子空间分别映到各自的目标？对于作用在 $s$ 个字母上、输入长度为 $N$ 的实例，我们给出一个运行时间为 $2^{O(s)} N^{O(1)}$ 的确定性算法。每批只需处理 $O(d)$ 个字母，因此指数对 $d$ 的依赖是线性的。</p>
+<p>证明利用有限单群分类定理来估计外自同构群的阶和陪集作用的次数，并在较小的作用域上调用 Babai 的拟多项式时间字符串同构算法。</p>
+
+<div class="cards">
+  <a class="card" href="Pseudo-Proofs/dependencies.html">
+    <img src="assets/proof-graph.webp" width="936" height="622" alt="证明提纲的依赖图" loading="lazy">
+    <div><strong>交互式证明提纲</strong><span>证明提纲的依赖图，共 54 个文件、360 条陈述。每条陈述都链接到它用到的结论和论文中的页码。</span></div>
+  </a>
+  <a class="card" href="Lean-M1/dependencies.html#proof/Main">
+    <img src="assets/lean-graph.webp" width="936" height="622" alt="Lean M1 证明的依赖图" loading="lazy">
+    <div><strong>Lean M1 证明</strong><span>从 CFSG 到统一 FPT 结论共 110 步，每一步都链接到对应的声明。</span></div>
+  </a>
+</div>
+<p class="fine">证明提纲比 PDF 新，部分论证和编号有出入。</p>
+
+<h2 id="lean">Lean M1 的验证范围</h2>
+<p>Lean 4 已验证蕴含关系 <code>GI.CFSG → GI.UniformFPTGI</code>。有限单群分类定理是显式假设。目前的形式化工作尚未在 Lean 中证明该假设，也未消除对它的依赖。</p>
+<pre>theorem GI.fpt_of_cfsg (cfsg : GI.CFSG) :
+    GI.UniformFPTGI</pre>
+<details>
+<summary>展开 GI.UniformFPTGI 的定义</summary>
+<pre>def UniformFPTGI : Prop :=
+  ∃ (p : RAM.Program) (f : ℕ → ℕ) (c : ℕ),
+    Computable f ∧ (∀ d, 0 &lt; f d) ∧
+    ∀ (n d : ℕ) (G H : SimpleGraph (Fin n))
+      (input : Bits),
+      DegreeBound G d → DegreeBound H d →
+      GraphEncoding G H input →
+      Answers p G H input (f d * (n + 2) ^ c)</pre>
+</details>
+<p>同一个确定性程序适用于所有 $n$ 和 $d$。程序只读取两个图的编码，判定是否同构，并在同构时给出同构映射。时间界 $f(d)\,(n+2)^c$ 包括确定性比特 RAM 上读取输入、执行计算和写出结果的开销，访存时按地址位数计费。M1 证明了 $f$ 可计算，尚未证明可以取 $f(d)=2^{O(d)}$。</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean">主定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/README.md#verification">M1 复验说明</a></p>
+
+<h2>复验 M1</h2>
+<p>在 <code>Lean-M1/</code> 目录下，用 Lean 4.37.0 运行以下命令。</p>
+<pre>lake exe cache get
+LEAN_NUM_THREADS=2 lake --wfail build \
+  GIModel GITheory GIReduce GIMachine \
+  Isomorphism GraphIso TauCeti
+
+lake env lean --stdin &lt;&lt;'LEAN'
+import Isomorphism.FPT
+#check GI.fpt_of_cfsg
+#print GI.CFSG
+#print GI.UniformFPTGI
+#print axioms GI.fpt_of_cfsg
+LEAN</pre>
+<p>最后一段会打印出类型 <code>GI.CFSG → GI.UniformFPTGI</code>、两个定义和三条公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。<code>Verification/check</code> 会重跑全部审计。</p>
+
+<h2>引用</h2>
+<pre>@misc{YeChuLin2026,
+  author = {Ye, Xuda and Chu, Deming and Lin, Guang},
+  title  = {Graph Isomorphism at Bounded Maximum Degree is {FPT}},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://github.com/xuda-ye-math/Graph-Isomorphism}
+}</pre>
+<p>有问题或发现错误，请联系 Xuda Ye，<a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>。</p>
+
+</main>
+
+<footer>Xuda Ye、Deming Chu、Guang Lin · 普渡大学 · 更新于 2026 年 12 月 15 日</footer>
+
+</body>
+</html>

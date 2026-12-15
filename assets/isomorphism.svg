@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 140" fill="none">
+  <!-- A cube drawn as two nested squares and as a Hamiltonian cycle with four chords.
+       The gold vertex and its three incident edges correspond in both drawings. -->
+  <defs>
+    <circle id="v" r="6" fill="#08685e" stroke="white" stroke-width="1.5"/>
+    <circle id="root" r="7" fill="#cf8527" stroke="white" stroke-width="1.5"/>
+  </defs>
+  <g stroke="#529990" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M13 122V18H117V122ZM43 92V48H87V92ZM13 18L43 48M13 122L43 92M117 122L87 92M117 18L87 48"/>
+    <path d="M205 17H249L280 48V92L249 123H205L174 92V48ZM205 17L280 92M249 17L174 92M280 48L205 123M249 123L174 48"/>
+    <path stroke="#cf8527" stroke-width="2.7" d="M13 18H117V122M117 18L87 48M205 17H249L280 48M249 17L174 92"/>
+  </g>
+  <use href="#v" x="13" y="18"/><use href="#root" x="117" y="18"/>
+  <use href="#v" x="117" y="122"/><use href="#v" x="13" y="122"/>
+  <use href="#v" x="43" y="48"/><use href="#v" x="87" y="48"/>
+  <use href="#v" x="87" y="92"/><use href="#v" x="43" y="92"/>
+  <use href="#v" x="205" y="17"/><use href="#root" x="249" y="17"/>
+  <use href="#v" x="280" y="48"/><use href="#v" x="280" y="92"/>
+  <use href="#v" x="249" y="123"/><use href="#v" x="205" y="123"/>
+  <use href="#v" x="174" y="92"/><use href="#v" x="174" y="48"/>
+  <path stroke="#527772" stroke-width="2" stroke-linecap="round" d="M137 66Q140 60 146 64T155 62M137 72H155M137 78H155"/>
+</svg>
