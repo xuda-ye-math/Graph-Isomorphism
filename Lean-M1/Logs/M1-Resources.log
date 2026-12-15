@@ -1,0 +1,348 @@
+
+==============================================================================
+2026-12-15T11:29:30+00:00 | Concurrency and memory of the full cold Lake run
+Working directory: /data/projects/Graph-Isomorphism-Lean/Lean
+Frozen M1 input manifest SHA-256: d9f0a80b2bc6fe63b03486e897d5132be787972bd251e9791bb7746e7cf0ce35
+==============================================================================
+The dedicated unit gi-check-2374896.service ran one Lake command with LEAN_NUM_THREADS=2 and a 12 GiB memory limit.
+The 128-task ceiling counts all processes and threads in that unit. A Lean worker can create additional threads.
+The first attempt with LEAN_NUM_THREADS=5 failed while creating threads. Its partial output was removed before the recorded run.
+Its retained raw diagnostics are outside the build tree in /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215/superseded/group01.console
+Two small units checked the TauCeti data export and driver syntax. Their resource use is separate from the build.
+The active build had zero task-limit events and zero out-of-memory kills. The single-build ledger is reconciled by unit ID.
+CPU statistics are cumulative for the build unit from its creation. The last sample is within the final sampling interval.
+Lake wall time (seconds): 4386.1
+CPU time through the final sample (seconds): 10340.29
+Approximate mean occupied logical CPUs: 2.36 of 32
+CPU quota throttle time (microseconds): 0
+Process sample window: 2026-12-15T10:39:08+00:00 to 2026-12-15T11:29:17+00:00 . Interval: two seconds.
+Samples by simultaneous processes named lean: {0: 13, 1: 327, 2: 1165}
+Peak tasks according to the kernel: 82 / 128. Task-limit events: 0
+Unit peak memory including page cache (bytes): 10753212416
+Sampled peak file memory during the process sample window (bytes): 9872629760
+Sampled peak anonymous, kernel and shared memory (bytes): 2633093120
+Minimum sampled host available memory (bytes): 32328253440
+memory.high events: 7594 memory.max events: 0 OOM kills: 0
+File-backed pages are charged to the unit and are reclaimed under pressure. Peaks in the separate columns need not coincide.
+Separate samples in /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215/system-resources.tsv and /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215/cpu-samples.tsv
+Per-module duration records available: 9306 of 9306
+Sum of rounded Lake module durations (seconds): 8720.86
+Estimated mean overlap of module elapsed times: 1.988
+One longest import path by observed module durations (seconds): 414.73 with 302 modules.
+The timing is descriptive of this run. Other thread counts change module durations and peak task counts.
+Sum of module durations divided by the longest path duration: 21.03
+
+==============================================================================
+Import path with largest sum of observed durations | prerequisite first
+==============================================================================
+    0.801 GIModel.Action
+    0.438 GITheory.Group.Coset
+    0.475 GITheory.Group.Quotient
+    0.539 GITheory.Group.Cover
+    0.542 GITheory.Group.Sift
+    0.562 GITheory.Group.Sift.Orbit
+    0.528 GITheory.Group.Sift.Schreier
+    0.652 GITheory.Group.Sift.Chain
+    0.582 GITheory.Group.Sift.Progress
+    0.557 GITheory.Group.Sift.Rebuild
+    0.523 GITheory.Group.Sift.Pointwise
+    0.526 GITheory.Group.Sift.Transport
+    0.489 GITheory.Group.Maps.Actions
+    0.526 GITheory.Group.Simple.Transitive
+    0.553 GITheory.Group.Simple.Factors
+    0.557 GITheory.Group.Simple.Permutation
+    0.484 GITheory.Group.Simple.Homogeneous
+    0.515 GITheory.Group.Simple.Minimal
+    0.519 GITheory.Group.Simple.Power
+    0.612 GITheory.Group.Services.Chief
+    0.565 GITheory.Group.Services.Radical
+    0.549 GITheory.Group.Services.ListMinimal
+    0.572 GITheory.Group.Services.Factors
+    0.539 GITheory.Group.Services.Subnormal
+    0.803 GITheory.Group.Services.Mass
+    0.541 GITheory.Group.Services.Exchange
+    0.525 GITheory.Group.Services.Index
+    0.523 GITheory.Group.Abelian.Order
+    0.585 GITheory.Group.Abelian.Extension
+    0.529 GITheory.Group.Abelian.Subdirect
+    0.636 GITheory.Group.Affine.Irreducible
+    0.601 GITheory.Group.Affine.Reduction
+    0.649 GITheory.Group.Linear.Blocks
+    0.661 GITheory.Group.Linear.Local
+    0.687 GITheory.Group.Linear.Product
+    0.598 GITheory.Group.Linear.Family.Basic
+    2.500 GITheory.Group.Linear.Family.Schur
+    0.781 GITheory.Group.Linear.Family.Half
+    0.968 GITheory.Group.Linear.Family.Cost
+    0.731 GITheory.Group.Semisimple.Linear
+    0.683 GITheory.Group.Semisimple.Affine
+    0.645 GITheory.Group.Semisimple.Primitive
+    0.697 GITheory.Group.Semisimple.Exceptions
+    0.757 GITheory.Group.Semisimple.Frobenius
+    0.766 GITheory.Group.Semisimple.Scalars
+    0.756 GITheory.Group.Semisimple.Projective
+    0.744 GITheory.Group.LinearRoot.Torus
+    0.840 GITheory.Group.LinearRoot.Elements
+    0.735 GITheory.Group.LinearRoot.Heisenberg
+    0.772 GITheory.Group.LinearRoot.Centralizer
+    0.958 GITheory.Group.LinearRoot.Preserve
+    0.850 GITheory.Group.LinearRoot.Count
+    0.781 GITheory.Group.LinearRoot.Outer
+    0.712 GITheory.Group.Semisimple.Alternatives
+    0.649 GITheory.Group.Semisimple.Orders
+    0.683 GITheory.Group.Semisimple.LinearCover
+    0.688 GITheory.Group.Symplectic.Plane
+    0.816 GITheory.Group.Symplectic.Scalar
+    0.808 GITheory.Group.Symplectic.Transvection
+    0.807 GITheory.Group.Symplectic.Order
+    1.100 GITheory.Group.Symplectic.Projective
+    0.531 GITheory.Group.Symplectic.Remaining
+    0.648 GITheory.Group.Classification.Root
+    0.777 GITheory.Group.Chevalley.Root
+    0.861 GITheory.Group.Chevalley.String
+    0.920 GITheory.Group.Chevalley.Torus
+    0.826 GITheory.Group.Chevalley.Cover
+    0.779 GITheory.Group.Chevalley.Diagonal
+    0.716 GITheory.Group.Chevalley.Fixed
+    0.894 GITheory.Group.Chevalley.Model
+    1.900 GITheory.Group.Geck.Coordinates
+    0.826 GITheory.Group.Geck.Entries
+    0.898 GITheory.Group.Geck.Rows
+    0.869 GITheory.Group.Geck.Translate
+    1.000 GITheory.Group.Geck.Action
+    0.853 GITheory.Group.Geck.Derivative
+    0.810 GITheory.Group.Geck.Divided
+    0.969 GITheory.Group.Geck.Opposite
+    0.803 GITheory.Group.Geck.LongMatrices
+    0.879 GITheory.Group.Geck.Intertwine
+    0.883 GITheory.Group.Geck.Order
+    0.833 GITheory.Group.Geck.Diagram
+    0.738 GITheory.Group.Geck.Symmetry
+    0.843 GITheory.Group.Geck.Twist
+    0.772 GITheory.Group.Geck.Fixed
+    0.725 GITheory.Group.Geck.Frobenius
+    0.802 GITheory.Group.Geck.Branch
+    0.784 GITheory.Group.Geck.Code
+    0.796 GITheory.Group.Geck.Certificate
+    3.300 GITheory.Group.Geck.Eight
+    0.791 GITheory.Group.Geck.Types
+    0.976 GITheory.Group.Classification.Explicit
+    0.638 GITheory.Group.Classification.Bridge.Small.Elementary
+    0.721 GITheory.FPT.Classification
+    0.676 GITheory.FPT.Sporadic
+    0.636 GITheory.FPT.Scale
+    0.630 GITheory.FPT.Prices
+    0.780 GITheory.Group.Height.Alternating
+    0.751 GITheory.Group.Height.Gap
+    0.663 GITheory.Group.Height.AlternatingBound
+    1.000 GITheory.Group.Height.Cap
+    0.872 GITheory.Group.Height.Slack
+    0.913 GITheory.Group.Height.GiantPrice
+    0.699 GITheory.Group.Height.Price
+    0.740 GITheory.Group.Height.Class
+    0.678 GITheory.Group.Height.Quotient
+    0.720 GITheory.Group.Height.Detection
+    0.716 GITheory.Group.Height.Restriction
+    0.658 GITheory.Group.Height.Subdirect
+    0.683 GITheory.Group.Height.Residual
+    0.722 GITheory.Group.Height.Normal
+    0.743 GITheory.Group.Height.Bounds
+    0.704 GITheory.Group.Height.Transport
+    0.805 GITheory.Group.Height.Retained
+    0.697 GITheory.Group.Height.Formula
+    0.815 GIReduce.Bound.Height.Control
+    0.789 GIReduce.Bound.Height.Preimage
+    0.791 GIReduce.Bound.Height.Step
+    0.813 GIReduce.Bound.Height.Track
+    0.777 GIReduce.Bound.Height.Run
+    0.692 GIReduce.Bound.Height.Compute
+    0.812 GIReduce.Bound.Height.Schedule
+    0.793 GIReduce.Bound.Height.Parts
+    1.100 GIReduce.Bound.Height.Local
+    0.948 GIReduce.Bound.Height.Assemble
+    0.952 GIReduce.Bound.Height.Transport
+    0.822 GIReduce.Bound.Height.Frame
+    0.970 GIReduce.Bound.Height.Lattice
+    0.960 GIReduce.Bound.Height.Sections
+    1.000 GIReduce.Bound.Height.Upper
+    0.996 GIReduce.Bound.Height.Factors.Frame
+    1.100 GIReduce.Bound.Height.Rows.Factor
+    0.972 GIReduce.Bound.Height.Rows.Action
+    0.992 GIReduce.Bound.Height.Rows.Points
+    0.990 GIReduce.Bound.Height.Rows.Marked
+    0.987 GIReduce.Bound.Height.Rows.Part
+    0.980 GIReduce.Bound.Height.Rows.Lift
+    0.875 GIReduce.Bound.Height.Rows.Centralizer
+    0.820 GIReduce.Bound.Height.Rows.Numbering
+    0.908 GIReduce.Bound.Height.Rows.Source
+    0.835 GIReduce.Bound.Height.Rows.Display
+    0.849 GIReduce.Bound.Height.Rows.Orbit
+    0.819 GIReduce.Bound.Height.Rows.Bounds
+    0.866 GIReduce.Bound.Height.Rows.Presented
+    0.934 GIReduce.Bound.Height.Rows.Local
+    1.200 GIReduce.Bound.Height.Rows.Identify
+    0.901 GIReduce.Bound.Height.Rows.Homogeneous
+    0.970 GIReduce.Bound.Height.Rows.Terminal
+    0.830 GIReduce.Bound.Height.Rows.Section
+    1.100 GIReduce.Bound.Height.Rows.Upper
+    1.200 GIReduce.Bound.Height.Rows.Payments
+    0.851 GIReduce.Bound.Height.Rows.Potential
+    0.801 GIReduce.Bound.Height.Rows.Accounting
+    0.788 GIReduce.Bound.Height.Rows.Estimates
+    0.836 GIReduce.Bound.Height.Rows.Supplement
+    0.778 GIReduce.Bound.Height.Align.Side
+    0.811 GIReduce.Bound.Height.Align.Stage
+    0.780 GIReduce.Bound.Height.Align.Restore
+    0.850 GIReduce.Bound.Height.Align.Goal
+    0.871 GIReduce.Bound.Height.Align.Pack
+    0.838 GIReduce.Bound.Height.Align.Residual
+    0.824 GIReduce.Bound.Height.Align.Output
+    0.769 GIReduce.Bound.Height.Align.Parts
+    0.855 GIReduce.Bound.Height.Align.Requests
+    0.800 GIReduce.Bound.Height.Align.Solve
+    0.803 GIReduce.Bound.Height.Align.Price
+    0.798 GIReduce.Bound.Height.Align.Early
+    0.789 GIReduce.Bound.Height.Align.Single
+    0.776 GIReduce.Bound.Height.Align.Leftover
+    0.807 GIReduce.Bound.Height.Align.Raise
+    1.000 GIReduce.Bound.Height.Align.Central
+    0.961 GIReduce.Bound.Height.Second.Copy
+    0.762 GIReduce.Bound.Height.Second.Coordinates
+    0.769 GIReduce.Bound.Height.Second.Split
+    0.778 GIReduce.Bound.Height.Second.Denominator
+    0.810 GIReduce.Bound.Height.Second.Target
+    0.775 GIReduce.Bound.Height.Second.Mass
+    1.000 GIReduce.Bound.Height.Second.Drop
+    0.803 GIReduce.Bound.Height.Second.Late
+    0.760 GIReduce.Bound.Height.Second.LatePrice
+    0.816 GIReduce.Bound.Height.Second.Tree
+    0.812 GIReduce.Bound.Height.Second.Correct
+    0.817 GIReduce.Bound.Height.Second.Abelian
+    1.200 GIReduce.Bound.Height.Second.Trace
+    0.807 GIReduce.Bound.Height.Second.Sums
+    0.764 GIReduce.Bound.Height.Second.Counts
+    0.806 GIReduce.Bound.Height.Second.Charges
+    0.777 GIReduce.Bound.Height.Second.Equations
+    0.833 GIReduce.Bound.Height.Routes.Transfer
+    0.856 GIReduce.Bound.Height.Routes.Pending
+    0.798 GIReduce.Bound.Height.Routes.Plan
+    0.781 GIReduce.Bound.Height.Routes.Upper
+    0.959 GIReduce.Bound.Height.Routes.Early
+    0.887 GIReduce.Bound.Height.Routes.Cases
+    0.777 GIReduce.Bound.Height.Routes.Dialogue
+    0.771 GIReduce.Bound.Height.Routes.Sums
+    0.744 GIReduce.Bound.Height.Routes.Price
+    0.781 GIReduce.Bound.Height.Routes.Polynomial
+    0.791 GIReduce.Bound.Height.Routes.Interval
+    1.000 GIReduce.Bound.Height.Routes.Visited
+    0.766 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Bridge
+    0.842 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Replay
+    0.767 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Substitute
+    0.778 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Exit
+    0.801 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Ticket
+    0.824 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Early
+    1.300 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Plan
+    0.765 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Network
+    0.786 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Price
+    0.764 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.Chain
+    0.667 GIReduce.Bound.Ordinary.Enlarge.Solver.Routes.ChainPrice
+    0.797 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Active
+    0.873 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Fragment
+    0.810 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Action
+    0.812 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Cases
+    0.770 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Compile
+    0.784 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Close
+    0.782 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Tariff
+    0.769 GIReduce.Bound.Ordinary.Enlarge.Solver.Step.Services
+    0.727 GIReduce.Bound.Ordinary.Enlarge.Solver.Assembly.Anchor
+    0.753 GIReduce.Bound.Ordinary.Enlarge.Solver.Assembly.Node
+    0.740 GIReduce.Bound.Ordinary.Enlarge.Solver.Assembly.Controller
+    0.784 GIReduce.Bound.Ordinary.Enlarge.Solver.Assembly.Schedule
+    0.752 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Scope
+    0.773 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Trace
+    0.765 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Budget
+    0.816 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Options
+    0.775 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Exit
+    0.792 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Fragments
+    0.748 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Immediate
+    1.500 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Compare
+    0.896 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Cost
+    0.801 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Ledger
+    0.749 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Direct
+    0.762 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Top
+    0.743 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Equation
+    0.876 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Focused
+    0.983 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Leg
+    0.786 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Layers
+    0.803 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Action
+    0.805 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Plan
+    0.738 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Price
+    0.791 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Services
+    0.756 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Place
+    0.773 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Node
+    0.742 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Controller
+    0.649 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Ports
+    0.711 GIReduce.Bound.Ordinary.Enlarge.Solver.Raised.Schedule
+    0.796 GIReduce.Bound.Ordinary.Enlarge.Solver.Mixed.Budget
+    0.764 GIReduce.Bound.Ordinary.Enlarge.Solver.Mixed.Ticket
+    0.799 GIReduce.Bound.Ordinary.Enlarge.Solver.Mixed.Branch
+    0.786 GIReduce.Bound.Ordinary.Enlarge.Solver.Mixed.Controller
+    2.000 GIReduce.Bound.Ordinary.Nonprincipal.Tracked
+    0.745 GIReduce.Bound.Ordinary.Nonprincipal.Rates
+    1.400 GIReduce.Bound.Ordinary.Nonprincipal.RaisedEquation
+    0.888 GIReduce.Abelian.Types.Ordinary.Raised
+    0.755 GIReduce.Abelian.Types.Ordinary.Rates
+    0.804 GIReduce.Abelian.Types.Ordinary.Active
+    0.789 GIReduce.Abelian.Types.Ordinary.Quartic.Jobs
+    0.789 GIReduce.Abelian.Types.Ordinary.Quartic.Direct
+    1.100 GIReduce.Abelian.Types.Ordinary.Quartic.Principal
+    1.500 GIReduce.Abelian.Types.Ordinary.Quartic.Linear
+    0.865 GIReduce.Abelian.Types.Ordinary.Quartic.Relative
+    1.500 GIReduce.Abelian.Types.Ordinary.Quartic.Comparison
+    1.300 GIReduce.Abelian.Types.Ordinary.Quartic.Probe
+    0.879 GIReduce.Abelian.Types.Ordinary.Quartic.Profile
+    0.806 GIReduce.Bound.Ordinary.Enlarge.Quartic.Vector
+    0.927 GIReduce.Vector.Homogeneous.Quartic.Terminal.Relative
+    0.940 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Local
+    1.000 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Plan
+    1.400 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Assembly
+    0.983 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Table
+    3.500 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Displayed
+    0.872 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.OrderedSlots
+    0.870 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.ProductSlots
+    0.890 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.NativeData
+    0.887 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.ProductOrder
+    1.200 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Listed
+    0.872 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.RowAction
+    0.834 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Diagonal.Extension
+    0.854 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Diagonal.Change
+    1.200 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Diagonal.Native
+    0.881 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Diagonal.Matrix
+    1.800 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Columns.Split
+    3.300 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Columns.Based
+    1.500 GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.Columns.Actual
+    0.848 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Point
+    1.500 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Separation
+    3.200 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Installed
+    1.300 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Generators
+    2.100 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Cell
+   17.000 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Presentation.Layout
+    0.901 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Presentation.Sites
+    1.000 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Presentation.Local
+   24.000 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Presentation.Algebra
+  103.000 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Presentation.Motion
+    2.700 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Presentation.Run
+    2.100 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Compatibility
+    8.100 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Bridge
+    0.867 Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Complete
+    1.000 Isomorphism.FPT
+    1.000 Isomorphism
+
+==============================================================================
+Per-unit ledger after labeling the overlapping jobs
+==============================================================================
+Lean search path	gi-check-2374245	6	163393536	98545664	0.96	0
+Supplementary Tau Ceti word export	gi-check-2389826	4	175943680	159211520	0.72	0
+Replay driver type check	gi-check-2443786	4	69464064	57167872	0.36	0
+Single full Lake build	gi-check-2374896	12	10753212416	2638344192	4386.08	0
+2026-12-15T11:29:30+00:00 PASS after 0.00s

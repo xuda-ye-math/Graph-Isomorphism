@@ -1,0 +1,193 @@
+
+==============================================================================
+2026-12-15T11:54:05+00:00 | M1 | Graph isomorphism parameterized by maximum degree
+Working directory: /data/projects/Graph-Isomorphism-Lean/Lean
+Frozen M1 input manifest SHA-256: d9f0a80b2bc6fe63b03486e897d5132be787972bd251e9791bb7746e7cf0ce35
+==============================================================================
+PASS | GI.fpt_of_cfsg (cfsg : GI.CFSG) : GI.UniformFPTGI
+Conclusion: a single deterministic bit RAM, a positive computable f and a fixed exponent c.
+All are fixed before the order n, degree bound d, simple graphs or valid input encodings.
+The bound f(d) * (n + 2)^c includes input, execution and output. A positive result supplies an isomorphism.
+The independent Lean probe also uses the actual maximum of the two graph degrees and checks the decision bit and unique halt.
+Only one explicit mathematical premise is used: the coverage statement in GITheory/FPT/Classification.lean.
+It specifies nine concrete alternatives and includes 26 sporadic presentations. No algorithm or cost bound is a premise.
+This is a conditional existence theorem for the given RAM, valid simple graph encodings of the same order, and all degree bounds.
+The project does not prove CFSG, identify all catalog presentations with other libraries, extract a binary or verify a cross-model simulation.
+Standard logical axioms reported for GI.fpt_of_cfsg: propext, Classical.choice, Quot.sound.
+
+Backup and clean boundary
+-------------------------
+One successful execution of /data/projects/backup.sh. Old mirror: /data/backup/Isomorphism/BeforeRename-20261215T094725Z/Isomorphism
+Pre-clean project mirror: /data/backup/projects/Graph-Isomorphism-Lean
+Verified 10901 source, documentation, probe and metadata digests, 77156 generated entries and 9984 compiled object checksums in the mirror.
+All 9840 registered M1 inputs are byte-identical before cleanup, in the verified backup and after verification.
+Zero project objects at startup. Active project build, configuration, evidence and bytecode caches cleared.
+External Lake package caches, historical work directories and the existing editor were preserved.
+
+Cold build
+----------
+Lean 4.37.0. Mathlib commit 28abb374316851c5ad0d846fde4dd78a8d818faf. All nine package checkouts match the lock file.
+The primary timeline, per-module durations, complete source hash list and result are in M1-Build.log. M1-Files.log lists every path and its completion order.
+Project modules: 8968 including the five roots. GraphIso: 300. Tau Ceti: 38.
+Library objects regenerated: 9306 primary and 676 additional server/private parts.
+Distinct Lake Built records: 9306 of 9306. All refreshed files, timestamps and object digests were reconciled again at the end.
+Object content identical to old mirror: 9982 of 9982 .
+Single guarded Lake build time: 1h 13m 06s
+Highest observed guard memory.peak: 10753212416 bytes.
+Highest sampled private usage: 2638344192 bytes. Maximum guard cap: 12 GiB.
+Single Lake invocation peak task count: 82 of 128. Task-limit events: 0 . OOM kills: 0
+Minimum sampled host memory available during the compilation: 32328253440 bytes.
+Mean busy logical CPUs in the single Lake unit: 2.36 of 32 . See M1-Resources.log for task, cache and import-path statistics.
+
+Proof and interface checks
+--------------------------
+Reproduction: cd /data/projects/Graph-Isomorphism-Lean/Lean
+GI_GIB=12 Verification/check --active
+Registered audits passed: 462 of 462. Independent interface probes: 2 . Negative controls rejected: 23 .
+Audited 90889 theorem declarations across 8968 project modules (including roots).
+Audited 20037 theorem declarations in 299 imported GraphIso modules.
+Audited 2017 theorems in 38 Tau Ceti modules.
+Public proof closure | 8730 modules | 160819 input declarations | 107174 theorems.
+Full library closure | 9306 modules | 169995 input declarations | 112943 theorems.
+Replay starts from the ordinary dependency foundation. Neither the conclusion nor any declaration from the seven replayed libraries is assumed in it.
+Unsafe or partial declarations omitted by the standard replay API: 642.
+Verified the presence and exact type of 169353 declarations after kernel replay.
+Main theorem local dependency traversal: 103637 declarations. Underlying theorem type and source verified separately.
+
+Supplementary external checks of the sporadic presentations
+-----------------------------------------------------------
+Compared 707 relations in 26 presentations with source data or reconstructed formulas.
+Checked integral left inverses for each exponent-sum matrix. Tested 8 permutation actions with an independent checker.
+See M1-Catalog.log for references, exact scope and limitations. None of these external tests discharges the premise.
+
+Dependency graph
+----------------
+110 M1 nodes, 198 prerequisite-to-result arrows. 32 closed, 78 conditional, 0 open. Main is conditional.
+The imports view includes 9,301 current sources and 261 inactive files. It omits the five generated project entrypoints.
+Verified source references, static and interactive graph data, browser links, hover behavior and scale consistency.
+The 22 named companion results document the construction and need not be direct dependencies in the Main proof term.
+
+Non-release diagnostics
+-----------------------
+Assessed 397 additional source and audit files in an isolated overlay. These have no role in the registered M1 build.
+The first optional diagnostic run ended at the -M 5000 interpreter limit. The ledger records its failure and the successful serial rerun under the same 12 GiB guard.
+All formal M1 runs in the ledger exited with code zero. The supplementary log separates individual file errors and blocked imports.
+Diagnostic file counts: {"BLOCKED": 136, "ERROR": 30, "PASS": 231} Files with warnings: 5
+The alternate modules remain unregistered. No draft was added to the proof or the project cache.
+Total source inventory: 10167 Lean files outside package and generated directories.
+Historical or alternative modules: {"BLOCKED": 114, "ERROR": 20, "PASS": 127}
+Unregistered checks: {"BLOCKED": 22, "ERROR": 10, "PASS": 104}
+Follow-up on two deterministic timeouts: both passed with 2,000,000 heartbeats. No source changes.
+Final alternate results: 233 passed, 28 errors, 136 blocked. External transfer checks are listed separately.
+Complete inventory including all active and extra sources: /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215/all-files.tsv SHA-256 bf97299f43f301a77509110c0a80d58d839fcc854b6329222e7bbc48a5dcfb49
+Optional sibling integration: Verification/reuse/PrimeDirichletTM2.lean BLOCKED sibling source incompatible with project environment
+Optional sibling integration: Verification/reuse/PrimeFinTM2.lean BLOCKED sibling unavailable
+
+Logs | SHA-256, bytes and relative paths
+----------------------------------------
+50dc33069f813f801c3422aa4b50927354e6c71bba259c11930bf005ffab3ae4     3591384 M1-Artifacts.log
+4e84740acfd59aa0352365844a7eea4fe21a728312d1ab37a78f54eef5824485     2108959 M1-Audit.log
+301ab5da97d0d744edfecc7ba1205f0cfe1b7633b6955148db4994b2e3311f6c       10876 M1-Backup.log
+12c27c279736699b1fb19fff57b431014f6659295d97a677b474e9ca50b483ba     2215898 M1-Build.log
+e4e1959fe4d217d37ce84a11a1d799367502fac688ae7fc72201bf72b5df9869       21055 M1-Catalog.log
+9bf68911e7b556e441ac2c4b19d48fe4cf091d4accfb271a11cd30aa7a97cc20        3693 M1-Clean.log
+71795b957b8e8a80a4fb3ead56c788957a2c1e1b320ae39014e4f086790ca01a      928142 M1-Files.log
+978031ed5a8499d186ea8d7cfb72707e7828879573934a832e96c5491d0c5af1        8053 M1-Graph.log
+0940d447e3616f6906dc12c4959117b4eab81b1cb295f530f845af0527a6b990       13857 M1-Kernel.log
+58342cd9e0b738333e10262c0ca53be47b45c2ef9d0a041e29cd86389009f490       18826 M1-Resources.log
+3331e294a2a635f47028a0738b6baafa3f444806b19b9264276940cdf4e174ff       17811 M1-Review.log
+82d0fa06b7ee60b1a7a63d3d4501296eb3264cc519777d2fcad7e3a855418e2a      347619 M1-Supplement.log
+
+Checkpoints
+-----------
+Archive created during the official check: /data/backup/Isomorphism/Snapshots/Isomorphism-20261215T113343.981308Z-checked.tar.gz
+Its SHA-256: 9e677ddee143748f8878db28e301f52d5115adeae6b2ea8e6e392e631a159159
+The final checked archive also includes this summary and the completed logs. A separate receipt is stored at /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215/archive.log
+Build plan, independent evidence and manifests: /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215
+
+Guard ledger | task, unit, cap GiB, cgroup peak, sampled private peak, duration (s), exit
+-----------------------------------------------------------------------------------------
+Lean search path	gi-check-2374245	6	163393536	98545664	0.96	0
+Supplementary Tau Ceti word export	gi-check-2389826	4	175943680	159211520	0.72	0
+Replay driver type check	gi-check-2443786	4	69464064	57167872	0.36	0
+Single full Lake build	gi-check-2374896	12	10753212416	2638344192	4386.08	0
+Official M1 verification	gi-check-2527180	12	382779392	243814400	2.77	0
+Official M1 verification	gi-check-2527809	12	1186631680	730628096	246.48	0
+Actual maximum degree, decision bit, witness, charge and unique halt	gi-check-2531653	6	414990336	408322048	1.20	0
+Full classification premise and machine bound in one theorem	gi-check-2532290	6	423571456	414916608	1.32	0
+Reject weaker assertions or inconsistent register entries: scope-neg.py	gi-check-2532926	12	486592512	479645696	22.98	0
+Reject weaker assertions or inconsistent register entries: negative_gate.py	gi-check-2533672	12	484462592	477003776	48.49	0
+Public proof import closure	gi-check-2534661	12	2574307328	2441560064	285.18	0
+All seven released libraries	gi-check-2536457	12	2550218752	2455490560	311.23	0
+Collect the declarations used by GI.fpt_of_cfsg	gi-check-2538302	6	441909248	427098112	8.42	0
+Historical or alternative sources and audit files	gi-check-2539485	12	2065158144	1999392768	53.43	1
+Historical or alternative sources and audit files	gi-check-2540964	12	1830985728	1823174656	292.51	0
+Separate optional sibling transfer tests	gi-check-2544293	12	324120576	312827904	3.73	0
+Separate heartbeat limit comparison	gi-check-2545182	12	348528640	346157056	39.44	0
+
+Event timeline | UTC
+--------------------
+2026-12-15T10:16:12+00:00 Published all 9306 source paths in M1-Files.log
+2026-12-15T10:16:12+00:00 Start Lean search path
+2026-12-15T10:16:13+00:00 End Lean search path exit 0 elapsed 0h 00m 01s
+2026-12-15T10:16:13+00:00 Start single Lake invocation. Total: 9306 files.
+2026-12-15T10:17:23+00:00 backup passed in 0.00s
+2026-12-15T10:17:23+00:00 clean passed in 0.00s
+2026-12-15T11:06:52+00:00 catalog passed in 0.01s
+2026-12-15T11:29:19+00:00 End single full Lake build. Exit: 0 time: 1h 13m 06s completed: 9306
+2026-12-15T11:29:25+00:00 Rebuilt objects 9982 of which 9982 byte-identical to the old build.
+2026-12-15T11:29:25+00:00 artifacts passed in 5.08s
+2026-12-15T11:29:30+00:00 resources passed in 0.00s
+2026-12-15T11:29:30+00:00 Start Official M1 verification
+2026-12-15T11:33:45+00:00 End Official M1 verification exit 0 elapsed 0h 04m 15s
+2026-12-15T11:33:45+00:00 audit passed in 255.13s
+2026-12-15T11:33:46+00:00 Start Actual maximum degree, decision bit, witness, charge and unique halt
+2026-12-15T11:33:47+00:00 End Actual maximum degree, decision bit, witness, charge and unique halt exit 0 elapsed 0h 00m 01s
+2026-12-15T11:33:47+00:00 Start Full classification premise and machine bound in one theorem
+2026-12-15T11:33:49+00:00 End Full classification premise and machine bound in one theorem exit 0 elapsed 0h 00m 01s
+2026-12-15T11:33:49+00:00 Start Reject weaker assertions or inconsistent register entries: scope-neg.py
+2026-12-15T11:34:12+00:00 End Reject weaker assertions or inconsistent register entries: scope-neg.py exit 0 elapsed 0h 00m 23s
+2026-12-15T11:34:12+00:00 Start Reject weaker assertions or inconsistent register entries: negative_gate.py
+2026-12-15T11:35:00+00:00 End Reject weaker assertions or inconsistent register entries: negative_gate.py exit 0 elapsed 0h 00m 49s
+2026-12-15T11:35:01+00:00 review passed in 74.57s
+2026-12-15T11:35:06+00:00 Start Public proof import closure
+2026-12-15T11:39:52+00:00 End Public proof import closure exit 0 elapsed 0h 04m 45s
+2026-12-15T11:39:52+00:00 Start All seven released libraries
+2026-12-15T11:45:03+00:00 End All seven released libraries exit 0 elapsed 0h 05m 11s
+2026-12-15T11:45:03+00:00 kernel passed in 596.90s
+2026-12-15T11:45:04+00:00 Start Collect the declarations used by GI.fpt_of_cfsg
+2026-12-15T11:45:12+00:00 End Collect the declarations used by GI.fpt_of_cfsg exit 0 elapsed 0h 00m 08s
+2026-12-15T11:45:12+00:00 Start Refresh ROADMAP.md and dependencies.html
+2026-12-15T11:45:14+00:00 End Refresh ROADMAP.md and dependencies.html exit 0 elapsed 0h 00m 02s
+2026-12-15T11:45:14+00:00 Start Cross-check active declarations, companion results and documentation links
+2026-12-15T11:45:14+00:00 End Cross-check active declarations, companion results and documentation links exit 0 elapsed 0h 00m 00s
+2026-12-15T11:45:14+00:00 Start Reconcile the generated graph with the release data
+2026-12-15T11:45:14+00:00 End Reconcile the generated graph with the release data exit 0 elapsed 0h 00m 00s
+2026-12-15T11:45:14+00:00 Start Headless Chromium: test
+2026-12-15T11:45:15+00:00 End Headless Chromium: test exit 0 elapsed 0h 00m 01s
+2026-12-15T11:45:15+00:00 Start Headless Chromium: zoom
+2026-12-15T11:45:15+00:00 End Headless Chromium: zoom exit 0 elapsed 0h 00m 00s
+2026-12-15T11:45:15+00:00 Start Headless Chromium: hover
+2026-12-15T11:45:17+00:00 End Headless Chromium: hover exit 0 elapsed 0h 00m 01s
+2026-12-15T11:45:17+00:00 Start Headless Chromium: links
+2026-12-15T11:45:17+00:00 End Headless Chromium: links exit 0 elapsed 0h 00m 00s
+2026-12-15T11:45:17+00:00 Start Headless Chromium: help
+2026-12-15T11:45:18+00:00 End Headless Chromium: help exit 0 elapsed 0h 00m 00s
+2026-12-15T11:45:18+00:00 graph passed in 14.26s
+2026-12-15T11:45:25+00:00 Start Historical or alternative sources and audit files
+2026-12-15T11:46:18+00:00 End Historical or alternative sources and audit files exit 1 elapsed 0h 00m 53s
+2026-12-15T11:46:18+00:00 supplement failed, see M1-Supplement.log
+2026-12-15T11:46:57+00:00 Start Historical or alternative sources and audit files
+2026-12-15T11:51:50+00:00 End Historical or alternative sources and audit files exit 0 elapsed 0h 04m 53s
+2026-12-15T11:51:50+00:00 modules 261 {'PASS': 127, 'BLOCKED': 114, 'ERROR': 20} with warnings: 4
+2026-12-15T11:51:50+00:00 checks 136 {'PASS': 104, 'ERROR': 10, 'BLOCKED': 22} with warnings: 1
+2026-12-15T11:51:50+00:00 Unregistered file diagnostics completed. No project cache or root was modified.
+2026-12-15T11:51:50+00:00 supplement passed in 293.03s
+2026-12-15T11:52:03+00:00 Start Separate optional sibling transfer tests
+2026-12-15T11:52:07+00:00 End Separate optional sibling transfer tests exit 0 elapsed 0h 00m 04s
+2026-12-15T11:52:07+00:00 supplement passed in 4.26s
+2026-12-15T11:52:41+00:00 Start Separate heartbeat limit comparison
+2026-12-15T11:53:21+00:00 End Separate heartbeat limit comparison exit 0 elapsed 0h 00m 39s
+2026-12-15T11:53:21+00:00 supplement passed in 39.59s
+2026-12-15T11:54:02+00:00 supplement passed in 0.01s
+2026-12-15T11:54:05+00:00 PASS after 0.01s

@@ -1,0 +1,149 @@
+
+==============================================================================
+2026-12-15T11:45:04+00:00 | Dependency graph regeneration and consistency checks
+Working directory: /data/projects/Graph-Isomorphism-Lean/Lean
+Frozen M1 input manifest SHA-256: d9f0a80b2bc6fe63b03486e897d5132be787972bd251e9791bb7746e7cf0ce35
+==============================================================================
+
+==============================================================================
+Actual proof dependency traversal
+==============================================================================
+import Isomorphism.FPT
+import Lean.Util.FoldConsts
+import Lean.Util.CollectAxioms
+
+open Lean
+#check GI.fpt_of_cfsg
+#print axioms GI.fpt_of_cfsg
+run_cmd do
+  let env ← getEnv
+  let target := `GI.fpt_of_cfsg
+  let mut pending := #[target]
+  let mut seen : NameSet := {}
+  let mut count : Nat := 0
+  let libs := [`GIModel, `GITheory, `GIReduce, `GIMachine, `Isomorphism, `GraphIso, `TauCeti]
+  while !pending.isEmpty do
+    let n := pending.back!
+    pending := pending.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    if let some idx := env.getModuleIdxFor? n then
+      let mod := env.header.moduleNames[idx.toNat]!
+      unless libs.any (fun r => r.isPrefixOf mod) do continue
+    let some info := env.find? n | throwError "Unknown dependency {n}"
+    count := count + 1
+    for dep in info.getUsedConstantsAsSet do
+      unless seen.contains dep do pending := pending.push dep
+  logInfo m!"Verified {count} local dependencies."
+  IO.FS.withFile "../.work/rebuild-20261215/ReachM1.tsv" .write fun h => do
+    for n in seen do h.putStrLn (toString n)
+
+
+==============================================================================
+2026-12-15T11:45:04+00:00 | Collect the declarations used by GI.fpt_of_cfsg
+cwd = /data/projects/Graph-Isomorphism-Lean/Lean
+$ GI_GIB=6 Verification/guard lake env lean -j1 -M 6650 -DwarningAsError=true ../.work/rebuild-20261215/Reach.lean
+==============================================================================
+GI.fpt_of_cfsg (cfsg : GI.CFSG) : GI.UniformFPTGI
+'GI.fpt_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 103637 local dependencies.
+Guard: unit | cap GiB | cgroup peak bytes | private peak bytes | seconds | exit
+gi-check-2538302	6	441909248	427098112	8.42	0
+2026-12-15T11:45:12+00:00 exit 0 elapsed 8.44s
+Distinct names reached (including external frontier): 113035
+Names present only in the earlier traversal: 0 only in the current traversal: 0
+
+==============================================================================
+2026-12-15T11:45:12+00:00 | Refresh ROADMAP.md and dependencies.html
+cwd = /data/projects/Graph-Isomorphism-Lean/Lean
+$ Verification/status
+==============================================================================
+Updated 110 FPT entries and 9562 source records. 9301 current objects.
+2026-12-15T11:45:14+00:00 exit 0 elapsed 1.54s
+
+==============================================================================
+2026-12-15T11:45:14+00:00 | Cross-check active declarations, companion results and documentation links
+cwd = /data/projects/Graph-Isomorphism-Lean/Lean
+$ python3 -B /data/projects/Graph-Isomorphism-Lean/.work/rebuild-20261215/verify_m1_links.py .
+==============================================================================
+110 M1 nodes, 198 edges, 22 companion results, Counter({'conditional': 78, 'closed': 32})
+671 references, 0 issues
+2026-12-15T11:45:14+00:00 exit 0 elapsed 0.05s
+
+==============================================================================
+2026-12-15T11:45:14+00:00 | Reconcile the generated graph with the release data
+cwd = /data/projects/Graph-Isomorphism-Lean/Lean
+$ python3 -B /tmp/gi-backup-check.wO4cL1Wd/graph_data.py
+==============================================================================
+Graph generation time: 2026-12-15 11:45 UTC
+proof 110 nodes, 198 edges, {'closed': 32, 'conditional': 78}
+imports 9562 nodes, 18132 edges, {'closed': 9104, 'conditional': 197, 'open': 261}
+obligations 557 nodes, 570 edges, {'closed': 349, 'conditional': 155, 'open': 53}
+quartic 61 nodes, 85 edges, {'closed': 27, 'open': 8, 'conditional': 26}
+All proof labels, source declarations, colors, table entries and prerequisite-to-conclusion arrows agree. Main is the only sink.
+All 9562 import entries match independently parsed source paths and dependencies.
+The file view omits the five generated project entrypoints. Its 9301 fresh objects plus those five roots account for the complete 9,306-module build.
+The 261 files outside the declared release targets retain their inactive status.
+Graph consistency PASS.
+2026-12-15T11:45:14+00:00 exit 0 elapsed 0.12s
+Browser test SHA-256: 61f27827ece589fc737232c388429b3799c56d79cda135bad9bf2e16882c722a
+
+==============================================================================
+2026-12-15T11:45:14+00:00 | Headless Chromium: test
+cwd = /data/projects/Graph-Isomorphism-Lean/.work/gui
+$ node test.cjs ../../Lean
+==============================================================================
+{ page: 'proof', nodes: 110, edges: 198, states: 'conditional' }
+proof [ 110, 198 ]
+quartic [ 61, 85 ]
+obligations [ 4, 3 ]
+imports [ 4, 3 ]
+2026-12-15T11:45:15+00:00 exit 0 elapsed 0.93s
+Browser test SHA-256: c3eeb905060e7c9be4c4370d3b6118d094610f2f537ce47b47bc1d1f692316ef
+
+==============================================================================
+2026-12-15T11:45:15+00:00 | Headless Chromium: zoom
+cwd = /data/projects/Graph-Isomorphism-Lean/.work/gui
+$ node zoom.cjs ../../Lean
+==============================================================================
+{"section":"proof","scales":18,"nodes":110,"checked":["closed","conditional","conditional:selected"]}
+{"section":"quartic","scales":18,"nodes":61,"checked":["closed","open","conditional","open:selected"]}
+{"section":"obligations","scales":18,"nodes":4,"checked":["open","open:selected","conditional"]}
+{"section":"imports","scales":18,"nodes":4,"checked":["closed:selected","closed"]}
+2026-12-15T11:45:15+00:00 exit 0 elapsed 0.47s
+Browser test SHA-256: cb4221187a0fadfc88c76f87a10e4176442e0cd92c451a7574cbe5b93e7c846e
+
+==============================================================================
+2026-12-15T11:45:15+00:00 | Headless Chromium: hover
+cwd = /data/projects/Graph-Isomorphism-Lean/.work/gui
+$ node hover.cjs ../../Lean
+==============================================================================
+proof 110 cards unchanged, 1 highlighted arrows
+quartic 61 cards unchanged, 1 highlighted arrows
+obligations 4 cards unchanged, 1 highlighted arrows
+imports 4 cards unchanged, 1 highlighted arrows
+2026-12-15T11:45:17+00:00 exit 0 elapsed 1.39s
+Browser test SHA-256: 0862840ccf87273a367aacfe7893a32833c012a53100ae6381f7208f2a54a82a
+
+==============================================================================
+2026-12-15T11:45:17+00:00 | Headless Chromium: links
+cwd = /data/projects/Graph-Isomorphism-Lean/.work/gui
+$ node links.cjs ../../Lean
+==============================================================================
+Checked HTML and static graph against the register for 110 nodes and 198 edges
+Checked statuses and 123 links across 110 proof nodes
+2026-12-15T11:45:17+00:00 exit 0 elapsed 0.33s
+Browser test SHA-256: 33733703529a78c842a7dcf55e33e2e9087ae7b6eb0bae5c4855c43726b86496
+
+==============================================================================
+2026-12-15T11:45:17+00:00 | Headless Chromium: help
+cwd = /data/projects/Graph-Isomorphism-Lean/.work/gui
+$ node help.cjs ../../Lean
+==============================================================================
+1460 wide: scope labels and help pass
+1024 wide: scope labels and help pass
+412 wide: scope labels and help pass
+2026-12-15T11:45:18+00:00 exit 0 elapsed 0.49s
+SHA-256 805751ff29338709be7eb48e6a3c116eb12ee1da41100b0e1038b9c9e51fc16d ROADMAP.md
+SHA-256 a716cc128050af3a58d3c3f9e2134422595026dd059c3c12370783ad96e215cf dependencies.html
+2026-12-15T11:45:18+00:00 PASS after 14.26s

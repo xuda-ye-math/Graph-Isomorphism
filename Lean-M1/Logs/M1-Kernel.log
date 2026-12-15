@@ -1,0 +1,260 @@
+
+==============================================================================
+2026-12-15T11:35:06+00:00 | Kernel replay of compiled declarations from the fresh build
+Working directory: /data/projects/Graph-Isomorphism-Lean/Lean
+Frozen M1 input manifest SHA-256: d9f0a80b2bc6fe63b03486e897d5132be787972bd251e9791bb7746e7cf0ce35
+==============================================================================
+Ordinary Lean and Mathlib support modules are the foundation. Project and vendored modules are excluded from that foundation.
+Lean Kernel.Environment.replay rechecks safe non-partial declarations, including theorem bodies. This does not reprove the foundation or the explicit classification premise.
+
+==============================================================================
+Kernel driver: ../.work/upgrade/ProofReplay3.lean | 76886dc41c76be07868dde1bc68335be4d457d4d3b18cfae3e0f17caed22cd2a
+==============================================================================
+import Lean.CoreM
+import Lean.Replay
+
+/-!
+# Recheck the application libraries on a fresh foundation
+
+The input is the module containing the public theorem. Import its
+ordinary dependencies separately, excluding all seven source libraries.
+Replay their compiled declarations together in the kernel and check
+that the target is a theorem in the resulting environment. No tactic
+or proof search is run during replay.
+-/
+
+open Lean
+
+def owned (n : Name) : Bool :=
+  [`GIModel,`GITheory,`GIReduce,`GIMachine,`Isomorphism,`GraphIso,`TauCeti].any
+    (fun k => k.isPrefixOf n)
+
+def verifyModule (root target : Name) : IO Unit := do
+  let mut pending := #[root]
+  let mut seen : NameSet := {}
+  let mut decls : Std.HashMap Name ConstantInfo := {}
+  let mut imports : NameSet := {}
+  let mut files := 0
+  let mut proofs := 0
+  while !pending.isEmpty do
+    let name := pending.back!
+    pending := pending.pop
+    if seen.contains name then continue
+    seen := seen.insert name
+    unless owned name do throw (IO.userError s!"Unexpected root {name}")
+    let f ← findOLean name
+    let mut parts := #[f]
+    for level in [OLeanLevel.server,OLeanLevel.private] do
+      let g := level.adjustFileName f
+      if ← g.pathExists then parts := parts.push g
+    let dataParts ← readModuleDataParts parts
+    let some (data,_) := dataParts.back? | throw (IO.userError s!"Missing data for {name}")
+    files := files + 1
+    for imp in data.imports do
+      if owned imp.module then pending := pending.push imp.module else imports := imports.insert imp.module
+    unless data.constNames.size == data.constants.size do
+      throw (IO.userError s!"Malformed constant table for {name}")
+    for n in data.constNames, info in data.constants do
+      unless info.name == n do throw (IO.userError s!"Name mismatch for {n}")
+      if let some prev := decls[n]? then
+        let .thmInfo q := prev | throw (IO.userError s!"Repeated non-theorem {n}")
+        let .thmInfo p := info | throw (IO.userError s!"Theorem kind mismatch for {n}")
+        unless p.levelParams == q.levelParams && p.type == q.type do
+          throw (IO.userError s!"Inconsistent type for {n}")
+        let aliasName := Name.num (Name.str n "checkedAgain") files
+        if decls.contains aliasName then throw (IO.userError s!"Name collision for {n}")
+        decls := decls.insert aliasName (.thmInfo { p with name := aliasName })
+        proofs := proofs + 1
+        continue
+      match info with
+      | .axiomInfo _ => throw (IO.userError s!"Axiom in {name}: {n}")
+      | .thmInfo _ => proofs := proofs + 1
+      | _ => pure ()
+      decls := decls.insert n info
+  unless decls.contains target do throw (IO.userError s!"No declaration {target} in {root}")
+  let mut baseImports : Array Import := #[]
+  for name in imports do
+    baseImports := baseImports.push {module := name}
+  let base ← importModules baseImports {}
+  for name in base.header.moduleNames do
+    if owned name then throw (IO.userError s!"Circular foundation: {name}")
+  -- Two imports can generate the same auxiliary congruence theorem. Check
+  -- its precise type and replay its proof under a fresh auxiliary name.
+  let mut duplicate := 0
+  if base.contains target then throw (IO.userError s!"The target is already present: {target}")
+  for (n,info) in decls do
+    let some original := base.find? n | continue
+    let .thmInfo p := info | throw (IO.userError s!"Repeated non-theorem: {n}")
+    let .thmInfo q := original | throw (IO.userError s!"Theorem kind mismatch: {n}")
+    unless p.levelParams == q.levelParams && p.type == q.type do
+      throw (IO.userError s!"Theorem type mismatch: {n}")
+    let name := Name.str n "checkedAgain"
+    if base.contains name || decls.contains name then throw (IO.userError s!"Name already present: {name}")
+    decls := (decls.erase n).insert name (.thmInfo {p with name})
+    duplicate := duplicate + 1
+  IO.println s!"Repeated generated proofs checked under fresh names: {duplicate}"
+  IO.println s!"Fresh foundation of {base.header.moduleNames.size} external modules."
+  IO.println s!"Replaying {decls.size} declarations from {files} modules, including {proofs} theorems."
+  (← IO.getStdout).flush
+  let checked ← base.toKernelEnv.replay decls
+  let some (.thmInfo t) := checked.find? target | throw (IO.userError s!"Expected theorem {target}")
+  if target == `GI.fpt_of_cfsg then
+    let .forallE _ arg body .default := t.type | throw (IO.userError "Missing classification argument")
+    unless t.levelParams.isEmpty && arg == mkConst `GI.CFSG && body == mkConst `GI.UniformFPTGI do
+      throw (IO.userError "Unexpected final type")
+  IO.println s!"Replayed {target} successfully."
+
+def main (args : List String) : IO Unit := do
+  let [modName, decl] := args | throw (IO.userError "Please specify a module and a theorem")
+  initSearchPath (← findSysroot)
+  verifyModule modName.toName decl.toName
+
+
+==============================================================================
+2026-12-15T11:35:06+00:00 | Public proof import closure
+cwd = /data/projects/Graph-Isomorphism-Lean/Lean
+$ GI_GIB=12 Verification/guard lake env lean -j1 -M 10700 --run ../.work/upgrade/ProofReplay3.lean Isomorphism.FPT \
+  GI.fpt_of_cfsg
+==============================================================================
+Repeated generated proofs checked under fresh names: 7
+Fresh foundation of 5520 external modules.
+Replaying 160819 declarations from 8730 modules, including 107174 theorems.
+Replayed GI.fpt_of_cfsg successfully.
+Guard: unit | cap GiB | cgroup peak bytes | private peak bytes | seconds | exit
+gi-check-2534661	12	2574307328	2441560064	285.18	0
+2026-12-15T11:39:52+00:00 exit 0 elapsed 285.19s
+
+==============================================================================
+Kernel driver: ../.work/rebuild-20261215/AllReplay.lean | a339eceaf2f9b4fd78de7d33963dbe877a495c00e2e9e83c88e6ed19c2055162
+==============================================================================
+import Lean.CoreM
+import Lean.Replay
+
+/-!
+# Recheck the application libraries on a fresh foundation
+
+Start with the public theorem, all five project library roots and the two
+vendored import closures. The foundation omits all seven libraries. After
+kernel replay, check that the theorem still has exactly one hypothesis.
+Check that the environment contains every safe, non-partial declaration.
+-/
+
+open Lean
+
+def owned (n : Name) : Bool :=
+  [`GIModel,`GITheory,`GIReduce,`GIMachine,`Isomorphism,`GraphIso,`TauCeti].any
+    (fun k => k.isPrefixOf n)
+
+def verifyModule (root target : Name) : IO Unit := do
+  let mut pending := #[root, `GIModel, `GITheory, `GIReduce, `GIMachine, `Isomorphism,
+    `GraphIso, `TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation]
+  let mut seen : NameSet := {}
+  let mut decls : Std.HashMap Name ConstantInfo := {}
+  let mut imports : NameSet := {}
+  let mut files := 0
+  let mut proofs := 0
+  while !pending.isEmpty do
+    let name := pending.back!
+    pending := pending.pop
+    if seen.contains name then continue
+    seen := seen.insert name
+    unless owned name do throw (IO.userError s!"Unexpected root {name}")
+    let f ← findOLean name
+    let mut parts := #[f]
+    for level in [OLeanLevel.server,OLeanLevel.private] do
+      let g := level.adjustFileName f
+      if ← g.pathExists then parts := parts.push g
+    let dataParts ← readModuleDataParts parts
+    let some (data,_) := dataParts.back? | throw (IO.userError s!"Missing data for {name}")
+    files := files + 1
+    for imp in data.imports do
+      if owned imp.module then pending := pending.push imp.module else imports := imports.insert imp.module
+    unless data.constNames.size == data.constants.size do
+      throw (IO.userError s!"Malformed constant table for {name}")
+    for n in data.constNames, info in data.constants do
+      unless info.name == n do throw (IO.userError s!"Name mismatch for {n}")
+      if let some prev := decls[n]? then
+        let .thmInfo q := prev | throw (IO.userError s!"Repeated non-theorem {n}")
+        let .thmInfo p := info | throw (IO.userError s!"Theorem kind mismatch for {n}")
+        unless p.levelParams == q.levelParams && p.type == q.type do
+          throw (IO.userError s!"Inconsistent type for {n}")
+        let aliasName := Name.num (Name.str n "checkedAgain") files
+        if decls.contains aliasName then throw (IO.userError s!"Name collision for {n}")
+        decls := decls.insert aliasName (.thmInfo { p with name := aliasName })
+        proofs := proofs + 1
+        continue
+      match info with
+      | .axiomInfo _ => throw (IO.userError s!"Axiom in {name}: {n}")
+      | .thmInfo _ => proofs := proofs + 1
+      | _ => pure ()
+      decls := decls.insert n info
+  unless decls.contains target do throw (IO.userError s!"No declaration {target} in {root}")
+  let mut baseImports : Array Import := #[]
+  for name in imports do
+    baseImports := baseImports.push {module := name}
+  let base ← importModules baseImports {}
+  for name in base.header.moduleNames do
+    if owned name then throw (IO.userError s!"Circular foundation: {name}")
+  -- Two imports can generate the same auxiliary congruence theorem. Check
+  -- its precise type and replay its proof under a fresh auxiliary name.
+  let mut duplicate := 0
+  if base.contains target then throw (IO.userError s!"The target is already present: {target}")
+  for (n,info) in decls do
+    let some original := base.find? n | continue
+    let .thmInfo p := info | throw (IO.userError s!"Repeated non-theorem: {n}")
+    let .thmInfo q := original | throw (IO.userError s!"Theorem kind mismatch: {n}")
+    unless p.levelParams == q.levelParams && p.type == q.type do
+      throw (IO.userError s!"Theorem type mismatch: {n}")
+    let name := Name.str n "checkedAgain"
+    if base.contains name || decls.contains name then throw (IO.userError s!"Name already present: {name}")
+    decls := (decls.erase n).insert name (.thmInfo {p with name})
+    duplicate := duplicate + 1
+  IO.println s!"Repeated generated proofs checked under fresh names: {duplicate}"
+  IO.println s!"Fresh foundation of {base.header.moduleNames.size} external modules."
+  IO.println s!"Replaying {decls.size} declarations from {files} modules, including {proofs} theorems."
+  (← IO.getStdout).flush
+  unless files == 9306 do throw (IO.userError s!"Unexpected library footprint: {files}")
+  let mut skipped : Nat := 0
+  for (n, info) in decls do
+    if info.isUnsafe || info.isPartial then
+      if let .thmInfo _ := info then throw (IO.userError s!"Unsafe theorem: {n}")
+      skipped := skipped + 1
+  IO.println s!"Unsafe or partial declarations omitted by the standard replay API: {skipped}."
+  let checked ← base.toKernelEnv.replay decls
+  let mut verified : Nat := 0
+  for (n, info) in decls do
+    if info.isUnsafe || info.isPartial then continue
+    let some found := checked.find? n | throw (IO.userError s!"No replayed declaration: {n}")
+    unless found.type == info.type do throw (IO.userError s!"Replayed type differs: {n}")
+    verified := verified + 1
+  unless verified + skipped == decls.size do throw (IO.userError "Declaration count mismatch")
+  IO.println s!"Verified the presence and exact type of {verified} declarations after kernel replay."
+  let some (.thmInfo t) := checked.find? target | throw (IO.userError s!"Expected theorem {target}")
+  if target == `GI.fpt_of_cfsg then
+    let .forallE _ arg body .default := t.type | throw (IO.userError "Missing classification argument")
+    unless t.levelParams.isEmpty && arg == mkConst `GI.CFSG && body == mkConst `GI.UniformFPTGI do
+      throw (IO.userError "Unexpected final type")
+  IO.println s!"Replayed {target} successfully."
+
+def main (args : List String) : IO Unit := do
+  let [modName, decl] := args | throw (IO.userError "Please specify a module and a theorem")
+  initSearchPath (← findSysroot)
+  verifyModule modName.toName decl.toName
+
+
+==============================================================================
+2026-12-15T11:39:52+00:00 | All seven released libraries
+cwd = /data/projects/Graph-Isomorphism-Lean/Lean
+$ GI_GIB=12 Verification/guard lake env lean -j1 -M 10700 --run ../.work/rebuild-20261215/AllReplay.lean Isomorphism.FPT \
+  GI.fpt_of_cfsg
+==============================================================================
+Repeated generated proofs checked under fresh names: 7
+Fresh foundation of 5526 external modules.
+Replaying 169995 declarations from 9306 modules, including 112943 theorems.
+Unsafe or partial declarations omitted by the standard replay API: 642.
+Verified the presence and exact type of 169353 declarations after kernel replay.
+Replayed GI.fpt_of_cfsg successfully.
+Guard: unit | cap GiB | cgroup peak bytes | private peak bytes | seconds | exit
+gi-check-2536457	12	2550218752	2455490560	311.23	0
+2026-12-15T11:45:03+00:00 exit 0 elapsed 311.26s
+2026-12-15T11:45:03+00:00 PASS after 596.90s
