@@ -1,0 +1,35 @@
+% Compact table of contents. The regular manuscript uses the report class
+% headings instead. The chapter files are identical in both layouts.
+\hypersetup{linkcolor=Ink,urlcolor=Accent,pdfsubject={Manuscript outline}}
+
+\newcommand{\OutlineHeading}[2]{%
+  \noindent{\color{Accent}\large\scshape #1}\hfill
+  \hyperlink{contents.-1}{\small\scshape Contents}\par
+  \vspace{8pt}
+  \noindent{\color{Ink}\huge\bfseries #2\strut\par}
+  \vspace{9pt}\hrule\vspace{3pt}}
+\renewcommand{\part}[1]{%
+  \clearpage
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{Part \thepart}#1}%
+  \OutlineHeading{Part \thepart}{#1}}
+
+\renewcommand{\chapter}[1]{%
+  \par\addvspace{19pt}
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+  \noindent{\Large\bfseries\color{Ink}%
+    \makebox[.45in][l]{\thechapter}#1\par}
+  \nobreak\vskip 6pt}
+\renewcommand{\section}[1]{%
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \noindent\hspace*{.45in}%
+  {\large\makebox[3.2em][l]{\color{Accent}\thesection}#1\strut\par}%
+  \vskip 2pt}
+\newcommand{\OutlineEndMatter}[1]{%
+  \par\addvspace{11pt}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \noindent{\large\bfseries\color{Ink}#1\par}}
+

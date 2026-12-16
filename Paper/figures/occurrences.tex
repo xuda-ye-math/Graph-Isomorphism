@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+  \node[gi root] (root) at (0,2.65) {};
+  \node[anchor=west] at (.24,2.65) {$\{1,2,3\}$};
+  \foreach \xx/\a/\b in {-4/1/2,0/2/3,4/3/1}{
+     \node[draw=Accent!65,fill=Accent!6,rounded corners=3pt,
+           minimum width=1.5cm,minimum height=.65cm] (b\a) at (\xx,1.42) {$\{\a,\b\}$};
+     \draw[gi edge] (root)--(b\a);
+     \foreach \side/\t in {-1/\a,1/\b}{
+       \node[circle,inner sep=0pt,minimum size=.58cm,draw=Ink,
+          fill=white] (l\a\t) at ({\xx+.88*\side},0) {$\t$};
+       \draw[gi edge] (b\a)--(l\a\t);
+     }
+  }
+  \draw[gi edge,densely dotted] (l12) to[bend right=22] (l22);
+  \draw[gi edge,densely dotted] (l23) to[bend right=22] (l33);
+  \draw[gi edge,densely dotted] (l11) to[out=-65,in=-115] (l31);
+\end{tikzpicture}

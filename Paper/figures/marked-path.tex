@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=6.8mm,y=8.5mm,font=\small,
+    match/.style={Accent!75,densely dashed,line width=.45pt}]
+  \foreach \r/\offset in {3/0,4/12} {
+    \begin{scope}[shift={(\offset,0)}]
+      \node[gi label] at (0,2.30) {Radius $\r$};
+      \foreach \i in {-3,...,3}
+        \draw[match] (\i,0)--(\i,1.3);
+      \foreach \j/\side in {0/-1,1.3/1} {
+        \draw[gi edge] (-\r,\j)--(\r,\j);
+        \foreach \i in {-3,...,3} {
+          \ifnum\i=0
+            \node[gi root] at (0,\j) {};
+          \else
+            \node[gi point] at (\i,\j) {};
+          \fi
+          \node[text=Ink,font=\footnotesize] at (\i,{\j+.43*\side}) {$2$};
+        }
+      }
+      \ifnum\r=3
+        \foreach \i in {-1,1}
+          \foreach \j in {0,1.3}
+            \draw[gi edge,densely dotted] (3.2*\i,\j)--(4.1*\i,\j);
+      \else
+        \foreach \sign in {-1,1} {
+          \draw[match] (4*\sign,0)--(4*\sign,1.3);
+          \node[fill=white,text=Ink,inner sep=1pt] at (4*\sign,.65) {$\times$};
+        }
+        \foreach \i/\j/\side in {-4/1.3/1,4/0/-1} {
+          \node[gi point,fill=Ink] at (\i,\j) {};
+          \node[gi point] at (-\i,\j) {};
+          \node[text=Ink] at (\i,{\j+.43*\side}) {$1$};
+          \node[text=Ink] at (-\i,{\j+.43*\side}) {$2$};
+        }
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}

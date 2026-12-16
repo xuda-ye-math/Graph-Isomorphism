@@ -33,7 +33,7 @@ Brackets denote truth values. The string includes the diagonal $f=g$.
 <a id="12_graph/1_main::lem::extension"></a>`lem::extension` << [def::frontier](#12_graph/1_main::def::frontier), [2_groups/1_presentations::def::composition](../2_groups/1_presentations.md#2_groups/1_presentations::def::composition), [2_groups/1_presentations::def::table](../2_groups/1_presentations.md#2_groups/1_presentations::def::table)
 
 **Lemma (One string per new layer).**
-Let $\delta$ be the measured maximum degree and $D=\max(5,\delta)$. Given generators of $G_i\in\widehat\Gamma_D$ and $Y_i\ne\varnothing$, one string stabilization in a group in $\widehat\Gamma_D$ and polynomial work give generators of $G_{i+1}\in\widehat\Gamma_D$.
+Let $\delta$ be the measured maximum degree and $D=\max(5,\delta)$. Given compressed generators of $G_i\in\widehat\Gamma_D$ and $Y_i\ne\varnothing$, one string stabilization in a group in $\widehat\Gamma_D$ and polynomial work give generators of $G_{i+1}\in\widehat\Gamma_D$.
 
 **Proof.**
 
@@ -43,14 +43,16 @@ Let $\delta$ be the measured maximum degree and $D=\max(5,\delta)$. Given genera
 
 2. **Reading the string stabilizer.** Let $S$ be the stabilizer of $c_i$ in $W$ acting on $F_i^2$. Each $y\in Y_i$ occurs in a flag by a shortest path to $R$. The first coordinate identifies the classes of flags with common endpoint $y$, so $S$ induces a permutation of $Y_i$. The second coordinate on the diagonal gives all new vertex colors. The third gives all edges and nonedges within $Y_i$. Crossing edges are exactly the flags, with the first endpoint already respected by $W$. Together with the old action this gives a homomorphism $S\to G_{i+1}$.
 
-3. **All extensions occur.** Within $X_{i+1}$ each vertex still has its original distance from $R$, since a shortest path stays inside. Every member of $G_{i+1}$ therefore restricts to $G_i$ and acts on the flags by both endpoints. This action is in $W$ and preserves all three entries of $c_i$. It maps back to the given member. Thus taking the image of the full stabilizer gives exactly $G_{i+1}$, in the required class by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). Compress the image generators by [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift). All domains used here have polynomial size. $\blacksquare$
+3. **All extensions occur.** Within $X_{i+1}$ each vertex still has its original distance from $R$, since a shortest path stays inside. Every member of $G_{i+1}$ therefore restricts to $G_i$ and acts on the flags by both endpoints. This action is in $W$ and preserves all three entries of $c_i$. It maps back to the given member.
+
+   Conversely, a flag in a simple graph is determined by its endpoints. Lifting the induced permutation of $X_{i+1}$ therefore recovers the original element of $S$ on $X_i\sqcup F_i$. The two maps are inverse, so $S\simeq G_{i+1}$. In particular $G_{i+1}$ belongs to the required class by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). Compress the image generators by [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift). All domains used here have polynomial size. $\blacksquare$
 
 ---
 
 <a id="12_graph/1_main::thm::flags"></a>`thm::flags` << [def::frontier](#12_graph/1_main::def::frontier), [2_groups/1_presentations::def::graph_time](../2_groups/1_presentations.md#2_groups/1_presentations::def::graph_time), [2_groups/1_presentations::def::table](../2_groups/1_presentations.md#2_groups/1_presentations::def::table), [2_groups/1_presentations::def::composition](../2_groups/1_presentations.md#2_groups/1_presentations::def::composition)
 
 **Theorem (Layer and flag reduction).**
-Graph isomorphism with a witness reduces deterministically to at most $n^2$ string stabilizations in groups in $\widehat\Gamma_D$. Each call returns compressed generators of the full stabilizer in the given faithful representation. The instance lengths and the remaining work are polynomial in $n+2$.
+Write $\kappa(G)$ for the number of connected components of the first graph, including isolated vertices. Graph isomorphism with a witness reduces deterministically to at most $n(n-\kappa(G))\le n^2$ string stabilizations in groups in $\widehat\Gamma_D$. Each call returns compressed generators of the full stabilizer in the given faithful representation. The instance lengths and the remaining work are polynomial in $n+2$.
 
 **Proof.**
 
@@ -58,7 +60,12 @@ Use the layer method of [Luks](../references.md#references::ref::Luks). The two 
 
 Take the first remaining source component and fix one root. In vertex order try the roots in the remaining target components of its size. Reject if every test fails. On success save the bijection and remove the two components. Removing any matching pair subtracts one from the multiplicity of the same connected isomorphism type on each side, so it preserves the existence of a matching on what remains. After all components are matched the disjoint union of the saved bijections preserves adjacency in both directions. The empty pair gives the empty bijection.
 
-Each source component is considered once, against at most $n$ target roots. The number of calls is bounded by $\sum_C n\,|C|=n^2$, summing over source components. Each call uses at most $2n$ old vertices and $O((n+2)^2)$ flags, and hence at most $O((n+2)^4)$ string positions. Compression after every call bounds all preparation and recovery costs by a fixed polynomial. $\blacksquare$
+Each source component $C$ is considered at most once, against at most $n$ target roots. A rooted trial uses at most $|C|-1$ calls since radius zero needs no stabilization. Summing over the source components gives
+$$
+       \sum_C n(|C|-1)=n\bigl(n-\kappa(G)\bigr)\le n^2 .
+$$
+
+Each call uses at most $2n$ old vertices and $O((n+2)^2)$ flags, and hence at most $O((n+2)^4)$ string positions. Compression after every call bounds all preparation and recovery costs by a fixed polynomial. $\blacksquare$
 
 ---
 

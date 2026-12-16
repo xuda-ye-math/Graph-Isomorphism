@@ -82,15 +82,13 @@ Both classes are closed under taking subgroups, quotients and extensions.
 
 **Proof.**
 
-1. **Simple sections.** Consider first a simple quotient $S$ of a subgroup $J$ of $S_d$. Choose a moved point if $J$ is nontrivial. If its stabilizer still maps onto $S$, repeat in a strictly smaller subgroup. Otherwise the stabilizer image is a proper subgroup of index at most $d$ in $S$. The coset action is faithful by simplicity. This proves the assertion for simple sections of $S_d$.
-
-   For clarity, if $f:J\to S$ is the current surjection and $J_x$ is the point stabilizer, then
+1. **Simple sections.** Let $T$ be a simple section of $S_d$. Choose a subgroup $J\le S_d$ of least order admitting a surjection $f:J\to T$. Since $T$ is nontrivial, $J$ moves some point $x$. Its stabilizer $J_x$ is proper, so minimality gives $f(J_x)<T$. Moreover,
 
    $$
-                 [S:f(J_x)]=[J:J_x\ker f]\le [J:J_x]\le d.
+                 [T:f(J_x)]=[J:J_x\ker f]\le [J:J_x]\le d.
    $$
 
-   In the proper-image case the kernel of the coset action is normal in $S$ and contained in that proper subgroup. It is therefore trivial. In the full-image case replacing $J$ by $J_x$ preserves surjectivity. A strictly decreasing sequence cannot reach the trivial group while surjecting onto $S$.
+   The kernel of the action of $T$ on the right cosets of $f(J_x)$ is normal in $T$ and contained in this proper subgroup. It is trivial by simplicity, giving an embedding into $S_d$ after adding fixed points if needed. Minimality is used only in the proof. No search for $J$ is required.
 
 2. **Composition series.** Intersect a composition series of the ambient group with the given subgroup and refine each resulting section to simple factors. Each factor is a simple section of a former factor. A cyclic factor of prime order can only contribute itself. Quotients and extensions use the composition factors below and above a normal subgroup. $\blacksquare$
 

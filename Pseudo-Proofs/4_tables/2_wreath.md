@@ -138,9 +138,9 @@ In the alternating case of [columns](#4_tables/2_wreath::def::columns) let $S\le
 **Theorem (Short requests for explicit actions).**
 For $H\in\widehat\Gamma_d$ and any compatible table in an explicit action of $H$ or a section of $H$, the matching coset can be obtained using
 $$
-               P^{O(1)}N^{O(1)}
+               \mathfrak{q}_d^{O(1)}N^{O(1)}
 $$
-work and as many requests of short length over $H$. Each request has compressed size $P^{O(1)}N^{O(1)}$. No auxiliary group from one elementary merge is carried as a new base group into a further merge.
+work and as many requests of short length over $H$. Each request has compressed size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. No auxiliary group from one elementary merge is carried as a new base group into a further merge.
 
 **Proof.**
 
@@ -156,9 +156,9 @@ work and as many requests of short length over $H$. Each request has compressed 
 
    In particular, with $\tau_x$ a right translation, $S\tau_x=S\tau_y$ if and only if $\tau_x\tau_y^{-1}\in S$, or $xy^{-1}\in M$. This is precisely $Mx=My$. The first projection is onto since $H_B=LD$. To impose a child entry in the joint image, lift its generators and representative through this projection and include the projection kernel. Discarding that kernel could exclude some admissible label movements.
 
-   Keep the joint image in $H_B\times Z$ and use the second projection to move labels. Here $Z$ is an image of a subgroup of the product of two sections of $H$. It is in $\widehat\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). Each coordinate of a translation can be recovered from its conjugation on that simple factor since the factor is centerless. Obtain the actions by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The degree of $Z$ is at most $P^{O(1)}(1+\log N)$.
+   Keep the joint image in $H_B\times Z$ and use the second projection to move labels. Here $Z$ is an image of a subgroup of the product of two sections of $H$. It is in $\widehat\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). Each coordinate of a translation can be recovered from its conjugation on that simple factor since the factor is centerless. Obtain the actions by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The degree of $Z$ is at most $\mathfrak{q}_d^{O(1)}(1+\log N)$.
 
-   For a factor outside the alternating case use $a$ copies of $T$ as clusters. The action is faithful since the image of the identity tuple recovers the translation, after which single-coordinate inputs recover the factor permutation and local automorphisms. Each local map belongs to the holomorph of $T$, of order at most $|T|^3=P^{O(1)}$ by two-generation<sup>[GK](../references.md#references::ref::GK)</sup> and [letters](../2_groups/3_services.md#2_groups/3_services::lem::letters). Use [sparse](1_labels.md#4_tables/1_labels::thm::sparse) on the $a$ clusters. The cost and number of calls are $2^{O(a)}P^{O(1)}N^{O(1)}$. All intersections on this joint image are short requests with $q=1$ by taking full preimages.
+   For a factor outside the alternating case use $a$ copies of $T$ as clusters. The action is faithful since the image of the identity tuple recovers the translation, after which single-coordinate inputs recover the factor permutation and local automorphisms. Each local map belongs to the holomorph of $T$, of order at most $|T|^3=\mathfrak{q}_d^{O(1)}$ by two-generation<sup>[GK](../references.md#references::ref::GK)</sup> and [letters](../2_groups/3_services.md#2_groups/3_services::lem::letters). Use [sparse](1_labels.md#4_tables/1_labels::thm::sparse) on the $a$ clusters. The cost and number of calls are $2^{O(a)}\mathfrak{q}_d^{O(1)}N^{O(1)}$. All intersections on this joint image are short requests with $q=1$ by taking full preimages.
 
 4. **Natural letters.** In the alternating case the graph of $z_i$ is transported by
 
@@ -178,4 +178,4 @@ work and as many requests of short length over $H$. Each request has compressed 
 
    The translated entries constitute a compatible table on that cluster, since the alignment is common to them. It has $v$ rows or two rows. Apply [one](../2_groups/3_services.md#2_groups/3_services::lem::one) in the stabilizer, a section of $H\times Z$. This gives one short request. Use subset matching on the clusters themselves, with at most $4^{4a}$ subset pairs. Other intersections here use $q=1$.
 
-6. **Return.** Project completed answers back to the parent action, preserving the actual constraints on the first coordinate. The auxiliary bases were introduced only inside a single nonabelian merge. In particular, a short wreath product is introduced only at a terminal and is never a row group for another recursive split. The bit lengths of the generators, actions, maps and row lists are $P^{O(1)}N^{O(1)}$ by the bounds above and compression on the original covers. All factors $2^{O(a)}$ are polynomial in $N$. This proves the assertion. $\blacksquare$
+6. **Return.** Project completed answers back to the parent action, preserving the actual constraints on the first coordinate. The auxiliary bases were introduced only inside a single nonabelian merge. In particular, a short wreath product is introduced only at a terminal and is never a row group for another recursive split. The bit lengths of the generators, actions, maps and row lists are $\mathfrak{q}_d^{O(1)}N^{O(1)}$ by the bounds above and compression on the original covers. All factors $2^{O(a)}$ are polynomial in $N$. This proves the assertion. $\blacksquare$

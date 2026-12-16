@@ -1,0 +1,360 @@
+\chapter{Restricting a permutation group on a fixed set}\label{ch:restrictions}
+\ifoutline\else
+The factorial in the bound of Corollary~\ref{cor:first-fpt} comes from one kind of local search. We shall replace it by a sequence of restrictions on the permutations that can carry one subspace to another. The group may shrink many times while the number of letters stays the same. We first work out how much such a search can afford to spend before constructing the individual tests.
+\fi
+
+\section{The subspace problem again}\label{sec:the-subspace-problem-again}
+\ifoutline\else
+% PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span
+Let $X$ and $Y$ be row bases for two subspaces of equal positive dimension $r$. The local question left at the end of Chapter~\ref{ch:intersection} is which permutations $h$ admit a solution of
+\begin{equation}\label{eq:two-bases}
+                     LX\rho(h)c=Y,\qquad L\in\GL_r(F),\quad c\in C^\times .
+\end{equation}
+The unknown on the left allows us to forget the choice of basis of the first subspace. The unknown on the right is essential even after we have forgotten the basis. It is the freedom of applying one common correction to the entire subspace, as in \eqref{eq:single-subspace}.
+
+We can make these two unknowns look much alike. Regard the matrix $X$ as a single vector. Left multiplication by an arbitrary $r$ by $r$ matrix and right multiplication by an arbitrary member of $C$ give two algebras of linear maps on this vector space. Each commutes with the other and both commute with right multiplication by $\rho(h)$. There is one change of convention to remember. The map given by $L$ followed by the map given by $L'$ sends $X$ to $L'LX$. Thus with our convention for composition, the algebra acting on the left uses the opposite multiplication.
+
+This change of space has a cost. If the original space has dimension $m$, we now have $rm$ coordinates. We can afford a polynomial in $rm$ once. We could not afford to replace the current dimension by its square each time a different subgroup of the permutation group came into view. In the same way, listing every permutation as in Proposition~\ref{prop:elementary-span} uses only a polynomial amount of work per label, yet the list may have length $t!$ on $t$ letters.
+
+Consider a much simpler comparison on those letters. If a label has to send a marked subset to another, a successful test can restrict us to one coset of a set stabilizer. However large its index, we have just one further problem. If instead we decide for our own convenience to work with a set stabilizer, every translate may have to be tried. This distinction between a restriction forced by the data and a subgroup chosen by the algorithm is the reason for keeping the same letters through a long succession of group changes.
+\fi
+
+\section{Two commuting unit corrections}\label{sec:two-commuting-unit-corrections}
+\ifoutline\else
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::def::pair
+\begin{definition}\label{def:two-units}
+Let $H\Le S_s$ act projectively on an $m$-dimensional space $V$ over a finite field $F$. We are given generators as permutations and one matrix lift of each generator, as in \eqref{eq:projective}. Let $A,B\Le\End_F(V)$ be unital algebras given by bases. Require that $A$ and $B$ commute elementwise with each other and with the lifts. For $x,y\in V$ the problem of \emph{transport with two unit corrections} asks for
+\begin{equation}\label{eq:two-units}
+             \cT(x,y)=\{h\in H:x\rho(h)ab=y
+                           \text{ for some }a\in A^\times,\ b\in B^\times\}.
+\end{equation}
+A \emph{label} is an element of $H$. The exact answer is empty or a full right coset with one representative and compressed generators for the source subgroup. We require recovery of the units for any specified successful label and chosen lift.
+\end{definition}
+
+As before $N$ includes all explicit dimensions and degrees, the generator lists, the field data of Definition~\ref{def:field-data} and the characteristic by value. Even an empty list of generators comes with the size of the permutation domain and the dimension of the space. In dimension zero we accept all labels. The same holds for two zero vectors, and exactly one zero vector gives the empty answer. We can therefore assume $x,y\ne0$.
+
+The unit groups of $A$ and $B$ generate their product since they commute. Every scalar discrepancy of the lifts can be absorbed in the first group. Thus $H$ acts on the orbits of $A^\times B^\times$ on $V$. Equivalently we can compose two transitions by multiplying their labels, the two $A$-units in order and the two $B$-units in order, absorbing the scalar of \eqref{eq:projective} in the first product. Inversion reverses a transition. For a successful $h_0$ and for a right translate $Kr$ of a subgroup of $H$ this gives
+\begin{align}
+     \cT(x,y)&=\cT(x,x)h_0,\label{eq:vector-coset}\\
+     \cT(x,y)\cap Kr&=\cT_K\bigl(x,y\rho(r)^{-1}\bigr)r,\label{eq:vector-translate}
+\end{align}
+where the subscript means that the label must lie in $K$. These are assertions about the labels. A lift chosen by evaluating a word for $h_0$ need not be the lift used when the label was found.
+
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::lem::specified
+\begin{lemma}\label{lem:specified-two}
+A specified label with a given lift can be tested in polynomial time and both units can be recovered on success. One can also decide in polynomial time whether every label succeeds.
+\end{lemma}
+\begin{proof}
+Put $z=x\rho(h)$. The equation for the specified label is equivalent to
+\begin{equation}\label{eq:two-cyclic}
+                       (zB)a=yB\qquad\text{for some }a\in A^\times .
+\end{equation}
+Indeed the left side is $(za)B$ and two generators of the same cyclic $B$-module differ by a unit by \eqref{eq:cyclic-units}. Use Proposition~\ref{prop:unit-test} with second tensor factor $F$ to find $a$. To recover a unit of $B$, compare the lines through $(za,1)$ and $(y,1)$ in $V\oplus F$ with algebra $B\times F$. By \eqref{eq:two-cyclic} a solution exists. Its unit $(b_0,\lambda)$ satisfies
+\begin{equation*}
+               (za b_0,\lambda)=\lambda(y,1),\qquad
+                         za(\lambda^{-1}b_0)=y .
+\end{equation*}
+Thus $b=\lambda^{-1}b_0$ works for the chosen lift.
+
+Test the identity from $x$ to $y$ and each generator from $x$ to $x$. By \eqref{eq:vector-coset} all labels succeed exactly when these tests pass. The linear and module computations take polynomial time.
+\end{proof}
+
+The second test is particularly useful when it fails. Its failure does not say that the transporter is empty. It says that finding any proper coset containing all possible answers would make progress. We record the operations available for doing this before undertaking the group changes.
+
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::lem::tables
+\begin{lemma}\label{lem:same-letters}
+For $H\Le S_s$ a compatible table on any additional explicit $H$-set can be solved in $2^{O(s)}N^{O(1)}$ operations. This also covers internal intersection and transport of marked subsets in any such action.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:position-intersection} on the original $s$ positions with trivial local groups. It gives intersection in the required time even for the full symmetric group. In Lemma~\ref{lem:induced-rows} take the group on the $s$ letters itself as the faithful group through which the row action factors. The cost of its intersections adds over the calls. All answers are compressed on the same letters. For markings keep the whole row transporter if the two marks agree and an empty entry otherwise, as in \eqref{eq:flag-table}. The empty row set gives $H$, and for $s=0$ we can test the identity directly.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::lem::lift
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::lem::transport
+\begin{lemma}\label{lem:tuple-units}
+Units can be lifted in polynomial time through a surjective unital homomorphism of explicit algebras, also with an opposite multiplication. In particular units in any projected image of a tuple algebra lift to units in the tuple algebra.
+
+If $C$ is a unital algebra acting on several spaces, one can test in polynomial time whether a single unit carries given subspaces to prescribed targets in their respective spaces. On success one obtains a witness and a subalgebra of $C$ whose units form the simultaneous source stabilizer.
+\end{lemma}
+\begin{proof}
+For a given target unit solve first for a preimage $a$ under the algebra map, with kernel $I$ in the source $D$. Since $aD+I=D$, Lemma~\ref{lem:unit-lift} applies. To see how to find the unit, compute $D/\rad D$ in matrix coordinates by Proposition~\ref{prop:algebra-cost}. The image of $I$ is the product of some whole blocks. On all remaining blocks $a$ is invertible. Add an element of $I$ making its entries in the first blocks identities, by a single linear solve. The result is invertible modulo the radical and therefore invertible by nilpotence. This also works in the opposite algebra.
+
+For the simultaneous test take the direct sum of the spaces, adjoining the right regular module of $C$ with zero subspace on both sides. Use the diagonal image of $C$ on this sum. The regular summand makes the action faithful and gives back the coefficient by evaluation at $1_C$. Apply Proposition~\ref{prop:unit-test} to the two sums of subspaces. Because the matrix is block diagonal, equality of the sums is equivalent to every prescribed equality. Requiring the image of each source subspace to lie in itself gives linear equations on $C$ defining a unital subalgebra. Each invertible solution preserves every source subspace onto itself and its inverse satisfies the same inclusions. Its unit group followed by the witness gives all solutions.
+\end{proof}
+
+There are two distinct uses of a projection in this lemma. We can lift one unit of a projected image algebra. If we have specified several coordinates, they must first be shown to belong to the \emph{joint} image. Even two identical scalar representations on two separate spaces would give a false test if we could prescribe a different scalar on each.
+
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::lem::refresh
+\begin{lemma}\label{lem:fresh-field}
+A field given over the preceding field by explicit scalar data may be stored in fresh prime-field coordinates and in a power basis. The conversion takes polynomial time in its absolute degree $e$, its characteristic $p$ and the current data. No earlier tower of fields need be passed on.
+\end{lemma}
+\begin{proof}
+Multiply a relative basis by a prime-field basis of the preceding field and compute the products in this basis. For a power basis let $\sigma$ be the $p$-power Frobenius. Factor $e$ by trial division. For every maximal prime power $a=\ell^v$ dividing $e$, choose
+\begin{equation*}
+                z_\ell\in\ker(\sigma^a-1)
+                             \setminus\ker(\sigma^{a/\ell}-1).
+\end{equation*}
+The fixed spaces have dimensions $a$ and $a/\ell$ respectively, so linear algebra suffices. The orbit length of $z_\ell$ is $a$. In the sum of the chosen elements $\sigma^{e/\ell}$ fixes all summands except $z_\ell$. Every proper divisor of $e$ divides some $e/\ell$, so the sum has orbit length $e$ and generates the field. Its powers give the required basis. In degree one use the prime field itself.
+\end{proof}
+\fi
+
+\section{A persistent forest}\label{sec:a-persistent-forest}
+\ifoutline\else
+An intersection or a table on $s$ letters is now affordable. A sequence of changes of subgroup is another matter. Suppose $H$ is replaced by $U$, the elements of $H$ are distributed among all the right cosets of $U$, and we do the same within each coset at the next change. The product of the indices can be as large as $s!$. Some of our changes will come with a specified coset. For those changes the index need never enter the product. We shall prove a bound on the product for all the other changes together, even when the two kinds are interspersed.
+
+% PP Pseudo-Proofs/6_auxiliary/1_forest.md#6_auxiliary/1_forest::def::series
+\begin{definition}\label{def:alternating-series}
+A \emph{large alternating series} is a subnormal series with all nontrivial factors alternating groups of degrees at least $1024$. The trivial group has such a series. On a rooted forest let the roots be fixed individually and the leaves form a faithful permutation domain. The \emph{local action} at a vertex is the image of its stabilizer on its children. The forest is \emph{reduced} for the group if each nontrivial local action on $a$ children is $A_a$ with $a\Ge1024$.
+\end{definition}
+
+A normal subgroup inherits a large alternating series by intersection and a quotient by projection. Indeed, the new factors are normal subgroups or quotients of the respective simple factors. Extensions inherit the property by concatenation. So does any subgroup of a product of such groups projecting onto each of them. To see this, project onto the first coordinate. The kernel embeds in the product of its remaining images, each normal in the corresponding group. Induction on the number of coordinates gives the assertion. Every group with such a series is perfect since an extension of perfect groups is perfect. It is also centerless, since its center is a normal abelian subgroup with the same property.
+
+Take $a$ copies of a set of $b$ letters, with $b\Ge1024$ and $a>b^2$. Let $A_a$ permute the copies and let a single $A_b$ act in exactly the same way on each copy. Looking at just one copy we see the full $A_b$, yet we cannot move a letter there while fixing every other copy. Passing to the subgroup $A_a$ of index $|A_b|$ removes precisely this dependence. The following calculation identifies the common part of the action on the fibers in general.
+
+% PP Pseudo-Proofs/6_auxiliary/1_forest.md#6_auxiliary/1_forest::lem::narrow
+\begin{lemma}\label{lem:narrow-fibers}
+Let $G$ act faithfully on $\Omega\dot\cup\Lambda$, preserving both sets. Suppose $\Omega$ consists of $a\Ge1024$ fibers of size $1\Le b\Le a-2$. Suppose the induced group on the fibers is $A_a$, even after fixing $\Lambda$ pointwise, and the image $D_i$ of the stabilizer of fiber $i$ on that fiber has a large alternating series.
+
+There is a normal subgroup $G_0$ acting as the direct product of its projections on $\Omega$ and $\Lambda$. In suitable fiber coordinates its projection on $\Omega$ is $L^a\rtimes A_a$. Its stabilizer of fiber $i$ induces a copy $L_i\trianglelefteq D_i$ of $L$ there, with
+\begin{equation}\label{eq:narrow-index}
+                         [G:G_0]=[D_i:L_i]\Le b! .
+\end{equation}
+Compute generators, identifications and a right transversal in time polynomial in $b!$ and input size.
+\end{lemma}
+\begin{proof}
+Project onto $\Omega$, writing $P$ for the image, $K$ for its kernel on the fiber indices and $\pi_i:P_i\to D_i$ for restriction from the stabilizer of $i$. Since $P_i/K\simeq A_{a-1}$, the quotient $D_i/\pi_i(K)$ is a homomorphic image of order at most $b!<(a-1)!/2$. Thus $\pi_i(K)=D_i$ and $\ker\pi_i$ still induces $A_{a-1}$ on the other indices.
+
+For $j\ne i$ put $K_j=K\cap\ker\pi_j$. The image $\pi_i(K_j)$ is normal in $D_i$ and is independent of $j\ne i$. Indeed $\ker\pi_i$ permutes the other indices transitively without changing the action on fiber $i$. Denote the common image by $L_i$. This group is perfect. Form the left-nested commutator of all the $K_j$ for $j\ne i$. Its projection on $i$ remains $L_i$ at every stage by perfection, while it acts trivially on all fibers whose indices have already occurred. Here each $K_j$ is normal in $K$, so commutators lie in the intersection. Conversely, a member of $K$ supported on $i$ belongs to every one of these $K_j$. This identifies all actions supported on one fiber.
+
+\subsection*{The dependence between fibers}
+
+Let $B=\prod_i L_i$ be the product of the supported subgroups. It is normal in $P$. Restriction to each fiber induces an isomorphism
+\begin{equation}\label{eq:fiber-residue}
+                          E=K/B\longrightarrow D_i/L_i .
+\end{equation}
+We already have surjectivity. If the $i$-th value lies in $L_i$, cancel it by a supported element. The result lies in $K_i$ and hence has every other value in the corresponding $L_j$. This proves injectivity.
+
+Each $P_i$ acts on $E$ by inner automorphisms, as one sees in its own coordinates in \eqref{eq:fiber-residue}. The $P_i$ generate $P$, since they contain $K$ and their images together contain every three-cycle. Thus the conjugation image of $P$ on $E$ is the inner group already induced by $K$. As $E$ is centerless, the kernel $P_0$ satisfies
+\begin{equation*}
+                 P=P_0K,\qquad P_0\cap K=B,\qquad [P:P_0]=|E|.
+\end{equation*}
+The stabilizer of fiber $i$ in $P_0$ induces $L_i$. Its image in $D_i/L_i$ is central, and all of $L_i$ acts on that fiber alone.
+
+Choose $r_i\in P_0$ taking fiber one to fiber $i$. In these coordinates the transition of $g\in P_0$ from $i$ to $j$ is given by $r_i g r_j^{-1}$ on the first fiber and hence belongs to $L=L_1$. Lift each permutation in $A_a$ and cancel the local coordinates by $B$. This gives the pure fiber permutations and proves $P_0=L^a\rtimes A_a$.
+
+\subsection*{Independence from the remaining letters}
+
+Take $G_0$ to be the preimage of $P_0$ and let $N_0$ fix $\Lambda$ pointwise in $G$. Both induce $A_a$, so $[N_0,G_0]$ also induces $A_a$. It fixes $\Lambda$ pointwise and its image $M$ on $\Omega$ is normal in $P_0$. In $P_0/M$ all supported copies have the same image, since elements of $M$ permute them transitively. The copies commute with one another. Their common image is thus abelian and perfect, hence trivial. We get $B\Le M$, and the full action on the indices gives $M=P_0$. This realizes every first projection with trivial second projection. Cancelling it gives the second projection independently. The index formula \eqref{eq:narrow-index} follows from \eqref{eq:fiber-residue}.
+
+Use stabilizers and image maps to compute $K,K_j,D_i,L_i$. Enumerate $D_1$ from the image of $K$, keeping a lift in $K$ of each value, and list $L_1$ to form $D_1/L_1$. Conjugate the lifts by the supplied generators and project back to compute the action on $E$. Its image has at most $b!$ elements. Traversal and Schreier generators give the transversal and the kernel, and transporters in the kernel supply the fiber coordinates.
+\end{proof}
+
+The hypothesis about fixing $\Lambda$ can be checked by a kernel calculation. To ensure that the check succeeds, we need to know where a possible common simple quotient could be acting in the rest of the forest.
+
+% PP Pseudo-Proofs/6_auxiliary/1_forest.md#6_auxiliary/1_forest::lem::locate
+\begin{lemma}\label{lem:locate-quotient}
+A group $G$ acting on a reduced forest has a large alternating series. For each surjection $\alpha:G\to S$ onto a nonabelian simple group some vertex stabilizer maps onto $S$ under $\alpha$ through its local action. A proper normal subgroup makes at least one nontrivial local action trivial.
+\end{lemma}
+\begin{proof}
+Pass to the faithful images on the trees. The whole group is a subgroup of their product projecting onto each. For one tree take the kernel $K$ on the root's children. Its image on each child subtree is normal in the image there of that child's stabilizer. The latter acts on a reduced tree, since a stabilizer of a descendant already fixes the child. Induction on height, starting with a leaf, gives the series for those images and hence for $K$. The root image is trivial or simple of the required kind.
+
+On disjoint invariant domains at least one projection kernel lies in $\ker\alpha$. Otherwise each of these normal subgroups maps onto $S$, so their iterated commutator maps onto $S$ and lies in their trivial intersection. Thus we may start with one tree. If $\alpha(K)=1$, use its root. Otherwise $\alpha(K)=S$, and the same argument for $K$ gives a child subtree through which $\alpha|_K$ factors. In the entire child stabilizer let $U$ be the kernel on that subtree. The group $[U,K]$ lies in $K$ and acts trivially on the subtree, so $\alpha(U)$ centralizes $S$. Hence $\alpha(U)=1$. The child stabilizer contains $K$ and maps onto $S$. Repeat on its faithful image. The stabilizer found in the subtree lifts to the full stabilizer of the selected vertex.
+
+Finally extend a proper normal subgroup to a maximal proper normal subgroup. The simple quotient is nonabelian by the series assertion. The nontrivial local action found for this quotient is simple and therefore maps isomorphically onto it. In particular every element of the original normal subgroup fixing that vertex fixes all its children.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/1_forest.md#6_auxiliary/1_forest::def::normal
+\begin{definition}\label{def:normalized}
+Fix a rational $0<\delta<1$. A group on $s$ letters is \emph{normalized} if it is given as an internal direct product of groups with large alternating series on disjoint domains of at most $\delta s$ letters each. Unused letters are fixed. We keep all $s$ letters and specify the domains and generators of the factors. The empty product is allowed.
+
+A \emph{normalization step} from $G$ to $U$ supplies all right translates of $U$ in $G$ and costs $\log[G:U]$ in the count of indices. A \emph{cut} passes to a supplied subgroup without enumerating its translates. We charge the work of a cut but no index for it.
+\end{definition}
+
+For example, consider $A_{2a}$ on $2a$ letters with $a\Ge1024$. Suppose a test has already forced one particular $a$-subset to go to another. After translating the target we have the setwise stabilizer of the first subset. We can insert the subset and its complement in our tree as in Figure~\ref{fig:forest-change}. At the two new vertices the actions are symmetric, and their signs agree. Restricting both to even permutations now costs just one bit of index. Choosing which $a$-subset to use without the help of the test would have cost a further $\log\binom{2a}{a}$ bits.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/forest-change}
+  \caption{The same $2a$ leaves before a cut and after insertion of the two parts. On the right each child of the root is fixed, and the two local permutations have equal signs.}
+  \label{fig:forest-change}
+\end{figure}
+
+% PP Pseudo-Proofs/6_auxiliary/2_tables.md#6_auxiliary/2_tables::lem::words
+We will use words in the original generators throughout. On an additional explicit action use the disjoint union with the faithful domain, putting the additional points first in the stabilizer chain. Lemmas~\ref{lem:presentations-sift} and~\ref{lem:presentations-maps} give the image kernel and lifts in polynomial time. In an orbit of labelings or equivalence classes it is enough to keep canonical representatives of the visited objects, recording the transitions on those representatives. For each new element keep a straight-line program, with a gate for a product or inverse and shared gates for repeated expressions. Evaluating it on the matrices gives a lift. Only when the scalar discrepancy has been accounted for may we identify two evaluations of words for the same permutation.
+
+% PP Pseudo-Proofs/6_auxiliary/1_forest.md#6_auxiliary/1_forest::thm::forest
+\begin{proposition}
+From\label{prop:normalization} any $H\Le S_s$ with $s\Ge1$ we can reach a normalized subgroup and repeat after arbitrary strict cuts of the latest subgroup on the same letters. On any one such path, over all repetitions,
+\begin{equation}\label{eq:normal-index}
+                \sum_{\text{normalization steps }G\to U}\log[G:U]
+                             =O_\delta(s).
+\end{equation}
+The factor generators, right transversals and generator programs take $2^{O_\delta(s)}N^{O(1)}$ operations on the path, with $N$ bounding $s$ and the largest supplied generator data. Each nontrivial factor can be taken of the form $L^a\rtimes A_a$ on $a\Ge1024$ fibers of width $b<\sqrt a$. For $\delta=1/12$ a nontrivial output can be grouped into three independent parts of sizes in $[s/4,s/2]$, including fixed letters where necessary.
+\end{proposition}
+\begin{proof}
+Start with a star on the $s$ letters, or one leaf for $s=1$. Only insert vertices. All internal vertices have at least two children. We retain the forest at a cut, even when the new group fixes all the vertices of a subtree individually. In particular, an action on the children of a vertex once made trivial remains trivial.
+
+\subsection*{Reducing the local actions}
+
+Treat all vertices in an orbit together. If a nontrivial local action is intransitive, partition the children into its orbits. In the transitive imprimitive case take a nontrivial block system by Lemma~\ref{lem:presentations-blocks}. In either case transport the partition from one vertex to its orbit and insert a vertex above each nonsingleton part. This decreases the number of children at the old vertex. We never refine a trivial action.
+
+Suppose the local group $Q$ on $t$ children is primitive. If $t<1024$ or $Q$ does not contain $A_t$, order the children at a representative and transport the ordering to the other vertices in its orbit. Pass to the subgroup preserving these orderings as it moves the vertices. For $h$ vertices the index is at most $|Q|^h$, since in the chosen coordinates every transition belongs to $Q$. For bounded $t$ we have $\log|Q|=O(t)$, and otherwise $\log|Q|\Le2t$ by Lemma~\ref{lem:primitive-order}. The new local actions are trivial. For $Q=S_t$ with $t\Ge1024$, preserve only the parity classes of the transported orderings, at a cost of at most $h$ bits. A remaining full alternating action at such a degree is already allowed. Reinspect the local groups after every change.
+
+There are at most $s-1$ internal vertices in the final forest. At a trivialization we count the final children of those vertices, so their total number over the path is at most $2s-2$. On a fixed set of children a parity restriction is permanent. A further parity charge at a vertex needs a new insertion there. The initial vertices, new vertices and insertions together number $O(s)$. Hence all operations in this paragraph and the preceding two cost $O(s)$ in log index over the whole path.
+
+\subsection*{Aligning top actions}
+
+In a reduced forest call the first vertices with nontrivial local action along the paths from the roots the top vertices. They are fixed individually, their subtrees are disjoint, and all other leaves outside these subtrees are fixed. At a top vertex of arity $c$ the child subtrees have equal leaf counts $w$. If any $w\Ge\sqrt c$, take the kernel on those $c$ children, at cost at most $c\log c$. Start the local operations again. We will sum the costs of these wide actions separately.
+
+Now all $w<\sqrt c$. Choose a top vertex of largest arity $a$. Collect the top vertices whose child actions have exactly the same kernel as the chosen one. They have the same arity since the orders of the alternating groups increase strictly. A containment of these kernels already gives equality by simplicity of the quotients. The induced identifications of $A_a$ are given by permutations by Lemma~\ref{lem:outer}. To compute the alignment, take a point stabilizer on the first set of children and find its unique fixed point on each of the others. Transport this correspondence to the other points.
+
+Let $w_j$ be the number of leaves under a child at vertex $j$ in this class, and put $b=\sum_j w_j$. The aligned subtrees give $a$ fibers of width $b$ on a set $\Omega$ of $ab$ leaves. If $b\Ge\sqrt a$, take the kernel on the chosen set of children. This kills the action at every vertex in the class for at most $a\log a$ bits. Return to the local operations.
+
+\subsection*{Separating a narrow class}
+
+Suppose now $b<\sqrt a$ and let $\Lambda$ be the other letters. The pointwise stabilizer of $\Lambda$ induces a normal subgroup of $A_a$. If it were trivial on the indices, the faithful image on $\Lambda$ would map onto $A_a$. Its reduced forest consists of the other top subtrees and the remaining fixed leaves. By Lemma~\ref{lem:locate-quotient}, this quotient occurs at a vertex there. A proper descendant of a top of arity $c$ has arity at most the child width, strictly less than $\sqrt c\Le\sqrt a$. Thus the vertex found has to be a top of arity $a$, fixed by the whole group. Factoring the surjection through its action identifies the kernel on the original group with that of our chosen vertex. We would have included this top in the class.
+
+The pointwise stabilizer therefore induces $A_a$. The forest of one fiber for its stabilizer has the old local actions, since fixing a descendant also fixes the index and hence all the aligned children with that index. By Lemma~\ref{lem:locate-quotient} this gives the required series on the fiber. As $b\Le a-2$, Lemma~\ref{lem:narrow-fibers} applies.
+
+If the resulting subgroup is proper, use it and restart. The cost in \eqref{eq:narrow-index} is at most $b\log b\Le b^2<a$. In each fiber the new stabilizer image $L_i$ is a proper normal subgroup of $D_i$. Hence some nontrivial local action becomes trivial in each of the $a$ disjoint fiber forests. These $a$ vertices pay for this step and cannot pay for another such step. Their total contribution is $O(s)$.
+
+If the index is one, the action on $\Omega$ is already independent. When $ab\Le\delta s$, keep this factor unchanged and continue on the complement. Use restricted generators extended by the identity. These are genuine group elements by independence. Any subgroup change ends this scan, and we search again on the whole forest. During an unchanged scan each extracted projection is independent of all the others. The extraction can be repeated until only fixed leaves remain.
+
+\subsection*{Limiting the number of letters in one factor}
+
+When $ab>\delta s$, stabilize a subset of $\lfloor a/2\rfloor$ children in the chosen action. The index is at most $2^a$. In every aligned copy insert vertices above the two parts. The old top action is now trivial. To see how often we can pay for this, put $m_v$ equal to the number of leaves under a top vertex $v$ and consider
+\begin{equation}\label{eq:top-squares}
+                               \frac1s\sum_{v\ {\rm top}}m_v^2\Le s .
+\end{equation}
+Passing to a subgroup or refining the tree cannot increase the sum. New top domains are disjoint subsets of old ones, since a trivial action never revives. This assertion includes supplied cuts. We count all tops, also in any factor set aside during a scan.
+
+After the split each new piece has at most two thirds of the former size. The sum of its pieces' sizes is at most $m_v$, so the sum of their squares is at most $2m_v^2/3$. Thus the decrease in \eqref{eq:top-squares} is at least
+\begin{equation*}
+        \frac{\sum_j(aw_j)^2}{3s}\Ge\frac{a\cdot ab}{3s}>
+                              \frac{\delta a}{3},
+\end{equation*}
+using $w_j^2\Ge w_j$. This bounds the sum of these charges by $3s/\delta$.
+
+For a wide action distribute $a\log a$ evenly among its $ab$ leaves, writing $a=c,b=w$ in the single-vertex case. Since $b\Ge\sqrt a$, a leaf in a child of width $w_j$ receives at most
+\begin{equation*}
+              \frac{\log a}{b}\Le\frac{2\log b}{b}
+                     \Le\frac{C}{\sqrt b}\Le\frac{C}{\sqrt{w_j}}
+\end{equation*}
+for an absolute constant $C$. A charged vertex retains its children permanently. Along one leaf, order the charged vertices from bottom to top in the final forest. The sizes of the children containing the leaf at least double at each successive charged vertex. Indeed the next such child contains the whole lower vertex with at least two children of equal width. The geometric sum at any leaf is bounded by an absolute constant. Thus all wide actions together cost $O(s)$.
+
+\subsection*{Construction and transversals}
+
+The estimates prove \eqref{eq:normal-index}. All stabilizers and projections are available on the leaves. Test containment of $A_t$ by membership of the three-cycles. Use orbit traversal for systems of orderings, parity classes and subsets, keeping transporters and Schreier generators. For a kernel on a child set take the orbit of an ordering. Each orbit has size equal to the index being charged. In the narrow case $b!\Le2^{O(a)}$ even if the subgroup is unchanged. There are only $O(s)$ insertions and at most $\log(s!)$ strict changes, including cuts. One scan has at most $s$ extractions. The number of passes over the forest between successive changes is therefore polynomial. The extracted factors have the asserted form by Lemma~\ref{lem:narrow-fibers}, and the series by Lemma~\ref{lem:locate-quotient} or by the extension property.
+
+For successive normalizing subgroups $H_0\Ge H_1\Ge\cdots\Ge H_k$, take a right transversal $T_i$ for $H_i$ in $H_{i-1}$. The representatives are $t_k\cdots t_1$ with $t_i\in T_i$, since $h=h_1t_1$ and then $h_1=h_2t_2$. Their number is the product of the indices, bounded by \eqref{eq:normal-index}. A supplied cut starts a new chain of transversals and keeps the forest used for the estimate. The same bound and the generator programs above give the claimed time.
+
+Finally let $\delta=1/12$ and the output be nontrivial, so $s\Ge12$. Add whole domains and fixed singletons until their size first reaches $s/4$, and do this twice on disjoint sets. Each part has size at most $s/3$. The remainder has size between $s/3$ and $s/2$. The three groups act independently by the direct product property.
+\end{proof}
+
+The form of the factors also gives an estimate independent of the transport problem. Recall that the support of a permutation is the set of letters it moves.
+
+% PP Pseudo-Proofs/6_auxiliary/1_forest.md#6_auxiliary/1_forest::cor::short
+\begin{proposition}\label{prop:short-support}
+In any $G\Le S_s$ the elements supported on at most $3\sqrt s$ letters generate a normal subgroup of index $2^{O(s)}$. Generators and a transversal can be computed in $2^{O(s)}N^{O(1)}$ operations.
+\end{proposition}
+\begin{proof}
+The assertion is immediate for $s=0$. In Proposition~\ref{prop:normalization} take $\delta=1/2$ without cuts. Each factor of the result is generated by its single-fiber groups and the pure lifts of three-cycles on the fiber indices. Their supports have size at most $3b\Le3\sqrt s$. The indicated subgroup therefore contains the normalized group and has the index bound by \eqref{eq:normal-index}. It is normal because conjugation preserves the size of a support. List candidate permutations and sift, using
+\begin{equation*}
+          \sum_{j\Le\min(s,3\sqrt s)}\binom sj j!
+                     \Le(s+1)s^{3\sqrt s}=2^{O(s)} .
+\end{equation*}
+Traversal of the right cosets using membership in the generated subgroup gives the transversal.
+\end{proof}
+\fi
+
+\section{Necessary restrictions and exact answers}\label{sec:necessary-restrictions-and-exact-answers}
+\ifoutline\else
+Suppose that the two vectors of \eqref{eq:two-units} have been mapped into a quotient on which all the operations in the equation are still defined. Every successful label survives comparison in the quotient. If the quotient comparison returns just one proper coset, we know where to look even when we do not know a single successful label upstairs. In contrast, if all labels survive the comparison, there is no gain in repeating the original problem. We shall use the full test of Lemma~\ref{lem:specified-two} to distinguish these outcomes.
+
+% PP Pseudo-Proofs/6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::def::contract
+\begin{definition}\label{def:restriction}
+A \emph{restriction} for \eqref{eq:two-units} certifies success of every label, certifies emptiness or gives a coset of a proper subgroup of $H$ containing every successful label. The last two answers are \emph{non-full}. A proper containing coset need not contain any success. A \emph{probe} is a subsidiary request used to obtain the restriction. If the present field is $F$, a request of dimension $m'$ over an extension $F'$ has \emph{charged dimension} $m'[F':F]$.
+\end{definition}
+
+We state the precise allowances that will suffice. Fix $\delta=1/12$ and suppose a deterministic procedure on a nontrivial normalized group supplies a restriction. Apart from its requests it must use $2^{O(s)}N^{O(1)}$ operations. For some absolute $c\Ge1$, a single invocation may use at most one of the following alternatives. Here $m$ is its dimension over the current field.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item It requests one restriction on the same normalized group with charged dimension strictly less than $m$. It returns the resulting answer with any required translation. This ends the present restriction.
+\item For a common integer $b\Ge2$ it requests at most $b^c$ exact answers on subgroups of the present group on the same letters, each of charged dimension at most $m/b^{1/16}$.
+\item It requests at most $2^{cs}$ exact answers or restrictions on groups on at most $3s/4$ letters, each of charged dimension at most $2^{cs}m$.
+\end{enumerate}
+Count all actual requests, including unsuccessful and repeated ones. Solve zero-dimensional comparisons locally. An ordinary request carries vectors, algebra bases and lifts on compressed permutation generators, with explicit field data. The replies are compressed cosets or the corresponding restriction answers.
+
+In (ii) we allow also a question on a translate of a subgroup, provided its answer is empty or a full coset and it admits the following conversion. On each translate of a normalized subgroup reached within it, produce an ordinary problem within the same dimension allowance whose answer restores the required labels there. Direct local answers are allowed. In particular if $m/b^{1/16}<1$, the entire question is local, since no positive dimension fits. Charge its normalization and all its conversions to the caller. The number of such submissions is bounded by the local work of Section~\ref{sec:adaptive-reductions}, and each has only $2^{O(s)}$ translates by \eqref{eq:normal-index}. The conversion can use the large alternating series of the normalized group and the same local work bound per translate. We do not assume that an arbitrary subgroup occurring before normalization has such a series.
+
+% PP Pseudo-Proofs/6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::lem::exact
+\begin{lemma}\label{lem:restriction-exact}
+Given the procedure just specified, the exact problem can be solved over any $H\Le S_s$, including the permitted questions on translates. Along any path until the degree changes the sum of log indices of all enumerated splits is $O(s)$.
+\end{lemma}
+\begin{proof}
+Normalize by Proposition~\ref{prop:normalization}. Try all translates of the normalized subgroup. For an ordinary problem on $Kr$ move the target by $\rho(r)^{-1}$ as in \eqref{eq:vector-translate} and restore $r$ on the right. For a translated question requiring conversion, convert only at this point. At a trivial group use the specified-label test. We use the same procedure for all branches, including the branch with representative one.
+
+On the resulting normalized instance obtain a restriction. A request for a restriction on fewer letters can always be answered exactly. Full success and emptiness each end the branch. Given instead a proper containing coset $Uz$, continue the \emph{original} problem with group $U$ and target $y\rho(z)^{-1}$. Retain its original space, field, algebras and lifts restricted to $U$. A sequence of calls of kind (i) can give just one such continuation, at the enclosing exact problem. The procedure does not continue any of the intermediate restrictions.
+
+At a probe on the same letters and at a continuation, copy the forest of the parent and treat passage to a supplied subgroup as a cut. If the group is unchanged, retain its normalization. Enumerate all translates only for the additional changes in Proposition~\ref{prop:normalization}. Its estimate \eqref{eq:normal-index} applies on each path. A fresh forest is needed only when the degree drops.
+
+Termination follows by lexicographic descent in the number of letters, the group order and the positive dimension charged over the initial field. Nonidentity normalizations and proper continuations lower the group order. Same-group probes lower the charged dimension. Conversion on a normalized translate is local, and we do not repeat an identity normalization. Induction now proves exactness. The continuation keeps every possible success and tests it in the original problem. The answers on all normalized translates have union empty or a coset by \eqref{eq:vector-coset} or by the assumption on the translated question. Combine by Lemma~\ref{lem:presentations-cosets} and compress on the original letters.
+\end{proof}
+
+The difference between probing and continuing has a consequence for the count. A probe may work in a much smaller space. A subsequent restriction of the original group brings us back to the original space. In Figure~\ref{fig:probes} the two computations are siblings. If the continuation were drawn below the probe, the dimension would appear to increase on an edge where no such increase is allowed.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/probes}
+  \caption{An exact calculation with a proper restriction $Uz$. The left branches are the actual probes of kind \textup{(ii)}. The single branch on the right resumes the original equation on $U$.}
+  \label{fig:probes}
+\end{figure}
+\fi
+
+\section{The cost of recursion}\label{sec:the-cost-of-recursion}
+\ifoutline\else
+Three things can decrease in Lemma~\ref{lem:restriction-exact}. A smaller permutation domain gives us room to increase the dimension, sometimes by an exponential factor. A smaller dimension on the same letters pays for several probes. A smaller subgroup on those letters may give very little saving in dimension or in degree, but there is just one continuation on it.
+
+% PP Pseudo-Proofs/6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::lem::count
+\begin{lemma}\label{lem:restriction-count}
+Under the three alternatives of Section~\ref{sec:necessary-restrictions-and-exact-answers}, an exact problem on $s_0\Ge1$ letters in dimension $m_0\Ge1$ takes at most $2^{O(s_0)}m_0^{O(1)}$ visits, counting the restriction calls as well. Along each path the dimension charged over the initial field $F_0$ is at most $m_0\,2^{4cs_0}$.
+\end{lemma}
+\begin{proof}
+Make one split for each normalization, with one child per translate, omitting identity splits. Contract each chain of terminating calls of kind (i) into the enclosing calculation. At the end of a chain attach every nonlocal probe and the possible continuation as in Figure~\ref{fig:probes}. For a translated probe that admits positive dimension, count even the branches answered locally, using dimension one over the caller's field for these terminal leaves. The continuation retains the dimension at the start of the chain. Every probe has at most the permitted dimension relative to that start, since the intervening calls can only have decreased it.
+
+Write $s_j$ for the successive numbers of letters where we start fresh forests on a path. Let $M=m[F:F_0]$ at a visit over $F$, and let $b_e$ be the parameter on an edge to a probe of kind (ii). Multiplicativity of field degrees makes the successive relative dimension bounds multiply. Since a new forest has at most three quarters of the preceding degree, we obtain
+\begin{equation}\label{eq:charged-path}
+ \sum_j s_j\Le4s_0,\qquad
+ 1\Le M\Le\frac{m_0\,2^{c\sum_j s_j}}{\prod_e b_e^{1/16}}
+                       \Le M_*:=m_0\,2^{4cs_0}.
+\end{equation}
+The product is taken up to the current positive-dimensional visit. Thus $\sum_e\log b_e\Le16\log M_*$. A contracted chain has length at most $M_*$ by strict decrease of a positive integer.
+
+At a fresh start the integral mass $\tau_0$ of \eqref{eq:mass} is at most $10s_j$ by \eqref{eq:mass-permutation}, also for the trivial group on one letter. At fixed degree each strict subgroup change decreases it by at least one by Proposition~\ref{prop:mass}. Hence the proper continuations and nonidentity normalizations together number at most $40s_0$ on the path. There are at most $16\log M_*$ edges to probes on unchanged letters since $b_e\Ge2$. The number of degree drops is at most $4s_0$. The contracted depth is therefore $O(s_0+\log M_*)$.
+
+Use the shares of Lemma~\ref{lem:tree}. Divide equally at each normalization. If both kinds of children occur, reserve half for the continuation and half for probes. Otherwise give the full share to the kind present. Divide the probe share equally among the actual probes. Choosing the kind costs at most one bit per level. The remaining charge in \eqref{eq:path-charge} is at most
+\begin{equation*}
+          O\biggl(\sum_j s_j\biggr)+c\sum_e\log b_e+c\sum_j s_j .
+\end{equation*}
+The first term is \eqref{eq:normal-index} over the fresh starts. The other terms account for the two branching allowances, including failed probes. In particular a visit with many probes and one continuation costs at most one bit on the edge to the continuation. This is where paying for the probes only along their own paths matters.
+
+By \eqref{eq:charged-path} there are at most $2^{O(s_0+\log M_*)}$ leaves. Multiply by one plus the contracted depth and then by $1+M_*$ to restore the chains. This gives the asserted count.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::thm::recursion
+\begin{proposition}\label{prop:restriction-recursion}
+A uniform deterministic restriction procedure satisfying Section~\ref{sec:necessary-restrictions-and-exact-answers} yields an exact algorithm for \eqref{eq:two-units} on every permutation subgroup on $s$ letters, of bit cost
+\begin{equation}\label{eq:restriction-time}
+                                   2^{O(s)}N^{O(1)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+It remains to bound the size dependence at a visit. Use Lemma~\ref{lem:fresh-field} at each change of field. By \eqref{eq:charged-path} the absolute degree of a current field is at most $M_*$ times the initial absolute degree. The characteristic is unchanged. An algebra in dimension $m$ needs at most $m^2$ basis matrices of size $m$ by $m$. A compressed generating list of permutations on the original letters has at most $(s+1)^2$ members, each with one lift matrix. Send these matrices, fresh coordinates of the vectors and algebras, and the permutation data. The forest has at most $2s$ vertices. A child needs no description of how its basis was constructed inside a larger space.
+
+Consequently an ordinary input or reply at a recursive boundary has length at most a fixed polynomial in $s,M_*$ and the initial data. At a translated question keep temporary data and conversion maps at the caller. The local conversion is paid for once per normalized translate, within the same bound per visit after allowing the factor $2^{O(s)}$. Use the local work hypothesis for all other temporary spaces. This avoids iterating a polynomial increase of representation length along a path.
+
+Now apply Lemmas~\ref{lem:restriction-exact} and~\ref{lem:restriction-count}. Work per visit, including normalization, combination of answers and recovery by Lemma~\ref{lem:specified-two}, is bounded by $2^{O(s)}$ times a fixed polynomial in the original data. The visit count gives \eqref{eq:restriction-time}. Dimension zero and the empty or singleton letter set require only direct tests.
+\end{proof}
+
+This leaves a concrete question about two commuting algebras. Given that some label fails, how can we find a proper containing coset without trying all the labels? A useful first case is that some simple matrix blocks have distinguishable roles in the comparison. Preserving those roles can impose conditions on many more objects than there are letters. We begin by looking for a single action in which to record them.
+\fi

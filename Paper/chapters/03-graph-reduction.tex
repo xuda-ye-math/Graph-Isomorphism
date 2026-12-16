@@ -1,0 +1,554 @@
+\chapter{From neighborhoods to permutation groups}\label{ch:graph-reduction}
+\ifoutline\else
+We now turn the comparison of neighborhoods into an algorithm. At each radius we keep all the matches still possible and impose the conditions revealed by one more layer. We shall see why this takes only polynomially many group computations, where the degree bound enters those computations, and how to read a vertex bijection from the last answer.
+\fi
+
+\section{Orbits and transporters}\label{sec:orbits-and-transporters}
+\ifoutline\else
+Suppose the two marked vertices have already been matched. We would like to use this information in matching the next pair of vertices. The first map we found may be wrong at both of them. What we need from the first comparison is a description of how much we can still change the map. We begin with two constraints on a permutation, since they determine the order of every product used below.
+
+A right action of a group $H$ on $\Omega$ assigns each $g\in H$ a permutation $x\mapsto x^g$ of $\Omega$ with $x^1=x$ and
+\begin{equation}\label{eq:right-action}
+     x^{gh}=(x^g)^h .
+\end{equation}
+Thus we apply $g$ first in a product $gh$. The group of all permutations of $\Omega$ with this convention is $\Sym(\Omega)$, and we write $S_v=\Sym(\{1,\ldots,v\})$. Actions on sets and tuples are obtained by moving every entry. A string $c$ on $\Omega$ takes values in a set of colors. Its transported string satisfies $c^g(x^g)=c(x)$ for every $x$. Thus $c^g=c'$ means that the color at each source position agrees with the target color at its image.
+
+The \emph{orbit} of $x$ is $x^H=\{x^h:h\in H\}$. Its \emph{stabilizer} $H_x=\{h\in H:x^h=x\}$ is a subgroup. A set stabilizer permits permutations inside the set, while a pointwise stabilizer must fix every member. For example, exchanging two roots preserves the pair as a set but fixes neither root. A \emph{transporter} consists of all elements taking one specified object to another in a given action.
+
+Suppose $x^z=y$. Then $x^g=y$ if and only if $gz^{-1}$ fixes $x$. In particular the transporter is a right coset,
+\begin{equation}\label{eq:transporter}
+    \{g\in H:x^g=y\}=H_xz .
+\end{equation}
+If $y$ is outside the orbit, the transporter is empty. As $y$ ranges over the orbit the nonempty cosets partition $H$, each with $|H_x|$ elements. For finite $H$ this proves the orbit formula $|H|=|x^H|\,|H_x|$. The formula applies equally to a point, a string or a subspace once its action is specified.
+
+Now require $u^g=v$ as well. Write $g=hz$ using \eqref{eq:transporter}. By \eqref{eq:right-action} the remaining problem is
+\begin{equation}\label{eq:translate}
+    h\in H_x,\qquad u^h=v^{z^{-1}} .
+\end{equation}
+If $h_0$ is one solution the full answer is $(H_x)_u h_0 z$. The second constraint can belong to a different action of the same group. Only the target of this constraint is moved when we remove $z$.
+
+For example, in $S_3$ require $1^g=2$ and $3^g=1$. One witness for the first equation is $z=(1\ 2)$. It leaves $3$ fixed, so keeping just this witness would fail the second equation. The stabilizer of $1$ consists of the identity and $(2\ 3)$. No member takes $3$ to $1$, but the actual target in \eqref{eq:translate} is $1^{z^{-1}}=2$. Taking $h_0=(2\ 3)$ gives $g=(2\ 3)(1\ 2)$, which sends $1$ to $2$, $2$ to $3$ and $3$ to $1$. This shows why we must restore $z$ on the right.
+
+Given a generating list for $H$ and the permutations it induces on a finite set, one can obtain the orbit of $x$ without knowing $|H|$. Start with $x$, apply each generator and inverse to each newly found point, and retain a point the first time it is seen. The resulting set is closed under every generator and inverse, contains $x$ and lies in the orbit, so it equals the orbit. Along with the point $a$ store a word $r_a$ carrying $x$ to $a$, starting with $r_x=1$. If $a^s$ is new, record $r_{a^s}=r_a s$. A breadth-first traversal gives words of length at most $|x^H|-1$. Where the group acts also on another set we can evaluate the same words there.
+
+\subsection*{Invariant partitions}
+
+If there is more than one orbit, every permutation in $H$ preserves each orbit as a set. Its restrictions to the orbits need not be independent. For instance, on the disjoint union of two copies of $\{1,2\}$, a group of order two can interchange the two points on each copy simultaneously. It allows either permutation on either copy, and no exchange on just one of them. We shall always keep track of the group that supplied the restrictions.
+
+When there is only one orbit we say the action is \emph{transitive}. A partition of $\Omega$ is invariant if every element of $H$ permutes the parts. In a transitive action the parts of such a partition, called blocks, all have the same size. For any two blocks, take a point in each and move the first point to the second. The first block must go to the second. An action on more than one point is \emph{primitive} if it is transitive and the only invariant partitions are the singleton partition and the one-part partition.
+
+For example, in a cycle on six vertices numbered consecutively, every symmetry preserves the partition into the three pairs of opposite vertices. The rotation by one place permutes the three blocks cyclically. The action on these three blocks is primitive because three has no proper divisor greater than one. Rotation by three places is invisible on the blocks. This illustrates why an action obtained by passing to blocks can be a quotient of the group we started with.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::blocks
+\begin{lemma}\label{lem:presentations-blocks}
+Given generators of a group acting transitively on a set of size $m>1$, one can find an invariant partition into at least two blocks with primitive induced action, and the induced generator permutations, in time polynomial in the explicit input size and $m$. Blocks of size one are allowed.
+\end{lemma}
+
+\begin{proof}
+Start with the singleton partition. Try merging two distinct current classes and close the resulting equivalence relation under the generators and their inverses. More explicitly, whenever $u$ and $v$ are equivalent and $u^s,v^s$ lie in different classes, merge those classes. Every invariant coarsening containing the proposed merger must contain each subsequent merger. When the process stops, images of equivalent points are equivalent in both directions, so the resulting partition is invariant. This proves that the closure is the least invariant coarsening containing the proposed merger.
+
+Keep the result if it still has at least two classes and restart from it. If the result has only one class, discard the trial and try a different pair in the original partition. When every pair fails, there is no proper invariant coarsening with at least two classes. Indeed, such a coarsening would merge at least one pair and would contain the entire closure of that trial. A nontrivial invariant partition of the blocks would yield just such a coarsening. This proves primitivity.
+
+Each restart reduces the number of classes. There are fewer than $m$ restarts, at most $\binom m2$ trials between restarts, and fewer than $m$ mergers in any closure. Scanning all pairs and generator images thus takes polynomial time. The image of one point per class determines the induced generator permutation.
+\end{proof}
+
+The calculation just described returns representatives of the block permutations in the sense that we know which original generators induced them. To find all elements acting trivially on the blocks we need a way of computing kernels from generators. We develop it next, together with a bound on the amount of information that has to pass from one calculation to another.
+\fi
+
+\section{Compact descriptions}\label{sec:compact-descriptions}
+\ifoutline\else
+There are two ways in which a permutation description can be small. A short list may generate a very large group, as on the binary tree in Section~\ref{sec:rooted-neighborhoods}. Also, a large group may act on a small set where different elements induce the same permutation. A generating list is an exact description of the original group. The small action by itself describes only an image of it.
+
+The \emph{kernel} of an action is the subgroup fixing all its points. It is normal, since conjugating an element which fixes every point again gives one which fixes every point. The action is \emph{faithful} when its kernel is trivial. If $L$ acts on a set with kernel $K$, two elements of $L$ induce the same permutation exactly when they belong to the same coset of $K$. The action thus identifies $L/K$ faithfully with its image group. We use this observation in two directions. Sometimes we pass to an image to do a calculation on fewer points. Sometimes a quotient is most easily handled by keeping a permutation group from which it is obtained.
+
+\Needspace{5\baselineskip}
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::def::presentation
+\begin{definition}\label{def:presentations-presentation}
+A \emph{permutation presentation} of $H=L/K$ consists of a \emph{cover} $L\Le\Sym(\Omega)$ and a normal subgroup $K\trianglelefteq L$, each specified by generators. Write $\pi:L\to H$ for the quotient map. We store an element of $H$ by a lift in $L$, a subgroup $A\Le H$ by generators of $\pi^{-1}(A)$, and a nonempty right coset $Az$ by these generators and one lift of $z$. A separate symbol denotes the empty set. A homomorphism or additional action given by generator images is required to respect the relations of the cover and to kill $K$.
+\end{definition}
+
+If $\widetilde z$ is any chosen lift of $z$, this convention gives
+\begin{equation}\label{eq:full-preimage}
+    \pi^{-1}(Az)=\pi^{-1}(A)\widetilde z .
+\end{equation}
+Indeed $g\widetilde z^{-1}$ maps into $A$ precisely when $\pi(g)$ belongs to $Az$. All lifts give the same answer, since the subgroup on the right contains $K$. For $K=1$ we have a faithful permutation group, which may still have other actions with nontrivial kernels. The degree of the cover is $v=|\Omega|$, including fixed points.
+
+We use $U\Ge16$ as an upper bound on the entire explicit input length of an elementary calculation and on the degrees of its permutation domains. A permutation is a list of point images. Lists are explicit, with at least one bit charged for each entry even on an empty domain. A string includes its positions and colors, and an additional action is specified by the images of the generators on its domain. A repeated list of generators can be stored once, with indices pointing to the list. When the input includes linear data, $U$ also bounds the dimensions. Field elements are given in coordinates over a prime field, with the arithmetic specified. Whenever a bound charges the characteristic by value, $U$ includes that value. A polynomial in $U$ in this chapter has a fixed exponent independent of any restriction on composition factors.
+
+A subgroup answer on a cover of degree $v$ must contain at most $(v+1)^2$ generators of its full preimage. A positive coset answer adds one representative. The callee pays for compression and writing. The caller pays for reading and any further lifting. Excluding the domain specifications, one answer takes
+\begin{equation}\label{eq:reply-size}
+    O\bigl((v+1)^3\log(v+2)\bigr)
+\end{equation}
+bits. In particular a group of very large order is allowed, whereas a list with one element per group member would in general exceed the allowed length.
+
+\subsection*{Finding a permutation in a generated group}
+
+A word expressing a permutation in the original generators need not be expanded. A \emph{straight-line program} is a list of instructions, each taking a generator, the identity, a product of two earlier elements or the inverse of an earlier element. Each instruction can be used many times. For example, $j$ squarings evaluate a power with exponent $2^j$. A program for a group element provides a way to evaluate any specified homomorphism on that element by performing the instructions on the generator images. When we speak of \emph{constructive membership}, we ask for such a program in the positive case.
+
+% PP Pseudo-Proofs/references.md#references::ref::FHL
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::sift
+\begin{lemma}\label{lem:presentations-sift}
+For a permutation group given by generators on $v$ points one can compute its order and pointwise stabilizers, decide membership constructively and compress a generating list to at most $v^2$ members in $U^{O(1)}$ bit operations. One can also construct a presentation on the supplied generators by relators given as straight-line programs. The corresponding operations on a permutation quotient, with pointwise stabilizers taken in explicit actions, have polynomial cost on the cover.
+\end{lemma}
+
+\begin{proof}
+We use the stabilizer-chain method of \citet{FHL80}. We give the details since we need both constructive membership and a presentation. Number the points from $1$ to $v$. The subgroup fixing $1,\ldots,i-1$ acts on the remaining points. If we know its orbit of $i$ and one permutation taking $i$ to each point in this orbit, we can test a proposed member by successively bringing its images back to their places. The issue is to find all these orbits without writing down large generating sets for the successive stabilizers.
+
+Begin with the supplied generating list, omitting identity permutations. For each omitted letter record the relation setting it equal to the identity. We enlarge the list by elements of the same group. At each stage let $\cL_i$ be the list of current letters and their inverses fixing $1,\ldots,i-1$, and put $L_i=\langle \cL_i\rangle$. Thus $L_1=L$ is the original group and $L_{v+1}=1$. At this stage we only know $L_{i+1}\Le (L_i)_i$. Compute the orbit $\Delta_i=i^{L_i}$ by the traversal of Section~\ref{sec:orbits-and-transporters}. For $a\in\Delta_i$ choose the recorded representative $r_{i,a}$ taking $i$ to $a$, with $r_{i,i}=1$.
+
+The stabilizer $(L_i)_i$ is generated by
+\begin{equation}\label{eq:schreier-element}
+      r_{i,a}\,s\,r_{i,a^s}^{-1}
+      \qquad(a\in\Delta_i,\ s\in \cL_i).
+\end{equation}
+Each product fixes $i$ and all earlier points. Conversely, write an element of the stabilizer as $s_1\cdots s_k$ and let $a_j$ be the image of $i$ under its prefix of length $j$. Then $a_0=a_k=i$. The product over $j$ of $r_{i,a_{j-1}}s_jr_{i,a_j}^{-1}$ equals the given word by cancellation. This proves generation.
+
+Take each element of \eqref{eq:schreier-element} in turn and start reducing it at level $i+1$. If the current residue $p$ fixes the points before $j$, test whether $j^p$ belongs to $\Delta_j$. When it does, replace $p$ by
+\begin{equation}\label{eq:sift-update}
+     p\,r_{j,j^p}^{-1}.
+\end{equation}
+The new residue fixes $j$ as well. If we pass the last point the residue is the identity, since the action of the cover is faithful. The reduction has expressed the original element as a product of representatives from lower levels, in reverse order of their removal. These representatives all belong to $L_{i+1}$.
+
+If an image is missing at level $j$, add the current residue $p$ as a new letter, recording the program just used to construct it. Recompute the lists, orbits and representatives and restart the tests. The new letter belongs to $L$, fixes all points before $j$ and sends $j$ outside the old $\Delta_j$. Thus $|\Delta_j|$ increases. No orbit decreases, as we have retained every earlier letter. The sum of the orbit sizes is at most $v^2$, so there are at most $v^2$ additions. When a complete pass succeeds, the generating formula \eqref{eq:schreier-element} gives $(L_i)_i=L_{i+1}$ at every level. The orbit formula and this chain now give
+\begin{equation*}
+     |L|=\prod_{i=1}^{v}|\Delta_i|.
+\end{equation*}
+Reordering the points to put a specified set first gives its pointwise stabilizer.
+
+To test a new permutation begin at level one. A member which has been reduced through level $j-1$ belongs to $L_j$ by the stabilizer equalities, so a missing image proves nonmembership. Conversely a successful reduction proves membership by \eqref{eq:sift-update} and supplies a program in the original letters. For compression, scan the given generators in order and retain one only if it does not belong to the subgroup generated by its retained predecessors. Each retention at least doubles the order. Thus at most $\log(v!)\Le v^2$ letters are needed, with the empty list sufficient when $v=0$ or $1$.
+
+For the presentation, keep temporary letters with their defining relations. At termination the successful reductions give words $w_{i,a,s}$ in the letters of $\cL_{i+1}$ with relations
+\begin{equation}\label{eq:chain-relations}
+     r_{i,a}s=w_{i,a,s}\,r_{i,a^s}.
+\end{equation}
+Here each $r_{i,a}$ is a fixed word in $\cL_i$. To see that these relations suffice, take a word in $\cL_i$ and read it from the left. Start with the empty representative $r_{i,i}$. If the prefix has already been written as a lower-level word followed by $r_{i,a}$, use \eqref{eq:chain-relations} to absorb the next letter. Thus there are at most $|\Delta_i|$ possible final representatives at this level. Repeating down to the empty list at level $v+1$ gives at most $\prod_i|\Delta_i|$ possible elements in the presented group. All relations hold in the permutation image, which has precisely that order. The surjection onto the image is therefore an isomorphism. Substituting the defining programs of temporary letters, with intermediate products shared, gives the asserted relators on the supplied letters.
+
+Each rebuild uses at most $v$ levels, a list of length $O(U+v^2)$ before adjoining inverses, and at most $v$ orbit points per level. Each test uses at most $v$ updates with permutations on $v$ points. Each product or inverse is obtained by scanning and indexing explicit arrays. We can retain every intermediate instruction in chronological order, since the total number of tests and rebuilds is polynomial. The order calculation uses integers with $O(1+v\log(v+2))$ bits. Even rebuilding a chain for each compression test has polynomial cost.
+
+For $L/K$ test membership using full preimages and divide the order of the preimage by $|K|$. If an expression in specified quotient generators is wanted, adjoin generators of $K$ to their lifts during membership and replace these extra letters by the identity on passage to the quotient. Adding relators trivializing generators of $K$ to a presentation of $L$ presents $L/K$, since $K$ is normal. For an explicit additional action, use the disjoint union of the cover domain and the additional points, pairing each generator with its given action. Projection back to the cover is an isomorphism, and the stabilizers of the additional points contain $K$. Compress the resulting preimages on the original cover. All these constructions have polynomial cost.
+\end{proof}
+
+The first iteration need not give the right stabilizer even for $S_3$. Start from $(1\ 2)$ and $(1\ 2\ 3)$. Neither letter fixes $1$, so initially $L_2=1$. Choose $r_{1,2}=(1\ 2)$. The element of \eqref{eq:schreier-element} for $a=1$ and $s=(1\ 2\ 3)$ is $(1\ 2\ 3)(1\ 2)=(2\ 3)$. Its image of $2$ is missing from the singleton orbit at level two. Once it is added, the three orbit lengths are $3,2,1$, accounting for all six permutations. The original generating set was sufficient for the group. The extra letter makes the subgroup fixing the first point visible in the list.
+
+\subsection*{Images and kernels}
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::maps
+\begin{lemma}\label{lem:presentations-maps}
+For a homomorphism between permutation quotients given by generator images, one can compute the image, the kernel and lifts of elements of the image in $U^{O(1)}$ bit operations. The same bound holds for the full inverse image of a subgroup supplied inside the image. On the same presentations one can compute normal closures, commutators of normal subgroups, derived series, intersections of two subgroups when one normalizes the other, and coordinates and induced actions on a specified elementary abelian section.
+\end{lemma}
+
+\begin{proof}
+Consider $\phi:L/K\to M/N$. Pair each generating lift of the source with a lift of its image. Adjoin generators of $K\times1$ and $1\times N$. On the disjoint union of the cover domains these pairs generate exactly
+\begin{equation}\label{eq:map-graph}
+    \{(a,b)\in L\times M:\phi(aK)=bN\}.
+\end{equation}
+All the generators satisfy the stated equation. Conversely, a word for $aK$ gives a pair with the desired coordinates modulo $K$ and $N$. Multiplying by the two extra subgroups corrects the coordinates independently. The projection onto $M$ now gives the full preimage in $M$ of the image of $\phi$.
+
+Fix the second domain pointwise in \eqref{eq:map-graph} by Lemma~\ref{lem:presentations-sift}. The remaining pairs have the form $(a,1)$ with $\phi(aK)=N$. Their first projections therefore generate the full preimage of the kernel. For a lift of $bN$ in the image, use constructive membership for $b$ in the second projection and evaluate the same program on the pairs. The first coordinate of the result is a lift. To pull back a subgroup of the image, lift a generating list and adjoin the kernel. Indeed, dividing any preimage element by a word in the chosen lifts for its image leaves a kernel element.
+
+For a normal closure, begin with the supplied subgroup and add conjugates of its current generators by ambient generators and inverses whenever they enlarge the subgroup. At termination all generators normalize the result. Every added element belongs to the required closure, so this proves equality. A strict enlargement at least doubles the order of the subgroup on the cover. There are at most $\log(v!)$ strict enlargements in degree $v$. For normal subgroups $A,B$, the normal closure in the ambient group of the commutators of their generators is $[A,B]$. It is contained in $[A,B]$ by normality, and modulo that closure all generators of one subgroup commute with all generators of the other. Taking the commutator of a group with itself and iterating until equality yields the derived series, with the same bound on strict decreases. If $A$ normalizes $B$, then $B$ is normal in $\langle A,B\rangle$ and the kernel of $A\to\langle A,B\rangle/B$ is $A\cap B$.
+
+Finally suppose $A/B$ is elementary abelian, that is, a vector space under addition over a prime field $\F_p$. The zero section has the empty basis. Otherwise $p$ is the order of any nonzero vector, computable by taking the order of the cyclic subgroup it generates. Adjoin successive generators of $A$ to $B$ whenever they increase the subgroup so far. The selected images are linearly independent because subgroup generation in this section is exactly linear span, and they span when the scan is complete. To obtain coordinates, express a lift of an element in the selected generators together with generators of $B$. Evaluate its program by replacing the selected generators by basis vectors and the others by zero, products by addition and inverses by negation in $\F_p$. Applying this calculation to the images of the basis vectors gives the matrices of the specified actions.
+
+The paired domain has at most $2U$ points. In repeated subgroup operations we compress on the fixed covers before continuing and evaluate the required action of each new generator while its program is available. The number of strict changes and the bit cost of each calculation are polynomial in $U$.
+\end{proof}
+
+In particular the action on blocks in Lemma~\ref{lem:presentations-blocks} has a computable kernel, and elements of the induced group can be lifted. The containment condition for inverse images in Lemma~\ref{lem:presentations-maps} matters. If we are given an arbitrary subgroup of the codomain, we first need its intersection with the image. The cost of this intersection can be the main cost of a problem.
+
+\subsection*{From a decision to the full transporter}
+
+The distinction between finding one match and keeping all matches has an elementary illustration for strings. Suppose we are offered a decision procedure. We can ask whether a subgroup of the given permutation group contains a map between two strings, and can change both the subgroup and the target from call to call. This freedom suffices to recover all the information required in \eqref{eq:transporter}.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::binary
+\begin{lemma}\label{lem:string-recovery}
+Let $H$ act on $t$ explicitly listed positions and let $a,b$ be strings there. Given a string isomorphism decision procedure for subgroups of the permutation image, the full transporter from $a$ to $b$ can be computed with at most $(t+1)^4$ decisions and polynomial additional work in $U$. All decision inputs have length polynomial in $t+2$. The output is compressed on the original cover of $H$.
+\end{lemma}
+
+\begin{proof}
+Compute the image $Q$ on positions. Replace the colors in both strings by numbers in one common list of their distinct values. There are at most $2t$ such values, and the replacement preserves every color equality across the two strings. When $t=0$ both strings are empty, so return $H$. Otherwise the following search is made entirely in $Q$.
+
+For any right coset $Bz$ with $B\Le Q$, testing for a match in $Bz$ amounts to asking whether some $h\in B$ satisfies $a^h=b^{z^{-1}}$. This follows from \eqref{eq:translate}, applied to the action on strings. Test $Q$ first and stop if the answer is negative. Given a coset known to contain a match, prescribe the images of the positions one at a time. For the next position $x$, partition $B$ into its right cosets of $B_x$, using the orbit of $x$ to choose the representatives. Multiplying these cosets on the right by $z$ partitions $Bz$ according to the image of $x$. Keep any part with a positive test. There are at most $t$ tests at each of $t$ positions. When all images are fixed there is just one image permutation left, since $Q$ acts faithfully. This yields a witness $z_0$.
+
+To find generators, compare $a$ with itself. Number the positions $1,\ldots,t$. For each $i$, restrict the ambient group to the pointwise stabilizer $Q_i$ of the first $i-1$ positions. For every $y$ in the orbit of $i$ under $Q_i$, test the coset in $Q_i$ carrying $i$ to $y$. On a positive answer find a witness in that coset by the preceding search. The witnesses comprise one representative for each image of $i$ under the subgroup of $Q_i$ fixing the string $a$. To see that their union over $i$ generates $Q_a$, take $g\in Q_a$ and multiply it on the right by the inverse of the representative having the same first image. The result belongs to $Q_a$ and fixes the first point. Repeating at each position reduces $g$ to the identity. All representatives fix $a$, so generation holds in both directions.
+
+The first search costs at most $1+t^2$ decisions. The computation of generators considers at most $t^2$ cosets at a cost of at most $1+t^2$ decisions each. This gives at most $(1+t^2)^2\Le(t+1)^4$ calls. We compress the groups on the $t$ positions by Lemma~\ref{lem:presentations-sift} before each call. The strings, labels and generating lists thus use $O((t+2)^3\log(t+2))$ bits, regardless of the size of the cover. Finally pull $Q_a z_0$ back to $H$ by Lemma~\ref{lem:presentations-maps}, including the kernel of the action on positions. All the work outside the decisions is polynomial in $U$.
+\end{proof}
+
+In particular a quasipolynomial decision bound on this small domain gives a full answer at a cost of the form \eqref{eq:small-qp} with $M=U$. The polynomial number of decisions is absorbed by increasing the constant in the quasipolynomial exponent. This observation explains the use of the general string theorem in Section~\ref{sec:previous-approaches}. For the graph reduction we count requests for full stabilizers. If only a decision procedure is available, the extra decisions in this lemma must be charged inside each such request.
+
+\subsection*{Intersection and agreement}
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::def::intersection
+\begin{definition}\label{def:presentations-intersection}
+The \emph{internal coset intersection problem} $\CI(H)$ takes two right cosets $Az$ and $Bw$ of subgroups of $H$. It returns the empty answer if they are disjoint, and otherwise a representative $y$ in their intersection and compressed generators for $A\cap B$ on the given cover.
+\end{definition}
+
+Indeed, once $y$ is known, $Az=Ay$ and $Bw=By$, so that
+\begin{equation}\label{eq:coset-intersection}
+      Az\cap Bw=(A\cap B)y .
+\end{equation}
+The subgroup is part of the output. A program for the yes or no question alone would require an additional argument before it could be used here. For example, to impose agreement in just one projection we need the freedom to vary both lifts after that first test.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::agreement
+\begin{lemma}\label{lem:presentations-agreement}
+Let $\pi_i:H_i\to Q$ be homomorphisms and let $A_i z_i$ be cosets in $H_i$ for $i=1,2$. One call to $\CI(Q)$ and polynomial work suffice to return, as an empty set or a coset in $H_1\times H_2$, all pairs $(x_1,x_2)$ in the specified cosets for which $\pi_1(x_1)=\pi_2(x_2)$.
+\end{lemma}
+
+\begin{proof}
+Intersect $\pi_1(A_1)\pi_1(z_1)$ and $\pi_2(A_2)\pi_2(z_2)$ in $Q$. An empty answer excludes every pair. Otherwise write the answer as $Dw$, with $D=\pi_1(A_1)\cap\pi_2(A_2)$ by \eqref{eq:coset-intersection}. In each $A_i$ lift $w\pi_i(z_i)^{-1}$ to $a_i$ and put $w_i=a_i z_i$. Both $w_i$ have image $w$. Translating by this pair gives the answer
+\begin{equation}\label{eq:paired-coset}
+    \{(h_1,h_2)\in A_1\times A_2:\pi_1(h_1)=\pi_2(h_2)\}\,(w_1,w_2).
+\end{equation}
+Lift each generator of $D$ in both $A_i$ and record the resulting pair. Include also the kernels of the restricted maps in their separate coordinates. From any pair in the subgroup in \eqref{eq:paired-coset} we can remove a word in the paired lifts for its common image. The remainder belongs to the product of the two kernels. This proves generation. Lemmas~\ref{lem:presentations-sift} and~\ref{lem:presentations-maps} implement these operations on the disjoint union of the covers.
+\end{proof}
+
+Taking the two preimages of $Dw$ separately and then their direct product would be wrong. For example, if both maps are the identity on a nontrivial group and both input cosets are the whole group, that procedure returns the whole square. The answer in \eqref{eq:paired-coset} is the diagonal. The use of the same generator of $D$ for each pair of lifts is what imposes agreement.
+
+\subsection*{A common permutation for a table}
+
+A useful way to organize many constraints is to put a set of allowed maps at each possible source and target pair. For a string comparison the color decides whether to keep all maps between two positions or to discard them all. A more general comparison may retain only part of a transporter.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::def::table
+\begin{definition}\label{def:presentations-table}
+Let $H$ act on a finite set $\Lambda$. A \emph{compatible table} has an entry $T_{ij}\subseteq H$ for $i,j\in\Lambda$, either empty or a right coset, such that
+\begin{equation}\label{eq:table-law}
+  g\in T_{ij}\ \Longrightarrow\ i^g=j,\qquad
+  T_{ij}T_{i'j}^{-1}T_{i'j'}\subseteq T_{ij'}
+  \quad(i,i',j,j'\in\Lambda).
+\end{equation}
+Products and inverses of sets are taken elementwise. A \emph{solution} is an $h\in H$ with $h\in T_{i,i^h}$ for every $i$. The required output is the full set of solutions, in the form of Definition~\ref{def:presentations-presentation}.
+\end{definition}
+
+Read the second condition in \eqref{eq:table-law} along the path $i\to j\leftarrow i'\to j'$. For two strings $a,b$ on $\Lambda$, retain the entry $\{g\in H:i^g=j\}$ exactly when $a(i)=b(j)$, taking the empty set otherwise. If all three entries on the path are nonempty, their colors satisfy $a(i)=b(j)=a(i')=b(j')$. The product along the path sends $i$ to $j'$, so it belongs to the required entry. If any entry on the path is empty the inclusion is automatic. Formula \eqref{eq:transporter} gives the coset in every nonempty entry. The solutions are precisely the elements with $a^h=b$. For $a=b$ they form the string stabilizer.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::solution_coset
+\begin{lemma}\label{lem:presentations-solution-coset}
+The solution set of a compatible table is empty or a right coset in $H$ for any action on $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $S$ be the solution set. For $g,h,k\in S$ and a row $i$, put $j=i^g$, $i'=j^{h^{-1}}$ and $j'=(i')^k$. Then $g\in T_{ij}$, $h\in T_{i'j}$ and $k\in T_{i'j'}$. By \eqref{eq:table-law} their product $gh^{-1}k$ belongs to $T_{ij'}$, where $j'=i^{gh^{-1}k}$. As this holds in every row,
+\begin{equation}\label{eq:ternary}
+       SS^{-1}S\subseteq S .
+\end{equation}
+If $w\in S$, the set $Sw^{-1}$ contains the identity and is closed under taking the quotient of two elements. Indeed,
+\begin{equation*}
+     (gw^{-1})(hw^{-1})^{-1}=(gh^{-1}w)w^{-1}\in Sw^{-1}
+     \qquad(g,h\in S).
+\end{equation*}
+Thus $Sw^{-1}$ is a subgroup and $S=(Sw^{-1})w$. This works for any nonempty set satisfying \eqref{eq:ternary}.
+\end{proof}
+
+Even when there is just one position the table may impose a genuine restriction. On a singleton all of $H$ acts trivially. A nonempty coset placed in the sole entry satisfies the compatibility law and is itself the answer. For a string on that position with the same source and target color, the answer would be all of $H$. This is the distinction between a condition on the induced permutations and a condition on the elements inducing them.
+
+\subsection*{Restricting a set of answers}
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets
+\begin{lemma}\label{lem:presentations-cosets}
+A compatible table can be restricted to a right coset and translated to a table in its subgroup using at most one internal intersection per entry and polynomial work. When the group permutes a partition of the positions, the sets of maps matching whole blocks form a compatible table on the blocks. A union of explicitly given cosets promised to be empty or a single coset can be combined in polynomial time.
+\end{lemma}
+
+\begin{proof}
+For a restriction to $Bz$ write a candidate as $hz$ with $h\in B$. The target of $i$ under $h$ is the previous target acted on by $z^{-1}$, as in \eqref{eq:translate}. Thus on the same set of positions the new table in $B$ is
+\begin{equation}\label{eq:restrict-table}
+      T'_{ik}=(T_{i,k^z}\cap Bz)z^{-1}.
+\end{equation}
+An intersection of cosets is empty or a coset by \eqref{eq:coset-intersection}. The restricted entries still satisfy the rectangle condition because $(Bz)(Bz)^{-1}(Bz)=Bz$. In a product of three translated entries the two interior translations cancel. The result lies in the translated fourth entry. Membership in every required entry of \eqref{eq:restrict-table} is equivalent to $hz$ solving the original table. Each nonempty intersection supplies the needed generators and representative, so translating the output and compressing it are polynomial operations.
+
+For blocks $P,Q$ use the entry
+\begin{equation*}
+      \{g\in H:P^g=Q,\ g\in T_{i,i^g}\ \text{for all }i\in P\}.
+\end{equation*}
+To check a rectangle of blocks, follow a point of the first source block through the first map, the inverse of the second and the third. The inverse takes the image point into the second source block because the second map sends that entire block bijectively onto the first target block. We can therefore apply \eqref{eq:table-law} to the three point entries. The product matches every point of the first block and takes that block onto the last target block. Using the same block entry three times gives \eqref{eq:ternary} for that entry, proving the coset assertion. A solution for all the blocks is exactly a solution for all the points. This argument concerns the form of a block entry. Finding it is itself a matching problem, whose cost must be counted.
+
+For the union discard empty answers and return failure if none remain. Write the surviving cosets as $B_jz_j$ and choose $w$ among the $z_j$. If the union is a coset, its translate by $w^{-1}$ is a subgroup. This subgroup contains $z_jw^{-1}$ and all of $B_j$ for every $j$, the latter by removing $z_jw^{-1}$ from each translated coset. Conversely these elements generate a group containing every $B_jz_jw^{-1}$. Consequently the desired union is
+\begin{equation*}
+     \bigl\langle B_j,\ z_jw^{-1}\ \text{for all surviving }j\bigr\rangle w.
+\end{equation*}
+We use the generators of the $B_j$ in this expression and compress once more. The promise about the union is indispensable to the first inclusion.
+\end{proof}
+
+Two additional consequences of the full-preimage convention will be used repeatedly. Given $\phi:H\to Q$ and a nonempty coset $Bz$ contained in the image, $z$ and $B$ lie in the image. Lift $z$, lift generators of $B$, and adjoin the kernel to the latter list. This gives the full inverse image by \eqref{eq:full-preimage} applied to the map onto $\phi(H)$. When containment is unknown, the necessary intersection with $\phi(H)$ is a separate operation.
+
+A \emph{section} of $H$ is a quotient $A/B$ with $B\trianglelefteq A\Le H$. To intersect two cosets in this section, take their full preimages in $A$, intersect in $H$ and project. This uses just one call to $\CI(H)$, since inverse images commute with intersection and the quotient map is onto. Likewise, suppose a coset in $(A/B)^2$ is to be intersected with the diagonal, the set of pairs with equal coordinates. Take its full preimage in $A^2$ and test the diagonal in $H^2$. Every equal pair in the quotient has a lift of the form $(x,x)$ in the full preimage, and every equal pair found upstairs projects to an equal pair. This last fact could fail for an arbitrarily chosen subset of the lifts. It is one reason for including the denominator in stored subgroups.
+\fi
+
+\section{Quotients and composition factors}\label{sec:quotients-and-composition-factors}
+\ifoutline\else
+The group generated at one layer of the graph may permute far more than $d$ points. There may be many vertices, each with its own set of new neighbors. The group at a single vertex only permutes at most $d$ new edges. We need a way to recognize this local restriction after taking products, passing to a subgroup and changing the set on which the group acts.
+
+A group is \emph{simple} if it is nontrivial and has no proper nontrivial normal subgroup. A composition series of a finite group $H$ is a chain
+\begin{equation}\label{eq:composition-chain}
+     1=H_0\triangleleft H_1\triangleleft\cdots\triangleleft H_\ell=H
+\end{equation}
+with each $H_{i-1}$ normal in $H_i$ and each quotient $H_i/H_{i-1}$ simple. These quotients are the composition factors, counted with multiplicity. Only normality in the next group is required. Choosing maximal proper normal subgroups successively gives a composition series, starting from the top. The trivial group has the empty list of factors. A simple abelian group is cyclic of prime order, since every subgroup is normal and every nonidentity element must generate the whole group.
+
+For completeness, the factors are independent of the choices up to order and isomorphism. Here is the finite Jordan--Hölder argument. Use induction on $|H|$ and take two possible penultimate subgroups $M,N$. If they agree, induction there suffices. Otherwise $MN$ is a normal subgroup properly containing $M$, so it is $H$. With $J=M\cap N$ we have
+\begin{equation*}
+       M/J\simeq H/N,\qquad N/J\simeq H/M,
+\end{equation*}
+by restricting the two quotient maps. Both groups on the right are simple. A composition series of $J$ thus extends to one of $M$ and one of $N$ by a single step in each case. By induction these series have the same factors as the given series up to $M$ and $N$, respectively. On appending the final steps both lists consist of the factors of $J$, one copy of $H/M$ and one of $H/N$. This proves the assertion. In particular, for any normal subgroup, the factors below it and those of the quotient together give the factors of the group. To see this, lift a composition series of the quotient and insert a series of the normal subgroup underneath.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::def::composition
+\begin{definition}\label{def:presentations-composition}
+For an integer $d\Ge1$, let $\widehat\Gamma_d$ consist of the finite groups whose simple composition factors \emph{all} embed in $S_d$. For $\Gamma_d$ require this only of the \emph{nonabelian} composition factors.
+\end{definition}
+
+A cyclic group of prime order $p$ embeds in $S_d$ precisely when $p\Le d$. A $p$-cycle proves sufficiency, and a nonidentity permutation of order $p$ has a cycle of length $p$. Thus the hat imposes a restriction on primes even for abelian groups. On the other hand, no bound on the number of factors is imposed. Products of arbitrarily many groups of order two lie in $\widehat\Gamma_2$. This is consistent with the many independent choices in a binary tree.
+
+% PP Pseudo-Proofs/references.md#references::ref::Luks
+For the restriction on all composition factors, the following closure argument goes back to \citet[Section~3.1, Lemmas~3.1--3.3]{Luks82}. We include the variant for the nonabelian factors. The subgroup assertion calls for some care. A subgroup of $S_d$ already acts on $d$ points. A quotient need not inherit that action, since the denominator may move the points. For a simple quotient we can find a different action by looking at just one point stabilizer in a suitably chosen subgroup.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::section
+\begin{lemma}\label{lem:presentations-section}
+Every simple section of $S_d$ embeds in $S_d$. Both $\Gamma_d$ and $\widehat\Gamma_d$ are closed under taking subgroups, quotients and extensions.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be a simple section of $S_d$. Among the subgroups of $S_d$ admitting a surjection onto $T$, choose one, say $J$, of least order and fix such a map $\phi$. Since $T$ is nontrivial, some point $x$ is moved by $J$. The subgroup $J_x$ is proper, so minimality gives $\phi(J_x)<T$. Moreover,
+\begin{equation}\label{eq:simple-section-index}
+  [T:\phi(J_x)]=[J:J_x\ker\phi]\Le[J:J_x]=|x^J|\Le d .
+\end{equation}
+Let $T$ act by right multiplication on the right cosets of $\phi(J_x)$. The kernel is normal in $T$ and lies in this proper subgroup, hence is trivial by simplicity. Add fixed points as needed to obtain the embedding.
+
+Now let $A\Le H$. Intersect \eqref{eq:composition-chain} with $A$ and omit repeated terms. For each original link the inclusion of $A\cap H_i$ into $H_i$ induces an injection
+\begin{equation}\label{eq:restricted-link}
+    (A\cap H_i)/(A\cap H_{i-1})\ \hookrightarrow\ H_i/H_{i-1},
+\end{equation}
+since the map into $H_i/H_{i-1}$ has kernel exactly $A\cap H_{i-1}$. Refining this link gives simple sections of the old factor. For a factor embedded in $S_d$, the first part of the proof puts all these sections in $S_d$ as well. A cyclic factor of prime order contributes at most a copy of itself. Hence either restriction is inherited by $A$. The description of factors above and below a normal subgroup proves the quotient and extension assertions.
+\end{proof}
+
+In particular both classes are closed under sections and finite direct products. The proof of \eqref{eq:simple-section-index} is an existence argument. When constructing the graph queries we will need to know that the class restriction holds, and will not have to search over the subgroups $J$ in that proof.
+
+For the group calculations it is useful to record separately the size of a largest nonabelian factor and the combined orders of all such factors. Two groups can have the same largest factor and quite different numbers of independent copies of it.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::def::parameters
+\begin{definition}\label{def:presentations-parameters}
+Let $\cT(H)$ be the \emph{multiset of nonabelian composition factors} of $H$. Put
+\begin{equation}\label{eq:factor-parameters}
+   \eta(H)=\max\bigl(\{2\}\cup\{\lceil\log |T|\rceil:T\in\cT(H)\}\bigr),
+   \qquad
+   \beta(H)=\prod_{T\in\cT(H)} |T| .
+\end{equation}
+An empty product is one. Write $\eta_d=\max(2,\lceil\log(d!)\rceil)$.
+\end{definition}
+
+For $N\trianglelefteq H$, the composition series through $N$ gives
+\begin{equation*}
+  \eta(H)=\max\{\eta(N),\eta(H/N)\},\qquad
+  \beta(H)=\beta(N)\beta(H/N).
+\end{equation*}
+Both quantities in \eqref{eq:factor-parameters} can only decrease or stay the same on passing to a section. For a subgroup, the product of the orders of \emph{all} factors refining \eqref{eq:restricted-link} is the order of its source, hence at most $|H_i/H_{i-1}|$. If the old factor is abelian there are no new nonabelian factors in this link. For each nonabelian old factor, multiplying just the nonabelian orders therefore contributes at most its order to $\beta$, and no one new order exceeds it. This proves both monotonicity statements for subgroups. The formulas for a normal subgroup give them for quotients. Finally $H\in\Gamma_d$ implies $\eta(H)\Le\eta_d$ by the embedding requirement.
+
+When $H$ is specified by a quotient $L/K$, it is $H$ whose factors are being restricted. For example $L=S_7\times S_2$ and $K=S_7\times1$ present a group of order two, although the order of the cover is divisible by seven. If all factors of the cover embedded in $S_2$, their orders would be powers of two, which is impossible. In the graph reduction the group will already be given on a faithful domain and the restriction will hold there.
+\fi
+
+\section{One layer of flags}\label{sec:one-layer-of-flags}
+\ifoutline\else
+Return to the problem of matching a prescribed vertex of one connected graph with a prescribed vertex of another. Take disjoint copies of the two graphs, even if they happen to have the same labels or the same edges. A bijection between the components carrying one root to the other is an isomorphism if and only if it and its inverse together define an automorphism of the union. More generally, any automorphism of the union exchanging the roots gives such a bijection by restriction. Indeed, it carries the set of all vertices reachable from the first root onto the set reachable from the second. This converts the search for a map between two components into a question about one group.
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::def::frontier
+Let the two components have the same positive size, let $E$ denote the edge set of their disjoint union and let $R$ be the two-element set of roots. Color each vertex by its degree in the whole union, written $\deg x$. With distance measured from the nearer root, put
+\begin{equation}\label{eq:layer-sets}
+  X_i=\{x:\operatorname{dist}(x,R)\Le i\},\qquad
+  Y_i=X_{i+1}\setminus X_i .
+\end{equation}
+Write $G_i$ for the full group of automorphisms of the graph induced on $X_i$ preserving these colors and stabilizing $R$ as a set. The word \emph{full} is important. An automorphism of the smaller graph can disappear when we enlarge the radius, as it did on the path. We retain all those permitted by the information up to the current radius.
+
+A shortest path from a vertex of $X_i$ to $R$ stays in $X_i$. Hence distances to $R$ computed there are the original distances. In particular every member of $G_{i+1}$ preserves $X_i$ and $Y_i$ separately and restricts on $X_i$ to a member of $G_i$. For the computation in the other direction, assume we have generators of $G_i$. Each edge from an old vertex $a\in X_i$ to a vertex outside $X_i$ ends in $Y_i$, by the distance inequality for adjacent vertices. Make one \emph{flag} for each such incidence, and write
+\begin{equation}\label{eq:flag-sets}
+    F_i(a)=\{(a,y):y\in Y_i,\ \{a,y\}\in E\},\qquad
+    F_i=\bigsqcup_{a\in X_i}F_i(a) .
+\end{equation}
+The size of each fiber is known before we identify any of the new endpoints. In fact
+\begin{equation}\label{eq:flag-count}
+    |F_i(a)|=\deg a-\deg_{X_i}a ,
+\end{equation}
+where the second degree counts neighbors within $X_i$. Both terms are invariant under $G_i$. It is for this identity that we retained the degree in the whole graph as a color.
+
+\subsection*{The action before identifying equal endpoints}
+
+Form a permutation group $W$ on the disjoint union of $X_i$ and the flags. It consists of the permutations which act on $X_i$ as some $g\in G_i$ and carry $F_i(a)$ onto $F_i(a^g)$ for every $a$. At this point we have imposed no consistency on the second endpoints of flags in different fibers. Equation~\eqref{eq:flag-count} ensures that every $g$ has a lift. Number each fiber in the order of its new vertex labels and let $\widetilde g$ preserve these numbers as it carries each fiber to its required target. This definition gives $\widetilde{gh}=\widetilde g\,\widetilde h$ because both sides take a numbered flag to the flag with the same number in the same final fiber.
+
+Restriction onto $X_i$ maps $W$ onto $G_i$. Its kernel permutes each flag fiber independently and every choice of these permutations occurs. Thus the sequence
+\begin{equation}\label{eq:flag-extension}
+    1\longrightarrow\prod_{a\in X_i}\Sym(F_i(a))
+        \longrightarrow W\longrightarrow G_i\longrightarrow 1
+\end{equation}
+is exact. In particular we can generate $W$ by lifting the given generators and adding adjacent transpositions within the numbered fibers. To see that this suffices, follow any permutation in $W$ by the inverse of the numbered lift of its restriction. What remains lies in the displayed kernel. Empty fibers and singleton fibers require no extra generators.
+
+Suppose $G_i\in\widehat\Gamma_D$ for $D$ as in \eqref{eq:working-degree}. We have $|F_i(a)|\Le\delta\Le D$, so every symmetric group in the product embeds in $S_D$. Lemma~\ref{lem:presentations-section}, first for these groups and their product and then for the extension \eqref{eq:flag-extension}, gives $W\in\widehat\Gamma_D$. There is no restriction on how many old vertices contribute fibers. The product is described by the separate generators just given, even when its order is exponential in the number of old vertices.
+
+\subsection*{One string for the entire extension}
+
+For $f=(a,y)$ and $g=(b,z)$ in $F_i$ write a single color at each ordered pair,
+\begin{equation}\label{eq:flag-color}
+  c_i(f,g)=\bigl([y=z],\ \deg y,\ [\{y,z\}\in E]\bigr).
+\end{equation}
+Brackets denote truth values. The domain is $F_i\times F_i$, including the diagonal. In this additional action of $W$ the same element permutes both coordinates. We still represent $W$ faithfully on $X_i\sqcup F_i$.
+
+For a small example it suffices to draw one of the two components. Let $r$ have neighbors $a,b$, each adjacent to both $y$ and $z$, and include the edge $\{y,z\}$. These seven edges give the whole component. From radius one to radius two order the flags as
+\begin{equation*}
+   f_1=(a,y),\qquad f_2=(b,y),\qquad f_3=(a,z),\qquad f_4=(b,z).
+\end{equation*}
+The two degrees in the new layer are both three. In Figure~\ref{fig:flag-layer} we use the letter $\mathsf E$ in the matrix for the color $(1,3,0)$ of equal endpoints, and $\mathsf A$ for $(0,3,1)$, the color of distinct adjacent endpoints.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/flag-layer}
+  \caption{The four incidences at a new layer and the string on their ordered pairs. The dashed line separates the layers. Circles and squares in the middle panel distinguish the two endpoints. The arrow denotes the exchange $\alpha$ at $a$.}
+  \label{fig:flag-layer}
+\end{figure}
+
+The transposition $\alpha=(f_1\ f_3)$ is allowed at $a$ in the product in \eqref{eq:flag-extension}. It sends the pair $(f_1,f_2)$ to $(f_3,f_2)$, turning an $\mathsf E$ into an $\mathsf A$. More generally each pair with one flag at $a$ and one at $b$ changes color. There are eight such ordered pairs, since either fiber may come first. Pairs within a single fiber keep their colors. The simultaneous exchange $(f_1\ f_3)(f_2\ f_4)$ preserves the matrix and interchanges $y$ with $z$. A choice which is impossible by itself at $a$ is therefore possible if accompanied by a particular choice at $b$.
+
+When both components are present, the string also includes pairs of flags in different components. The two truth values for such a pair are both zero. This is part of the same definition \eqref{eq:flag-color}. No preliminary decision about which component goes to which is required.
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::extension
+\begin{lemma}\label{lem:flag-extension}
+Assume $Y_i\ne\varnothing$ and $G_i\in\widehat\Gamma_D$. Let
+\begin{equation}\label{eq:flag-stabilizer}
+   \cS_i=\{w\in W:c_i(f^w,g^w)=c_i(f,g)
+                     \text{ for all }f,g\in F_i\}.
+\end{equation}
+There is a natural isomorphism from $\cS_i$ onto $G_{i+1}$. Given compressed generators of $G_i$, one string stabilization in $W\in\widehat\Gamma_D$ returning compressed generators of $\cS_i$ on $X_i\sqcup F_i$, and polynomial work, suffice to obtain compressed generators of $G_{i+1}\in\widehat\Gamma_D$.
+\end{lemma}
+
+\begin{proof}
+On the flags in \eqref{eq:flag-sets} write $p:F_i\to Y_i$ for the second endpoint map. It is onto, since the penultimate vertex of a shortest path to a new vertex is old. By the first coordinate of \eqref{eq:flag-color}, a permutation $w\in \cS_i$ preserves in both directions the equivalence relation $p(f)=p(g)$. Hence the rule
+\begin{equation}\label{eq:descend-flags}
+     p(f)^{\bar w}=p(f^w)
+\end{equation}
+defines a permutation of $Y_i$. It does not depend on the choice of $f$ and its inverse is the rule obtained from $w^{-1}$. On $X_i$ take $\bar w$ to agree with $w$. Applying the rule successively to two permutations shows that $w\mapsto\bar w$ is a homomorphism.
+
+On the old vertices $\bar w$ belongs by restriction to $G_i$. On a new vertex $y$ take any flag $f$ with $p(f)=y$. The middle entry of the color at $(f,f)$ gives preservation of $\deg y$. For two new vertices take a flag at each. The last entry of the color on that pair gives preservation of adjacency and nonadjacency within $Y_i$. Finally, by the definition of $W$ and by \eqref{eq:descend-flags},
+\begin{equation}\label{eq:flag-endpoints}
+      (a,y)^w=(a^{\bar w},y^{\bar w})\qquad ((a,y)\in F_i).
+\end{equation}
+The crossing edges correspond bijectively to the flags. They are mapped onto themselves as a set, so no crossing nonedge can become an edge. Thus $\bar w$ preserves the entire induced graph, its colors and the root pair.
+
+In the other direction, any $u\in G_{i+1}$ restricts to a member of $G_i$ because distances from $R$ in \eqref{eq:layer-sets} are preserved. Act on $X_i$ by this restriction and on each flag by $(a,y)\mapsto(a^u,y^u)$. The resulting permutation belongs to $W$ and preserves all three entries of \eqref{eq:flag-color}. It induces $u$ by \eqref{eq:descend-flags}. Conversely, lifting $\bar w$ by both endpoints recovers $w$ by \eqref{eq:flag-endpoints}. The two operations are inverse. Here simplicity of the graphs is used explicitly, since there is only one flag for a given pair of adjacent endpoints.
+
+Equation~\eqref{eq:flag-extension} and Lemma~\ref{lem:presentations-section} give the class restriction for $W$ and hence for its subgroup $\cS_i$ and the isomorphic group $G_{i+1}$. To compute the generators on $X_{i+1}$, select one flag at each new vertex and apply \eqref{eq:descend-flags} to every returned generator. Their images generate the entire next group by surjectivity. Lifting, constructing the string, taking these images and compressing them by Lemma~\ref{lem:presentations-sift} are polynomial operations on the explicit arrays.
+\end{proof}
+
+\subsection*{Which kernel is retained?}
+
+The isomorphism in Lemma~\ref{lem:flag-extension} concerns the subgroup of $W$ in \eqref{eq:flag-stabilizer}. It does not assert that $W$ acts faithfully on the string positions. For instance let a root have three children, two of them leaves and the third the parent of a further leaf. At radius one the two old leaves may be exchanged while every flag at the boundary is fixed. This exchange belongs to $G_2$ and has to survive the computation. On the set of flag pairs it induces the identity.
+
+Let $\psi$ denote the action homomorphism of $W$ on $F_i^2$. If we perform a stabilization in the permutation image $\psi(W)$, and it returns a group $B$ there, the required answer is $\psi^{-1}(B)$. We can lift the returned generators and adjoin $\ker\psi$ by Lemma~\ref{lem:presentations-maps}. A further compression on $X_i\sqcup F_i$ restores the output bound \eqref{eq:reply-size}. The calculation can equally be done in $W$ from the outset, with the positions regarded as an additional action. There is no need to list the elements of either kernel.
+\fi
+
+\section{Component matching and witnesses}\label{sec:component-matching-and-witnesses}
+\ifoutline\else
+The preceding construction lets us keep all choices through the last layer of a component. At that point there is no further condition within the component, and it is safe to select just one map. For a disconnected graph we still have to decide which pairs of components to compare. The fact that different components cannot have a common neighbor now works in our favor.
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::flags
+\begin{proposition}\label{prop:flags}
+Given the two input graphs on $n$ vertices, let $\kappa(G)$ be the number of connected components of the first graph, including isolated vertices. With $D$ as in \eqref{eq:working-degree}, the isomorphism problem with a witness reduces deterministically to at most
+\begin{equation}\label{eq:filter-count}
+    n\bigl(n-\kappa(G)\bigr)\Le n^2
+\end{equation}
+string stabilizations in groups belonging to $\widehat\Gamma_D$. Each stabilization is to return compressed generators of the full stabilizer on the given faithful domain. Every request has length polynomial in $n+2$, and all work outside the requests is polynomial in $n+2$, with absolute exponents.
+\end{proposition}
+
+\begin{proof}
+For a fixed choice of roots in two components of size $m\Ge1$, start with their two-element set $R$. There is no edge between the two roots. Thus $G_0$ is the full group on two points if the degrees are equal and is trivial otherwise. It belongs to $\widehat\Gamma_D$ because $D\Ge5$. If the degrees differ we may already reject this rooted comparison. Otherwise generate $G_0$ by the transposition, and for every nonempty new layer apply Lemma~\ref{lem:flag-extension} once. This maintains the entire group specified after \eqref{eq:layer-sets} and its class restriction. Every shortest path in a component of $m$ vertices has length at most $m-1$. Hence there are at most $m-1$ calls. The test for an empty next layer is a scan of the edges.
+
+When both components have been exhausted, scan the returned generators for one which exchanges the two roots. If each generator fixes both roots, so does every word in them. Otherwise the restriction of a generator exchanging the roots gives a rooted isomorphism by preservation of paths. Conversely, any rooted isomorphism together with its inverse is an automorphism of the two components preserving the root set and all degree colors, so it lies in the last group. The generator test therefore decides the rooted question for \emph{every} generating list of that group. For $m=1$ the initial transposition suffices with no stabilization.
+
+Compute connected components by starting at the first unvisited vertex, following all edges from newly reached vertices until no more are reached, and repeating. On the source side take the first remaining component $C$ and fix its least vertex as root. Try in increasing vertex order all possible second roots in the still unused target components of size $|C|$. If there is no target of that size, or if every trial fails, reject. Otherwise save the first successful vertex map on $C$ and remove that pair of components. The order of the scans fixes all choices outside the replies to the requests.
+
+To justify the removal, for each connected isomorphism type consider its multiplicity among the remaining components of each graph. These multiplicities are equal for every type exactly when the remaining graphs are isomorphic. Necessity follows because a graph isomorphism permutes connected components. For sufficiency, pair occurrences of the same type arbitrarily and take the union of component isomorphisms. Removing the successful pair subtracts one on each side for precisely one type. The equality test is therefore invariant under this removal. We need never compute the names of the types.
+
+If no root works, no unused target component is isomorphic to $C$, since any isomorphism would give one of the tried images of its fixed root. This proves rejection is correct even if earlier successes involved several indistinguishable copies. When the source is exhausted, equality of the original orders and the removal of equal sizes imply that the target is exhausted as well. The disjoint union of the saved maps is a bijection. Edges and nonedges within components are respected, and pairs in different components are nonedges on both sides. On the empty pair, there are no trials and this union is the empty permutation.
+
+We consider each source component at most once. Including failed trials, the number of calls is at most
+\begin{equation*}
+    \sum_{C\ \mathrm{component\ of}\ G} n(|C|-1)
+         =n\bigl(n-\kappa(G)\bigr).
+\end{equation*}
+This proves \eqref{eq:filter-count}. We try at most $n\kappa(G)$ root pairs, including trials that use no calls.
+
+For a single nonempty layer the two components together contain at most $2n$ vertices and at most $n(n-1)$ edges. Each flag uses a different crossing edge. For the faithful degree $v$ and the number $t$ of string positions we consequently have
+\begin{equation}\label{eq:flag-degrees}
+     v=|X_i|+|F_i|\Le 2n+n(n-1),\qquad
+     t=|F_i|^2\Le n^2(n-1)^2 .
+\end{equation}
+By \eqref{eq:flag-count} the number of extra adjacent transpositions is at most $|F_i|$. Lifting the compressed old list and forming the induced permutations on pairs uses polynomially many bits and operations. The entries of \eqref{eq:flag-color} have $O(\log(n+2))$ bits each. Compress the generators on the faithful domain, evaluating the actions on pairs for the retained generators. Each returned list has size bounded by \eqref{eq:reply-size}. After applying \eqref{eq:descend-flags}, compress the new list again on at most $2n$ vertices. These bounds hold afresh at every layer. In particular, the length of a list is bounded in terms of the current domain independently of the number of earlier calls. Together with the counts of trials and calls this proves the polynomial local bound.
+\end{proof}
+
+For example, take two copies of a three-vertex path and one isolated vertex on each side, with a different ordering of the seven labels in the two graphs. A source path can be paired with either target path. If its root is a leaf, a trial at the middle vertex fails the degree test, and a trial at either leaf of either path succeeds. Once a path has been saved, no choice within it can change the rooted comparison on the other path. If the second input had a triangle in place of one of its paths, matching the two available paths would leave one path and one triangle. Every trial for that pair fails. The multiplicity of the path has fallen by one on both sides and the discrepancy remains.
+
+\subsection*{A comparison that fails at the last layer}
+
+The two graphs in Figure~\ref{fig:eight-flags} agree in their degree counts even at each distance from the root. To construct the first graph, join a root $r$ to four vertices $a_0,\ldots,a_3$. Add a vertex $y_j$ adjacent to $a_j$ and $a_{j+1}$ for each $j$, taking subscripts modulo four. For the second graph start with the same star, with primed labels. This time give $y'_0,y'_1$ the same two neighbors $a'_0,a'_1$ and give $y'_2,y'_3$ the neighbors $a'_2,a'_3$. There are no further edges. The root is the unique vertex of degree four in each graph, so a single choice of target root matters.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/eight-flags}
+  \caption{The two graphs with their roots removed. Restore a root on each side of the vertical line by joining it to the four circles on that side. The squares form the last layer.}
+  \label{fig:eight-flags}
+\end{figure}
+
+At radius one the two stars may be exchanged and their leaves permuted freely. There are $2(4!)^2$ elements in $G_1$. Each of the eight leaves has two flags, so \eqref{eq:flag-extension} gives $2(4!)^2\,2^8$ possibilities before the string test. The last two entries of \eqref{eq:flag-color} are constant, equal to $2$ and $0$. Only equality of endpoints can prevent the exchange.
+
+Identify the flags in each equality class. An exchange would now carry the eight-cycle on the left onto the two four-cycles on the right, which is impossible by connectedness. We can even count what survives. On the left the image of $a_0$ has four choices and the image of its neighbor $y_0$ has two. These determine the rest of the cycle in order, and all eight choices work. On the right we may exchange the two cycles and, within each, independently permute the two circles and the two squares. This gives $2\cdot4^2=32$ choices. By Lemma~\ref{lem:flag-extension} the stabilizer has order $8\cdot32=256$. Every one of these maps fixes both roots.
+
+Now compare the first graph with a second copy of itself. There are $8^2$ ways to fix the roots and act on the two copies. One particular exchange, taking each label to its copy, carries this subgroup onto the set of all exchanges by right multiplication. Thus the final group has order $2\cdot8^2=128$. The positive instance has the smaller group. What decides the comparison is its action on the two roots.
+
+\subsection*{The remaining group problem}
+
+Each request of Proposition~\ref{prop:flags} can be passed to an algorithm for compatible tables. To see how, return to the four flags of Figure~\ref{fig:flag-layer}. Consider the row indexed by the ordered pair $(f_1,f_2)$. The column $(f_3,f_2)$ is reachable by the exchange at $a$ alone, but we must erase the entry because the color changes. The column $(f_3,f_4)$ is reachable by the simultaneous exchange at $a$ and $b$, and here the color agrees. We retain every element of $W$ taking the row to this column. Other rows will impose their own conditions on those elements.
+
+There is one economy in writing the table. In a given row every retained entry is a translate of the same subgroup, so we can store its generators just once. We count the resulting bits to make explicit the size of the problem handed to the group algorithm.
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::service
+\begin{lemma}\label{lem:flag-table}
+For every request of Proposition~\ref{prop:flags} one can construct, in polynomial time, a compatible table in the same group $W$ with solution set $\cS_i$ and with an explicit representation of length $O((n+2)^{10}\log(n+2))$ bits. The construction requires no restriction on the kernel of the action on positions.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda=F_i^2$, with $v$ and $t$ as in \eqref{eq:flag-degrees}. For each position $p\in\Lambda$ compute the stabilizer $W_p$ in $W$ and the orbit of $p$. For $q$ in that orbit find one $z_{pq}\in W$ carrying $p$ to $q$. The orbit traversal of Section~\ref{sec:orbits-and-transporters} gives the representatives, and Lemma~\ref{lem:presentations-sift} on the disjoint union of the faithful and position domains gives the stabilizer. Project the resulting generators back to the faithful domain and compress there. The table is
+\begin{equation}\label{eq:flag-table}
+   T_{pq}=
+   \begin{cases}
+      W_pz_{pq},& q\in p^W\ \text{and}\ c_i(p)=c_i(q),\\
+      \varnothing,&\text{otherwise}.
+   \end{cases}
+\end{equation}
+Here $c_i(p)$ denotes the color of the ordered pair $p$. This is the string case of \eqref{eq:table-law}. For each $w\in W$ and each row $p$, the entry at $q=p^w$ contains $w$ precisely when the two colors agree. Thus the solutions are exactly the elements of \eqref{eq:flag-stabilizer}. In particular they include the kernel of the action on $\Lambda$.
+
+Store the generators of $W_p$ once per row of \eqref{eq:flag-table}. With at most $(v+1)^2$ permutations per row and at most one representative per entry, the row lists and entries have at most $O(t(v+1)^3+t^2(v+1))$ indices and flags. The ambient generators also give their permutations of the $t$ positions. Including these and the domain specifications, the length in bits is at most
+\begin{equation}\label{eq:graph-record}
+  O\Bigl(\bigl(t(v+1)^3+t^2(v+1)+(v+1)^2(v+t+1)\bigr)\log(n+2)\Bigr).
+\end{equation}
+Indeed each index uses $O(\log(n+2))$ bits by \eqref{eq:flag-degrees}, even if it refers to a location in the representation just described. The two leading terms there have respective degrees at most $4+3\cdot2$ and $2\cdot4+2$ in $n+2$. This proves the claimed bound. The orbit, lifting and compression routines have polynomial cost for every row, and writing all $t^2$ entries does also.
+\end{proof}
+
+The tenth power here is a storage bound for a convenient representation. The important point is that its exponent is fixed before the graphs are given. We can now separate the cost of the graph construction from the dependence on the degree in the table algorithm.
+
+\begin{proposition}\label{prop:graph-transfer}
+Let $f$ be a nondecreasing computable function on the nonnegative integers with positive integer values. Suppose a single deterministic procedure, given $D\Ge5$, solves compatible tables on explicit actions of faithfully presented groups in $\widehat\Gamma_D$. Suppose it returns the empty answer or the full coset, compressed on the given faithful domain, using at most $f(D)N^b$ charged operations for an absolute $b\Ge0$. Here $N\Ge16$ is the explicit input size including the permutation degrees and the parameter. Then graph isomorphism with a witness has a deterministic bound
+\begin{equation}\label{eq:graph-transfer}
+       T(n,d)\Le C f\bigl(\max(5,d)\bigr)^e(n+2)^k
+\end{equation}
+for absolute constants $C,e,k$ independent of $n,d$. It suffices to solve the tables of Lemma~\ref{lem:flag-table}.
+\end{proposition}
+
+\begin{proof}
+Decode the input and form $D$ by Lemma~\ref{lem:padding}. In the graph requests $D\Le n+5$, so even a unary field for $D$ has polynomial length. Apply Lemma~\ref{lem:flag-table} at each stabilization. The identity solves the table, so its answer coset is a subgroup. More explicitly, if a coset $Bz$ contains $1$, then $z\in B$ and $Bz=B$. Thus the subgroup generators returned with any representative are precisely generators of $\cS_i$. No further search for a representative fixing the string is needed.
+
+By \eqref{eq:graph-record} and \eqref{eq:flag-degrees}, all request sizes are at most $(n+2)^r$ for a fixed integer $r$ large enough. Let $P(n+2)$ be a fixed polynomial covering the outer work, the construction of the tables, reading the replies, and recovery and encoding of the output. The calculation of Proposition~\ref{prop:flags} works for any valid compressed lists returned. We can therefore substitute the procedure on the actual requests using \eqref{eq:solved-requests}. The resulting cost before the final simulation is bounded by
+\begin{equation*}
+     P(n+2)+ n^2 f(D)(n+2)^{rb}.
+\end{equation*}
+All requests are resolved. Apply Lemma~\ref{lem:realization} once. Since $f(D)\Ge1$ and $D\Le\max(5,d)$, its fixed polynomial overhead gives \eqref{eq:graph-transfer}.
+\end{proof}
+
+The monotonicity convention costs nothing for fixed-parameter tractability. Given a computable bound $g$, one can take $f(D)=\max\{1,g(0),\ldots,g(D)\}$ for integer-valued $g$. This maximum is used only in the estimate. In particular, \eqref{eq:graph-transfer} would already give \eqref{eq:fpt} without an explicit formula for $f$.
+
+For $f(D)=2^{O(D)}$ the fixed power of $f$ in \eqref{eq:graph-transfer} still has a linear exponent, and \eqref{eq:padding-factor} gives the dependence in Theorem~\ref{thm:main}. A cost $2^{O(D\log(D+2))}$ instead gives $2^{O(d\log(d+2))}(n+2)^{O(1)}$, which already suffices for \eqref{eq:fpt}. Neither substitution requires that the graph program be given $d$ or the function $f$.
+
+The remaining task is to find all simultaneous matches in a compatible table in $2^{O(D)}N^{O(1)}$ bit operations, or to certify that none exist. For a table obtained from the graph, exhibiting one solution would tell us nothing, since the identity is available before we start. The information we need is which other permutations survive with it. On the marked path these include both orientations until we see the first endpoint. On a general graph several choices may remain even at the last radius. Only then do we read a single map from the generators and put the components together.
+\fi

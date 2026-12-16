@@ -127,7 +127,7 @@ $$
 <a id="8_height/3_closure::thm::compute"></a>`thm::compute` << [def::residual](#8_height/3_closure::def::residual), [8_height/1_prices::def::price](1_prices.md#8_height/1_prices::def::price), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
 **Theorem (Effective height).**
-For a permutation quotient $Q\in\widehat\Gamma_d$ its height and, for $Q\ne1$, its characteristic witness at that height can be computed in $P^{O(1)}N^{O(1)}$ bit operations without intersection requests. The simple factors in the witness and their transport under generators are supplied on the domains of [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Their stored data have size $P^{O(1)}N^{O(1)}$.
+For a permutation quotient $Q\in\widehat\Gamma_d$ its height and, for $Q\ne1$, its characteristic witness at that height can be computed in $\mathfrak{q}_d^{O(1)}N^{O(1)}$ bit operations without intersection requests. The simple factors in the witness and their transport under generators are supplied on the domains of [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Their stored data have size $\mathfrak{q}_d^{O(1)}N^{O(1)}$.
 
 **Proof.**
 
@@ -151,8 +151,8 @@ For a permutation quotient $Q\in\widehat\Gamma_d$ its height and, for $Q\ne1$, i
    $$
    The leading bit gives $k$ and the remaining bits give $w$. The last term is a left shift by 44 followed by a right shift by $k$. Thus computing $B(t)$ from $t$ uses $O(1+\log t)$ bits. The separate group order for $\tau_0(A_t)$ has $O(t\log t)$ bits.
 
-3. **All other groups.** By [letters](../2_groups/3_services.md#2_groups/3_services::lem::letters) the simple group has a table of size $P^{O(1)}$. Test innerness by comparing with conjugation by its elements. To compute the price in [price](1_prices.md#8_height/1_prices::def::price) take $u$ to be the binary length of $|T|$ minus one. Find the largest integer $z$ with $z^2\le C_*^2 u$ by binary search. Return $\min(u,z)$, with type I precisely when $u\le z$. No representation of $T$ over a field is required.
+3. **All other groups.** By [letters](../2_groups/3_services.md#2_groups/3_services::lem::letters) the simple group has a table of size $\mathfrak{q}_d^{O(1)}$. Test innerness by comparing with conjugation by its elements. To compute the price in [price](1_prices.md#8_height/1_prices::def::price) take $u$ to be the binary length of $|T|$ minus one. Find the largest integer $z$ with $z^2\le C_*^2 u$ by binary search. Return $\min(u,z)$, with type I precisely when $u\le z$. No representation of $T$ over a field is required.
 
 4. **Output.** At most $\tau_0(Q)\le\log|Q|$ residual updates suffice by [height](#8_height/3_closure::thm::height). The first trivial residual gives the height since $Q/D_i(Q)\in\mathcal C_i$. At positive height the preceding residual is a witness. Its center is the abelian part and its derived group is a product of nonabelian simple groups. Find these factors, their generator actions and the center by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The number of updates, chief layers and kernel comparisons is polynomial in the cover data.
 
-   Each update uses a polynomial number of group operations on the same covers and explicit domains of size $P^{O(1)}N^{O(1)}$. Store compressed generators and their current actions. The size exponents are independent of the number of updates. $\blacksquare$
+   Each update uses a polynomial number of group operations on the same covers and explicit domains of size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. Store compressed generators and their current actions. The size exponents are independent of the number of updates. $\blacksquare$

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+    f/.style={draw=Ink,line width=.65pt,inner sep=0pt,minimum width=3.3cm,minimum height=1.35cm},
+    rc/.style={circle,inner sep=1pt,minimum size=5.8mm,draw=Ink,fill=white},
+    arr/.style={gi arrow,shorten >=1.5pt,shorten <=1.5pt}]
+  \foreach \x/\i in {0/i,5/k}{
+    \node[f,fill=Accent!6] at (\x,2.5) {};
+    \node[f] at (\x,-.65) {};
+    \node at (\x,3.58) {position $\i$};
+    \foreach \z/\j in {-1/0,0/1,1/2}{
+       \node[rc] (\i t\j) at (\x+\z,2.5) {$\j$};
+       \node[rc] (\i b\j) at (\x+\z,-.65) {$\j$};
+    }
+    \node[font=\footnotesize] at (\x,-1.75) {position $\i$ fixed};
+  }
+  \draw[arr] (it0) -- (ib1);
+  \draw[arr] (it1) -- (ib2);
+  \draw[arr,dashed,preaction={draw=white,line width=2.7pt}] (it2) -- (ib0);
+  \foreach \j in {0,1,2}{\draw[arr] (kt\j) -- (kb\j);}
+  \node[left] at (-1.59,.96) {$+1$};
+  \node[right] at (6.59,.96) {$+0$};
+  \node at (0,-2.25) {local translation};
+  \node at (5,-2.25) {trivial action};
+\end{tikzpicture}

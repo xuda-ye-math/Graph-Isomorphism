@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,text=Ink, x=1cm, y=1cm,
+  strip/.style={draw=Ink,line width=.75pt,minimum height=.97cm,minimum width=4.55cm},
+  q/.style={circle,draw=Ink,inner sep=1pt,minimum size=7mm,line width=.8pt}]
+  \node at (-2.0,1.65) {$L=S_7\times S_2$};
+  \node at (3.05,1.65) {$H=L/K\simeq S_2$};
+  \node[strip,fill=Accent!13] (K) at (-2,.76) {$K=\{(\sigma,1):\sigma\in S_7\}$};
+  \node[strip] (C) at (-2,-.76) {$Kz=\{(\sigma,s):\sigma\in S_7\}$};
+  \node[q,fill=Accent!13] (a) at (3.05,.76) {$1$};
+  \node[q] (b) at (3.05,-.76) {$s$};
+  \draw[gi arrow] (K)--node[above]{$\pi$}(a);
+  \draw[gi arrow] (C)--node[below]{$\pi$}(b);
+  \draw[gi arrow] (K.west) to[out=170,in=190,looseness=1.6] node[midway,left]{$\cdot\,z$} (C.west);
+  \draw[gi arrow] (a.east) to[out=10,in=-10,looseness=1.6] node[midway,right]{$\cdot\,s$} (b.east);
+  \node at (-2,-1.7) {two cosets of size $7!$};
+  \node at (3.05,-1.7) {two elements};
+\end{tikzpicture}

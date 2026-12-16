@@ -8,7 +8,7 @@ $$
 $$
 The exponents are absolute. The [precise bound](12_graph/1_main.md#12_graph/1_main::thm::main) also covers order zero. The algorithm measures the degrees from the [input rows](1_model/1_target.md#1_model/1_target::def::words). It works for disconnected graphs and runs in polynomial time for $d=O(\log(n+2))$.
 
-[Paper (PDF)](../Paper/main.pdf) · [Interactive dependency graph](dependencies.html) · [Reading order](#reading-order) · [File overview](#file-overview) · [Sources](references.md)
+[Paper (PDF)](../Paper/main.pdf) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html) · [Offline HTML](dependencies.html) · [Paper guide](../Paper/README.md) · [Reading order](#reading-order) · [File overview](#file-overview) · [Sources](references.md)
 
 ## How to check the bound
 
@@ -22,13 +22,29 @@ The exponents are absolute. The [precise bound](12_graph/1_main.md#12_graph/1_ma
 
 **Keep all choices until the final test.** Our actions are on the right. If a map $z$ takes $x$ to $y$, the set of all solutions is $H_xz$, where $H_x$ fixes $x$. A second test $u^g=v$ therefore asks for $h\in H_x$ with $u^h=v^{z^{-1}}$. A successful search returns the new subgroup and a representative, with $z$ restored on the right. For example, both maps from a rooted two-leaf star to a second such star match the center. The next test may require a particular leaf to go to a prescribed leaf. Discarding either choice at the center could lose the required map. See [groups and cosets](2_groups/1_presentations.md#2_groups/1_presentations::def::intersection) and the [layer invariant](12_graph/1_main.md#12_graph/1_main::thm::flags).
 
-**Track the cost of a call separately from its answer.** The [parameter definitions](2_groups/3_services.md#2_groups/3_services::def::sizes) distinguish the explicit input length $N$, the maximum degree bound $d$ raised to at least five for group calculations, the auxiliary scale $P=2^{\lceil\log(d+2)\rceil^2}$ and the local cost scale $F_d=2^d$. All logarithms have base two unless indicated. A reduction may call a subroutine whose time bound is proved later. Check its contract by counting requests, bounding the length of each request and charging the remaining work separately.
+**Track the cost of a call separately from its answer.** The [parameter definitions](2_groups/3_services.md#2_groups/3_services::def::sizes) distinguish the explicit input length $N$, the working bound $d$ for group calculations, the request scale $\mathfrak{q}_d=2^{r_d^2}$ with $r_d=\lceil\log(d+2)\rceil$ and the local cost scale $\mathfrak{e}_d=2^d$. On graph input this working bound is $D=\max(5,\delta)$ for the measured degree $\delta$. All logarithms have base two unless indicated. A reduction may call a subroutine whose time bound is proved later. Check its contract by counting requests, bounding the length of each request and charging the remaining work separately.
 
-**Distinguish the two recursions.** In [6·17](6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::thm::recursion) the aim is single exponential cost in the number of faithful letters. This algorithm is used locally. In [11·4](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful) the faithful degree can be large compared with $d$. Only the smaller request count multiplies the recursive time. At a nonterminal node the condition $P<s+2$ absorbs that count into an absolute power of $s+2$. Along a branch the logarithms of the remaining degrees have a geometric sum.
+**Distinguish the two recursions.** In [6·17](6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::thm::recursion) the aim is single exponential cost in the number of faithful letters. This algorithm is used locally. In [11·4](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful) the faithful degree can be large compared with $d$. Only the request count multiplies the recursive time. At a nonterminal node the condition $\mathfrak{q}_d<s+2$ absorbs that count into an absolute power of $s+2$. Along a branch the logarithms of the remaining degrees have a geometric sum.
 
 **Trace an external input.** For example, [solvable transport](3_algebra/2_solvable.md#3_algebra/2_solvable::thm::solvable_cost) uses a fixed group class. At the [call site](5_positions/3_batches.md#5_positions/3_batches::prop::exact) identify the solvable group acting in that subroutine and check where the field characteristic is charged. In [7·2](7_vectors/2_alternating.md#7_vectors/2_alternating::prop::short) the first proof uses disjoint blocks of five letters. The [second proof](7_vectors/2_alternating.md#7_vectors/2_alternating::lem::second_bound) uses the tabloid form and the dimension bounds in [KMT](references.md#references::ref::KMT). The first proof suffices for all subsequent modules.
 
 **Short route to the theorem.** In [6·18](6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) both applications use a single subspace. The ordered-tuple theorem and its ordinary corollary are further consequences. For height, [8·2](8_height/2_linear.md#8_height/2_linear::lem::coarse) needs the general estimate, the large-support argument and the strict drops. The [projective dimension estimate](8_height/2_linear.md#8_height/2_linear::lem::elementary), [linear height corollary](8_height/2_linear.md#8_height/2_linear::thm::linear_height) and [small-index calculation](8_height/2_linear.md#8_height/2_linear::lem::index) may be skipped. Keep the central-extension and tensor lemmas for the preliminary tasks in Chapter 10.
+
+## The outline and the paper
+
+The outline builds the proof in dependency order. The paper starts with graphs, proves fixed-parameter tractability in Chapter 12 and improves the local subspace algorithm in Chapters 13–16. The outline uses the improved algorithm from the outset. Consequently the numbering of the twelve chapters here differs from that of the sixteen chapters in the [paper](../Paper/README.md).
+
+| Question | Outline | Paper, printed pages |
+| --- | --- | --- |
+| What is given and what is charged? | [1·1](1_model/1_target.md) and [1·2](1_model/2_machine.md) | Chapters 1–2, pp. 1–14 |
+| How are components compared? | [12·1](12_graph/1_main.md#12_graph/1_main::thm::flags) | Proposition 3.15, p. 27 |
+| Which local operations are allowed? | Chapters 2–5, starting with [2·1](2_groups/1_presentations.md) | Chapters 3–6, pp. 15–87 |
+| How is an intersection reduced? | Chapters 7–10, starting with [7·1](7_vectors/1_slots.md) | Chapters 7–10, pp. 88–154 |
+| Why is the polynomial exponent uniform? | [11·1](11_bounds/1_tasks.md) through [11·4](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful) | Chapters 11–12, especially Proposition 12.6 on p. 169 |
+| Where does the single-exponential factor enter? | [6·1](6_auxiliary/1_forest.md) through [6·18](6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) | Chapters 13–16, especially Proposition 16.10 on p. 231 |
+| Where is the result assembled? | [12·1](12_graph/1_main.md#12_graph/1_main::thm::main) | Theorem 1, statement on p. 2 and proof on p. 233 |
+
+The additional arguments in [7·2](7_vectors/2_alternating.md) and [8·2](8_height/2_linear.md) appear in Appendices A and B. Appendix C explains the uses of the [external results](references.md).
 
 ## Reading order
 
@@ -105,7 +121,9 @@ The table lists Chapters 1 through 12 in dependency order. File IDs use the chap
 
 Read the graph from bottom to top. An arrow $A\to B$ means that $B$ uses $A$. The static diagram retains the same reachability with the fewest arrows. When a path through other files already connects $A$ to $B$, the diagram omits the direct arrow.
 
-Open the [interactive dependency graph](dependencies.html) locally to see all direct imports and citations, look up a file or statement, and follow links in either direction. Search by file ID (for example, `6·3`), statement number (`Lemma 7.2`) or printed page (`p. 50`). A PDF link opens the corresponding result or a related passage, as indicated. The numbering belongs to the paper. The main theorem has separate links to its statement and proof. Keep the two directories together when moving the files. To trace the proof backwards, open the [main theorem](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain) and select **Prerequisites**.
+The [interactive graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html) covers 54 files, comprising 339 mathematical entries and 21 references. Start with the [main theorem](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain) and choose **Prerequisites** to work backwards. Search by file ID (`6·3`), tag (`thm::main`), paper label (`Proposition 12.6` or `Lemma A.3`) or printed page (`p. 233`). The query `pdf 242` finds the same page by counting from the cover. Each result links to the corresponding statement, equation, section or bibliography entry. Theorem 1 has separate links to the statement and proof.
+
+For offline use, open [dependencies.html](dependencies.html) in a browser. **Read** shows the text and formulas locally. Keep the `Paper` and `Pseudo-Proofs` directories side by side so that PDF and Markdown links also work.
 
 File links are extracted from the declared imports and citations. Statement links are the explicit definition links and other cross-references in the text. They include background sources and the optional second proof. The graph records explicit references. An edge can point to a result used for context or for a second proof.
 

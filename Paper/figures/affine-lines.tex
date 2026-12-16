@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+  \fill[Accent!9] (-5.65,1.88) rectangle (5.65,2.32);
+  \draw[gi edge,thin,-{Stealth[length=4pt]}] (-5.8,0)--(5.9,0) node[right]{$V_j$};
+  \draw[gi edge,thin,-{Stealth[length=4pt]}] (0,-.62)--(0,3.23) node[above]{$z$};
+  \draw[gi edge] (-5.65,2.1)--(5.65,2.1) node[right]{$z=1$};
+  \draw[gi edge] (1,-.7)--(-4.5,3.15);
+  \draw[gi edge,dashed] (-1.12,-.7)--(5.04,3.15);
+  \node[gi point,fill=Ink] at (0,0) {};
+  \node at (.96,-.27) {$0$};
+  \node[gi point] (x) at (-3,2.1) {};
+  \node[gi root] (y) at (3.36,2.1) {};
+  \node[below left=2pt] at (x) {$(x,1)$};
+  \node[below right=2pt] at (y) {$(y,1)$};
+  \draw[gi arrow] (x) to[out=18,in=165] node[pos=.58,above,fill=white,inner sep=2pt] {$g$} (y);
+\end{tikzpicture}

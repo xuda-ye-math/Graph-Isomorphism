@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+  \fill[Accent!7,rounded corners=5pt] (-.66,-.59) rectangle (1.0,2.89);
+  \foreach \xx/\src/\dst/\v in {-5.45/v_1/{v_1^g}/{S_{v_1}},0/w/{w^g}/{S_w},5.45/v_2/{v_2^g}/{S_{v_2}}}{
+     \node[gi point] at (\xx,2.3) {};
+     \node[gi point] at (\xx,0) {};
+     \node at (\xx,2.65) {$\src$};
+     \node at (\xx,-.34) {$\dst$};
+     \draw[gi arrow] (\xx,2.13) -- (\xx,.17)
+                 node[midway,right=2pt] {$\v$};
+  }
+  \foreach \side/\pathindex in {-1/1,1/2}{
+    \foreach \yy in {0,2.3}{
+      \draw[gi edge] (5.30*\side,\yy)--(3.69*\side,\yy);
+      \draw[gi edge,densely dotted] (3.55*\side,\yy)--(2.03*\side,\yy);
+      \draw[gi arrow] (1.89*\side,\yy)--(.17*\side,\yy);
+    }
+    \node[text=Accent] at (2.77*\side,2.69) {$U_{\pathindex}$};
+    \node[text=Accent] at (2.77*\side,-.38) {$V_{\pathindex}$};
+  }
+\end{tikzpicture}

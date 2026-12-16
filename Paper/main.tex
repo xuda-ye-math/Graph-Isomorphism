@@ -1,101 +1,39 @@
-\documentclass{article}
+\documentclass[oneside,openany]{report}
 
-\usepackage[letterpaper, margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,mathrsfs}
-\usepackage{booktabs,tabularx,array}
-\usepackage[shortlabels]{enumitem}
-\usepackage[amsmath,thmmarks,framed]{ntheorem}
-\usepackage{authblk}
-\usepackage{xcolor}
-\usepackage{microtype}
-\usepackage[numbers,square,comma,sort&compress]{natbib}
-\usepackage[hyphens]{url}
-\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
-\usepackage[colorlinks=true,linkcolor=red,citecolor=darkgreen,urlcolor=blue]{hyperref}
-\hypersetup{
-  pdftitle={Graph Isomorphism at Bounded Maximum Degree is FPT},
-  pdfauthor={Xuda Ye, Deming Chu and Guang Lin}
-}
+% Default: the five parts, appendices, references and three indexes.
+% Use \outlinetrue for the compact contents of the entire volume.
+% Set one of the four stopping flags below to true for an earlier reading copy.
+% Set \partialcopytrue to read all five parts without the supplements.
+\newif\ifoutline
+\newif\ifpartialcopy
+\newif\ifpartone
+\newif\ifparttwo
+\newif\ifpartthree
+\newif\ifpartfour
+\outlinefalse
+\partialcopyfalse
+\partonefalse
+\parttwofalse
+\partthreefalse
+\partfourfalse
+\ifpartone\parttwotrue\fi
+\ifparttwo\partthreetrue\fi
+\ifpartthree\partfourtrue\fi
+\ifpartfour\partialcopytrue\fi
+\ifoutline\partialcopyfalse\fi
+\ifpartialcopy\else
+  \partonefalse\parttwofalse\partthreefalse\partfourfalse
+\fi
+\input{preamble}
+\ifoutline\input{outline}\fi
 
-\usepackage{bookmark}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
-\numberwithin{equation}{section}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{proposition}[lemma]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theorembodyfont{\normalfont}
-\newtheorem{definition}[lemma]{Definition}
-\newtheorem{remark}[lemma]{Remark}
-\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\unskip\nobreak\hfill\enskip\mbox{$\square$}\par\medskip}
-
-\newcommand{\Le}{\leqslant}
-\newcommand{\Ge}{\geqslant}
-\newcommand{\F}{\mathbb{F}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\card}[1]{\lvert #1 \rvert}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\cA}{\mathcal{A}}
-\newcommand{\cB}{\mathcal{B}}
-\newcommand{\cC}{\mathcal{C}}
-\newcommand{\cE}{\mathcal{E}}
-\newcommand{\cG}{\mathcal{G}}
-\newcommand{\cI}{\mathcal{I}}
-\newcommand{\cL}{\mathcal{L}}
-\newcommand{\cN}{\mathcal{N}}
-\newcommand{\cP}{\mathcal{P}}
-\newcommand{\cQ}{\mathcal{Q}}
-\newcommand{\cR}{\mathcal{R}}
-\newcommand{\cV}{\mathcal{V}}
-\newcommand{\Sym}{\operatorname{Sym}}
-\newcommand{\Alt}{\operatorname{Alt}}
-\newcommand{\Aut}{\operatorname{Aut}}
-\newcommand{\Inn}{\operatorname{Inn}}
-\newcommand{\Out}{\operatorname{Out}}
-\newcommand{\End}{\operatorname{End}}
-\newcommand{\Hom}{\operatorname{Hom}}
-\newcommand{\GL}{\operatorname{GL}}
-\newcommand{\SL}{\operatorname{SL}}
-\newcommand{\PSL}{\operatorname{PSL}}
-\newcommand{\PSU}{\operatorname{PSU}}
-\newcommand{\CI}{\operatorname{CI}}
-\newcommand{\rad}{\operatorname{rad}}
-\newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\im}{\operatorname{im}}
-\newcommand{\poly}{\operatorname{poly}}
-\newcommand{\polylog}{\operatorname{polylog}}
-\newcommand{\Stab}{\operatorname{Stab}}
-\newcommand{\soc}{\operatorname{soc}}
-\newcommand{\rk}{\operatorname{rank}}
-\newcommand{\supp}{\operatorname{supp}}
-\newcommand{\Mat}{\operatorname{Mat}}
-\newcommand{\Span}{\operatorname{span}}
-\newcommand{\cD}{\mathcal{D}}
-\newcommand{\cF}{\mathcal{F}}
-\newcommand{\cH}{\mathcal{H}}
-\newcommand{\cJ}{\mathcal{J}}
-\newcommand{\cK}{\mathcal{K}}
-\newcommand{\cM}{\mathcal{M}}
-\newcommand{\cS}{\mathcal{S}}
-\newcommand{\cT}{\mathcal{T}}
-\newcommand{\cU}{\mathcal{U}}
-\newcommand{\cW}{\mathcal{W}}
-\newcommand{\cX}{\mathcal{X}}
-\newcommand{\cY}{\mathcal{Y}}
-\newcommand{\cZ}{\mathcal{Z}}
-
-\newcommand{\PGL}{\operatorname{PGL}}
-\newcommand{\lcm}{\operatorname{lcm}}
-\newcommand{\diag}{\operatorname{diag}}
-\newcommand{\sgn}{\operatorname{sgn}}
-\setcounter{tocdepth}{1}
-\raggedbottom
-\emergencystretch=1em
-
-\title{Graph Isomorphism at Bounded Maximum Degree is FPT}
+% PP base revision e5e22f8846e2c98253f6b46fa2ad9e8fb2e75838
+% Chapters 3, 4 and 6 include the joint revision of 2_groups/1_presentations
+% and 12_graph/1_main dated 15 December 2026.
+% Part V includes the corresponding clarifications in 6_auxiliary on the
+% invariant span, arrow dimensions, failed comparisons and local requests.
+% Source comments use repository-relative paths. No source notes are loaded.
+\title{Graph Isomorphism at\\Bounded Maximum Degree is FPT}
 \author[1]{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
 \author[2]{Deming Chu\thanks{\href{mailto:chu292@purdue.edu}{\texttt{chu292@purdue.edu}}}}
 \author[1]{Guang Lin\thanks{\href{mailto:guanglin@purdue.edu}{\texttt{guanglin@purdue.edu}}}}
@@ -104,107 +42,102 @@
 \date{\today}
 
 \begin{document}
+\hypersetup{pageanchor=false}
 \maketitle
-
-\begin{abstract}
-We give a uniform deterministic algorithm for deciding isomorphism of two simple undirected graphs on $n$ vertices of maximum degree at most $d$. It returns an isomorphism whenever one exists, and its worst-case running time in bit operations is
-\begin{equation*}
-  2^{O(d)}\,n^{O(1)}.
-\end{equation*}
-The proof reduces coset intersection to groups of smaller permutation degree and gives a singly exponential algorithm for transporting a list of subspaces by a common change of coordinates.
-
-\medskip
-\noindent\textbf{Keywords:} graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting.
-
-\smallskip
-\noindent\textbf{MSC 2020:} 05C60, 68Q27, 68W40, 20B40, 20C20.
-\end{abstract}
-
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\ifoutline\else
+  \pagestyle{fancy}
+  \begingroup
+    \linespread{1.065}\selectfont
+    \input{preface}
+    \clearpage
+  \endgroup
+  \pagestyle{plain}
+\fi
+\ifoutline\else\setcounter{tocdepth}{1}\fi
 \begingroup
-\hypersetup{linkcolor=black,linktoc=all}
-\small
-\makeatletter
-\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.3em}}
-\makeatother
-\tableofcontents
+  \hypersetup{linkcolor=black}
+  \pdfbookmark[-1]{Contents}{contents}
+  \tableofcontents
 \endgroup
 \clearpage
-\input{sections/introduction}
-\input{sections/groups}
-\input{sections/actions}
-\input{sections/services}
-\input{sections/mass}
-\input{sections/algebra}
-\input{sections/solvable}
-\input{sections/tables}
-\input{sections/wreath}
-\input{sections/supports}
-\input{sections/lifts}
-\input{sections/batches}
-\input{sections/ordinary}
+\pagenumbering{arabic}
+\ifoutline\else\linespread{1.065}\selectfont\fi
 
-\section{Subspace transport and permutation groups}\label{sec:corrections}
-\input{proof/u01}
-\input{proof/u02}
+\part{The graph problem}\label{part:problem}
+\input{chapters/01-introduction}
+\input{chapters/02-computation}
+\input{chapters/03-graph-reduction}
 
-\section{Encoding projective actions}\label{sec:encoding}
-\input{proof/u03}
-\input{proof/u04}
-\input{proof/u05}
+\ifpartone\else
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Groups, algebras and tables}\label{part:tools}
+\input{chapters/04-finite-groups}
+\input{chapters/05-algebras}
+\input{chapters/06-tables}
+\fi
 
-\section{Two correcting algebras}\label{sec:twosides}
-\input{proof/u06}
-\input{proof/u07}
+\ifparttwo\else
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{The structure of an intersection}\label{part:structure}
+\input{chapters/07-vector-transport}
+\input{chapters/08-height}
+\input{chapters/09-nonabelian-layers}
+\input{chapters/10-abelian-layers}
+\fi
 
-\section{Prescribed maps and comparisons along paths}\label{sec:paths}
-\input{proof/u08}
-\input{proof/u09}
-\input{proof/u10}
+\ifpartthree\else
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{A uniform polynomial exponent}\label{part:complexity}
+\input{chapters/11-task-count}
+\input{chapters/12-intersection}
+\fi
 
-\section{Simultaneous conditions at a common endpoint}\label{sec:synchronization}
-\input{proof/u11}
-\input{proof/u12}
-\input{proof/u13}
+\ifpartfour\else
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Single-exponential transport}\label{part:transport}
+\input{chapters/13-restrictions}
+\input{chapters/14-projective-actions}
+\input{chapters/15-synchronization}
+\input{chapters/16-radical-lifting}
+\fi
 
-\section{Comparing semisimple components}\label{sec:components}
-\input{proof/u14}
-
-\section{Lifting through the radical}\label{sec:layers}
-\input{proof/u15}
-\input{proof/u16}
-
-\section{The cost of subspace transport}\label{sec:transport}
-\input{proof/u17}
-\input{proof/u18}
-
-\input{sections/slots}
-\input{sections/alternating}
-\input{sections/coordinates}
-\input{sections/sources}
-\input{sections/entries}
-\input{sections/affine}
-\input{sections/prices}
-\input{sections/linear}
-\input{sections/height}
-\input{sections/matching}
-\input{sections/kernel}
-\input{sections/alignment}
-\input{sections/components}
-\input{sections/equations}
-\input{sections/homogeneous}
-\input{sections/preliminary}
-\input{sections/tasks}
-\input{sections/reduction}
-\input{sections/small}
-\input{sections/intersection}
-\input{sections/graphs}
-\input{sections/conclusion}
-
+\ifpartialcopy\else
+\clearpage
 \appendix
-\input{sections/appendix}
-
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
 \phantomsection
-\addcontentsline{toc}{section}{References}
-\bibliographystyle{plainnat}
-\bibliography{references}
+\addcontentsline{toc}{part}{Appendices and end matter}
+\ifoutline\OutlineHeading{Supplement}{Appendices and end matter}\fi
+\input{appendices/a-alternating}
+\input{appendices/b-height}
+\input{appendices/c-external}
+
+\ifoutline
+  \addtocontents{toc}{\protect\addvspace{6pt}}
+  \OutlineEndMatter{Formal verification}
+  \OutlineEndMatter{Declaration of AI use}
+  \OutlineEndMatter{References}
+  \OutlineEndMatter{Index of notation}
+  \OutlineEndMatter{Index of algorithms}
+  \OutlineEndMatter{Subject index}
+\fi
+\fi
+
+\ifoutline\else
+  \ifpartfour\else\input{verification}\fi
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{References}
+  \renewcommand{\bibname}{References}
+  \bibliographystyle{plainnat}
+  \bibliography{references}
+  \ifpartialcopy\else
+    \input{indexes/layout}
+    \input{indexes/notation}
+    \input{indexes/algorithms}
+    \input{indexes/subject}
+  \fi
+\fi
 \end{document}

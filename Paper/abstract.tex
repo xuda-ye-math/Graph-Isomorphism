@@ -1,0 +1,21 @@
+For two simple undirected graphs on $n\Ge1$ vertices of maximum degree at most $d$, \ifpartfour we seek\else we give\fi\ a deterministic isomorphism test that returns a vertex bijection on success and uses
+\begin{equation*}
+  2^{O(d)}\,n^{O(1)}
+\end{equation*}
+bit operations.
+We reduce this search to at most $n^2$ string stabilizations in permutation groups whose simple composition factors embed in the symmetric group on $\max(5,d)$ letters.
+\ifpartone Part~I proves the reduction and specifies the time bound still required for the group computation.\fi
+\ifpartfour\ifpartone\else
+\ifparttwo
+We show how to compare local choices while retaining all the ways to extend a partial match. For $H\Le S_t$ acting projectively on a vector space, we find all group elements carrying one subspace to another up to a unit in a commuting algebra. The elementary algorithm uses at most $t!$ polynomial-time tests. The global group algorithm and the improvement from factorial to single-exponential dependence are reserved for later parts.
+\else
+\ifpartthree
+For the resulting coset intersections we track the choices shared by several nonabelian factors and express the discrepancy between two lifts on an abelian section as an affine equation. A height for finite groups measures the decrease in the remaining intersection problems. The global count and the single-exponential time bound are left to Parts~IV and~V.
+\else
+We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}n^{O(1)}$. Two successive reductions of a coset intersection yield smaller faithful actions. Their number is polynomial in the original degree of the action whenever recursion is needed. The remaining factorial cost occurs inside a subspace comparison on $O(d)$ letters. Part~V will improve this operation to obtain the displayed bound.
+\fi
+\fi
+\fi\fi
+\ifpartfour\else
+We solve the resulting coset intersections by cutting a faithful permutation action into blocks. Two successive reductions first bound the logarithms of the group orders and then give smaller faithful actions. A height for finite groups controls how often the intersection problem can recur within either reduction. The dependence on $d$ comes down to comparing two subspaces under a projective action of a permutation group on $O(d)$ letters, with one common correction by a unit in a commuting algebra. Enumerating the permutations already gives fixed-parameter tractability. We obtain the displayed bound by restricting the permutation group while retaining its action on the same letters and solving the simultaneous equations for the correction.
+\fi

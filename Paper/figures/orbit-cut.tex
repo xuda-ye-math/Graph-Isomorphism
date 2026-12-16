@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=.35cm,y=1cm,font=\small,text=Ink,
+  unit/.style={draw=Ink,line width=.65pt,fill=white},
+  leaf/.style={draw=Accent,line width=.8pt,fill=Accent!10}]
+  \foreach \i in {0,1,2}{
+    \draw[gi edge] (12,2.54)--({8*\i+4},1.52);
+    \foreach \j in {2,6}
+      \draw[gi edge] ({8*\i+4},1.52)--({8*\i+\j},.30);
+    \draw[unit] ({8*\i+1.2},1.27) rectangle ({8*\i+6.8},1.77);
+    \node at ({8*\i+4},1.52) {$8$};
+  }
+  \foreach \i in {0,...,5}{
+    \draw[leaf] ({4*\i+.2},-.09) rectangle ({4*\i+3.8},.7);
+    \node at ({4*\i+2},.46) {$4$};
+    \foreach \j in {0,1,2,3}
+      \fill[Ink] ({4*\i+.8+.8*\j},.10) circle[radius=1.45pt];
+  }
+  \foreach \i in {0,1}{
+    \draw[gi edge] (31,2.54)--({28+6*\i},1.52);
+    \draw[leaf] ({25.2+6*\i},1.12) rectangle ({30.8+6*\i},1.91);
+    \node at ({28+6*\i},1.67) {$6$};
+    \foreach \j in {0,...,5}
+      \fill[Ink] ({26+6*\i+.8*\j},1.31) circle[radius=1.45pt];
+  }
+  \draw[unit] (6,2.29) rectangle (18,2.79);
+  \draw[unit] (27,2.29) rectangle (35,2.79);
+  \node at (12,2.54) {$24$};
+  \node at (31,2.54) {$12$};
+\end{tikzpicture}

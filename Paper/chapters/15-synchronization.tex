@@ -1,0 +1,858 @@
+\chapter{Paths and simultaneous changes of coordinates}\label{ch:synchronization}
+\ifoutline\else
+The two corrections can be described on individual matrix components. When several comparisons use the same component, they must all use the same change of coordinates there. We show how to enforce this agreement along paths and then across whole families of paths. The result is a procedure for the semisimple case whose requests fit the bounds of Chapter~\ref{ch:restrictions}.
+\fi
+
+\section{Moving centers}\label{sec:moving-centers}
+\ifoutline\else
+Take two copies of the line $F(1,0)$ in a plane. Ask that the first go to $F(1,0)$ and the second to $F(0,1)$. Either request alone is possible. The identity answers one and an interchange of coordinates answers the other. Together they ask a function to take two different values on one input.
+
+There is a less visible version of the same difficulty in a product of matrix algebras. We follow two paths of matrix components to a common endpoint $w$. Write $U_1,U_2$ for the invertible maps along the paths and $V_1,V_2$ for the required maps after a movement. In Figure~\ref{fig:shared-endpoint} the two requirements read
+\begin{equation}\label{eq:shared-endpoint}
+                    U_1 S_w=S_{v_1}V_1,\qquad
+                    U_2 S_w=S_{v_2}V_2 .
+\end{equation}
+There is just one $S_w$. If the two paths were tested separately we might have obtained two different values for it, both supported by perfectly good solutions of the individual tests.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/shared-endpoint}
+  \caption{Two paths enter the same matrix component. After the maps at the outer vertices have been chosen, the two expressions $U_i^{-1}S_{v_i}V_i$ must agree on the entire space at $w$.}
+  \label{fig:shared-endpoint}
+\end{figure}
+
+We call a vertex at which several requirements meet a center. First we treat one comparison at each of a transitive set of centers. The changes of basis there can be independent, but they must all use the same permutation. Later we will put several comparisons at the same center and require agreement as in \eqref{eq:shared-endpoint}.
+
+% PP Pseudo-Proofs/6_auxiliary/9_centers.md#6_auxiliary/9_centers::def::centers
+\begin{definition}\label{def:moving-centers}
+Let $G=G_1\times G_2\times G_3$ on three disjoint parts of the $s$ letters, each of size between $s/4$ and $s/2$, counting assigned fixed letters. Let $I$ be a transitive $G$-set of $u$ \emph{centers}. Fix $i\in I$, put $H=\Stab_G(i)$ and choose $g_j$ with $i^{g_j}=j$, $g_i=1$. For $j^g=l$ use the local label
+\begin{equation}\label{eq:center-coordinate}
+                     h=g_j g g_l^{-1}\in H,\qquad g=g_j^{-1}h g_l .
+\end{equation}
+Let $\gamma$ be a field action of $H$ on a finite field $K$, and $D$ a genuine semilinear $H$-module of dimension $a$ over $K$ with this field action. We are given $K$-linear maps $\eps_j,\eps'_j:D\to C=\Mat_p(K)$ taking a common $H$-fixed vector to the identity. At least one source map has a nonscalar value.
+
+For $g\in G$ seek an invertible $\gamma_h$-semilinear map $S_j$ at each $j$, independently, satisfying
+\begin{equation}\label{eq:center-test}
+                    \eps_j(v)S_j=S_j\eps'_l(v^h)\qquad(v\in D).
+\end{equation}
+A \emph{full relaxation at the centers} gives a subgroup of source lifts over all $G$ and a right coset of target lifts containing all respective solutions with their maps. The source equation uses $\eps_l$ in place of $\eps'_l$. The kernel is $\prod_j A_j^\times$ for proper unital $K$-subalgebras $A_j<C$ containing all local source intertwiners at the identity, including singular ones. Source lifts conjugate $A_j$ onto $A_{j^g}$. Supply lifts of source generators and a target lift at the identity label.
+\end{definition}
+
+The stabilizer $H$ can correlate the three factors of $G$. Equation~\eqref{eq:center-coordinate} identifies $H$ bijectively with the movements from $j$ to $l$ without splitting the stabilizer. The intermediate choices $g_l$ cancel under composition.
+
+% PP Pseudo-Proofs/6_auxiliary/9_centers.md#6_auxiliary/9_centers::lem::local
+\begin{lemma}\label{lem:center-table}
+On $V=\Hom_K(D,C)$ put $x_j=\eps_j$, $y_j=\eps'_j$, with pointwise multiplication algebras $A=R_C$, $B=L_C$. The action
+\begin{equation}\label{eq:center-action}
+                     (z\rho(h))(v)=\gamma_h\bigl(z(v^{h^{-1}})\bigr)
+\end{equation}
+gives the following rule, also on any stable subspace containing the marked vectors. For the actual equations, or a necessary subspace test under one of the two actions below, full local success on every ordered pair gives simultaneous source and target lifts. On a failure the exact local answers give a terminating restriction by a compatible table.
+\end{lemma}
+\begin{proof}
+The field maps cancel in the argument $v$ in \eqref{eq:center-action}, giving a $K$-linear operator function. The action on $z$ is genuinely semilinear and conjugates both multiplication algebras by the entrywise field map. Write $S_j$ on rows as $u_0\mapsto\gamma_h(u_0)S$. Equation~\eqref{eq:center-test} becomes
+\begin{equation*}
+                              S^{-1}(x_j\rho(h)) S=y_l .
+\end{equation*}
+Evaluation at the common fixed vector transforms by $\gamma_h$ and again forces two independent correcting units to be inverses. The local pairs obey
+\begin{equation}\label{eq:center-law}
+                         (h,S)(k,R)=(hk,\gamma_k(S)R).
+\end{equation}
+Indeed the second map sends $\gamma_h(u_0)S$ to $\gamma_{hk}(u_0)\gamma_k(S)R$. Both $\rho(h)R_S$ and $\rho(h)L_{S^{-1}}$ obey the same law, so we may also test transport of specified subspaces under either of them.
+
+For each ordered pair of centers test the identity of $H$ from the first source to the second target and the generators of $H$ from the first source to itself. Retain witnessing matrices. These tests give fullness since local transports project to cosets by \eqref{eq:center-law}. Source transports between any two centers can be made by composing through a common target. For a fixed $g$ the centers can now choose their witnesses independently, giving simultaneous lifts and a product kernel.
+
+On failure obtain the exact local answer at each ordered pair. A nonempty answer $Lr$ becomes the entry
+\begin{equation*}
+                 g_j^{-1}Lr g_l=(g_j^{-1}L g_j)(g_j^{-1}r g_l)
+\end{equation*}
+in $G$. A comparison, an inverse comparison and a third comparison compose at matching endpoints. Thus the table is compatible and Lemma~\ref{lem:same-letters} applies. A failed local target label excludes an actual permutation by \eqref{eq:center-coordinate}. A failed source test also rules out fullness, since full target success would imply all source tests by composition through the target. A necessary test therefore returns a restriction, even when its surviving labels have yet to satisfy other conditions.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/9_centers.md#6_auxiliary/9_centers::thm::moving
+\begin{proposition}\label{prop:moving-centers}
+For Definition~\ref{def:moving-centers} we can reject, give a proper coset containing all solution labels, or give a full relaxation. Only the first two outcomes can use recursive requests. There are at most
+\begin{equation}\label{eq:center-requests}
+                 2^{O(s)}u^4\quad\text{exact two-unit requests on at most }
+                               3s/4\text{ letters}
+\end{equation}
+over $K$ in dimension at most $p^2a$ with genuine linear actions. Other work takes $2^{O(s)}N^{O(1)}$ bit operations.
+\end{proposition}
+\begin{proof}
+Put $H_0=\ker\gamma$ in $H$, and for any subproduct $X$ of the three factors write $X_0=X\cap H_0$. The latter is normal in $H$ since $X$ is normal in $G$. By Lemma~\ref{lem:abelian-image} applied to the cyclic field image,
+\begin{equation}\label{eq:center-index}
+                   [X:X_0]\Le[G:H_0]\Le u2^s .
+\end{equation}
+For a partition into two nonempty sides $X,Y$ we have
+\begin{equation*}
+                 [H:X_0Y_0]\Le[G:X_0Y_0]=[X:X_0][Y:Y_0]\Le(u2^s)^2 .
+\end{equation*}
+For three separate parts the corresponding bound is $(u2^s)^3$. Use orbit search for $H$, the action on a field basis for $H_0$, and the pointwise stabilizer in $H_0$ of the letters outside $X$ for $X_0$. Keep words for representatives and kernel generators.
+
+Begin on the space of Lemma~\ref{lem:center-table}. If every $\rho(H_0\cap G_j)$, $1\Le j\Le3$, is abelian, Lemma~\ref{lem:abelian-image} and the three-part bound give $|\rho(H)|\Le2^{O(s)}u^3$. Enumerate this semilinear image, keeping representatives and generators of the kernel. For each image apply Lemma~\ref{lem:specified-two} to $x_j\rho(h)$ and $y_l$ with trivial label group. Evaluation forces the units to be inverses. Combine passing fibers into their coset and apply Lemma~\ref{lem:center-table}. In the full case take the centralizers of the source values as the $A_j$. Source passes conjugate them onto one another and at least one is proper by the nonscalar value. Thus all are proper and the relaxation is exact.
+
+\subsection*{Removing one part of the letters}
+
+Otherwise choose a part $Z$ with $\rho(Z_0)$ nonabelian. Take one other part for the first side, and then enlarge that side by $Z$. For either partition $X,Y$ put
+\begin{equation}\label{eq:center-split}
+                  U=\langle A,\rho(X_0)\rangle_K,\qquad
+                  T=\langle B,\rho(Y_0)\rangle_K .
+\end{equation}
+The algebras commute since $X_0,Y_0$ have trivial field motion. Both are normalized by $\rho(H)$ by semilinear conjugation. For at least one partition $x_iU\cap x_iT$ is proper. If both filled the current space, evaluation at $x_i$ would be injective on the larger first algebra by commutation with its $T$. The smaller first algebra has the same image, so the two algebras would be equal. But $\rho(Z_0)$ belongs to the larger one and centralizes the smaller, contrary to noncommutativity. Choose the strict partition.
+
+Use Lemma~\ref{lem:center-table} to check fullness for the two tests in turn, given by
+\begin{equation}\label{eq:center-projections}
+        (x_jT)\rho(h)R_S=y_lT,\qquad (x_jU)\rho(h)L_{S^{-1}}=y_lU .
+\end{equation}
+Each is necessary since the omitted correction belongs to the omitted algebra and $\rho(h)$ normalizes both algebras. For a fixed $h$ the first is equivalent by \eqref{eq:cyclic-units} to $(x_j\rho(h))R_S t=y_l$ with $t\in T^\times$. The second uses $U^\times$. Thus the fullness tests with witnesses are polynomial.
+
+At the first failure compute the exact table. For the first test write $h=\sigma\tau r$ with $\sigma\in X_0$, $\tau\in Y_0$ and $r$ a fixed right coset representative in $H$. Moving $\rho(r)$ to the right replaces $S$ by $S'=\gamma_r^{-1}(S)$ entrywise. Also $\rho(\tau)$ is a unit of $T$ commuting with $\rho(\sigma)$ and $A$, so we may move it next to $x_jT$ and absorb it there. The equation becomes
+\begin{equation*}
+                     (x_jT)\rho(\sigma)R_{S'}=(y_l\rho(r)^{-1})T
+\end{equation*}
+for an arbitrary invertible $S'$. This is one exact two-unit request on $X_0$ with coefficients $A,T$ by \eqref{eq:center-split}. If its answer is $Lz$, the branch gives $(L\times Y_0)zr$. Restoring $r$ keeps the correlations imposed by the original stabilizer. Combine the passing branch cosets for each ordered pair by Lemma~\ref{lem:presentations-cosets}. The second test interchanges the sides. In either case we use at most $u^2(u2^s)^2$ requests by \eqref{eq:center-index}. The omitted side has at least $s/4$ letters, proving \eqref{eq:center-requests}. Return the table answer immediately.
+
+For a fully passing test in \eqref{eq:center-projections} the respective local kernel algebras are
+\begin{equation*}
+           A_{j,1}=\{a:x_j R_a\in x_jT\},\qquad
+           A_{j,2}=\{b:x_j L_b\in x_jU\}.
+\end{equation*}
+As in \eqref{eq:two-kernels} these express subspace preservation by inclusion and contain all singular source intertwiners. Both actions induce $a\mapsto S^{-1}\gamma_h(a)S$ on the coefficients. Thus source passes conjugate these algebras onto one another for each test. If any is proper, all for that test are proper and we return the relaxation.
+
+If both tests pass and all these algebras equal $C$, the identity passes give $x_jT=y_lT$ and $x_jU=y_lU$ for every pair, since the correcting units preserve the respective source spaces. The source tests make both spaces invariant under $\rho(H)$. Hence $x_jT$ is invariant under $U$ and $x_jU$ under $T$. As both contain $x_j$ they coincide, and their common value is independent of $j$ and contains all marked vectors. It is proper by our choice at $i$. Restrict all the actions to this space and repeat. The original equations are unchanged. There are at most $p^2a$ strict decreases with fresh bases. No request has been made on the way to any such decrease.
+\end{proof}
+\fi
+
+\section{Paths of matrix components}\label{sec:paths-of-matrix-components}
+\ifoutline\else
+We next show how a graph of the form suggested by Figure~\ref{fig:shared-endpoint} arises. Let $W,A,B,p_h,r_h$ be as in Definition~\ref{def:two-systems}. Renaming the left correcting unit by its inverse, write \eqref{eq:system-comparison} as
+\begin{equation}\label{eq:edge-comparison}
+                            x a p_h=b r_h y .
+\end{equation}
+Here we can work throughout in a subspace $V$ of $W$ containing $x,y$, stable under right $A$, left $B$ and $v\mapsto r_h^{-1}v p_h$. Write $m=\dim_F V$. In particular we may take $V=W$. We will need the sharper count with $V$ alone when lifting through an ideal.
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::def::edge
+\begin{definition}\label{def:edge-data}
+Use the primitive central idempotents $f_j$ of $B$ and $e_i$ of $A$ as two disjoint sets of vertices, with rectangles $f_j V e_i$. Put $x_{ji}=f_j x e_i$ and similarly for $y$. Suppose each comparison succeeds for every $h\in H\Le S_s$, to both source and target, with fresh corrections at both ends of each rectangle. Then the nonzero components give the same bipartite graph for $x,y$ and $H$ preserves it.
+
+For each edge define its \emph{edge algebra} by
+\begin{equation}\label{eq:edge-algebra}
+                   \{(b_j,a_i)\in f_jB\times e_i A:b_jx_{ji}=x_{ji}a_i\}.
+\end{equation}
+Assume in this section that both projections of every edge algebra are onto. Write $P_v$ for the natural row space of the matrix algebra at $v$ over its center field $K_v$. We use both orientations of every edge.
+\end{definition}
+
+We must distinguish a word in generator lifts from its permutation label. Take the given lifts on positive steps, their actual inverses on inverse steps and products on words. A word $g$ acts on the source. Use a final symbol $*$ for transfer from the source to the target with identity label and identity ambient lifts. A comparison at $h$ to the target thus uses a word for $h$ followed by $*$. The convention for scalars will be equally important. If $U:P_v\to P_w$ is semilinear with field isomorphism $\theta$, then $Uc$ for $c\in K_w$ means multiplication by $c$ at the output. For $d\in K_v$ we have $dU=U\theta(d)$.
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::lem::edge
+\begin{lemma}\label{lem:edge-maps}
+On each component the rank $p=\dim_{K_v}P_v$ and degree $\ell=[K_v:F]$ are constant, and
+\begin{equation}\label{eq:edge-budget}
+                  \sum_{\text{undirected edges}}\ell p^2\Le m .
+\end{equation}
+Each oriented edge $e:v\to w$ carries invertible semilinear maps $U_e,U'_e:P_v\to P_w$ for the source and target, with inverse maps on the reverse edge. Its comparison for a word $g$, possibly ending in $*$, has the form
+\begin{equation}\label{eq:edge-move}
+                  U_e S_w=S_v U^{\rm dest}_{e^g}\lambda_{e,g}.
+\end{equation}
+Here $S_v$ is the unknown invertible map of prescribed field type $\sigma_{v,g}:K_v\to K_{v^g}$, the destination map is $U$ or $U'$ as appropriate, and $\lambda_{e,g}\in K_{w^g}^\times$ is known. For every source word $z$ representing the identity there are simultaneous scalar solutions $S_v=c_{v,z}$ at all vertices.
+\end{lemma}
+\begin{proof}
+The kernel of either projection in \eqref{eq:edge-algebra} identifies with an ideal in the other simple algebra by surjectivity. The ideal cannot be the whole algebra since the component is nonzero. Thus the edge algebra is the graph of an isomorphism. In particular $b\mapsto bx_{ji}$ is injective, since an element of its kernel would give a pair $(b,0)$. This proves constancy of the ranks and degrees, and $\dim_F f_j V e_i\Ge\ell p^2$ on an edge. The rectangles sum directly, proving \eqref{eq:edge-budget}.
+
+Take the induced field isomorphism on centers and apply Lemma~\ref{lem:inner-matrix} after this field change. For the orientation from $j$ to $i$ we get $U_e$ with $b_jU_e=U_e a_i$ precisely on the graph. The target graph is obtained by an individual identity-label pass, so we have $U'_e$ as well. Each implementer is unique up to an output scalar, since a commuting $F$-linear endomorphism first commutes with the center and then with all matrix units.
+
+\subsection*{Recovering the scalar of an edge}
+
+Implement conjugation by the generator lifts at each vertex by semilinear maps $s_{v,g}$. Use their products on words, inverses on reversed steps and identity maps for $*$. The field motions compose on labels because lift discrepancies are inner. At a vertex we can precede $s_{v,g}$ by any unit in its matrix algebra. These are the unknown maps $S_v$ and they range over all invertible maps of the prescribed field type.
+
+Choose a passing pair $S_v^0,S_w^0$ for one edge by pulling the destination back and applying Lemma~\ref{lem:specified-two} with trivial label group. To see its effect on the graph, write $L,R$ for the corresponding left and right block maps in the original algebra. If $x_{ji}R=L y_{j^g i^g}$, then for $(b,a)$ in \eqref{eq:edge-algebra},
+\begin{equation*}
+               (L^{-1}bL)y_{j^g i^g}=L^{-1} b x_{ji}R
+                                     =y_{j^g i^g}(R^{-1}aR).
+\end{equation*}
+Here the inverses go between the moved blocks in the reverse direction. The same calculation applies to a source comparison, and inverse transport gives equality of the transported graphs. The maps $S_v^0,S_w^0$ implement precisely the displayed conjugations. Consequently $(S_v^0)^{-1}U_e S_w^0$ implements the destination isomorphism and differs from its chosen implementer by a unique output scalar $\lambda_{e,g}$.
+
+A second pair passes precisely when its quotients $S_v(S_v^0)^{-1},S_w(S_w^0)^{-1}$ form a unit of the source graph. Substitution gives exactly \eqref{eq:edge-move}, now with the same scalar for all passes. Invert the whole transported edge map to use the reverse orientation. Comparing field types and composing two passes give
+\begin{align}
+           \theta_e\sigma_{w,g}
+              &=\sigma_{v,g}\theta^{\rm dest}_{e^g},\label{eq:edge-field}\\
+           \lambda_{e,gh}
+              &=\lambda_{e^g,h}\,\sigma_{w^g,h}(\lambda_{e,g}).\label{eq:edge-product}
+\end{align}
+Here $\theta_e$ is the field map of $U_e$, and field maps are applied in written order. For \eqref{eq:edge-product} substitute first the $g$-equation in $U_e S_{w,g}S_{w^g,h}$, pass the scalar through $S_{w^g,h}$ and substitute the $h$-equation. These operations use only one edge.
+
+Finally for an identity word $z$ the actual lifts $p_z,r_z$ are units of $A,B$. Their inverses as corrections give the physical identity on all rectangles at once. All induced vertex conjugations are identities, so the resulting maps $c_{v,z}$ are scalar. The key point is that the same $c_{v,z}$ works at every incidence of $v$. The individual $\lambda_{e,z}$ need not be one.
+\end{proof}
+
+\subsection*{Remembering only the last edge}
+
+There can be exponentially many shortest paths in a small graph. We would like to replace all paths to a vertex by a single one, recording the scalar lost in the replacement. We can do this only up to the first length at which a difference other than a scalar occurs. At that length it will suffice to distinguish the last edges.
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::def::options
+\begin{definition}\label{def:path-options}
+For a walk $Q$ from $v$ to $w$ put $U_Q=\prod_{e\in Q}U_e$ in order along the walk, counting repetitions. Let $V_{Q,g}$ be the ordered product of $U^{\rm dest}_{e^g}\lambda_{e,g}$. In a solution $U_Q S_w=S_v V_{Q,g}$. For two walks with the same ordered endpoints we need the \emph{scalar transfer rule}
+\begin{equation}\label{eq:path-transfer}
+           U_Q=U_R c\quad\Longleftrightarrow\quad
+                    V_{Q,g}=V_{R,g}\sigma_{w,g}(c).
+\end{equation}
+Proportionality refers to the entire semilinear maps, including agreement of their field types.
+
+Choose a shortest path $C_{vw}$ for each connected ordered pair, empty on the diagonal. At length $k\Ge1$ suppose all walks of length at most $k-1$ with common endpoints are proportional, separately in source and target, and \eqref{eq:path-transfer} holds for all source words and $*$. The \emph{options} for $(v,w)$ are the old $C_{vw}$ if its length is at most $k-1$, and
+\begin{equation*}
+                          C_{vz} e,\qquad e:z\to w,\quad
+                                     \operatorname{dist}(v,z)\Le k-1 .
+\end{equation*}
+Index them by their endpoints and the old-path marker or last edge. Write $M_l,M'_l$ for the source and target maps of option $l$.
+\end{definition}
+
+Necessity of \eqref{eq:path-transfer} follows by cancelling invertible endpoint maps. It holds in particular on identity words by Lemma~\ref{lem:edge-maps}. The option indices form a genuine $H$-set. The chosen paths need not be equivariant. Two different shortest paths to $z$ followed by the same edge to $w$ use the same last-edge index, even if a permutation sends our chosen path to the other one.
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::lem::shorten
+\begin{lemma}\label{lem:path-shortening}
+Under the hypothesis at length $k$ there are unique scalars satisfying
+\begin{equation}\label{eq:option-product}
+            V_{l,g}=M_{l^g}^{\rm dest}\mu_{l,g},\qquad
+            \mu_{l,gh}=\mu_{l^g,h}\sigma_{w^g,h}(\mu_{l,g}).
+\end{equation}
+Testing proportionality and scalar transfer on the options suffices for all walks of length at most $k$. For an identity word $z$ we have
+\begin{equation}\label{eq:option-identity}
+                 M_l c_{w,z}=c_{v,z}M_l\mu_{l,z}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an old path use proportionality on the whole moved path. For a last-edge option use it on the moved prefix. In either case this gives the first scalar in \eqref{eq:option-product}, unique by invertibility. When a prefix is replaced by a proportional one with output scalar $c$, adjoining $e$ multiplies the product at the output by $\theta_e(c)$. On the destination side the factor is $\sigma_{w,g}(\theta_e(c))$ by scalar transfer on the prefix and \eqref{eq:edge-field}. Every nonempty walk of length at most $k$ can be shortened this way. This proves sufficiency of the tests.
+
+After the first transport the underlying path may differ from the representative at $l^g$ on its old part. By the preceding substitution its next transport gives
+\begin{equation*}
+          V_{l^g,h}\,\sigma_{w^g,h}(\mu_{l,g})
+             = M_{l^{gh}}^{\rm dest}\mu_{l^g,h}\,
+                         \sigma_{w^g,h}(\mu_{l,g}).
+\end{equation*}
+By \eqref{eq:edge-product} the left side equals $V_{l,gh}$. Cancelling the destination map proves the second formula, also for a final $*$. For $z$ multiply \eqref{eq:edge-move} along the path with the simultaneous scalar solutions. The intermediate scalars cancel and give \eqref{eq:option-identity}.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::lem::scalar
+\begin{lemma}\label{lem:path-proportional}
+If the source options at length $k$ are proportional within each ordered pair, we can reject, return a necessary non-full marked-set transporter, or extend the hypothesis to length $k$. If the last outcome persists up to the number of vertices, all labels pass \eqref{eq:edge-comparison}.
+\end{lemma}
+\begin{proof}
+A nonproportional target family rules out all solutions by bijectivity on families. Otherwise for each ordered pair of options $l,n$ with the same endpoints mark the triple $(l,n,c)$ given by $M_l=M_n c$. Use $M'_l,M'_n$ for the target marks. Substitution of \eqref{eq:option-product} in \eqref{eq:path-transfer} gives the rule
+\begin{equation}\label{eq:scalar-triples}
+       (l,n,c)\longmapsto
+       \bigl(l^g,n^g,\mu_{n,g}\sigma_{w,g}(c)\mu_{l,g}^{-1}\bigr).
+\end{equation}
+It composes on words. For an identity word $z$, \eqref{eq:option-identity} gives $\mu_{l,z}=c_{w,z}/\theta_l(c_{v,z})$, where $\theta_l$ is the field map of $M_l$. Proportionality makes $\theta_l=\theta_n$ and the endpoint scalars are shared. Hence $\mu_{l,z}=\mu_{n,z}$. The rule on source triples factors through $H$ for every scalar $c$, even when an individual weight depends on the word.
+
+Pull the target marks back by the rule for $*$ and require transport of the source marks to this subset. Test the identity to the target and each generator on the source. Full success gives \eqref{eq:path-transfer} on all source words and on $*$, hence the induction step by Lemma~\ref{lem:path-shortening}. Otherwise solve the marked-set problem by Lemma~\ref{lem:same-letters}. We need only the orbits of the marked and pulled-back triples. Indeed the stabilizer of $l,n$ acts on the scalar by a field automorphism and a multiplier. Its field image has order at most $2^s$ by Lemma~\ref{lem:abelian-image}, and the kernel acts by an abelian multiplier group of order at most $2^s$ by the same lemma. Each orbit in \eqref{eq:scalar-triples} has size at most $2^{2s}$ times the number of ordered pairs of options. For the trivial group test only the identity.
+
+For length zero the hypothesis is automatic. Suppose it persists up to the number of vertices. For $g$ followed by $*$ choose a root in each component and any invertible root map of the required type. Along a chosen shortest path $C$ from the root to $w$ put
+\begin{equation}\label{eq:propagate-vertex}
+                           S_w=U_C^{-1}S_{\rm root}V_{C,g*}.
+\end{equation}
+This has the right type by \eqref{eq:edge-field}. If $U_Q=U_C c$, \eqref{eq:path-transfer} gives $V_{Q,g*}=V_{C,g*}\sigma_{w,g*}(c)$ for walks within our length bound. Hence $U_Q S_w=S_{\rm root}V_{Q,g*}$. In particular take the chosen path to a neighbor followed by its edge to $w$. Its length is at most the number of vertices. Cancelling the prefix using \eqref{eq:propagate-vertex} at the neighbor proves the edge equation. This handles every edge, and isolated vertices impose no condition.
+\end{proof}
+
+\subsection*{Where proportionality first fails}
+
+A failure of proportionality in the source has a different consequence. The two paths can still be matched if the target has the same feature. But a map at their first endpoint must now respect a nonscalar transformation obtained by going out along one path and coming back along the other.
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::lem::pair
+\begin{lemma}\label{lem:path-pair}
+At the first length with nonproportional source options we can return a necessary non-full marked-set transporter or a compatible comparison table on one orbit of $t$ ordered pairs. In the table case every pair has a proper first-endpoint kernel algebra, allowing singular endomorphisms. For each pair the total dimension of its options over $F$ and the dimension $\ell p^2$ of its first endpoint algebra are each at most $m/\sqrt t$.
+\end{lemma}
+\begin{proof}
+At a pair $v,w$ with a failure the distance is exactly $k$. Indeed all shorter options are proportional to the chosen shortest path. For a length $k$ option $C_{vz}e$ the distance to $z$ is $k-1$. A shorter distance to $w$ would be at most $k-2$ by bipartite parity. Then both $C_{vz}$ and $C_{vw}e^{-1}$ have length at most $k-1$. Multiplying their proportional products by $U_e$ makes the option proportional to $C_{vw}$, a contradiction. Reversing two nonproportional walks preserves nonproportionality, also after shortening the new prefixes. Orient the pair with $|w^H|\Ge|v^H|$.
+
+On the orbit of $(v,w)$ impose for a movement with label $h$ and chosen word $g$ the simultaneous equations
+\begin{equation}\label{eq:option-table}
+                         M_l S_w=S_v M'_{l^h}\mu_{l,g*}
+                                   \qquad\text{for every option }l .
+\end{equation}
+Use fresh endpoint maps at each ordered pair. For source comparisons omit $*$ and use source destination maps. This test is necessary, since a global comparison uses the same maps at all occurrences of a vertex. The equations compose and invert on words by \eqref{eq:option-product}. Changing the word over a fixed label changes the passes by the simultaneous endpoint scalars in \eqref{eq:option-identity}. Thus projected entries are independent of the word. A final transfer is invertible as a rule on the data. A comparison followed by an inverse comparison with matching destination cancels the final transfers, giving a source comparison. Following by a third comparison proves the rectangle law, and with equal starting pair it gives the coset rule.
+
+At the empty word the homogeneous equations form the unital $F$-algebra
+\begin{equation}\label{eq:path-kernel}
+     \{(a,b)\in\End_{K_v}(P_v)\times\End_{K_w}(P_w):
+                                      M_l b=a M_l\text{ for all }l\}.
+\end{equation}
+At the chosen pair its first projection is proper. Otherwise elimination of $b$ shows that every $a$ commutes with every $M_l M_n^{-1}$. Commutation with the center makes the relative maps $K_v$-linear. Commutation with all matrix units makes them scalar, contrary to the choice of the pair.
+
+A passing pair conjugates the homogeneous algebra onto its destination counterpart by substitution in \eqref{eq:option-table}, since the linear endomorphisms commute with the output scalars. For a fixed word every pass is a source unit followed by one fixed pass. Lemma~\ref{lem:tuple-units} lifts every unit of the first projection of \eqref{eq:path-kernel}, so the allowed first maps form exactly a unit coset. If the dimensions of the first projections vary on the orbit, use those dimensions and the target dimensions as colors. The necessary color comparison cannot be full by transitivity. Use Lemma~\ref{lem:same-letters} on the corresponding marked graph of the coloring. Otherwise all first projections are proper.
+
+The ranks and degrees are constant on our orbit. At distance $k$ no old option remains, leaving at most $\deg(w)$ options. Vertices in $w^H$ lie on one side, so their incident edge sets are disjoint. By \eqref{eq:edge-budget},
+\begin{equation}\label{eq:path-size}
+              \deg(w)\ell p^2\Le\frac{m}{|w^H|}\Le\frac{m}{\sqrt t},
+                    \qquad t\Le|v^H|\,|w^H|\Le |w^H|^2 .
+\end{equation}
+Each option takes $\ell p^2$ coordinates over $F$ for a map of its prescribed field type. This proves both bounds.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/10_paths.md#6_auxiliary/10_paths::thm::paths
+\begin{proposition}\label{prop:path-comparison}
+Under Definition~\ref{def:edge-data} we can certify full success, reject, return a non-full restriction by marked sets, or produce the necessary table of Lemma~\ref{lem:path-pair}. Its fullness tests and specified movements with witnesses take polynomial time per test. On a right translate of any subgroup fixing the pair and having a large alternating series, an entry reduces to one two-unit problem over $F$ in dimension at most $m/\sqrt t$. Outside exact entry requests the cost is $2^{O(s)}N^{O(1)}$.
+\end{proposition}
+\begin{proof}
+Use Lemmas~\ref{lem:path-proportional} and~\ref{lem:path-pair}. Consider a table entry on $G h_0$, with $G$ fixing both vertices. Fix a word for $h_0$ and choose arbitrary invertible maps $T_v,T_w$ of its required endpoint types. Pull the target back to
+\begin{equation}\label{eq:path-pullback}
+                   N_l=T_v M'_{l^{h_0}}\mu_{l,h_0*}T_w^{-1}.
+\end{equation}
+The types are those of $M_l$. For $G$ with a large alternating series, perfection makes both endpoint field motions trivial. For a word $g$ in $G$ put $S_v=aT_v$, $S_w=bT_w$. By \eqref{eq:option-product} the last factor in $\mu_{l,gh_0*}$ is $\sigma_{w,h_0*}(\mu_{l,g})$. Passing it back through $T_w$ in \eqref{eq:option-table} gives $M_l b=a N_{l^g}\mu_{l,g}$ by \eqref{eq:path-pullback}. Since $b$ is linear we obtain
+\begin{equation}\label{eq:path-vector}
+                       a^{-1}M_l\mu_{l,g}^{-1}b=N_{l^g}.
+\end{equation}
+The trivial subgroup already gives specified movements by Lemma~\ref{lem:specified-two}. For fullness test the identity to the target and the generators to the source at every pair.
+
+Take the direct sum of the $F$-spaces of maps of the indicated field types, allowing singular maps. The types are constant on $G$-orbits of options. Simultaneous left and right multiplications give commuting coefficient algebras. Move coordinate $l$ to $l^g$ and multiply its output by $\mu_{l,g}^{-1}$. This commutes with the coefficients and composes on words. We must still show that the discrepancies can be taken scalar on the whole sum over $F$.
+
+Choose fresh lifts of the generators of $G$ from words. At each of the two fixed vertices correct the physical lift on the left in its own simple block as in Proposition~\ref{prop:fixed-rectangle}, then apply Lemma~\ref{lem:sign-section}. We can do this independently even for two vertices on the same side. The adjusted lifts centralize their blocks and have only sign discrepancies there. Use identity implementing maps at the two fixed vertices.
+
+To justify the change, correcting a physical lift and preceding its implementing map by the same block unit changes the free correction by the inverse. A further scalar change of implementer premultiplies the transported edge by the inverse starting scalar and postmultiplies it by the ending scalar. The internal scalars cancel along paths. Proportionality and scalar transfer are preserved, with a bijective change of endpoint variables. Recompute the weights in these choices. On an identity word $z$ the endpoint scalars from cancellation of the physical lifts are now signs. Thus \eqref{eq:option-identity} gives
+\begin{equation*}
+                 \mu_{l,z}=c_{w,z}/\theta_l(c_{v,z})=c_{w,z}/c_{v,z}
+\end{equation*}
+for every option. This is a common $F$-scalar even if the different $\theta_l$ disagree. Hence \eqref{eq:path-vector} has the projective action required in Definition~\ref{def:two-units}, with dimension bounded by \eqref{eq:path-size}.
+
+There are at most as many lengths as vertices. Shortest paths, options and pairs of options at any length have polynomial total description length. Use circuits with \eqref{eq:edge-product} and \eqref{eq:option-product} for words and explicit field bases for the semilinear products. Together with the marked-set bounds these give the asserted cost.
+\end{proof}
+\fi
+
+\section{Batches of constraints}\label{sec:batches-of-constraints}
+\ifoutline\else
+The table of \eqref{eq:option-table} allows a fresh map for each ordered pair. To recover the condition at the first endpoint we must intersect all its sets of possible maps. A direct sum of the corresponding matrix problems could be very large. Instead we organize the conditions into batches, allowing a separate copy of the unknown for each batch. Passing a batch will give another condition of the same kind on the original space.
+
+% PP Pseudo-Proofs/6_auxiliary/11_batches.md#6_auxiliary/11_batches::def::cosets
+\begin{definition}\label{def:leaf-cosets}
+Let $H\Le S_s$, $s\Ge1$, act transitively on $u$ centers and on a set of \emph{leaves} projecting equivariantly to the centers, $w$ per center. At $i$ let $P(i)=K_i^p$, $[K_i:F]=\ell$. The prescribed field isomorphisms $\gamma_{i,h}:K_i\to K_{i^h}$ over $F$ compose exactly. At each leaf $z$ above $i$ take a proper unital $F$-subalgebra $C_z<\End_{K_i}P(i)$. The \emph{leaf cosets} of invertible $\gamma_{i,h}$-semilinear maps are
+\begin{equation}\label{eq:leaf-cosets}
+          \cS_{z,h}=C_z^\times U_{z,h},\qquad
+          \cT_{z,h}=C_z^\times U_{z,h}V_{z^h}.
+\end{equation}
+Here $V_z$ is invertible and $K_i$-linear, $U_{z,1}=1$, and
+\begin{equation}\label{eq:leaf-composition}
+          U_{z,h}^{-1}C_z U_{z,h}=C_{z^h},\qquad
+          U_{z,g}U_{z^g,h}\in C_z^\times U_{z,gh}.
+\end{equation}
+Give the data on generators and all $V_z$. The source problem asks for one $S_i$ in all the sets $\cS_{z,h}$ above $i$, independently at each center. The target problem uses $\cT_{z,h}$.
+
+In the \emph{word version} these laws hold on words with free cancellation, with genuine label and field motions. The identity is the empty word. Inverse steps use inverse maps at the moved leaves up to the given unit cosets. For each word $d$ representing the identity permutation require
+\begin{equation}\label{eq:leaf-identity}
+                c_{i,d}\in\bigcap_{z\text{ above }i}\cS_{z,d}
+                              \quad\text{for some }c_{i,d}\in K_i^\times .
+\end{equation}
+A \emph{full relaxation} gives a subgroup of source lifts over all labels or words and a right coset of target lifts containing the respective true solutions with their maps. Its kernel at the identity or empty word is a product over centers of unit groups of explicit proper unital $F$-subalgebras. Comparisons conjugate the algebras onto the corresponding source or target algebras. Supply generator witnesses and one identity target witness, retaining the simultaneous scalars in the word version.
+\end{definition}
+
+For example, take as leaves the pairs of Lemma~\ref{lem:path-pair} and as centers their first endpoints. When all individual comparisons pass, the projection of \eqref{eq:path-kernel} gives $C_z$, and the scalar at the first endpoint in \eqref{eq:option-identity} works simultaneously. More generally, two words for a label differ by inserting an identity word and cancelling inverses. By \eqref{eq:leaf-identity} we can transfer solutions between these words, even for a subset of the leaves. We keep actual maps for the words we use.
+
+% PP Pseudo-Proofs/6_auxiliary/11_batches.md#6_auxiliary/11_batches::def::arrows
+\begin{definition}\label{def:arrow-batch}
+An \emph{arrow} at an index $z$ above $i$ is a $K_i$-linear map
+\begin{equation}\label{eq:leaf-arrow}
+                  N_z:P(i)\longrightarrow Q_z\otimes_{E_z}D_z
+\end{equation}
+for a finite extension $E_z/K_i$. Take a target arrow $N'_z$ of the same type. The indices form a transitive set. Both tensor factors are nonzero, and their respective dimensions over $E_z$ are constant on this set. Field motions on the $E_z$ extend $\gamma_{i,h}$ and compose exactly. Prescribed invertible semilinear maps $d_{z,h}$ on the $D_z$ have those motions and compose up to scalar. The comparison requires
+\begin{equation}\label{eq:arrow-comparison}
+                  N_z(T_z\otimes d_{z,h})=S_i N'_{z^h}
+\end{equation}
+with independent invertible maps $T_z$ on the $Q_z$ of the same field types, using $N$ for $N'$ in a source comparison. A \emph{batch} uses one center map for its whole list and independent leaf variables. Its \emph{projected algebra} consists of the center coordinates of solutions of the source equations at the identity, allowing singular maps and taking $d_{z,1}=1$.
+\end{definition}
+
+How should we choose the batches? A transitive action may have no invariant partition of the desired size. With overlaps we can choose the number of batches up to a factor $s^2$.
+
+\Needspace{7\baselineskip}
+% PP Pseudo-Proofs/6_auxiliary/11_batches.md#6_auxiliary/11_batches::lem::cover
+\begin{lemma}\label{lem:indexed-cover}
+Let $G\Le S_s$, $s\Ge1$, act transitively on $n$ given objects. For $1\Le R\Le n$ there is an equivariant cover indexed by a transitive $G$-set of size $k$, with
+\begin{equation}\label{eq:indexed-cover}
+             R\Le k\Le s^2R,\qquad
+                       \text{size of each subset}\Le 2^s n/k .
+\end{equation}
+The stabilizer of each index is transitive on its subset. Different indices may specify the same subset. The construction takes $2^{O(s)}N^{O(1)}$ time and extends equivariantly over a transitive set of parent indices.
+\end{lemma}
+\begin{proof}
+Take $K=G_z$ at one object. For prefixes $A$ of any letter ordering use setwise stabilizers and put
+\begin{equation*}
+                    J_A=\{g\in G_A:g|_A\in K_A|_A\}.
+\end{equation*}
+The indices $[G:J_A]$ begin at one and end at $n$. Appending a letter $a$ multiplies the index by at most $s^2$. Indeed first fix $a$ in $J_A$, then require the restriction to $A$ to lie in the image there of $K_A\cap G_a$. These two costs are at most $s$ and $[K_A:K_A\cap G_a]\Le s$. A witness in $K_A\cap G_a$ agrees on the old letters and fixes $a$, so the result lies in $J_{A\cup\{a\}}$. At the first index at least $R$ use $J=J_A$ and $k=[G:J]$. No monotonicity is needed.
+
+Give the index $Jg$ the subset $(z^J)^g$. Its size is
+\begin{equation*}
+                  [J:J\cap K]=\frac{n[K:K_A]}{k}\Le 2^s n/k .
+\end{equation*}
+Indeed $J\cap K=K_A$ and $[K:K_A]$ counts translates of $A$. Every $z^g$ belongs to its indicated subset and $g^{-1}Jg$ is transitive on it. For parents given by cosets of $G$ in an overgroup take cosets of $J$ there with the natural projection. To compute the cover use orbits of at most $2^s$ subsets for setwise stabilizers, membership in the restriction image for $J_A$, and coset search with generator words up to the first crossing in \eqref{eq:indexed-cover}.
+\end{proof}
+
+\subsection*{Making a proper condition visible}
+
+For now suppose the leaf algebras contain the center fields. We can then turn a proper algebra into an arrow which detects at least one of its restrictions. We allow the arrow to forget some of the others. What matters is that every actual center map still passes, and the projection at the identity is still proper.
+
+% PP Pseudo-Proofs/6_auxiliary/11_batches.md#6_auxiliary/11_batches::lem::convert
+\begin{lemma}\label{lem:leaf-arrows}
+Suppose the $C_z$ are proper $K_i$-algebras and \eqref{eq:leaf-cosets} is defined on permutations. Regard the leaves as children of parent indices over the original centers, with equivariant maps between levels. One can impose necessary arrows retaining every actual center map in both comparisons. Their indices form one transitive set, the sum of the output dimensions over each child is at most $p$ over its center field, and each selected arrow has proper projected algebra.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:leaf-composition} and transitivity the alternatives below are uniform. If $\rad C_z\ne0$, put $L_z=P(i)\rad C_z$. It is nonzero by faithfulness and proper by nilpotence. Take the quotient $\pi_z$ by $L_z$ as arrow, with target $V_z^{-1}\pi_z$. Use a one-dimensional prescribed factor over $K_i$ with its entrywise field motion. A target pass $S_i=c U_{z,h}V_{z^h}$ with $c\in C_z^\times$ satisfies
+\begin{equation}\label{eq:leaf-cancel}
+                    S_i(V_{z^h}^{-1}\pi_{z^h})=c U_{z,h}\pi_{z^h}.
+\end{equation}
+The right side has kernel $L_z$ by transport of the radical and induces an isomorphism of the quotients. The source calculation omits $V$. Even a singular homogeneous center map must preserve $L_z$, a proper condition.
+
+Otherwise use Proposition~\ref{prop:algebra-cost} to write
+\begin{align}
+        P(i)&=\bigoplus_a Q_{z,a}\otimes_{E_{z,a}}D_{z,a},\label{eq:leaf-decomposition}\\
+        C_z&=\prod_a\bigl(\End_{E_{z,a}}Q_{z,a}\otimes 1_{D_{z,a}}\bigr).
+                   \notag
+\end{align}
+Split by the central idempotents and identify the diagonal images by matrix units. A basis of the first diagonal image over the center field gives the multiplicity space $D_{z,a}$. Each summand is nonzero by faithfulness.
+
+The $U_{z,h}$ transport summands and center fields. Remove the field change and implement the matrix algebra isomorphism on $Q$ by Lemma~\ref{lem:inner-matrix}. The remaining map commutes with all matrix units. It preserves each diagonal copy, and the off-diagonal units identify its restrictions. Restoring the field change gives a tensor of semilinear maps on $Q,D$. A scalar change on $Q$ changes the map on $D$ by the reciprocal scalar. Also multiplying $U_{z,h}$ on the left by a kernel unit changes just the free first factor. Thus summand and field motions compose genuinely, while the prescribed second maps compose projectively.
+
+Choose one orbit of pairs $(z,a)$. It projects onto all children. Use the summand projections $\pi_{z,a}$ in \eqref{eq:leaf-decomposition}, with target arrows $V_z^{-1}\pi_{z,a}$. The cancellation in \eqref{eq:leaf-cancel} again retains every target map. With several summands, preservation of the nonzero proper projection kernel is necessary at the identity. With one summand the projected algebra is precisely $C_z$. Sum over the selected summands for the bound.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/11_batches.md#6_auxiliary/11_batches::lem::batch
+\begin{lemma}\label{lem:compare-batches}
+Let $b$ parent indices be transitive under $H$, each with a batch of total output dimension at most $L$ over its center field. Suppose all arrow indices together are transitive and some parent has proper projected algebra. With independent center maps for distinct parents one can obtain full comparison cosets with proper projected algebras everywhere or a non-full compatible table on the parents.
+
+Only the table can require exact requests. Their number and dimension over a center field satisfy
+\begin{equation}\label{eq:batch-requests}
+              \#\text{ requests}\Le 2^s b^2,\qquad
+              \dim\Le2^{O(s)}(p+L)^2 .
+\end{equation}
+They use subgroups of $H$ and genuine actions. The remaining work takes $2^{O(s)}N^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+Passes compose and invert since the scalar discrepancies of $d$ in \eqref{eq:arrow-comparison} can be absorbed by $T$. At the identity the homogeneous tuple equations form a unital algebra. Its projection on the center is the intersection of the individual projections since the other variables are independent. Its units are exactly the tuples of invertible maps by inverse closure. Lemma~\ref{lem:tuple-units} makes their images the full unit group of the projected algebra. A pass conjugates the homogeneous algebra onto the destination algebra. Substitute the conjugates by $S_i,T_z$ in the equations and use inverse transport for equality.
+
+First test the identity to the target at every parent. If these tests pass, test every generator on the source. These tests are equivalent to full target projection by composition and inversion. With full success all projected algebras are proper by transitivity. The possible center maps over a label form the projected unit group times any passing map, with the additional final identity witness for target comparisons. Keep one projected map per generator movement, the identity target maps and bases of the projected algebras from the linear solution spaces.
+
+At the first failure form the table of exact comparisons between parent indices, including the required index movement even for repeated subsets. The rectangle law follows by composing a comparison, the inverse of a second with matching target, and a third with the new source. The failed test precludes a full answer. Use Lemma~\ref{lem:same-letters}.
+
+\subsection*{The size of one comparison}
+
+For a movement of parents split the transporter according to the action of the source stabilizer on $K_i$. By Lemma~\ref{lem:abelian-image} there are at most $2^s$ branches. Write one as $G\tau$ where $G$ fixes the parent and its field pointwise. Choose a semilinear identification $S^0$ for the center and identifications $T_z^0$ of the free leaf factors for $\tau$, of the given types. Pull the destination arrows back to
+\begin{equation}\label{eq:arrow-pull}
+                 S^0 N'_{z^\tau}(T_z^0\otimes d_{z,\tau})^{-1}.
+\end{equation}
+They are $K_i$-linear. For $g\in G$ the remaining center variable is linear and the leaf field motions fix $K_i$. Composing the remaining variables with the identifications recovers the original comparison exactly since the free factors absorb the scalar ambiguity in \eqref{eq:arrow-pull}.
+
+Apply Proposition~\ref{prop:motion} over $K_i$ to the sum of the leaf outputs. Its enlargement $U$ has dimension at most $2^{O(s)}L$. The operator domain in \eqref{eq:motion-size} has dimension $2^{O(s)}$, since even the entire transitive family has size at most $s!$, absorbing the extra logarithm. On $P(i)\oplus U$ include the identity, the projection onto $P(i)$, the leaf prescriptions extended by zero, and a fixed operator from $P(i)$ to the designated sum of outputs with components the source or pulled-back arrows.
+
+Use the vector space of linear maps from this enlarged operator domain to $\End_{K_i}(P(i)\oplus U)$ as in Lemma~\ref{lem:operator-relaxation}. The action by substitution of the inverse on the argument is genuine. If the two corrections act by $Z\mapsto BZA$, the identity coordinate forces $BA=1$. The projection forces the change of basis to be block diagonal. The leaf equations give the unique extension on $U$, and the remaining operator imposes \eqref{eq:arrow-comparison} simultaneously for all leaves in the batch. This proves the dimension bound in \eqref{eq:batch-requests} and the count follows from at most $b^2$ parent movements.
+
+For specified tests use Lemma~\ref{lem:specified-two} and read off the center map. For exact answers restore the translates and combine their cosets by Lemma~\ref{lem:presentations-cosets}. Their union, when nonempty, is a coset by the comparison law.
+\end{proof}
+\fi
+
+\section{Subfields and scalars}\label{sec:subfields-and-scalars}
+\ifoutline\else
+There is a reason for allowing $F$-algebras in Definition~\ref{def:leaf-cosets}. The relative map of two paths may be semilinear over a center field $K$. Its linear commutant need be closed only under the scalars fixed by the field motion. For instance on $K^p$ take the coordinatewise square map with $K=\F_4$. The commuting matrices have entries in $\F_2$. They form a proper algebra, yet multiplying them by scalars and taking sums gives all matrices over $\F_4$. Passing to that span loses the entire condition. We show that this example describes the only obstruction, after a change of basis and a choice of subfield.
+
+% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::form
+\begin{lemma}\label{lem:subfield-form}
+For the data of Definition~\ref{def:leaf-cosets} one can enlarge all $C_z$ to proper $K_i$-algebras with permutation cosets retaining every solution, or write
+\begin{equation}\label{eq:subfield-algebra}
+                         C_z=\Mat_p(K_{0,i})
+\end{equation}
+in a $K_i$-basis depending on $z$. Here $F\Le K_{0,i}<K_i$, the subfield is common to the leaves at $i$, and the field motions transport these subfields.
+\end{lemma}
+\begin{proof}
+The spans $\widetilde C_z=K_i C_z$ are algebras transported by the source witnesses. If one is proper they all are. Enlarge the kernels and keep the witnesses. Every old defect unit in \eqref{eq:leaf-composition} is an enlarged kernel unit. For an identity word $d$ the enlarged coset is $\widetilde C_z^\times c_{i,d}=\widetilde C_z^\times$ by \eqref{eq:leaf-identity}. Thus any two words for one permutation give the same enlarged coset. This gives the first alternative and retains every solution for each chosen word.
+
+Otherwise write $C,K$ for $C_z,K_i$ and $J=\rad C$. Since scalars commute with $C$, the ideal $KJ$ of $KC$ satisfies $(KJ)^a\subseteq KJ^a$. It is nilpotent in a full matrix algebra and hence zero. The center of $C$ commutes with $KC$, so consists of scalars in $K$. It has no nontrivial idempotents. By Proposition~\ref{prop:algebra-cost} the semisimple algebra $C$ therefore has just one factor, say of size $h$ over the subfield $K_0$ of central scalars.
+
+Its $h^2$ matrix units span $KC$ over $K$, giving $p^2\Le h^2$. The $h$ diagonal units have nonzero independent images, giving $h\Le p$. Thus $h=p$ and the diagonal images are lines. Taking their bases compatibly by matrix units gives \eqref{eq:subfield-algebra}, with $K_0<K$ by properness. The orders of all these subfields agree by conjugation and transitivity. A subfield of order $q_0$ is exactly the set of roots of $t^{q_0}=t$ in the center field. This proves both assertions about the subfields.
+\end{proof}
+
+\subsection*{A ratio independent of the word}
+
+In the coordinates of \eqref{eq:subfield-algebra} the Frobenius map remembers the condition which the linear span lost. Its conjugate under a comparison can be determined up to a scalar. To use the equations for a permutation we will take a ratio of two such maps at the same center.
+
+% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::ratios
+\begin{lemma}\label{lem:frobenius-ratio}
+Let $\phi_i:t\mapsto t^{q_0}$, with $q_0=|K_{0,i}|$. There are invertible $\phi_i$-semilinear maps $J_z$ with $K_i$-linear commutants $C_z$. Put
+\begin{equation}\label{eq:frobenius-ratio}
+        J'_z=V_z^{-1}J_z V_z,\qquad M_{z,y}=J_z J_y^{-1},\qquad
+                              M'_{z,y}=J'_z(J'_y)^{-1}
+\end{equation}
+for leaves over one center. If some $M_{z,y}$ is nonscalar, the orbit of this pair gives necessary conditions
+\begin{equation}\label{eq:frobenius-target}
+                S_i^{-1}M_{z,y}S_i=M'_{z^h,y^h}\beta_{z,y,h}
+\end{equation}
+and their source versions, with genuine semilinear composition on permutations. Use arrows of output dimension $2p$ over $K_i$, with proper projected algebra somewhere and at most $w^2$ new leaves per center.
+\end{lemma}
+\begin{proof}
+Use the coordinatewise power map in the basis for $z$. Commuting with it is entrywise fixedness. A second invertible map of the same field type centralizing $C_z$ must be proportional to $J_z$, since their ratio commutes with the full $K_i$-span. Conjugating by any source pass at $z$ thus gives
+\begin{equation}\label{eq:frobenius-scalar}
+                  U_{z,h}^{-1}J_z U_{z,h}=J_{z^h}\alpha_{z,h}.
+\end{equation}
+The field motions commute with the power maps. The output scalar can be read from one nonzero coordinate, and each member of the source coset gives the same scalar. For a target pass replace $J_{z^h}$ by $J'_{z^h}$, since the final linear map leaves that scalar unchanged.
+
+Conjugate by $U_{z,g}$, then by $U_{z^g,h}$. The defect on the left in \eqref{eq:leaf-composition} centralizes $J_z$. Hence on words
+\begin{equation}\label{eq:frobenius-product}
+                \alpha_{z,gh}=\alpha_{z^g,h}\gamma_{i^g,h}(\alpha_{z,g}).
+\end{equation}
+For the two leaves use the same $S_i$. From \eqref{eq:frobenius-ratio} and \eqref{eq:frobenius-scalar},
+\begin{align*}
+       S_i^{-1}J_z J_y^{-1}S_i
+          &=(J'_{z^h}\alpha_{z,h})(J'_{y^h}\alpha_{y,h})^{-1}\\
+          &=J'_{z^h}(\alpha_{z,h}/\alpha_{y,h})(J'_{y^h})^{-1}\\
+          &=M'_{z^h,y^h}\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h}).
+\end{align*}
+Thus $\beta_{z,y,h}=\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h})$. The inverse here acts on the field automorphism. It enters because the scalar must pass through the inverse Frobenius on the right.
+
+The $\beta$ obey the same law as \eqref{eq:frobenius-product}. On an identity word $d$ use $c_{i,d}$ from \eqref{eq:leaf-identity}. Conjugation by this scalar multiplies every $J_z$ over $i$ on the right by $\phi_i(c_{i,d}^{-1})c_{i,d}$. The ratio is one. Thus the $\beta$ descend to permutations, even when the individual $\alpha$ do not.
+
+Choose the orbit of a pair with nonscalar ratio. Use the arrow $v\mapsto(v,vM_{z,y})$ and its primed version, writing the output as $P(i)\otimes_{K_i}K_i^2$. On the second factor use entrywise $\gamma_{i,h}$ followed by $\diag(1,\beta_{z,y,h}^{-1})$. This is a genuine motion. In \eqref{eq:arrow-comparison} the first coordinate forces $T=S_i$. The second says $M_{z,y}S_i\beta_{z,y,h}^{-1}=S_i M'_{z^h,y^h}$, exactly \eqref{eq:frobenius-target}. At the identity every homogeneous center map, including a singular one, must centralize the ratio. The selected nonscalar matrix has proper centralizer by the matrix unit test.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::common
+\begin{lemma}\label{lem:common-form}
+If all the source ratios at common centers in \eqref{eq:frobenius-ratio} are scalar, we can reject, return a proper containing coset of labels, or compute a full relaxation without recursive vector requests.
+\end{lemma}
+\begin{proof}
+The $J_z$ at $i$ are proportional. Their linear commutants agree, say with $C(i)$. Reject if the target algebras $C'_z=V_z^{-1}C_z V_z$ fail to agree at any center. A single map from the preimage center would conjugate the same source algebra onto all of them.
+
+For a fixed word the sets in \eqref{eq:leaf-cosets} over $i$ on the target side are right cosets of one and the same $C(i)^\times$. Two such cosets which meet are equal. Consequently a common witness exists exactly when the two cosets at every ordered pair agree. Include the diagonal so the description also works with one leaf. This argument applies to source comparisons as well. The pair tests compose and invert on words. In a comparison followed by an inverse comparison the final $V$ maps cancel at each common target leaf. Composing again gives the rectangle law. The simultaneous scalars make this a permutation table.
+
+Test coset equality on source generators and at the identity to the target by checking that the right quotients of representatives lie in $C(i)$. With full success the common witnesses and the original $C(i)$ give the relaxation, including the simultaneous scalars for words. On failure compute the exact pair table.
+
+\subsection*{Comparing two cosets by an abelian image}
+
+For a required movement of $(z,y)$ take an empty entry if no such movement exists. Otherwise split into $G\tau$ with $G$ the kernel of the field motion in the pair stabilizer. There are at most $2^s$ branches by Lemma~\ref{lem:abelian-image}. The linear normalizer of $C(i)$ in $\GL_p(K_i)$ is
+\begin{equation}\label{eq:subfield-normalizer}
+                         D=C(i)^\times K_i^\times .
+\end{equation}
+Indeed in the subfield basis a normalizer induces an automorphism fixing the subfield scalars. Implement it in $C(i)^\times$ by Lemma~\ref{lem:inner-matrix}. Removing this conjugation leaves a matrix commuting with the full span.
+
+Use brackets for classes in the abelian quotient $D/C(i)^\times$ of \eqref{eq:subfield-normalizer}. For words $g$ above $G$ form
+\begin{equation*}
+                       \Delta(g)=[U_{z,g}]\,[U_{y,g}]^{-1}.
+\end{equation*}
+Each class is multiplicative on these words. Their ratio is trivial on identity words by \eqref{eq:leaf-identity}, so $\Delta$ is a homomorphism on $G$. Put $R_z=U_{z,\tau}V_{z^\tau}$ and define $R_y$ similarly. Their quotient $R_z R_y^{-1}$ is linear and belongs to $D$, since both maps conjugate $C(i)$ to the same destination algebra. Equality of cosets for $g\tau$ now says
+\begin{equation}\label{eq:subfield-test}
+           U_{z,g}(R_z R_y^{-1}) U_{y,g}^{-1}\in C(i)^\times
+            \quad\Longleftrightarrow\quad
+                 \Delta(g)=[R_z R_y^{-1}]^{-1}.
+\end{equation}
+Enumerate the image of $\Delta$ of order at most $2^s$ with representatives and kernel generators. In \eqref{eq:subfield-test} test whether the invertible quotient matrix lies in $C(i)$. Restore $\tau$ and combine the answers. Solve the compatible table by Lemma~\ref{lem:same-letters}. Failed fullness forces rejection or a proper answer.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::thm::subfields
+\begin{proposition}\label{prop:subfield-reduction}
+In $2^{O(s)}N^{O(1)}$ bit operations without recursion, the leaf cosets give a restriction, a full relaxation, or a necessary system of one of two kinds. We obtain proper $K_i$-algebras with permutation cosets on the original leaves or the ratio equations on one transitive orbit of at most $uw^2$ ordered pairs. Both systems retain the actual center maps of all source and target solutions for every chosen word.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:subfield-form}, then Lemmas~\ref{lem:frobenius-ratio} and~\ref{lem:common-form} as applicable. Use binary powering for the power maps. At each gate of a word circuit keep a representative for every leaf, moving the index by the first input before reading the matrix of the second. The coset laws absorb changes of representatives. Apart from polynomial matrix and field operations the only costs are the bounded field and quotient searches and the compatible table calculation.
+\end{proof}
+\fi
+
+\section{Synchronization}\label{sec:synchronization}
+\ifoutline\else
+A successful batch gives us a condition on the original center space. We can therefore combine the answers to several batches just as we combined the individual conditions. There are two limits to this process. When many batches remain, each must be small enough to pay for a table of comparisons between them. When few remain, that argument gives too little saving. We will arrange that in the second situation we are already comparing the original centers, where we can remove part of the permutation domain.
+
+% PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::def::budget
+\begin{definition}\label{def:sync-budget}
+For \emph{synchronization} use Definition~\ref{def:leaf-cosets}, including its word version, and take $H$ to be a direct product on three disjoint parts of $s$ letters of sizes in $[s/4,s/2]$. Charge dimensions over $F$. The \emph{dimension budget} $M$ and two thresholds are given by
+\begin{equation}\label{eq:sync-budget}
+              M\Ge \ell p^2\sqrt{uw},\qquad R_0=2^{Cs},\qquad R_1=2^{8s}.
+\end{equation}
+Here $C\Ge8$ is an absolute integer to be chosen. We keep the constants in the construction at levels of size at least $R_0$ independent of $C$.
+\end{definition}
+
+An occurrence of a condition must remember how it was reached. Figure~\ref{fig:occurrences} shows the three two-element subsets of a three-element set. The point $2$ occurs twice. If we kept only the occurrence on the left, the permutation interchanging $1$ and $3$ would no longer act on the retained occurrences. We keep both and allow them separate witnesses for the moment.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/occurrences}
+  \caption{A transitive cover illustrated on three objects. Solid lines give the parent of an occurrence. Dotted arcs join occurrences of the same object. A single solution on the original objects supplies witnesses on both copies.}
+  \label{fig:occurrences}
+\end{figure}
+
+% PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::lem::tree
+\begin{lemma}\label{lem:sync-forest}
+Suppose Proposition~\ref{prop:subfield-reduction} leaves $n$ conditions per center, $1\Le n\Le w^2$. There is an equivariant rooted forest of indexed subsets with center roots and singleton occurrences as leaves. Each level is transitive, each node stabilizer is transitive on its subset and the children cover their parent. For a level of size $b$,
+\begin{equation}\label{eq:sync-level}
+                              b\Le(uw)^{16/7}.
+\end{equation}
+Every internal level other than the roots has size at least $R_0$. A parent has at most $s^2R_1$ children, except at roots with $u<R_0$, where $s^2R_0$ suffices.
+\end{lemma}
+\begin{proof}
+Use threshold $R=R_0$ at roots with $u<R_0$ and $R=R_1$ elsewhere. For a subset of size $n_0\Le R$ create the individual leaves, even for $n_0=1$, and stop. Otherwise apply Lemma~\ref{lem:indexed-cover} with the parent stabilizer. For the number $k$ of children and their common subset size $n_1$ we have
+\begin{equation}\label{eq:sync-shrink}
+                   R\Le k\Le s^2 R,\qquad n_1\Le 2^s n_0/k .
+\end{equation}
+Extend equivariantly over all parents by the coset construction. Each index has its own parent, and the map to the underlying subsets is equivariant. Transitivity on levels and on the indicated subsets follows by induction. A small root either produces the final singletons or creates at least $R_0$ children. Subsequent levels have at least as many nodes.
+
+By \eqref{eq:sync-shrink} each covering step shrinks the subset size by at least $2^{7s}$ while increasing the product of level size and subset size by at most $2^s$. The final subdivision leaves this product unchanged. There are at most $t\Le(\log n)/(7s)$ covering steps, so the size of every level is at most
+\begin{equation*}
+                       u n\,2^{st}\Le u n^{8/7}\Le(uw)^{16/7}
+\end{equation*}
+by $n\Le w^2$. The cost of duplicating occurrences is included in this estimate.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::lem::large
+\begin{lemma}\label{lem:sync-large}
+For sufficiently large absolute $C$, process all internal levels of size at least $R_0$ from the bottom up. A failure gives rejection or a proper containing coset, with at most $b^3$ exact two-unit requests of charged dimension at most $M/b^{1/8}$ for the size $b$ of that level. Successful levels make no requests. They give proper $K_i$-algebras with comparison cosets retaining the original maps on their subsets.
+\end{lemma}
+\begin{proof}
+Give each node a copy of its center space. Allow independent maps at different nodes over the same center. For singleton occurrences of the original ratio equations take the arrows of Lemma~\ref{lem:frobenius-ratio}. Their output dimensions sum to at most $2kp$ at a parent with $k$ children. One arrow has proper projection, so the batch containing it also has proper projection. In every other case the children carry proper $K_i$-algebras with permutation cosets, from Proposition~\ref{prop:subfield-reduction} or from a successful level. Use Lemma~\ref{lem:leaf-arrows}. The outputs of \eqref{eq:leaf-arrow} now have total dimension at most $kp$ at the parent.
+
+For a given original solution put its center map at every occurrence over that center. These maps satisfy the requirements on singletons. When children are combined they already have one and the same center map, so the batch passes with that map. Lemma~\ref{lem:compare-batches} preserves it on projection. Thus a failed test excludes its label in the comparison tested. In particular a failed source test precludes full target projection, since two target passes with the same destination compose, after inversion of the second, to a source pass. At a successful root level these cosets are already the desired relaxation.
+
+At the first failure solve the table and stop. By \eqref{eq:batch-requests} the number of requests is at most $2^s b^2\Le b^3$, each with charged dimension bounded by
+\begin{equation}\label{eq:large-pieces}
+               2^{O(s)}\ell(p+2kp)^2\Le 2^{Ds}\ell p^2 .
+\end{equation}
+Here $k\Le s^2 2^{8s}$, so $D$ can be fixed independently of $C$. By \eqref{eq:sync-level}, $b^{7/32}\Le\sqrt{uw}$. In \eqref{eq:sync-budget} choose $C\Ge8$ with $3C\Ge32D$. Then $b\Ge2^{Cs}$ implies $2^{Ds}\Le b^{3/32}$. The bound in \eqref{eq:large-pieces} is at most
+\begin{equation*}
+                         b^{3/32}\frac{M}{b^{7/32}}=\frac{M}{b^{1/8}} .
+\end{equation*}
+Only one level counts, as earlier successes used only specified tests and linear projections.
+\end{proof}
+
+\subsection*{Few centers and semisimple child algebras}
+
+If $u<R_0$, stop at the roots before converting their children to arrows. Write $n$ now for the number of children per root. By Lemma~\ref{lem:sync-forest} we have $n\Le s^2R_0$. We still have either the original ratio conditions or actual cosets with proper $K_i$-algebras. We shall use this information to pass to fewer letters.
+
+% PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::lem::pencils
+\begin{lemma}\label{lem:sync-small}
+Suppose $u<R_0$ and the children at the roots carry ratio conditions or semisimple proper $K_i$-algebras. We can give a full relaxation or a non-full restriction. Only the latter can use requests, at most $2^{O(s)}$ exact two-unit tests on at most $3s/4$ letters, of charged dimension at most $2^{O(s)}\ell p^2$.
+\end{lemma}
+\begin{proof}
+We construct spaces $D_i$ over $K_i$ of dimension $a\Le2^{O(s)}$, with genuine semilinear transports over the prescribed field motions. On each we give two linear evaluations into $\End_{K_i}P(i)$ taking a distinguished transported vector to the identity. Some source value will be nonscalar. The resulting operator comparisons will be necessary for all original maps.
+
+To use Proposition~\ref{prop:moving-centers} choose a base center and one movement to each center. Identify the fields by their motions, the domains by their transports and the row spaces by entrywise field transport. In the common coordinates the evaluations are linear over the base center field because the changes on the argument and output cancel. Each movement now uses the stabilizer element of \eqref{eq:center-coordinate}. By \eqref{eq:center-requests} the number of requests is at most $2^{O(s)}u^4$, their charged dimension at most $\ell p^2a$. Transport the answer back to the original coordinates. This suffices since $u<2^{Cs}$.
+
+For ratios take one basis vector $e_r$ per pair occurrence $r$ besides the distinguished vector. Carry $e_r$ to $e_{r^h}\beta_{r,h}$ and extend semilinearly. The composition law in Lemma~\ref{lem:frobenius-ratio} makes this genuine. Use the two ratio matrices as the evaluations at $e_r$. The equations are \eqref{eq:frobenius-target} and their source versions, and $a=n+1$.
+
+For a semisimple child $z$ form the commutant $E_z$ of $C_z$ inside the center matrices. By \eqref{eq:leaf-decomposition} it is a product of full matrix algebras acting on the multiplicity spaces over the respective block fields. Indeed a commuting map respects the central idempotents and the field in each summand, and the matrix units identify its diagonal restrictions. If the commutant consisted only of $K_i$-scalars there would be a single block over $K_i$ with multiplicity one, contradicting properness of $C_z$.
+
+On the commutants the maps $t\mapsto U_{z,h}^{-1}tU_{z,h}$ compose genuinely because the defect on the left in \eqref{eq:leaf-composition} belongs to $C_z^\times$. In a base child stabilizer take the kernel on $K_i$, of index at most $2^s$ by Lemma~\ref{lem:abelian-image}. Apply Lemma~\ref{lem:missing-operator} to its linear action on $E_z$, taking $J$ to be the one-dimensional scalar algebra. Span the translates of the resulting space by stabilizer coset representatives over $K_i$. This gives a stabilizer-invariant space $T_z$ of dimension $2^{O(s)}$ containing a nonscalar by \eqref{eq:missing-operator}. Semilinear maps transport linear spans, so we can carry the space unambiguously to every child.
+
+Use the domains and evaluations
+\begin{equation}\label{eq:small-evaluations}
+       D_i=K_i\oplus\bigoplus_{z\text{ over }i}T_z,\qquad
+       \eps_i(t)=t,\qquad \eps'_i(t)=V_z^{-1}tV_z\quad(t\in T_z).
+\end{equation}
+Send a scalar in the first summand to that scalar times the identity in both evaluations and extend by addition. The first unit vector is distinguished. The action uses field motion there and conjugation on the other summands. For $S_i=c U_{z,h}V_{z^h}$ and $t\in T_z$ we have
+\begin{equation*}
+             S_i^{-1}tS_i=V_{z^h}^{-1}(U_{z,h}^{-1}t U_{z,h})V_{z^h},
+\end{equation*}
+since $c\in C_z^\times$ commutes with $t$. This is the required operator equation from \eqref{eq:small-evaluations}. Omitting $V$ gives the source equation. Finally $a\Le1+n2^{O(s)}=2^{O(s)}$ as required.
+\end{proof}
+
+\subsection*{Few centers and nonzero radicals}
+
+A nonzero radical gives us a subspace to be carried, in place of the commutant used above. We shall group the subspaces into lists twice. At the first comparison we allow one matrix per block of a list. At the second we ask for one matrix for the whole list of blocks. The two comparisons remove different parts of the letters.
+
+% PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::lem::radical
+\begin{lemma}\label{lem:sync-radical}
+The conclusions of Lemma~\ref{lem:sync-small} hold also for child algebras with nonzero radical.
+\end{lemma}
+\begin{proof}
+At $i$ attach to each child $z$ the two spaces
+\begin{equation}\label{eq:radical-lists}
+                   L_z=P(i)\rad C_z,\qquad L'_z=L_z V_z .
+\end{equation}
+They are nonzero and proper by faithfulness and nilpotence. Radical invariance shows that every prescribed map transports them as required.
+
+First consider a list of at most $n$ subspaces at one center under an action with trivial field motion. Take the direct sum in separate copies of $P(i)$. Reject unequal total dimensions and accept two zero sums. For common positive dimension $r$ use row bases $D,D'$ of the sums. With $P_h$ the block permutation the test is
+\begin{equation}\label{eq:list-small}
+                      B D P_h\diag(S,\ldots,S)=D',\qquad B\in\GL_r(K_i).
+\end{equation}
+Equal row spaces give each match by projection to the destination block. The direct sum gives the converse. The genuine permutation action commutes with both coefficient algebras. Since the ambient row length and $r$ are at most $np$, the charged dimension is at most $\ell n^2p^2$. For a specified movement first pull back the target indices and entrywise field motion, then use Lemma~\ref{lem:specified-two} to recover a witness.
+
+Write $H=X\times Y$ with the first part and the other two. Put
+\begin{equation}\label{eq:small-factors}
+       X_i=\{x\in X:i^x=i,\ \gamma_{i,x}=1\},\qquad
+       Y_i=\{y\in Y:i^y=i,\ \gamma_{i,y}=1\}.
+\end{equation}
+These groups commute and conjugate to their counterparts at the moved center. Their product has index at most $(u2^s)^2$ in $H$ by the argument of \eqref{eq:center-index}. The $X_i$-orbits $B$ of children over $i$ form a transitive system of blocks under $H$, and every $x\in X_i$ fixes each such block setwise.
+
+Require simultaneous matches in \eqref{eq:radical-lists} on each $B$ with a fresh semilinear map per block. Test the source generators and the identity to the target. Composition and inversion give fullness exactly on success. On failure form the table on blocks with the required block movement in each entry. A match, an inverse match to the same block and a third match give the rectangle law.
+
+To compute an entry, take a branch $xyt$ with $x\in X_i$, $y\in Y_i$ and $t$ a fixed representative for the product of \eqref{eq:small-factors}. Discard incorrect center movements and pull the destination list and indices back by $t$. The movement of $B$ by $y$ is determined pointwise by the image of just one $z_0\in B$. Indeed every $z\in B$ has the form $z_0^{x'}$ for $x'\in X_i$, giving
+\begin{equation*}
+                              z^y=(z_0^y)^{x'} .
+\end{equation*}
+Enumerate the at most $n$ possible images in the required block by $Y_i$-orbit search. Keep the stabilizer coset for each image and use one representative to align the target. There is no field change left from $y$. The remaining problem \eqref{eq:list-small} uses only $X_i$. Each passing $x$ works with every $y$ in the chosen coset, so the answer is a product coset followed by $t$. Combine these answers, solve the table and stop.
+
+On full block success keep the algebras
+\begin{equation}\label{eq:small-block}
+             C_B=\{a\in\End_{K_i}P(i):L_z a\subseteq L_z\text{ for }z\in B\}.
+\end{equation}
+They are proper since each $L_z$ is nonzero and proper. The units are exactly the list stabilizers, and all passes are these units followed by one witness conjugating the entire algebra to its destination counterpart. This gives a transitive family of proper algebras with comparison cosets retaining the original center maps.
+
+If the algebras in \eqref{eq:small-block} are semisimple apply Lemma~\ref{lem:sync-small}. Otherwise take the nonzero proper subspaces $P(i)\rad C_B$ and their translates by the identity target witnesses. This time impose a single map for the list of blocks at each center. On failure form the table on centers. After pulling back by $t$, the action of $X_i$ on the blocks and its field action are trivial. The remaining linear list problem uses only $Y_i$, with $x$ unrestricted. Combine the answers as before. On full success we have independent comparisons at the centers with proper list-preserving algebras and conjugating witnesses.
+
+Each table has at most $(un)^2$ entries with at most $(u2^s)^2 n$ list requests per entry. Both retained degrees are at most $3s/4$. Only one failed stage can make requests. Since $u,n\Le s^2 2^{Cs}$, the counts and charged dimensions satisfy the asserted bounds.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::thm::sync
+\begin{proposition}\label{prop:synchronization}
+For any prescribed absolute lower bound on $C$ we can choose $C$ sufficiently large in Definition~\ref{def:sync-budget} to obtain rejection, a proper containing coset of labels, or a full relaxation retaining the simultaneous scalars. Only a non-full answer can use recursive requests. They are exact two-unit requests with genuine actions, in at most one of the following families.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For a single $2^{Cs}\Le b\Le(uw)^{16/7}$, at most $b^3$ requests on subgroups of $H$, of charged dimension at most $M/b^{1/8}$.
+\item At most $2^{O(s)}$ requests on groups on at most $3s/4$ letters, of charged dimension at most $2^{O(s)}\ell p^2$.
+\end{enumerate}
+All other work takes $2^{O(s)}N^{O(1)}$ deterministic bit operations.
+\end{proposition}
+\begin{proof}
+Use Proposition~\ref{prop:subfield-reduction}. Unless it gives an immediate answer, build the forest of Lemma~\ref{lem:sync-forest} and apply Lemma~\ref{lem:sync-large} until a failure, successful completion, or a root level of size below $R_0$. Only in the last case use Lemmas~\ref{lem:sync-small} and~\ref{lem:sync-radical}. These start with intact child cosets or original ratio occurrences, so we have required no small-root procedure for arbitrary arrows.
+
+At every stage the actual center maps for source and target solutions survive. After subfield reduction the kernel algebras are $K_i$-algebras and contain every center scalar. Pulling the permutation systems back to words therefore retains all simultaneous scalars. The immediate answer in Lemma~\ref{lem:common-form} retains them directly. A full relaxation can still include spurious solutions. It gives a proper algebra at each center which can be used to decrease a coefficient algebra.
+
+Level sizes and the number of levels are polynomial in the explicit data. Each successful level stores actual matrices in fresh bases over the same center fields. The extensions in Lemma~\ref{lem:leaf-arrows} have relative degree at most $p$ by \eqref{eq:leaf-decomposition}. Discard the enlarged spaces after extracting witnesses. Thus one polynomial bounds the data passed between levels. The bounds include the work of solving the terminating table.
+\end{proof}
+\fi
+
+\section{Semisimple comparison}\label{sec:semisimple-comparison}
+\ifoutline\else
+We can now put the two kinds of endpoint tests together. A single rectangle may already impose a proper algebra at one end. If it does not, the first nonproportional path family imposes one. In either case we shall use just one orbit of endpoints. Finding a restriction there is enough, provided it retains the actual matrices which could have occurred in a solution.
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::def::component
+\begin{definition}\label{def:charged-comparison}
+In Definition~\ref{def:two-systems} let $s\Ge1$ and take $H$ to be a direct product on three disjoint parts of $s$ letters, each with between $s/4$ and $s/2$ letters and a large alternating series, allowing trivial factors. A \emph{charged subspace} $V\Le W$ is stable under right $A$ and left $B$ and satisfies
+\begin{equation}\label{eq:component-charge}
+           r_h^{-1} V p_h=V,\qquad
+              m=\dim_F V\Ge\max\{\dim_F A,\dim_F B\}.
+\end{equation}
+Compare $x,y\in V$ by \eqref{eq:edge-comparison}. Put
+\begin{equation*}
+    \Pi_A=\{(h,a p_h):h\in H,\ a\in A^\times\},\qquad
+    \Pi_B=\{(h,b r_h):h\in H,\ b\in B^\times\}.
+\end{equation*}
+A \emph{side restriction} on $A$ gives a subgroup of $\Pi_A$ projecting onto $H$ and a right coset with representative over the identity. These contain the right pairs of every source and target solution respectively. The kernel is $A_1^\times$ for an explicit proper unital subalgebra $A_1<A$ normalized by the subgroup matrices. Give lifts on the generators and the identity target representative. Use the same convention for $B$.
+\end{definition}
+
+A side restriction can leave every permutation available. Its strict decrease is in the dimension of a coefficient algebra. This will allow us to go back to an earlier equation on a smaller algebra without having to solve the entire present comparison.
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::def::requests
+\begin{definition}\label{def:component-requests}
+For a comparison on $V$ use at most one of these \emph{families of requests}. All dimensions include the extension degree over $F$. An exact reply is the full projected coset or emptiness.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item One restriction on a known non-full two-unit problem on $H$ over $F$ in dimension at most $m$.
+\item For one $t\Ge2$, at most $t^2$ exact comparisons on right translates of stabilizers of index $t$ in $H$. On each further translate of a subgroup of the stabilizer with a large alternating series the entry must reduce to one two-unit problem over $F$ in dimension at most $m/\sqrt t$.
+\item For one $b\Ge2^{Cs}$, at most $b^3$ exact two-unit requests on subgroups of $H$ in charged dimension at most $m/b^{1/16}$. The absolute threshold constant $C$ can be required to exceed any prescribed absolute lower bound.
+\item At most $2^{O(s)}$ exact requests on groups on at most $3s/4$ letters in charged dimension at most $2^{O(s)}m$.
+\end{enumerate}
+\end{definition}
+
+Family \textup{(a)} can use the entire present dimension. We will apply it only after a strict decrease has already taken place. Families \textup{(b)} and \textup{(c)} give probes of kind \textup{(ii)} in Section~\ref{sec:necessary-restrictions-and-exact-answers}, and \textup{(d)} uses fewer letters.
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::lem::individual
+\begin{lemma}\label{lem:individual-tests}
+We can obtain a non-full restriction by family \textup{(a)} or \textup{(b)}, or establish full individual success on all rectangles with witnesses for the source generators and for identity to target.
+\end{lemma}
+\begin{proof}
+Use $V_{ji}=f_j V e_i$ and $x_{ji},y_{ji}$ as in Definition~\ref{def:edge-data}. On each orbit of pairs impose
+\begin{equation}\label{eq:individual-tests}
+                   x_{ji}a_i p_h=b_j r_h y_{j^h,i^h}
+\end{equation}
+with fresh units at each pair, and similarly for the source. These units extend by identities in the remaining factors. Composing the actual matrices and inverting them on reversed comparisons proves the rectangle law for the orbit table with its required movements of indices.
+
+Test the identity to the target and the source generators to the source at each pair. Pull back the destination and use Lemma~\ref{lem:specified-two}, treating zero spaces directly. Composition and inversion make these tests equivalent to fullness. On an orbit of size $t$ the dimension is at most $m/t$, since the subspaces sum directly to $V$ and the lifts identify the moved subspaces by \eqref{eq:component-charge}. The proof of Proposition~\ref{prop:fixed-rectangle} applies on $V_{ji}$ itself. All corrections and adjusted lifts preserve the indicated subspaces.
+
+At failure on a singleton orbit use \textup{(a)}, since $H$ has the required series by concatenation. Otherwise request the $t^2$ exact entries by \textup{(b)} and solve the table by Lemma~\ref{lem:same-letters}. Either failure ends the comparison. On full success the nonzero support is invariant and agrees for $x,y$.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::lem::endpoints
+\begin{lemma}\label{lem:physical-endpoints}
+After full individual success a proper projection of \eqref{eq:edge-algebra} on either endpoint gives the leaf cosets of Definition~\ref{def:leaf-cosets} on the whole rectangle orbit, with that endpoint as center. The word convention applies even when the two projections are treated separately.
+\end{lemma}
+\begin{proof}
+Take products $p_g,r_g$ of the given lifts for a word $g$. At each vertex implement the induced conjugations by semilinear maps $s_{i,g}$ as in the proof of Lemma~\ref{lem:edge-maps}, taking products along words and inverses for reversed steps. This part of the construction is available independently of the projections. The maps of a right pair with matrix $a p_g$ and a left pair with matrix $b r_g$ are $a_i s_{i,g}$ and $b_j s_{j,g}$. For a fixed word the maps on each side are independently arbitrary invertible maps of the required types before imposing \eqref{eq:individual-tests}.
+
+The correspondence respects products. For instance
+\begin{equation}\label{eq:physical-product}
+      (a_i s_{i,g})(a'_{i^g}s_{i^g,h})
+                  =a_i(s_{i,g}a'_{i^g}s_{i,g}^{-1})s_{i,gh}.
+\end{equation}
+The parenthesis gives the component of $p_g a' p_g^{-1}$ used to collect $a p_g a' p_h$ into a left unit and $p_{gh}$, where $gh$ is concatenation. For an identity word $d$ use $a=p_d^{-1}$ and $b=r_d^{-1}$. The physical identities give vertex maps commuting with all local matrices and hence scalar, the same at every occurrence of each vertex.
+
+The units of the edge algebra are the homogeneous invertible passes at the empty word. They project onto the units of each projected algebra by Lemma~\ref{lem:tuple-units}. An actual comparison conjugates the whole algebra onto its counterpart, including singular elements, by substitution and inverse transport. For a fixed word all passes are left unit multiples of one witness. Thus projected source cosets compose with equality, by composing passes and then using the inverse of a witness. The final identity witness at the destination gives the target coset. Properness is transported throughout the orbit and the scalars just constructed satisfy \eqref{eq:leaf-identity}.
+\end{proof}
+
+\subsection*{When there are many incidences at a large block}
+
+A proper projection at a matrix block of rank $p$ costs up to $\ell p^2$ coordinates to describe an unknown map. The individual component from which we obtained that projection can have dimension only $\ell p$. We cannot charge a whole matrix to each such component. In the latter case we shall use the components as small subspaces and first combine several of them.
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::lem::proper
+\begin{lemma}\label{lem:proper-endpoint}
+If one endpoint projection in Lemma~\ref{lem:physical-endpoints} is proper, we can obtain a terminating non-full restriction without recursion or a transitive family of simultaneous leaf cosets retaining every true center map. For $v$ total leaves, rank $p$ and field degree $\ell$, the family satisfies
+\begin{equation}\label{eq:endpoint-bounds}
+                       \ell p^2\Le m,\qquad \ell p^2\sqrt v\Le 2^{Ds}m
+\end{equation}
+for an absolute $D$.
+\end{lemma}
+\begin{proof}
+Use the selected endpoints of the rectangle orbit as $u$ centers with $w$ incidences each. Each corresponding nonzero $V_{ji}$ is a sum of $r\Ge1$ copies of the natural row module on the right or column module on the left. The diagonal matrix units split that module and the other units identify their images over the center field. The multiplicity is constant on the orbit. By directness and \eqref{eq:component-charge},
+\begin{equation}\label{eq:endpoint-multiplicity}
+                          u w\ell p r\Le m,\qquad u\ell p^2\Le m .
+\end{equation}
+If $r\Ge p$, use the projected cosets directly, with their common scalars on words. Then $v=uw$ and $\ell p^2 v\Le m$.
+
+Suppose $r<p$. For a right center take $Y_z$ to be the row span of the component $x_{ji}$ in the $r$ natural copies. Its dimension is between one and $r$. This is intrinsically the set of rows killed by every matrix in the right annihilator of $x_{ji}$. Indeed all matrices killing the span are in this annihilator, and a row outside can be separated by such a matrix. For a left center take the common kernel on rows of the $r$ columns. Its codimension lies between one and $r$. It is the sum of the row images of all matrices in the left annihilator, since every matrix with image in the kernel belongs to the annihilator.
+
+Construct the target spaces from $y$. If the actual block maps satisfy $x_{ji}P=R y_{j^h,i^h}$, then $a$ kills $x_{ji}$ on the right exactly when $P^{-1}aP$ kills $y_{j^h,i^h}$ on the right. Thus rows killed by the entire annihilator move by the prescribed semilinear map. On the left, conjugation by $R$ transports the row images of the left annihilator. These intrinsic descriptions avoid any need to align the multiplicity coordinates.
+
+Put $L=wr/p$ and $R_*= \lceil2^{s+1}\max\{1,L\}\rceil$. When $R_*\Le w$ use Lemma~\ref{lem:indexed-cover} at one center stabilizer with $k\Le s^2R_*$ indices per center and at most $2^s w/R_*$ incidences per subset. Otherwise take singletons, $k=w$. At each index take the sum of the $Y_z$ on the right or their intersection on the left. The dimension on the right or codimension on the left is positive and at most
+\begin{equation*}
+                            2^s w r/R_*\Le p/2
+\end{equation*}
+for the cover, and at most $r<p$ for singletons. Every resulting subspace is therefore nonzero and proper.
+
+Compare the aggregate dimensions as colors by Lemma~\ref{lem:same-letters} and return on a non-full answer. Otherwise all dimensions agree by transitivity. Subspace comparison with prescribed field motion gives cosets for the proper $K_i$-algebras of preserving maps. Obtain witnesses by completing bases. They conjugate the full preserving algebras, and the cosets contain every required map and the simultaneous scalars. Now $v=uk$, with $k\Le s^2R_*$ also for singletons. Hence
+\begin{equation*}
+          \ell p^2 v\Le s^2 2^{s+2}u\ell p^2\max\{1,L\}
+                          \Le s^2 2^{s+2}m .
+\end{equation*}
+The last inequality is the maximum of the two bounds in \eqref{eq:endpoint-multiplicity}. Since $\sqrt v\Le v$, this proves \eqref{eq:endpoint-bounds}.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::lem::full
+\begin{lemma}\label{lem:full-endpoints}
+If individual comparisons are full and both projections on each nonzero rectangle are onto, we can resolve the comparison, return a non-full restriction using at most family \textup{(a)} or \textup{(b)}, or supply leaf cosets with $\ell p^2\sqrt v\Le m$ as in Lemma~\ref{lem:proper-endpoint}.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{prop:path-comparison}. The injection used for \eqref{eq:edge-budget} lands in $V_{ji}$ by coefficient stability, so the charge $m$ applies in \eqref{eq:path-size}. Handle certification, rejection and a non-full marked-set comparison directly. For a path table test fullness. On failure request a single non-full restriction if $t=1$, using the series of $H$, or the exact orbit entries if $t\Ge2$. Return the resulting restriction.
+
+On full success take the first endpoints as centers and the $v=t$ ordered pairs as leaves. Their projected homogeneous algebras are proper by Lemma~\ref{lem:path-pair}. Keep maps for actual words, including the fixed final transfer. The coset and conjugation laws hold on words, and the simultaneous scalars in Lemma~\ref{lem:physical-endpoints} satisfy \eqref{eq:option-identity}. Thus Definition~\ref{def:leaf-cosets} applies. Each genuine comparison supplies the same first map at every occurrence of a vertex, even when paths have repeated intermediate vertices or the two endpoints belong to the same coefficient algebra.
+\end{proof}
+
+\subsection*{Returning to the original matrices}
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::lem::return
+\begin{lemma}\label{lem:return-matrices}
+A full relaxation on the selected vertex orbit retaining the simultaneous scalars for identity words gives a side restriction containing all corresponding physical pairs.
+\end{lemma}
+\begin{proof}
+On the right, allow all maps of the required field types off the selected orbit. At the empty word the kernel is $A_1^\times$, where $A_1$ has the returned blocks on the orbit and is unchanged elsewhere. Admit $(h,a p_g)$, for $g$ a word of permutation $h$, when $a_i s_{i,g}$ belongs to the retained source system at every vertex.
+
+Replace $g$ by $dg$ for an identity word $d$. The same physical matrix now has coefficient $a p_d^{-1}$, since
+\begin{equation*}
+                 (1,p_d^{-1}p_d)(h,a p_g)
+                       =(h,(a p_d^{-1})p_{dg})=(h,a p_g).
+\end{equation*}
+By \eqref{eq:physical-product} this precedes the vertex maps by exactly the retained simultaneous scalars over $d$. The inverse word gives the converse. This proves independence of the word up to free cancellation, also for the target by the right coset property.
+
+Products and inverses thus give a subgroup of physical pairs. It maps onto $H$ since all allowed types are independently realizable over a fixed word. Its matrices normalize $A_1$ by conjugation of the retained algebras. Reading the kernel at the empty word gives exactly $A_1^\times$. A strict dimension decrease at even one block gives $A_1<A$, whether or not the units span the algebra. Recover generator lifts by removing $s_{i,g}$ on the right and using the linear block coordinates. Recover the target representative over the identity likewise. True pairs survive because their vertex maps do. On the left use $b r_g$ with the same product law.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/14_components.md#6_auxiliary/14_components::thm::component
+\begin{proposition}\label{prop:semisimple-comparison}
+A comparison of Definition~\ref{def:charged-comparison} gives a restriction on the permutation labels or a side restriction. The recursive work belongs to at most one family in Definition~\ref{def:component-requests} and occurs only on returning a non-full permutation restriction. The remaining deterministic cost is $2^{O(s)}N^{O(1)}$ bit operations.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:individual-tests}. Empty support gives full success once the individual tests pass. Otherwise use Lemma~\ref{lem:proper-endpoint} or~\ref{lem:full-endpoints}. Unless the calculation terminates there, we have a single transitive family with $v$ leaves satisfying \eqref{eq:endpoint-bounds} and no request has occurred.
+
+In Proposition~\ref{prop:synchronization} take $M=2^{Ds}m$ and require $C\Ge16D$ as well as any prescribed lower bound. This works since $D$ in \eqref{eq:endpoint-bounds} was fixed before choosing the thresholds. For a large level $\log b\Ge Cs$ gives
+\begin{equation}\label{eq:final-probe}
+                    \frac{2^{Ds}m}{b^{1/8}}\Le \frac{m}{b^{1/16}} .
+\end{equation}
+Thus family \textup{(c)} suffices. In the remaining alternative we have at most $3s/4$ letters and charged dimension at most $2^{O(s)}\ell p^2\Le2^{O(s)}m$, as in \textup{(d)}. A full relaxation gives Lemma~\ref{lem:return-matrices} without requests. The local estimates include all specified tests, decompositions, table operations and recovery of the matrices.
+\end{proof}
+
+What we have gained is the ability to keep the same unknowns through a change of space. A relaxation at a shared endpoint has come back as a condition on an actual matrix in the starting algebra. In the next chapter we use this property when a comparison has already succeeded modulo an ideal and the same matrices must satisfy one more congruence.
+\fi

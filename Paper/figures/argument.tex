@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small, text=Ink, x=1cm,y=1cm,
+   line/.style={gi arrow,shorten >=1pt,shorten <=1pt},
+   stage/.style={inner sep=2pt, align=center},
+   side/.style={font=\footnotesize,align=center,inner sep=2pt,text=Accent}]
+  \node[stage,font=\bfseries] (graph) at (0,4.4) {A vertex bijection or a negative answer};
+  \node[stage] (str) at (0,3.23) {Full stabilizers on the original permutation domains};
+  \node[stage] (int) at (0,2.07) {Matching tables and intersecting cosets};
+  \node[stage] (sub) at (0,.90) {Transport of a subspace with one common change of coordinates};
+  \draw[line] (str)--node[side,right=3pt]{Chapter 3} (graph);
+  \draw[line] (int)--node[side,right=3pt]{Chapters 4--6 and 12} (str);
+  \draw[line] (sub)--node[side,right=3pt]{Chapters 7--12} (int);
+  \node[stage] (left) at (-3.35,-.34) {Enumerating permutations\\$2^{O(t\log(t+2))}$};
+  \node[stage] (right) at (3.35,-.34) {Restricting the permitted maps\\$2^{O(t)}$};
+  \draw[line] (left.north)--node[side,left=1pt]{Chapter 6} ([xshift=-2.6cm]sub.south);
+  \draw[line] (right.north)--node[side,right=1pt]{Chapters 13--16} ([xshift=2.6cm]sub.south);
+\end{tikzpicture}

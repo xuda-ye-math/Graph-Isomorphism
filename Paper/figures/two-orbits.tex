@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink,
+   cell/.style={draw=Ink,line width=.65pt,minimum height=.86cm,inner xsep=8pt},
+   act/.style={font=\footnotesize,text=Ink,align=center}]
+  \node[cell] (M) at (0,1.95) {$M=A/B$};
+  \node[cell,fill=Accent!8] (V) at (3.25,1.95) {$V$};
+  \node[cell] (E) at (6.55,1.95) {$\End(V)$};
+  \node[cell,fill=Accent!12] (Y) at (10.05,1.95) {$Y$};
+  \draw[gi arrow] (M)--node[act,above]{module\\operations}(V);
+  \draw[gi arrow] (V)--node[act,above]{tensor with\\the dual}(E);
+  \draw[gi arrow] (E)--node[act,above]{simple\\constituent}(Y);
+  \node[cell] (Q1) at (3.25,.44) {$Q_i$};
+  \node[cell] (Q2) at (3.25,-.88) {$Q_j^*$};
+  \node[cell,fill=Accent!8] (term) at (6.55,-.22) {$Q_i\otimes Q_j^*$};
+  \foreach \h/\index/\target in {.44/i/Q1,-.88/j/Q2}{
+    \draw[gi edge] (0,\h) ellipse (1.03cm and .43cm);
+    \foreach \x in {-.64,-.24,.22,.66} \node[gi point] at (\x,\h) {};
+    \node[left] at (-1.08,\h) {$\Delta_{\index}$};
+    \draw[gi arrow] (1.04,\h)--(\target);}
+  \node[act] at (1.81,.69) {section};
+  \node[act] at (1.81,-.63) {dual};
+  \draw[gi arrow] (Q1.east)--(term.north west);
+  \draw[gi arrow] (Q2.east)--(term.south west);
+  \draw[gi arrow,dashed] (term.east)-|node[pos=.27,act,below]{subquotient}(Y.south);
+\end{tikzpicture}

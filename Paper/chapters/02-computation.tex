@@ -1,0 +1,269 @@
+\chapter{Computation and fixed-parameter tractability}\label{ch:computation}
+\ifoutline\else
+To say that the degree enters the running time only through a separate factor, we must specify what counts as work. Our graph algorithm will ask for whole families of permutations, then use the answer to decide which question to ask next. We specify how to charge for these exchanges and how to count the questions in a run. This will let us check that the exponent of the graph size stays independent of the degree.
+\fi
+
+\section{Problems and witnesses}\label{sec:problems-and-witnesses}
+\ifoutline\else
+% PP Pseudo-Proofs/1_model/1_target.md#1_model/1_target::def::instance
+In Figure~\ref{fig:petersen} we can check the proposed map by following fifteen edges. Finding the map and checking it are different computational problems. Even the form of the answer matters. If all we knew about the two drawings was that they were isomorphic, we would still have to find ten images before we could perform that check. If we are partway through a comparison of two neighborhoods, a single list of images may itself be too little information.
+
+Write $[n]=\{0,\ldots,n-1\}$, with $[0]=\varnothing$. A presentation of a graph $G$ on $[n]$ consists of a row $r_i$ for each $i\in[n]$. This row lists each neighbor of $i$ exactly once, in any order. Thus $i$ does not occur in its own row and membership of $j$ in $r_i$ is equivalent to membership of $i$ in $r_j$. Use $s_i$ for the rows of a second graph $H$ on the same label set. The rows specify sets, although their order will affect the input word.
+
+For a pair of presentations the graph isomorphism decision problem asks whether there exists a permutation satisfying \eqref{eq:adjacency}. Equivalently, one can regard its positive instances as a language of finite binary words, rejecting words that fail the format checks below. The \emph{search relation} pairs each valid input with the lists of images of all its isomorphisms. A solver for the problem in Theorem~\ref{thm:main} must halt also on inputs for which the relation has no witness. Its negative output asserts exactly that the set of lists is empty.
+
+A verifier checks that the list has length $n$ and contains each label in $[n]$ exactly once. It then checks
+\begin{equation}\label{eq:row-test}
+   \{\sigma(j):j\text{ occurs in }r_i\}
+       =\{k:k\text{ occurs in }s_{\sigma(i)}\}
+       \qquad (i\in[n]).
+\end{equation}
+If $\sigma$ is an isomorphism, adjacency in each direction gives one inclusion. Conversely, if $\sigma(j)$ occurs in the target row, the set equality supplies a neighbor $j'$ of $i$ with $\sigma(j')=\sigma(j)$. Injectivity gives $j'=j$. This verifies the reverse implication in \eqref{eq:adjacency}, and the forward implication follows directly. It would suffice to check edges in one direction after verifying equality of the two edge counts. Without the count, every bijection from an edgeless graph to a graph of the same order passes that one-sided test.
+
+Here is a small example which will also fix our encoding conventions. Take the paths with consecutive vertices $0,2,1,3$ and $0,1,2,3$. We have written the entries of each of the longer rows of the first graph in decreasing order.
+\begin{equation}\label{eq:two-lists}
+ \begin{array}{c|cccc}
+   i&0&1&2&3\\ \hline
+   r_i &(2)&(3,2)&(1,0)&(1)\\
+   s_i &(1)&(0,2)&(1,3)&(2)\\
+   \sigma(i)&0&2&1&3
+ \end{array}
+ \,.
+\end{equation}
+The image of row $r_1$ in its given order is $(3,1)$, while the target row $s_2$ is $(1,3)$. Likewise the image of $r_2$ is the reverse of $s_1$. All four equalities in \eqref{eq:row-test} hold. Reordering either input list of neighbors leaves the entire set of witnesses unchanged.
+
+With the encoding below the verifier has polynomial cost. It can first form the two adjacency matrices, using a single bit per position, then check every ordered pair. This places the decision language in $\mathsf{NP}$, the class of languages with polynomial-length positive certificates verifiable in deterministic polynomial time. A verifier given a bad permutation rejects that certificate. It has said nothing about the possible success of another permutation. Our algorithm will justify a negative answer by accounting for whole sets of permutations at a time.
+
+% Keep the destination on the same page as the heading.
+\Needspace{5\baselineskip}
+\fi
+
+\section{Encodings and bit cost}\label{sec:encodings-and-bit-cost}
+\ifoutline\else
+% PP Pseudo-Proofs/1_model/1_target.md#1_model/1_target::def::words
+A binary word is read from left to right. Write $|w|$ for its length and denote concatenation by juxtaposition. For a natural number $j$ and a vertex label $i$ set
+\begin{equation}\label{eq:unary}
+   u(j)=1^j0,\qquad \lambda(i)=u(i+1).
+\end{equation}
+A list begins with $u(k)$, where $k$ is its length, followed by the encodings of its $k$ entries. This applies also to a vector whose length is known in advance. In particular a vector of rows has its own length field in addition to those of the individual rows. Denote the code of a list by $L$ applied to the list, with the entry type determined by the position in the input. A row is a list of labels. The two vectors of rows, in increasing order of their vertex labels, give the input word
+\begin{equation}\label{eq:input-word}
+   u(n)\,L\bigl((r_i)_{i\in[n]}\bigr)\,L\bigl((s_i)_{i\in[n]}\bigr).
+\end{equation}
+A negative output consists of the single bit $0$. A positive output is the bit $1$ followed by the code of a list of $n$ labels, in order of the source vertices. Both the input and the output must be consumed exactly. There are no bits after the last field.
+
+For the paths in \eqref{eq:two-lists} the size field and each vector length are $11110$. The row $(3,2)$ has code $110\,11110\,1110$, with the spaces marking the length field and the two labels. In each graph the four row lengths cost ten bits in all. The neighbor labels take another $2+2\cdot3+2\cdot4+5=21$ bits, since each vertex label occurs as often as its degree. The input thus has $3\cdot5+2\cdot31=77$ bits. For the indicated permutation the answer is
+\begin{equation*}
+    1\;\;11110\;\;10\;\;1110\;\;110\;\;11110 .
+\end{equation*}
+It has twenty bits. For the pair of empty graphs the input is $000$, with a size and two length fields. The answer is $10$, consisting of the positive bit and a zero length. In particular it is distinct from the negative word even though no vertex image has to be written.
+
+% PP Pseudo-Proofs/1_model/1_target.md#1_model/1_target::def::uniform
+\begin{definition}\label{def:bit-model}
+A \emph{deterministic bit machine} has finite control, a fixed finite number of bit stacks and memory indexed by finite binary words. Each memory cell holds one bit, initially zero. The first stack initially carries the input, with the first bit on top. All other stacks start empty. The second stack gives the output at termination in the same reading order. The instructions name their stacks in the fixed program. A push of one bit, a pop, a test of emptiness or of the top bit, and an elementary control step each cost one. A pop on an empty stack leaves it empty, and reading its top bit gives zero.
+
+A memory instruction uses the whole word $w$ in its address stack, read from the top. A load pushes the bit at that address onto the destination stack. A store writes the top bit of its source stack at the address. Both operations use the stack contents before the instruction, cost $|w|+2$ and leave the address intact unless the load pushes onto that same stack. The \emph{total charge} is the sum of the input length, the execution cost and the output length.
+\end{definition}
+
+The address is itself supplied as bits, and constructing it uses the elementary operations. For example, to write a matrix entry one may concatenate fixed-width binary row and column numbers with a tag for the matrix. Access to a bit of an $n$ by $n$ matrix in this layout costs $O(\log(n+2))$ once the address is available. Multiplying two integers is a sequence of bit operations, even when the integers denote indices. Ordinary digit algorithms for addition, comparison, multiplication and division run in polynomial time in the lengths of their operands. When an algorithm writes a long list of permutations, we charge for every bit of the list.
+
+The unary fields make the change between this input model and more familiar graph data particularly transparent. They are confined to the input and output conventions. Internally we will normally store the image of a point by its binary index.
+
+% PP Pseudo-Proofs/1_model/1_target.md#1_model/1_target::lem::padding
+\begin{lemma}\label{lem:padding}
+Let $m$ be the length of a valid input \eqref{eq:input-word} and let $q$ be the length of a correct answer. Then
+\begin{equation}\label{eq:lengths}
+ n+1\Le m\Le 3(n+1)^3,\qquad q\Le 1+(n+1)^2.
+\end{equation}
+Conversion to working labels $1,\ldots,n$ in binary and conversion of the output back to the specified words have deterministic cost polynomial in $n+2$. During the first conversion one can compute
+\begin{equation}\label{eq:working-degree}
+  \delta=\max\bigl(\{0\}\cup\{|r_i|,|s_i|:i\in[n]\}\bigr),\qquad
+  D=\max(5,\delta),
+\end{equation}
+where $|r_i|,|s_i|$ count entries. If a calculation on the working labels costs at most $C_0\,2^{a_0D}(n+2)^{b_0}$, adding these conversions gives a bound of the form \eqref{eq:main-bound}.
+\end{lemma}
+
+\begin{proof}
+Read the ones up to the first zero in each field of \eqref{eq:unary}. The count in a length field specifies exactly how many entries to read next. At a label field the count must be between one and $n$. Including the size and both vector lengths, the total length is at most
+\begin{equation*}
+  3(n+1)+2n\bigl((n+1)+n(n+1)\bigr)\Le 3(n+1)^3.
+\end{equation*}
+The size field alone gives the lower bound. A positive output has at most $1+(n+1)+n(n+1)$ bits, and a negative one has length one.
+
+The count for a label is already its one-based working index. Store it in binary as it is read, maintain a running maximum of the row lengths, and check the two vector lengths against $n$. A matrix initialized to zero lets us reject a repeated neighbor or a loop as we insert a row. Pairwise comparison of transposed entries then checks symmetry. These operations take polynomial time in $n+2$, even if binary counters are scanned from end to end at each update. On an arbitrary input, a premature end, a length in excess of the permitted size or trailing data cause rejection. A decoder can fail as soon as a bound is exceeded, so the format checks take polynomial time in the word length on invalid inputs as well.
+
+Write $\iota(i)=i+1$. If the calculation returns $\tau$ on the working labels, the output image of $i$ is $\iota^{-1}(\tau(\iota(i)))$. This relabeling preserves \eqref{eq:row-test}. To produce the word, emit its length fields and labels into a spare stack and reverse it onto the output stack. The same procedure works for the single negative bit. The length estimates give polynomial cost, including the extra charges for the external words.
+
+Finally, every row length in a valid presentation is an original degree, so $\delta\Le d$. Even when $d=0$ we have
+\begin{equation}\label{eq:padding-factor}
+    2^{a_0D}\Le 2^{5a_0}\,2^{a_0d}.
+\end{equation}
+Increasing the absolute constant and the polynomial exponent absorbs both conversions.
+\end{proof}
+
+The fixed lower threshold in \eqref{eq:working-degree} permits uniform group-theoretic conventions at small degrees. The exact degree is still available for testing a proposed match. A vertex of degree two must match a vertex of degree two even in a calculation performed with $D=5$.
+\fi
+
+\section{Polynomial and quasipolynomial bounds}\label{sec:polynomial-and-quasipolynomial-bounds}
+\ifoutline\else
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::def::graph_time
+The number of vertices, the length of the input and the degree of an action will all occur as arguments of running times. The first two are polynomially related by \eqref{eq:lengths}. The third may be very small even when a long list of generators has been supplied. An algorithm that uses a small action has to explain how the data for that action are obtained.
+
+A deterministic time bound is polynomial in the size $m$ if it is at most $K(m+2)^b$ for fixed constants $K,b$. We call a bound quasipolynomial if it is at most
+\begin{equation}\label{eq:qp}
+   2^{K(\log(m+2))^c}
+\end{equation}
+for constants $K>0$ and $c\Ge1$. The case $c=1$ gives a polynomial. For $c>1$ the displayed function exceeds every fixed polynomial for sufficiently large $m$. A polynomial change in the size enlarges $\log(m+2)$ by at most a constant factor. It consequently preserves both kinds of time bound. For example, in the action on unordered pairs described in Section~\ref{sec:previous-approaches}, the number of positions is at most $n^2$. One can pass from a quasipolynomial bound in that number to the same form of bound in $n$.
+
+For a fixed graph program the maximum defining $T(n,d)$ includes the work on negative instances, every labeling, and every ordering of the rows' entries. It exists for a terminating program because there are only finitely many such presentations for given $n$. For $n\Ge1$ one has $n+2\Le3n$, so the expression $2^{O(d)}n^{O(1)}$ means precisely an upper bound of the form \eqref{eq:main-bound} on these inputs. We retain $n+2$ when including the empty graph. Constants in a bound involving more than one variable are independent of all the variables unless we specify a dependence.
+
+We will use quasipolynomial algorithms on domains that may be much smaller than the original input. In this use it is useful to keep the cost of preparing the domain separate from the cost of solving the problem on it. Suppose a computation taking time polynomial in $M$ prepares an input of length polynomial in $t+2$. A solver with bound \eqref{eq:qp} on the prepared input gives a total bound
+\begin{equation}\label{eq:small-qp}
+    (M+2)^{O(1)} + 2^{O((\log(t+2))^c)}.
+\end{equation}
+We get the second term in this form only if the solver can work on the prepared data alone. Information needed later for recovery can stay with the caller. A polynomial number of such calls requires a further count, since the two terms in this estimate concern just one call.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb
+\begin{lemma}\label{lem:presentations-absorb}
+For fixed $A,j>0$ and $\eps>0$ there is a constant $B$ such that
+\begin{equation}\label{eq:absorb}
+   A\bigl(\log(x+2)\bigr)^j\Le \eps x+B\qquad(x\Ge0).
+\end{equation}
+In particular any fixed polynomial in $\log(d+2)$ and $\log(1+\log M)$ is $O(d+\log M)$ in absolute value for $d\Ge0$ and $M\Ge2$.
+\end{lemma}
+
+\begin{proof}
+Set $y=\log(x+2)$. The ratio of $y^j$ to $2^y$ tends to zero, for example by comparing successive integer values and using monotonicity of the numerator between integers. This proves the desired inequality with $B=0$ for large enough $x$, and continuity supplies $B$ on the remaining compact interval. For the application take $x=\max(d,\log M)$. Each monomial in absolute value is at most a constant times a fixed power of $\log(x+2)$, and $1\Le x\Le d+\log M$.
+\end{proof}
+
+For example, if $t\Le2^{\lceil\log(d+2)\rceil^2}$, the exponent in the second term of \eqref{eq:small-qp} is $O((\log(d+2))^{2c})$. By \eqref{eq:absorb} the term is at most $2^{O(d+1)}$. The argument works for every fixed $c$. It would not justify using an exponent chosen afresh as a function of $d$. Similarly, if $t$ is as large as $n$ and $d$ is small, \eqref{eq:absorb} alone gives no polynomial bound in $n$ for this computation.
+\fi
+
+\section{XP and FPT}\label{sec:xp-and-fpt}
+\ifoutline\else
+% PP Pseudo-Proofs/1_model/1_target.md#1_model/1_target::def::uniform
+An instance of a parameterized problem has a size $m$ and a parameter $k$. In our case the parameter is the larger of the two maximum degrees. It can be computed from the input, so we never need to supply a separate parameter tape. The question of uniformity concerns which parts of the algorithm and its analysis are fixed before $k$ is known.
+
+A parameterized decision problem is in $\mathsf{XP}$ if a single deterministic algorithm solves every instance in time at most $(m+2)^{g(k)}$ for a computable function $g$. On each fixed-parameter slice this is a polynomial bound. A computable factor depending only on $k$ can be absorbed by increasing $g(k)$. The problem is \emph{fixed-parameter tractable}, or in $\mathsf{FPT}$, if for some computable function $f$ with positive integer values and some constant $b$, a single deterministic algorithm solves every instance in time at most
+\begin{equation}\label{eq:fpt}
+  f(k)(m+2)^b.
+\end{equation}
+The same running-time convention applies to an algorithm solving a search problem. In particular such a search algorithm with a correct failure output also decides the underlying language on valid instances. Invalid words can be handled by the polynomial format test.
+
+The order of choice in \eqref{eq:fpt} is essential. The program, $f$ and $b$ are chosen before the input, and increasing $k$ cannot increase $b$. The function can be taken nondecreasing, since the maximum of its values on $0,\ldots,k$ is again computable. This explains why we may use a degree allowance $d$ in a worst-case estimate even though the parameter of an individual input is $\delta$ from \eqref{eq:working-degree}. By the two bounds in \eqref{eq:lengths} we may also exchange $m+2$ and $n+2$ at the cost of changing the absolute constants. Thus \eqref{eq:main-bound} would give fixed-parameter tractability in the word model.
+
+Consider three candidate costs, with $n\Ge2$,
+\begin{equation}\label{eq:three-costs}
+   d!\,n^3,\qquad n^d,\qquad 2^d n^3 .
+\end{equation}
+Hold $n$ fixed and increase $d$ by one. The ratios of consecutive values are $d+1$, $n$ and $2$, respectively. To distinguish the first two costs it is better to fix a large $d$ and then let $n$ grow. Both are polynomials for this fixed $d$. But if $n^d$ were bounded by $f(d)(n+2)^b$ for all admissible $n,d$, we could fix an integer $d>b$ and let $n$ tend to infinity through values at least $d+1$. The required inequality $n^{d-b}\Le 2^b f(d)$ would fail. These degree values occur, for example, on a star together with isolated vertices.
+
+The first and third expressions in \eqref{eq:three-costs} both satisfy \eqref{eq:fpt}. Even so, we cannot simply hide the factorial in a change of the constants in \eqref{eq:main-bound}. For even $d\Ge2$, the last $d/2$ factors give $d!\Ge(d/2)^{d/2}$. Taking $n=d+1$ makes its logarithm grow faster than $ad+b\log(n+2)+\log C$ for any fixed $a,b,C$. Conversely $d!\Le(d+2)^d$ shows that the factorial contributes at most $O(d\log(d+2))$ to the logarithm of the time. The two local procedures in Figure~\ref{fig:argument} are separated by just this issue.
+
+All these comparisons concern functions of the two variables. An analysis giving $n^d$ as an upper bound leaves open the possibility that the same program admits a stronger analysis. Proving a separation of parameterized complexity classes would require a statement about every algorithm for a problem, which none of the preceding comparisons supplies.
+\fi
+
+\section{Adaptive reductions}\label{sec:adaptive-reductions}
+\ifoutline\else
+% PP Pseudo-Proofs/1_model/2_machine.md#1_model/2_machine::def::dialogue
+A reduction may need the answer to one question even to know how to write the next. The new colors at the next layer of a graph can be prepared directly from the edges, but the permutations we are allowed to use there depend on the full answer at the preceding layer. The cost of asking a question will accordingly be kept separate from the cost of solving it.
+
+Consider a small illustration. On the path with consecutive vertices $0,1,2$, let a question $i\mapsto j$ ask for any automorphism with this value, or a failure reply if there is none. We seek an automorphism moving $0$. Suppose we try images of the middle vertex in order, examining the automorphism returned on the first success. The question $1\mapsto0$ fails, since the degrees differ. The question $1\mapsto1$ admits the identity and the reversal $\rho$ exchanging $0$ and $2$. If the answer is $\rho$ we are done. If the answer is the identity, we ask $0\mapsto2$ and receive $\rho$. A deterministic implementation chooses one of the two possible runs in Figure~\ref{fig:adaptive}. A cost estimate which relies on receiving the reversal on the second call would constrain the implementation in a way the question did not specify.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/adaptive}
+  \caption{Questions and replies on the three-vertex path. Each rectangle specifies the image of one vertex. The arrow labels give the reply to the preceding question, with $\rho=(0\ 2)$.}
+  \label{fig:adaptive}
+\end{figure}
+
+\begin{definition}\label{def:dialogue}
+A \emph{computation with requests} performs local operations and may pause to submit a question. A question specifies a problem and an input word. The problem specifies the admissible reply words. On receiving a reply the computation continues from its saved state with that word. On every valid input and every history of admissible replies we require that all questions asked are valid and that the computation terminates with a correct answer.
+
+\emph{Bounds} $(w,c,b)$ mean that the computation uses at most $w$ local operations, asks at most $c$ questions, and each question has length at most $b$. These bounds hold on every such execution. Each occurrence is counted, including repetitions and questions receiving a failure reply.
+\end{definition}
+
+Here and below a failure reply is admissible only on the instances specified by the question, for example when no map satisfies a prescribed constraint. The cost of the local work includes the construction of the question, the act of calling, reading the reply and restoring the final answer. The solver is charged for producing and writing its answer. Thus a returned string of length $\ell$ can cost the solver at least $\ell$ steps to write and the caller at least $\ell$ more to read in full. Passing a reference to the word does not pay for these reads. If an admissible answer can be arbitrarily long, a bound on question length alone need not give any uniform bound for reading the reply. We will limit the lengths as part of the specification of group outputs.
+
+% PP Pseudo-Proofs/1_model/2_machine.md#1_model/2_machine::lem::substitution
+\begin{lemma}\label{lem:substitution}
+Suppose a computation has bounds $(w,c,b)$. Implement each question by a procedure returning an admissible reply. Assume common bounds $(w',c',b')$ for these procedures on all relevant questions of length at most $b$, with their own requests still unresolved. Then the combined computation is correct and has bounds
+\begin{equation}\label{eq:substitution}
+      \bigl(w+cw',\;cc',\;b'\bigr).
+\end{equation}
+If each procedure instead solves its question completely at cost at most $F(q)$ on input $q$, an execution with successive questions $q_1,\ldots,q_j$ costs at most
+\begin{equation}\label{eq:solved-requests}
+       w+\sum_{\nu=1}^{j} F(q_\nu).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Run the combined procedure until the outer computation returns or asks its first question. In the latter case the installed procedure terminates on all admissible replies to its own questions and returns a word allowed by the outer specification. Record this word and resume the outer computation. Repeating this operation produces a history of the original computation. In particular it cannot encounter an invalid outer question or continue past $c$ questions. Termination of each inserted calculation and of the outer computation proves termination of the combined one. The returned value is correct for the history just recorded.
+
+The local operations of the outer computation contribute at most $w$. Those of the inserted computations contribute at most $jw'$, including the work of writing the replies. The list of requests left to solve is the concatenation, in execution order, of the $j$ inner lists. Each list has length at most $c'$ and every entry has size at most $b'$. This gives \eqref{eq:substitution}, including the case of an empty list. Keeping the individual times when there are no remaining questions gives \eqref{eq:solved-requests}.
+\end{proof}
+
+In Figure~\ref{fig:adaptive} the sum in \eqref{eq:solved-requests} has two or three terms. Both sums include the failed first call. If two different generators of a group are possible answers, the continuation may ask different questions of different sizes. The proof follows the answer actually given. It does not first fix a preferred sequence of questions and then substitute procedures into that sequence.
+
+There is a useful consequence of the middle coordinate in \eqref{eq:substitution}. Suppose a procedure examines $t!$ permutations, one at a time, before issuing a single question about a set it has built. The enumeration contributes to $w'$, and this use of the procedure contributes one to the count of remaining requests. If instead it asks a question for each permutation, the same factorial may occur in $c'$. Even if the two accounts give comparable bounds for a single use, they can give very different bounds when the remaining requests call the original procedure recursively.
+\fi
+
+\section{Counting visits}\label{sec:counting-visits}
+\ifoutline\else
+% PP Pseudo-Proofs/1_model/2_machine.md#1_model/2_machine::lem::tree
+After the procedures have been installed, consider a single terminating run. Make one vertex for the initial invocation and a child for each invocation made directly by it, and repeat inside each child. This tree records a question every time it is asked. Two calls with the same arguments in different parts of the tree are distinct visits. In particular the tree of one run is different from the diagram of alternative replies in Figure~\ref{fig:adaptive}. The latter includes choices which do not occur together.
+
+We first bound the number of visits using only information along individual paths. Choosing a child uniformly is convenient when the number of children is the only information available. When their sizes differ greatly, it may be preferable to assign more weight to a large child.
+
+\begin{lemma}\label{lem:tree}
+In a finite rooted tree give each edge $e$ a positive share $q_e$ so that the shares of the edges from each internal vertex to its children sum to one. Suppose every path $\pi$ from the root to a leaf has
+\begin{equation}\label{eq:path-charge}
+    \sum_{e\in\pi}\log(1/q_e)\Le B .
+\end{equation}
+There are at most $2^B$ leaves. If the depth is at most $h$, counting edges, there are at most $(h+1)2^B$ vertices.
+\end{lemma}
+
+\begin{proof}
+Give the root weight one, and give each child its parent's weight times the share on the edge to it. Replacing the weight of a vertex by the sum of the weights of its children preserves the total. Thus the leaf weights sum to one. The weight of a leaf is the product of the shares on its path, which by \eqref{eq:path-charge} is at least $2^{-B}$. This includes the empty product when the root is the only vertex. The bound on leaves follows. Each vertex lies on a path to at least one leaf, and each path has at most $h+1$ vertices. Summing these lengths with multiplicity gives the second assertion.
+\end{proof}
+
+A single child receives share one and has zero charge in \eqref{eq:path-charge}. Thus a succession of calls having one child each may be very long without increasing the bound on leaves. This is why a separate depth argument is needed. Conversely, bounding the depth alone by a logarithm and using a polynomial bound on the branching at the root for every level could give a quasipolynomial estimate where a polynomial one is available.
+
+\begin{proposition}\label{prop:degree-tree}
+Suppose the vertices of a finite call tree carry integer sizes $s_v\Ge0$. The root has size $s\Ge2$. At each internal vertex $v$ assume $s_v\Ge2$, the number of children is at most $(s_v+2)^a$ for an absolute constant $a\Ge0$, and every child $u$ satisfies
+\begin{equation}\label{eq:child-degree}
+    s_u\Le\lfloor s_v^{3/4}\rfloor .
+\end{equation}
+There are at most $(s+1)s^{8a}$ visits. If the local work at each vertex, including at a leaf, is bounded by $A(s_v+2)^b$ for the same $A>0$ and $b\Ge0$, the total work is at most
+\begin{equation}\label{eq:tree-local}
+   A(s+2)^{8a+b+1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At a split into $k$ children give each share $1/k$. The charge of traversing one edge from $v$ is $\log k\Le a\log(s_v+2)$. Let $s_0,\ldots,s_{\ell-1}$ be the sizes of the internal vertices of a path starting at the root. By \eqref{eq:child-degree} their logarithms decrease at least geometrically. Since $s_i+2\Le s_i^2$ at each such vertex, we have
+\begin{equation*}
+  \sum_{i=0}^{\ell-1}\log(s_i+2)
+      \Le 2\sum_{i=0}^{\ell-1}\log s_i
+      \Le 2\log s\sum_{i=0}^\infty(3/4)^i
+      =8\log s .
+\end{equation*}
+The leaf count from Lemma~\ref{lem:tree} is at most $s^{8a}$. Sizes decrease strictly along each edge, so depth at most $s$ suffices. The bound on visits follows, and multiplying by the maximum local work gives \eqref{eq:tree-local}.
+\end{proof}
+
+In particular a factor $A$ depending on an external parameter occurs just once in the sum of local costs. The proposition is conditional on a bound for the number of children with an absolute exponent. A reduction may prepare many putative children and decide to solve some directly. Such a computation has to charge the direct solutions to the local cost and check \eqref{eq:child-degree} on the children to which it really recurses. We will use this distinction when the size is the degree of a faithful permutation action.
+
+% PP Pseudo-Proofs/1_model/2_machine.md#1_model/2_machine::lem::realization
+It remains to relate the accounting by procedures to the fixed machine of Definition~\ref{def:bit-model}. Each routine can be written as a finite program on explicit bits with elementary operations as in that definition. We allow invocations to have their own initially empty work regions and to suspend their caller. In the following lemma the number of routines in the text of the program is fixed. The number of times they run is unrestricted.
+
+\begin{lemma}\label{lem:realization}
+Suppose all requests in a finite collection of deterministic procedures are implemented, possibly by terminating recursive calls. On one input let $L$ bound the total number of charged bit and control operations in the closed calculation, including calls, returns, addresses, input and output. One deterministic bit machine executes the calculation at cost $(L+2)^{O(1)}$, with an exponent depending only on the fixed programs.
+\end{lemma}
+
+\begin{proof}
+Number the program locations and give successive invocations consecutive numbers. A stack of records stores each return location, the suspended invocation number and references to the data to be resumed. At most $L$ calls occur. To encode a bit string on a stack together with a delimiter we can replace $0,1$ by $00,01$ and use $11$ for the delimiter, reading pairs from the top. Memory in an invocation can be represented by a list of writes, each carrying the invocation number, the local address and the bit written. A read searches backwards for the last write with this key, using zero if none is present. A new invocation thus sees empty local memory without our having to clear an array. Persistent data, such as a prepared input, can be read by saving its address together with its owner's number. We charge for each bit copied.
+
+For an explicit polynomial simulation we can scan these lists in either direction with two stacks. Each local address has length at most $L$, by the charge for its use. There are at most $L$ writes and at most $L+1$ invocation numbers, each of which can be stored using $O(\log(L+2))$ bits. Store the finitely many local stacks of each suspended invocation as delimited bit strings. Their total length is polynomial in $L+2$, since each push and the original input are charged. One scan, comparison, insertion or deletion in these records, even by copying them in full, costs a fixed polynomial in $L+2$. A shared list of instructions can similarly be stored by giving earlier results indices. On a return we keep the data giving the result, restore the caller's location and resume the computation. Induction on the steps shows that each read and return gives the prescribed bits. The polynomial cost per operation and at most $L$ operations prove the claim.
+\end{proof}
+
+We apply Lemma~\ref{lem:realization} to the sum over the entire execution. For example, if this sum is at most $K2^{aD}(n+2)^b$ with $K\Ge1$, raising $L+2$ to a fixed positive integer power $e$ gives at most $(K+2)^e2^{eaD}(n+2)^{eb}$. Together with \eqref{eq:padding-factor} this preserves the form of the graph bound. Applying a separate polynomial simulation at every level of a recursion could instead raise the exponent to a power depending on its depth. The direct count of requests in \eqref{eq:substitution} and the visit estimate in \eqref{eq:tree-local} let us postpone the simulation until no requests remain.
+\fi

@@ -1,0 +1,97 @@
+\IndexHeading{Index of algorithms}{idx:algorithms}
+A transporter or intersection can be empty. In a nonempty answer the group in a coset is given by generators. A restriction keeps every solution, but some of the labels it keeps may still fail. Each link leads to the construction or to the statement specifying its hypotheses.
+
+\begin{ProcedureList}
+\AlgorithmBlock{Graph isomorphism}
+\Procedure{Witness search}{Two graphs on $n$ vertices}{A vertex bijection or a negative answer}{proof:main}
+\Procedure{Component matching}{Two lists of connected components}{Paired components and maps, or failure}{prop:flags}
+\Procedure{One more radius}{Current rooted group and next layer}{The full group on the enlarged neighborhood}{lem:flag-extension}
+\Procedure{Flag colors}{Action on flags and pair colors}{A table for the color stabilizer}{lem:flag-table}
+\AlgorithmBlock{Permutation presentations}
+\Procedure{Sifting}{Generators on a finite domain}{Order, membership programs and compressed generators}{lem:presentations-sift}
+\Procedure{Lifting}{Images of generators and a subgroup of the image}{Kernel, lifts and the full preimage of the subgroup}{lem:presentations-maps}
+\Procedure{String recovery}{Two strings, a group and a decision procedure}{All matches on the original presentation}{lem:string-recovery}
+\Procedure{Agreement}{Two cosets with maps into one group}{Pairs agreeing in the image, by intersection}{lem:presentations-agreement}
+\Procedure{Quotient calculations}{A permutation cover and a denominator}{Normal series, radical and specified local subgroups}{prop:quotient-algorithms}
+\Procedure{Simple letters}{A nonabelian simple section and automorphisms}{A faithful domain and the induced permutations}{prop:effective-letters}
+\Procedure{One wreath product}{A compatible table on $q$ positions}{One intersection giving the solution coset}{prop:one-wreath}
+\AlgorithmBlock{Finite fields and modules}
+\Procedure{Factorization}{A polynomial over a finite field}{Irreducible factors with multiplicities}{lem:field-factors}
+\Procedure{Field extension}{A field and a positive degree}{Multiplication data for an extension of that degree}{lem:field-extension}
+\Procedure{Norm inversion}{A field extension and a nonzero base element}{An element with the given norm}{lem:norm-preimage}
+\Procedure{Radical}{A finite algebra in a basis}{A basis of its Jacobson radical}{lem:radical}
+\Procedure{Decomposition}{An algebra and a module}{Matrix blocks, module factors and indecomposable summands}{prop:module-factors}
+\Procedure{Intertwining}{Two modules over one algebra}{An isomorphism and its inverse, or failure}{prop:module-isomorphism}
+\end{ProcedureList}
+
+\clearpage
+\begin{ProcedureList}
+\AlgorithmBlock{Tables and positions}
+\Procedure{Label transport}{Two labels on one domain}{All maps carrying the first label to the second}{lem:label-transport}
+\Procedure{Cluster splitting}{Listed local maps or natural letters}{Smaller label problems and their coset assembly}{prop:sparse-labels}
+\Procedure{Table reduction}{A compatible table in an explicit action}{Its solutions via short wreath requests}{prop:short-tables}
+\Procedure{Solvable transport}{A solvable permutation group and action data}{A subspace or affine vector transporter}{prop:solvable-transport}
+\Procedure{One correcting unit}{An algebra and two subspaces in a tensor product}{A unit mapping one subspace to the other, or failure}{prop:unit-test}
+\Procedure{Batch recovery}{Relaxed entries for the batches}{The exact mixed transporter}{prop:exact-batches}
+\Procedure{Local positions}{A mixed problem with only local positions}{The transporter without external requests}{prop:local-transport}
+\Procedure{Elementary search}{A subspace problem on $t$ letters}{The label coset and a unit on success, by at most $t!$ trials}{prop:elementary-span}
+\AlgorithmBlock{Vector transport}
+\Procedure{Translation kernel}{A simple module and a kernel of linear action}{Translations available at fixed linear part}{lem:translation-kernel}
+\Procedure{Chief coordinates}{A homogeneous step with a nonabelian factor}{Tensor positions for the simple copies}{prop:simple-slots}
+\Procedure{Retained letters}{An absolutely simple projective alternating action}{A set size and a dual line invariant off the set}{prop:alternating-line}
+\Procedure{Second construction}{An absolutely simple projective alternating action}{A dual line with the partition bound on the retained set}{prop:second-line}
+\Procedure{Mixed coordinates}{A small homogeneous component in the stated range}{A subgroup and a mixed action for its comparison}{prop:mixed-coordinate}
+\Procedure{Inner batches}{A weighted mixed problem}{All matches by recursion on positions}{prop:mixed-time}
+\Procedure{Homogeneous leaf}{Two vectors in a linear leaf}{The transporter using one compatible table}{prop:homogeneous-leaf}
+\Procedure{Cocycle test}{A cocycle on generators}{A fixed point or failure}{def:principal}
+\Procedure{Component actions}{A nonprincipal action in the minimal normal case}{Summands and the induced affine problems}{prop:affine-components}
+\Procedure{Relative transport}{An affine action and two vectors}{The coset of matches via short requests}{prop:relative-affine}
+\end{ProcedureList}
+
+\clearpage
+\begin{ProcedureList}
+\AlgorithmBlock{Nonabelian and abelian layers}
+\Procedure{Height}{A permutation quotient in $\widehat\Gamma_d$}{Height and, for a nontrivial group, a characteristic witness}{prop:effective-height}
+\Procedure{Row propagation}{A connected system of linked rows}{Feasible top values and lifts of assignments}{prop:row-propagation}
+\Procedure{Linked intersection}{Two systems of rows over an available top}{Their intersection by component tables}{prop:linked-intersection}
+\Procedure{First projection}{An ordinary intersection at its first stage}{Linked rows and at most two projected children}{prop:first-children}
+\Procedure{Common projections}{The two expanded sides}{An aligned pair with common projections, or failure}{prop:common-projections}
+\Procedure{Second projection}{The second nonabelian stage}{At most three projected children and reconstruction}{prop:second-children}
+\Procedure{Discrepancy}{Pairs of lifts agreeing above an abelian layer}{Successive equations on simple modules}{prop:pair-equations}
+\Procedure{Homogeneous splitting}{A homogeneous vector problem}{A terminal calculation or smaller problems and a possible intersection}{prop:homogeneous-split}
+\Procedure{Large factor test}{A local group with the bounds on its two actions}{A distinguished perfect subgroup or a mass bound}{prop:large-alternative}
+\Procedure{Preliminary intersection}{Correlated local images and their enlargement}{A conversion to an ordinary task or a reduction with smaller potential}{prop:preliminary-children}
+\AlgorithmBlock{One reduction and the return to a faithful action}
+\Procedure{Structural reduction}{An ordinary task with specified top}{Its solution using requests over the top}{prop:structural-reduction}
+\Procedure{Linear case}{A small faithful irreducible representation}{Short wreath answers by direct calculation}{lem:direct-linear}
+\Procedure{Cyclic kernel}{A cyclic normal subgroup with small quotient}{Intersection and short wreath answers}{prop:direct-cyclic}
+\Procedure{Orbit cut}{A faithful action on $s$ points}{An embedding with bounds on the top and local orders}{lem:faithful-cut}
+\Procedure{Faithful recursion}{Two cosets on a compressed faithful domain}{Their intersection}{prop:faithful}
+\Procedure{Quotient recursion}{Cosets or a table on a permutation quotient}{The answer lifted to the given presentation}{prop:all-quotients}
+\Procedure{Graph transfer}{A solver for one subspace on $t$ letters}{A graph algorithm with the corresponding degree bound}{thm:transfer}
+\end{ProcedureList}
+
+\clearpage
+\begin{ProcedureList}
+\AlgorithmBlock{Restrictions on the permutation labels}
+\Procedure{Specified label}{Two vectors, two algebras and a lifted label}{Two correcting units or failure}{lem:specified-two}
+\Procedure{Normalization}{A subgroup on $s$ letters, initially or after a cut}{A normalized subgroup and coset representatives}{prop:normalization}
+\Procedure{Orbit detection}{A permutation domain}{An action whose orbit partitions distinguish all subgroups}{prop:detect-orbits}
+\Procedure{Prescribed scalars}{Lifts and scalar queries on the kernel}{A representation realizing the scalar character}{prop:prescribed-character}
+\Procedure{Block motion}{Semilinear maps on moving blocks}{A linear encoding with a correcting algebra}{prop:motion}
+\Procedure{First split}{A normalized two-unit problem}{A restriction or a history in smaller dimension}{prop:strict-split}
+\Procedure{Fixed rectangle}{Two lift systems on a fixed pair of blocks}{A two-unit problem on the rectangle}{prop:fixed-rectangle}
+\Procedure{Prescribed map}{The comparison on one basis of a space}{A restriction, full success or a smaller algebra of corrections}{prop:proper-relaxation}
+\AlgorithmBlock{Common coordinates and lifting}
+\Procedure{Moving centers}{Pairs of maps at moving centers}{A restriction or a full relaxation}{prop:moving-centers}
+\Procedure{Path comparison}{Maps on edges of matrix components}{A direct answer, a restriction or a necessary table}{prop:path-comparison}
+\Procedure{Subfield reduction}{Map cosets at the leaves}{A restriction, a relaxation or simultaneous constraints}{prop:subfield-reduction}
+\Procedure{Synchronization}{Constraints with shared scalar choices}{A restriction or a full relaxation retaining the scalars}{prop:synchronization}
+\Procedure{Semisimple comparison}{Two systems on matrix components}{A restriction on labels or on a side}{prop:semisimple-comparison}
+\Procedure{Radical step}{Full success modulo $J^i$}{Success modulo $J^{i+1}$, an algebra cut or a label restriction}{prop:lift-layer}
+\Procedure{Exact recovery}{A procedure for necessary restrictions}{An exact transporter from the surviving translates}{lem:restriction-exact}
+\AlgorithmBlock{Single-exponential algorithms}
+\Procedure{Two units}{Two vectors and commuting correction algebras}{The label coset and two units for a representative on success}{thm:two-units}
+\Procedure{One subspace}{Two subspaces and a correcting algebra}{The same output as elementary search in single-exponential time}{prop:sharp-span}
+\Procedure{Common unit}{Two ordered lists of subspaces}{Labels admitting one common unit and a unit on success}{thm:common-unit}
+\end{ProcedureList}

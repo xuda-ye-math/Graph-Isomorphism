@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+   copy/.style={draw=Ink,line width=.7pt,inner sep=4.6pt,align=center},
+   note/.style={font=\footnotesize,align=center,text=Accent}]
+  \node[copy] (left) at (-3.6,1.15) {$u_0=\begin{pmatrix}1&0\\0&1\end{pmatrix}$};
+  \node[copy] (right) at (3.6,1.15) {$u_c=\begin{pmatrix}1&\color{Accent}c\\0&1\end{pmatrix}$};
+  \node[note] at (0,1.47) {modulo $J$};
+  \node[copy,fill=Accent!9] (d) at (0,.87) {$(1,1)$};
+  \draw[gi arrow] (left.east)--(d.west);
+  \draw[gi arrow] (right.west)--(d.east);
+  \node (v) at (-3.6,-1.06) {$(1,0)$};
+  \node (w) at (3.6,-1.06) {$(1,c)$};
+  \draw[gi arrow] (left)--node[left]{$(1,0)u_0$} (v);
+  \draw[gi arrow] (right)--node[right]{$(1,0)u_c$} (w);
+  \draw[gi arrow,dashed] (v.east)--node[above]{$+\,(0,c)$} (w.west);
+  \node[note] at (0,-1.57) {difference in $F(0,1)$};
+\end{tikzpicture}

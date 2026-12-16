@@ -146,11 +146,11 @@ Suppose $L$ is a section of $G$ satisfying the hypotheses of [unique_minimal](#7
 <a id="7_vectors/6_affine::thm::vector"></a>`thm::vector` << [2_groups/3_services::def::wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), [def::affine_action](#7_vectors/6_affine::def::affine_action), [7_vectors/4_sources::def::source](4_sources.md#7_vectors/4_sources::def::source), [7_vectors/4_sources::def::weight](4_sources.md#7_vectors/4_sources::def::weight)
 
 **Theorem (Relative affine vector transport).**
-For any section of $G\in\widehat\Gamma_d$, affine vector transport takes at most $P^{O(1)}N^{O(1)}$ short requests over $G$, each of encoded bit length at most $P^{O(1)}N^{O(1)}$. Outside these requests the work is
+For any section of $G\in\widehat\Gamma_d$, affine vector transport takes at most $\mathfrak{q}_d^{O(1)}N^{O(1)}$ short requests over $G$, each of encoded bit length at most $\mathfrak{q}_d^{O(1)}N^{O(1)}$. Outside these requests the work is
 $$
-                      2^{O(\Omega)} F_d^{O(1)}N^{O(1)},
+                      2^{O(\Omega)} \mathfrak{e}_d^{O(1)}N^{O(1)},
 $$
-where $\Omega$ is the maximum weight in [leaf](5_entries.md#7_vectors/5_entries::prop::leaf) over all linear leaves, or zero if none occur. If the linear part comes from [source](4_sources.md#7_vectors/4_sources::def::source) on $a$ points, then $\Omega=O(\log(a+2)+\log N)$. For prime-field dimension at most $(d+2+\log N)^{O(1)}$ the work is $F_d^{O(1)}N^{O(1)}$ even without such a source.
+where $\Omega$ is the maximum weight in [leaf](5_entries.md#7_vectors/5_entries::prop::leaf) over all linear leaves, or zero if none occur. If the linear part comes from [source](4_sources.md#7_vectors/4_sources::def::source) on $a$ points, then $\Omega=O(\log(a+2)+\log N)$. For prime-field dimension at most $(d+2+\log N)^{O(1)}$ the work is $\mathfrak{e}_d^{O(1)}N^{O(1)}$ even without such a source.
 
 **Proof.**
 
@@ -158,7 +158,7 @@ where $\Omega$ is the maximum weight in [leaf](5_entries.md#7_vectors/5_entries:
 
 2. **Nonprincipal cases.** Apply [unique_minimal](#7_vectors/6_affine::lem::unique_minimal) and [local_affine](#7_vectors/6_affine::lem::local_affine). For $i^g=j$ the transition $V_i\to V_j$ sends $x_i$ to $x_i\bar g+f(g)_j$. These maps compose by the cocycle identity, since only the $i$-component contributes linearly to the $j$-component. For each ordered pair use a label transporter to move the target back by the inverse affine transition.
 
-   On $V_i$ the stabilizer acts through a subgroup of $\operatorname{Aut}(T_i)$ containing the inner automorphisms. For $T_i=A_j$, $j\ge7$, use its natural action on $j$ letters for the entire image. Homogenize the affine action with a last coordinate one. Matching the resulting lines is exact because the last coordinate is fixed. Apply [span](../6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) on this faithful image with the scalar algebra. Its units fix both lines. Its price $2^{O(j)}N^{O(1)}$ is at most $F_d^{O(1)}N^{O(1)}$ since $j\le d$. In every other case list the automorphism image by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and select the successful elements directly.
+   On $V_i$ the stabilizer acts through a subgroup of $\operatorname{Aut}(T_i)$ containing the inner automorphisms. For $T_i=A_j$, $j\ge7$, use its natural action on $j$ letters for the entire image. Homogenize the affine action with a last coordinate one. Matching the resulting lines is exact because the last coordinate is fixed. Apply [span](../6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) on this faithful image with the scalar algebra. Its units fix both lines. Its price $2^{O(j)}N^{O(1)}$ is at most $\mathfrak{e}_d^{O(1)}N^{O(1)}$ since $j\le d$. In every other case list the automorphism image by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and select the successful elements directly.
 
    In row coordinates the homogenized action of $g\in L_i$ is
 
@@ -180,4 +180,4 @@ where $\Omega$ is the maximum weight in [leaf](5_entries.md#7_vectors/5_entries:
 
 5. **Two estimates.** In the source case the restrictions, quotient maps, summands and changes of field in the linear calculation are precisely the operations of [inherit](4_sources.md#7_vectors/4_sources::lem::inherit). Translating either vector leaves the linear action unchanged. Thus every leaf before the fourth power has the original source degree $a$. Use the first bound of [weights](4_sources.md#7_vectors/4_sources::lem::weights) with $m\le N^{O(1)}$ and take a maximum.
 
-   In the small dimension case each leaf dimension is at most the initial prime-field dimension. The second bound of [weights](4_sources.md#7_vectors/4_sources::lem::weights) gives $2^{O(\Omega)}\le F_d^{O(1)}N^{O(1)}$. In both cases leaves with $\log m>d^5$ already have polynomial local cost by [leaf](5_entries.md#7_vectors/5_entries::prop::leaf). $\blacksquare$
+   In the small dimension case each leaf dimension is at most the initial prime-field dimension. The second bound of [weights](4_sources.md#7_vectors/4_sources::lem::weights) gives $2^{O(\Omega)}\le \mathfrak{e}_d^{O(1)}N^{O(1)}$. In both cases leaves with $\log m>d^5$ already have polynomial local cost by [leaf](5_entries.md#7_vectors/5_entries::prop::leaf). $\blacksquare$

@@ -1,22 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 140" fill="none">
-  <!-- A cube drawn as two nested squares and as a Hamiltonian cycle with four chords.
-       The gold vertex and its three incident edges correspond in both drawings. -->
+  <title>Two drawings of the Petersen graph</title>
+  <desc>Figure 1.2. The map sends u0 through u4 to 4, 3, 2, 6, 5 and v0 through v4 to 10, 8, 1, 7, 9. Gold marks v0, its image 10 and the three edges incident to each.</desc>
   <defs>
-    <circle id="v" r="6" fill="#08685e" stroke="white" stroke-width="1.5"/>
-    <circle id="root" r="7" fill="#cf8527" stroke="white" stroke-width="1.5"/>
+    <circle id="v" r="5.55" fill="#08685e" stroke="white" stroke-width="1.5"/>
+    <circle id="root" r="6.7" fill="#c97919" stroke="white" stroke-width="1.6"/>
   </defs>
-  <g stroke="#529990" stroke-width="2.2" stroke-linejoin="round">
-    <path d="M13 122V18H117V122ZM43 92V48H87V92ZM13 18L43 48M13 122L43 92M117 122L87 92M117 18L87 48"/>
-    <path d="M205 17H249L280 48V92L249 123H205L174 92V48ZM205 17L280 92M249 17L174 92M280 48L205 123M249 123L174 48"/>
-    <path stroke="#cf8527" stroke-width="2.7" d="M13 18H117V122M117 18L87 48M205 17H249L280 48M249 17L174 92"/>
+  <g id="pentagon">
+    <path d="M68 10L125.06 51.46M125.06 51.46L103.27 118.54M103.27 118.54L32.73 118.54M32.73 118.54L10.94 51.46M10.94 51.46L68 10M125.06 51.46L95.74 60.99M103.27 118.54L85.14 93.6M32.73 118.54L50.86 93.6M10.94 51.46L40.26 60.99M95.74 60.99L50.86 93.6M85.14 93.6L40.26 60.99M40.26 60.99L95.74 60.99" stroke="#53958d" stroke-width="2.15"/>
+    <path d="M68 10L68 40.83M68 40.83L85.14 93.6M50.86 93.6L68 40.83" stroke="#c97919" stroke-width="2.8"/>
+    <use href="#v" x="68" y="10"/>
+    <use href="#v" x="125.06" y="51.46"/>
+    <use href="#v" x="103.27" y="118.54"/>
+    <use href="#v" x="32.73" y="118.54"/>
+    <use href="#v" x="10.94" y="51.46"/>
+    <use href="#root" x="68" y="40.83"/>
+    <use href="#v" x="95.74" y="60.99"/>
+    <use href="#v" x="85.14" y="93.6"/>
+    <use href="#v" x="50.86" y="93.6"/>
+    <use href="#v" x="40.26" y="60.99"/>
   </g>
-  <use href="#v" x="13" y="18"/><use href="#root" x="117" y="18"/>
-  <use href="#v" x="117" y="122"/><use href="#v" x="13" y="122"/>
-  <use href="#v" x="43" y="48"/><use href="#v" x="87" y="48"/>
-  <use href="#v" x="87" y="92"/><use href="#v" x="43" y="92"/>
-  <use href="#v" x="205" y="17"/><use href="#root" x="249" y="17"/>
-  <use href="#v" x="280" y="48"/><use href="#v" x="280" y="92"/>
-  <use href="#v" x="249" y="123"/><use href="#v" x="205" y="123"/>
-  <use href="#v" x="174" y="92"/><use href="#v" x="174" y="48"/>
-  <path stroke="#527772" stroke-width="2" stroke-linecap="round" d="M137 66Q140 60 146 64T155 62M137 72H155M137 78H155"/>
+  <path stroke="#527772" stroke-width="2" stroke-linecap="round" d="M136 66Q139 60 145 64T154 62M136 72H154M136 78H154"/>
+  <g id="nine-cycle">
+    <path d="M223 10L261.57 24.04M261.57 24.04L282.09 59.58M282.09 59.58L274.96 100M274.96 100L243.52 126.38M243.52 126.38L202.48 126.38M202.48 126.38L171.04 100M171.04 100L163.91 59.58M163.91 59.58L184.43 24.04M184.43 24.04L223 10M261.57 24.04L202.48 126.38M282.09 59.58L163.91 59.58M243.52 126.38L184.43 24.04" stroke="#53958d" stroke-width="2.15"/>
+    <path d="M223 10L223 70M274.96 100L223 70M171.04 100L223 70" stroke="#c97919" stroke-width="2.8"/>
+    <use href="#v" x="223" y="10"/>
+    <use href="#v" x="261.57" y="24.04"/>
+    <use href="#v" x="282.09" y="59.58"/>
+    <use href="#v" x="274.96" y="100"/>
+    <use href="#v" x="243.52" y="126.38"/>
+    <use href="#v" x="202.48" y="126.38"/>
+    <use href="#v" x="171.04" y="100"/>
+    <use href="#v" x="163.91" y="59.58"/>
+    <use href="#v" x="184.43" y="24.04"/>
+    <use href="#root" x="223" y="70"/>
+  </g>
 </svg>

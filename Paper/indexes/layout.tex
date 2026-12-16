@@ -1,0 +1,47 @@
+% The entries are keyed to the statements and constructions, never to page numbers.
+\newcommand{\IndexHeading}[2]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{#1}%
+  \chapter*{#1}\label{#2}%
+  \markboth{#1}{}}
+\newcommand{\IndexBlock}[1]{%
+  \multicolumn{3}{@{}l@{}}{\rule{0pt}{1.8em}\large\bfseries\color{Ink}#1}\tabularnewline*}
+\newcommand{\Notation}[3]{\(#1\) & #2 & \pageref{#3}\tabularnewline}
+\newenvironment{NotationList}{%
+  \small
+  \setlength{\tabcolsep}{6pt}%
+  \renewcommand{\arraystretch}{1.34}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{112pt}>{\raggedright\arraybackslash}p{305pt}r@{}}
+    \toprule
+    \textbf{Notation}&\textbf{Meaning in this setting}&\textbf{Page}\\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{\end{longtable}}
+\newcommand{\AlgorithmBlock}[1]{%
+  \multicolumn{4}{@{}l@{}}{\rule{0pt}{1.8em}\large\bfseries\color{Ink}#1}\tabularnewline*}
+\newcommand{\Procedure}[4]{%
+  \hyperref[#4]{#1} & #2 & #3 & \pageref{#4}\tabularnewline}
+\newenvironment{ProcedureList}{%
+  \small
+  \setlength{\tabcolsep}{6pt}%
+  \renewcommand{\arraystretch}{1.3}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{103pt}>{\raggedright\arraybackslash}p{133pt}>{\raggedright\arraybackslash}p{172pt}r@{}}
+    \toprule
+    \textbf{Calculation}&\textbf{Input}&\textbf{Output}&\textbf{Page}\\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+}{\end{longtable}}
+\newcommand{\SubjectLetter}[1]{%
+  \par\addvspace{.65\baselineskip}%
+  \noindent{\large\bfseries\color{Ink}#1}\par\nobreak\smallskip}
+\newcommand{\SubjectEntry}[2]{%
+  \par\noindent\hangindent=1.3em\hangafter=1\relax
+  #1\nobreak\hspace{.45em}\dotfill\hspace{.45em}\mbox{#2}\par}
+\newcommand{\Topic}[2]{\SubjectEntry{#1}{\pageref{#2}}}
+\newcommand{\TopicPair}[3]{\SubjectEntry{#1}{\pageref{#2}, \pageref{#3}}}
+\newcommand{\TopicTriple}[4]{\SubjectEntry{#1}{\pageref{#2}, \pageref{#3}, \pageref{#4}}}

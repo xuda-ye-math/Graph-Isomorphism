@@ -1,0 +1,383 @@
+\chapter{Radical lifting and the single-exponential bound}\label{ch:radical-lifting}
+\ifoutline\else
+Agreement on the simple matrix blocks can leave part of a change of coordinates undetermined. We recover that part one radical layer at a time. This completes the restriction procedure and gives an exact subspace algorithm with single-exponential cost in the number of letters. We then return to the two places where the graph algorithm needs that comparison and follow its answer back to a bijection of vertices.
+\fi
+
+\section{One radical layer}\label{sec:one-radical-layer}
+\ifoutline\else
+Consider again the algebra of upper triangular matrices in \eqref{eq:triangular}, and write $E=E_{12}$. The two links of \eqref{eq:triangular-series} see the diagonal entries. They cannot distinguish $1$ and $1+cE$, although these units give different images of $(1,0)$ when $c\ne0$. Figure~\ref{fig:triangular} left a dashed arrow between the two images. We have now reached the point of deciding which such arrows are available.
+
+There is another feature of this example worth noticing. For any $t\in F$ the assignment
+\begin{equation}\label{eq:diagonal-copies}
+   (a,b)\longmapsto
+    (1-tE)\begin{pmatrix}a&0\\0&b\end{pmatrix}(1+tE)
+           =\begin{pmatrix}a&t(a-b)\\0&b\end{pmatrix}
+\end{equation}
+embeds the diagonal algebra with the same reduction modulo $F E$. The embeddings for $t=0$ and $t=1$ agree after reduction and can differ on the very entry we want to compare. We will keep two embeddings of a common residue algebra throughout a lifting calculation. Only the residue of the final equation will identify the two unknown units.
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::def::layer
+\begin{definition}\label{def:radical-layer}
+In a spanning history of Definition~\ref{def:history} denote the identity of $M$ by $1$ and the two kernel image algebras by $A,B$. Record a lift above $H=X\times Y$ by its label and images $(p,q)$. The product and action are
+\begin{equation}\label{eq:layer-action}
+               (p,q)(p',q')=(pp',q'q),\qquad z\longmapsto q z p .
+\end{equation}
+The identity-label images are $A^\times\times B^\times$ by Lemma~\ref{lem:history-kernels}. We seek $qp=u$ for a given $u\in M^\times$.
+
+Let $J=\rad M$, $W=M/J$, and use bars for residues in $W$. At the \emph{layer} $J^i/J^{i+1}$, $i\Ge1$, suppose every label passes modulo $J^i$. Align the target to $u\equiv1\bmod J^i$. Let $\Gamma$ be the subgroup of lifts satisfying $qp\equiv1\bmod J^i$ and put
+\begin{equation}\label{eq:layer-residue}
+    \cR=\{(a,b)\in A\times B:a-b\in J^i\},\qquad
+                  C=\{\bar a:(a,b)\in\cR\}\Le W .
+\end{equation}
+\end{definition}
+
+The reversed product in \eqref{eq:layer-action} gives $q'(q z p)p'=(q'q)z(pp')$. We will write a kernel lift as $(a,b^{-1})$. This makes its action on the identity agree with the congruence in \eqref{eq:layer-residue} and lets us use the ordinary product in the tuple algebra $\cR$.
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::lem::align
+\begin{lemma}\label{lem:layer-alignment}
+A specified label can be tested modulo $J^k$ for any $k\Ge1$ with witnesses in polynomial time. We can align the target, find generator lifts in $\Gamma$ and realize every first kernel residue in $C^\times$. Conjugation by the first residue of each lift in $\Gamma$ normalizes $C$.
+\end{lemma}
+\begin{proof}
+Use words to choose independent lifts with images $p_*,q_*$. Preceding them by $(a,b^{-1})$ gives the condition
+\begin{equation}\label{eq:layer-specified}
+          b^{-1}a\equiv q_*^{-1}u p_*^{-1}\pmod{J^k},
+                         \qquad a\in A^\times,\quad b\in B^\times .
+\end{equation}
+Use the regular space of $M/J^k$ with commuting right and left multiplication by the images of $A,B$. Apply Lemma~\ref{lem:specified-two} at the identity label to the vector $1$. Lift the resulting units to $A,B$ and then to the original matrices by Lemmas~\ref{lem:tuple-units} and~\ref{lem:history-kernels}.
+
+Take a successful identity-label lift modulo $J^i$, with images $p_*,q_*$. Factor each old lift as a new lift followed by this one. The new target $q_*^{-1}u p_*^{-1}$ is one modulo $J^i$. Compose with the inverse pass to get full source success from full target success. Apply \eqref{eq:layer-specified} to the generators with target one to get lifts in $\Gamma$.
+
+The kernel images in $\Gamma$ are precisely $(a,b^{-1})$ for $(a,b)\in\cR^\times$ by inverse closure of the finite tuple algebra. The first residue map onto $C$ is surjective on units by Lemma~\ref{lem:tuple-units}. Conjugating by a lift with images $p,q$ acts on the tuple algebra by
+\begin{equation*}
+                        (a,b)\longmapsto (p^{-1}a p,q b q^{-1}).
+\end{equation*}
+Each entry stays in its own algebra and the congruence is preserved since $q\equiv p^{-1}\bmod J^i$. This proves the normalization assertion.
+\end{proof}
+
+\subsection*{A quotient retaining two copies of the residues}
+
+The layer $J^i/J^{i+1}$ alone does not contain the identity, the vector we want to transport. We keep just enough of the algebra above it to remember the common residue. We will also divide out those differences which are already attainable by corrections of residue one.
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::lem::quotient
+\begin{lemma}\label{lem:two-embeddings}
+There is a computable algebra $U_i$ with two unital embeddings of $C$ and a homomorphism $\pi:U_i\to C$ left inverse to both. It satisfies
+\begin{equation}\label{eq:layer-size}
+       \dim_F C\Le\dim_F U_i\Le\dim_F C+\dim_F(J^i/J^{i+1})\Le\dim_F M .
+\end{equation}
+It carries a linear action $T_g$ of $\Gamma$. A kernel lift of first residue $c$ acts by $z\mapsto c^{-1} z c$ using the left and right embeddings respectively. For $x=[1]$, $y=[u]$ we have $\pi(x)=\pi(y)=1$. The equation $xT_g=y$ is equivalent to the congruence $qp\equiv u\bmod J^{i+1}$ after a computable kernel correction of first residue one.
+\end{lemma}
+\begin{proof}
+In $R=M/J^{i+1}$ put $I=J^i/J^{i+1}$ and $J_*=J/J^{i+1}$. Then $I J_*=J_* I=0$. Write $A_*,B_*$ for the coefficient images in $R$. Take $N_i$ to be the preimage in $R$ of the intersection of their images in $R/I$. Put $A_N=A_*\cap N_i$, $B_N=B_*\cap N_i$. Thus
+\begin{align}
+            N_i&=A_N+I=B_N+I,\label{eq:layer-preimage}\\
+            K_i&=(A_N\cap J_*)+(B_N\cap J_*),\qquad U_i=N_i/K_i .
+                        \label{eq:layer-quotient}
+\end{align}
+Indeed every element of $N_i$ agrees modulo $I$ with elements of both coefficient images, necessarily in $N_i$. Each summand of $K_i$ is an ideal of $N_i$. For $a\in A_N\cap J_*$ and $n=a'+v\in A_N+I$, the products $an,na$ are $aa',a'a$ since $v\in I$. For the other summand use the second expression in \eqref{eq:layer-preimage}.
+
+The image of $N_i$ in $W$ equals $C$ by \eqref{eq:layer-residue}. Its reduction induces $\pi$ with kernel the image of $I$, since every zero-residue element of $A_N$ disappears in \eqref{eq:layer-quotient}. The images of $A_N,B_N$ both map isomorphically onto $C$. Use $B_N$ on the left and $A_N$ on the right. These copies may differ, as the embeddings in \eqref{eq:diagonal-copies} illustrate. The actions commute by associativity. Since $\dim C\Le\dim W$ and $I$ is a layer of $J$, this proves \eqref{eq:layer-size}.
+
+For $g$ with images $p,q$ set
+\begin{equation}\label{eq:layer-map}
+                [z]T_g=[q z p],\qquad
+                \pi([z]T_g)=\bar p^{-1}\pi([z])\bar p .
+\end{equation}
+Modulo $I$ the first map is conjugation by $p$, which preserves the intersection since $p\equiv q^{-1}$ there. On $A_N\cap J_*$ we can replace $q$ by $p^{-1}$ using annihilation by $I$, and on $B_N\cap J_*$ replace $p$ by $q^{-1}$. Thus both summands of $K_i$ are preserved. Inverse lifts give equality. The pair law gives a right action, and the identity
+\begin{equation*}
+                   q b z a p=(q b q^{-1})(q z p)(p^{-1}a p)
+\end{equation*}
+shows that the same conjugation by $\bar p$ acts on both coefficients. For a kernel lift this gives the asserted action by its common residue in the two embeddings.
+
+\subsection*{Recovering the correction}
+
+The elements $1,u$ lie in $N_i$ since $u\equiv1\bmod J^i$. Suppose $xT_g=y$. In $R$ this means $u-qp\in I\cap K_i$. Use linear equations to write $u-qp=a_0-b_0$ with $a_0\in A_N\cap J_*$ and $b_0\in B_N\cap J_*$. Lift these elements to $A,B$. Their residues vanish and they agree modulo $J^i$, so $(1+a_0,1+b_0)$ lifts to a unit of $\cR$ of first residue one. Append the corresponding kernel pair on the right. We claim that in $R$ the new product is
+\begin{equation}\label{eq:layer-correct}
+                         (1+b_0)^{-1}qp(1+a_0)=u .
+\end{equation}
+Indeed put $\delta=qp-1$ and $\eta=a_0-b_0$, both in $I$. Then
+\begin{equation*}
+                 qp(1+a_0)=1+\delta+a_0=(1+b_0)(1+\delta+\eta)
+\end{equation*}
+by $I J_*=J_* I=0$. This proves \eqref{eq:layer-correct} without assuming that either $a_0$ or $b_0$ separately lies in $I$. Conversely a kernel lift of first residue one acts trivially on $U_i$. Thus a solution after such a correction satisfies $xT_g=y$ already. The same argument holds for source comparisons.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::def::current
+\begin{definition}\label{def:current-subgroup}
+A \emph{current subgroup} $\Gamma_0\Le\Gamma$ projects onto $H$, with stored generator lifts. It contains all source solutions at the new layer and all solutions there to the current target. Its kernel consists of exactly the kernel lifts of $\Gamma$ whose first residue belongs to $C_0^\times$, for a unital $C_0\Le C$ normalized by the first residues of $\Gamma_0$. Start with $\Gamma_0=\Gamma$, $C_0=C$.
+\end{definition}
+
+This definition deliberately retains all kernel lifts of first residue one. Consequently the equivalence in Lemma~\ref{lem:two-embeddings} remains valid inside each current subgroup. If the current coefficient algebra has a radical of its own, we can already obtain a strict condition on the original two sides.
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::lem::ideal
+\begin{lemma}\label{lem:ideal-cut}
+If $N_0=\rad C_0\ne0$, then the left ideal $D=W N_0$ of $W$ is not two-sided. The algebra
+\begin{equation}\label{eq:ideal-cut}
+                     L=\{z\in M:D\bar z\subseteq D\}
+\end{equation}
+is proper and unital. Every unit of $M$ whose residue normalizes $C_0$ belongs to $L^\times$.
+\end{lemma}
+\begin{proof}
+If $D$ were two-sided it would be a sum of full factors in the semisimple algebra $W$. Let $e$ be its central identity. Then $eN_0=N_0$ since $N_0\subseteq D$. The left ideal $D N_0$ would contain $N_0$, hence $W N_0=D$. Conversely $D N_0\subseteq D$ by $N_0\subseteq D$ and the left ideal property. Iterating $D N_0=D$ contradicts nilpotence since $D\ne0$. Thus some right multiplication fails to preserve $D$. This proves properness in \eqref{eq:ideal-cut}. Every normalizing residue $t$ satisfies $D t=W t(t^{-1}N_0 t)=W N_0$ by invariance of the radical, and the same holds for its inverse.
+\end{proof}
+
+\subsection*{Representing the layer without charging the ambient matrix algebra}
+
+It remains to place both embeddings in a single matrix comparison. The action $z\mapsto c^{-1}zc$ on $U_i$ loses information about $c$. For example, every nonzero base-field scalar acts trivially. We keep a separate copy of $W$ on which that coefficient can be read by evaluation at $1$. A tensor product then connects the two actions.
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::lem::realize
+\begin{lemma}\label{lem:layer-matrices}
+Suppose $C,C_0$ are semisimple. In an explicit matrix algebra of polynomial dimension there are a faithful representation $c\mapsto R_c$ of $C$, a linear injection $\lambda$ of $U_i$ and a representation $\cS$ of $\Gamma$ satisfying
+\begin{equation}\label{eq:layer-matrices}
+        R_b\lambda(z)R_a=\lambda(b z a),\qquad
+        \cS_g^{-1}\lambda(z)\cS_g=\lambda(zT_g).
+\end{equation}
+For a chosen $g\in\Gamma_0$ above $h$ put $S_h=\cS_g$, taking $S_1=1$. The next congruence for label $h$ is equivalent to
+\begin{equation}\label{eq:layer-system}
+                  \lambda(x)R_a S_h=R_b S_h\lambda(y),
+                                      \qquad a,b\in C_0^\times .
+\end{equation}
+This equation forces $a=b$. Under the group hypothesis of Definition~\ref{def:charged-comparison} we can apply Proposition~\ref{prop:semisimple-comparison} with charged dimension exactly $\dim_F U_i$.
+\end{lemma}
+\begin{proof}
+Take $P=W$ as a right $C$-module and $Q=W\otimes_C U_i$, balanced using the left embedding of Lemma~\ref{lem:two-embeddings}. Use the other embedding on the right of $U_i$. On $P\oplus Q$ let $R_c$ act on both summands by right multiplication. It is faithful on $P$. Define $\lambda(z)$ by
+\begin{equation*}
+                      l\longmapsto l\otimes z\quad(P\to Q),
+                        \qquad \lambda(z)|_Q=0 .
+\end{equation*}
+The inclusion $C\subseteq W$ has a right $C$-linear retraction by semisimplicity. Split by primitive central idempotents and identify diagonal copies by matrix units. A submodule uses the same subspace in every copy, so one basis completion gives a complement throughout the block. Tensor the retraction with the identity. It takes $1\otimes z$ to $z$ under $C\otimes_C U_i\simeq U_i$. This proves injectivity. The first identity in \eqref{eq:layer-matrices} on $l$ reads
+\begin{equation*}
+                   l b\otimes z a=l\otimes b z a .
+\end{equation*}
+The balancing uses the left copy of $C$ and the last multiplication the right copy.
+
+For $g$ with images $p,q$ define $\cS_g$ on the two summands by
+\begin{equation}\label{eq:layer-representation}
+             l\longmapsto l\bar p,\qquad
+             l\otimes z\longmapsto l\bar p\otimes(zT_g).
+\end{equation}
+Since $(lc)\bar p=(l\bar p)(\bar p^{-1}c\bar p)$, the conjugation agrees with that on the left coefficients of $U_i$ in \eqref{eq:layer-map}. Thus the map respects balancing. The pair law gives a representation. Applying the inverse on $P$, then $\lambda(z)$, then the action on $Q$ proves the second identity of \eqref{eq:layer-matrices}. On both summands we get
+\begin{equation}\label{eq:layer-normalize}
+                    \cS_g^{-1} R_c \cS_g=R_{\bar p^{-1}c\bar p}.
+\end{equation}
+For a kernel lift of first residue $c$, the second formula of \eqref{eq:layer-representation} gives $lc\otimes(c^{-1}z c)=l\otimes z c$. Thus it acts by $R_c$ on both summands. The whole system above $h$ in $\Gamma_0$ is precisely $R_{C_0^\times}S_h$. It normalizes $R_{C_0}$ and has its discrepancies in the unit group of that algebra.
+
+By injectivity and \eqref{eq:layer-matrices} the matrix comparison \eqref{eq:layer-system} says $(b^{-1}x a)T_g=y$. Applying $\pi$ gives
+\begin{equation*}
+                          \bar p^{-1}b^{-1}a\bar p=1
+\end{equation*}
+since $\pi(x)=\pi(y)=1$. Thus $a=b$. By Lemma~\ref{lem:layer-alignment} a common $a$ is realized by a kernel lift through $\cR$, which belongs to $\Gamma_0$ by Definition~\ref{def:current-subgroup}. The correction of first residue one in Lemma~\ref{lem:two-embeddings} completes the congruence inside that subgroup. Conversely an actual solution there is a kernel lift followed by the chosen lift over $h$, so it gives the same matrix on both sides of \eqref{eq:layer-system}. This works also with target $x$.
+
+The space $\lambda(U_i)$ is stable under the two coefficients and the system conjugations by \eqref{eq:layer-matrices}. Its dimension is at least $\dim C\Ge\dim C_0$ by \eqref{eq:layer-size}. Hence it satisfies \eqref{eq:component-charge}. The ambient space and operators are polynomial local data, obtained by quotienting the ordinary tensor product over $F$ by the span of the balancing relations. Only $\lambda(U_i)$ enters the dimension of the requests.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::thm::layer
+\begin{proposition}\label{prop:lift-layer}
+Assume the group hypothesis of Definition~\ref{def:charged-comparison}. From full success modulo $J^i$ we can establish full success modulo $J^{i+1}$, give a necessary common cut to a strictly smaller algebra, or return a non-full permutation restriction. Only the last outcome can use requests, in one family of Definition~\ref{def:component-requests} with budget $\dim_F U_i\Le\dim_F M$. Outside the component comparisons and the handling of a returned cut the work is polynomial.
+\end{proposition}
+\begin{proof}
+Align by Lemma~\ref{lem:layer-alignment} and start with $\Gamma_0=\Gamma$, $C_0=C$. If $\rad C_0\ne0$, take $L$ of Lemma~\ref{lem:ideal-cut}. For every current lift both $p,q$ belong to $L^\times$ since their residues are inverses and normalize $C_0$. This gives the common cut, with translations specified below. Otherwise use Lemma~\ref{lem:layer-matrices}. Here the initial $C$ is semisimple by the first radical test. Apply Proposition~\ref{prop:semisimple-comparison}. A non-full permutation restriction applies to the new congruence by Lemma~\ref{lem:two-embeddings}, and full success proves that congruence for every label.
+
+Suppose we obtain a side restriction with subgroup $G_1$, kernel $R_{C_1^\times}$ for $C_1<C_0$ and target coset $G_1(1,R_{c_*})$. Here we identify every subalgebra of the represented coefficient algebra with its preimage by the faithful representation. The same matrix occurs on both sides of every solution of \eqref{eq:layer-system}. Thus a restriction on either side applies to this one matrix. Take
+\begin{equation}\label{eq:layer-refine}
+             \Gamma_1=\{g\in\Gamma_0:(h,\cS_g)\in G_1
+                                       \text{ for the label }h\text{ of }g\}.
+\end{equation}
+The description of the entire system above each label shows that $\Gamma_1$ projects onto $H$. Its kernel consists exactly of the old kernel lifts with first residue in $C_1^\times$ by faithfulness, and \eqref{eq:layer-normalize} gives normalization of $C_1$.
+
+For the supplied generator lifts and target representative remove the stored lift of the same label on the right. Read the residual coefficient by evaluating on $1\in W$ and lift it through $\cR$. In particular choose $g_*$ over the identity representing $R_{c_*}$, with images $p_*,q_*$. Replace $u$ by
+\begin{equation}\label{eq:layer-update}
+                         q_*^{-1}u p_*^{-1}\equiv1\pmod{J^i}.
+\end{equation}
+Its class is $yT_{g_*^{-1}}$. Each preceding source solution belongs to \eqref{eq:layer-refine} and every target solution belongs to $\Gamma_1 g_*$. Multiplying the latter on the right by $g_*^{-1}$ gives image product $q_*^{-1}qp p_*^{-1}$ and thus the new target in \eqref{eq:layer-update}. Appending $g_*$ recovers the old solution. We have restored Definition~\ref{def:current-subgroup} with $C_1$ in place of $C_0$, retaining all first-residue-one corrections. Iterate. The strict algebra decrease works even if the unit groups coincide.
+
+Store the product of the identity-label changes, in the order taking current solutions back to the original coordinates. If its images are $v,w$, then the original images are $pv,wq$ by \eqref{eq:layer-action}. The cut obtained from \eqref{eq:ideal-cut} consequently has exactly the form
+\begin{equation}\label{eq:layer-cut}
+                    p_{\rm old}\in L^\times v,\qquad
+                    q_{\rm old}\in w L^\times
+\end{equation}
+needed by Lemma~\ref{lem:history-cut}. On full success the specified tests permit realignment for the next layer in the original history. There are at most $\dim C$ strict subgroup updates in a layer, with actual matrices and freshly computed bases.
+\end{proof}
+\fi
+
+\section{A normalized restriction}\label{sec:a-normalized-restriction}
+\ifoutline\else
+We have described how to pass from one congruence to the next. We still need to start the process. In the residue algebra the two corrections can initially be chosen independently over a fixed label. As we restrict them, each may come to depend on both factors of the label. This is why the two systems of Definition~\ref{def:two-systems} were allowed to depend on the same permutation.
+
+% PP Pseudo-Proofs/6_auxiliary/16_restriction.md#6_auxiliary/16_restriction::lem::residue
+\begin{lemma}\label{lem:first-congruence}
+For a spanning history on $H=X\times Y$ with the three-part presentation of Definition~\ref{def:charged-comparison}, we can certify full success for $qp=u$ modulo $J=\rad M$, impose a necessary strict common cut, or give a non-full permutation restriction. Only the last case can request one family with budget $\dim_F W$ for $W=M/J$.
+\end{lemma}
+\begin{proof}
+Begin with $D_A=\bar A$, $D_B=\bar B$ for the kernel image algebras of Definition~\ref{def:radical-layer}. Use $P=\bar p$ and $R=\bar q^{-1}$, so that both systems multiply in ordinary order by \eqref{eq:layer-action}. For a fixed label the matrices vary independently in their left coefficient unit cosets by Lemmas~\ref{lem:history-kernels} and~\ref{lem:tuple-units}. On each side evaluate the generators of $H$ initially by ignoring the unused factor. The equation is $P=R\bar u$.
+
+Maintain possibly smaller coefficient algebras $D_A,D_B$ normalized by the respective systems, with two translating units $v_A,v_B$ of $W$, initially one. The current matrices represent
+\begin{equation}\label{eq:residue-translation}
+         \bar p=P v_A,\qquad \bar q^{-1}=R v_B,\qquad
+               P=R z,\qquad z=v_B\bar u v_A^{-1}.
+\end{equation}
+Each current matrix must translate to an allowed one. Keep all original congruence solutions.
+
+If both algebras are semisimple, apply Proposition~\ref{prop:semisimple-comparison} with space $W$, source $1$ and target $z$. Both algebra dimensions are at most $\dim_F W$. A non-full permutation result terminates. Full success establishes the original congruence by \eqref{eq:residue-translation}. In these two cases we are done. If instead we get a side restriction on the right with target representative $d$ over the identity, use its source subgroup and replace $v_A$ by $d v_A$. Indeed the preceding matrix was the new one times $d$. On the left use $d v_B$ in the same order, since $R$ records the inverse residue. This retains all solutions by the definition of a side restriction. Repeat with strictly smaller $\dim D_A+\dim D_B$.
+
+If a current algebra has nonzero radical $N_0$, the proof of Lemma~\ref{lem:ideal-cut} makes the right stabilizer algebra $E$ of $W N_0$ in $W$ proper. The current matrix on that side is a unit of $E$ by normalization. For solutions, \eqref{eq:residue-translation} gives respectively
+\begin{align}
+       P\in E^\times&\ \Longrightarrow\
+               \bar p\in E^\times v_A,\qquad
+               \bar q\in v_B^{-1}z E^\times,\label{eq:cut-right}\\
+       R\in E^\times&\ \Longrightarrow\
+               \bar p\in E^\times z v_A,\qquad
+               \bar q\in v_B^{-1} E^\times .\label{eq:cut-left}
+\end{align}
+For \eqref{eq:cut-right} use $R^{-1}=zP^{-1}$, and for \eqref{eq:cut-left} use $P=Rz$. In both cases take the preimage of $E$ in $M$ and lift the two translating units by Lemma~\ref{lem:tuple-units}. For units the resulting coset conditions are equivalent to the displayed ones by inverse closure. They give \eqref{eq:history-cut} in a common proper algebra.
+\end{proof}
+
+\subsection*{Two partitions of the same letters}
+
+% PP Pseudo-Proofs/6_auxiliary/16_restriction.md#6_auxiliary/16_restriction::thm::restrict
+\begin{proposition}\label{prop:normalized-restriction}
+For a group normalized with $\delta=1/12$, a two-unit problem in dimension $m$ admits a restriction using at most one family of Definition~\ref{def:component-requests}, only on a non-full answer. In family \textup{(a)} the dimension is strictly less than $m$. Family \textup{(d)} also allows one terminating restriction for a known non-full problem on at most $2s/3$ letters in dimension $m$. Other work takes $2^{O(s)}N^{O(1)}$ deterministic bit operations.
+\end{proposition}
+\begin{proof}
+Settle dimension zero or a trivial group directly. In the remaining case group the normalized factors and fixed letters into three parts as in the proof of Proposition~\ref{prop:normalization}. Each part has a large alternating series by concatenation. Use this partition for every component comparison. Independently use Proposition~\ref{prop:strict-split} to choose two sides for the spanning history. A failed projection ends with at most one restriction on fewer letters. Otherwise $\dim M\Le\dim M_0<m$ by \eqref{eq:strict-split}. Generator lifts and required lifts of kernel units are available without generators of the unit groups. The two partitions need not refine each other. For a generator of a three-part factor express it in the generators of $H$ and evaluate both current systems on that same word.
+
+Start with Lemma~\ref{lem:first-congruence}. On full success modulo $J$ use Proposition~\ref{prop:lift-layer} from $J^i$ to $J^{i+1}$ whenever $J^i\ne0$. At each stage use the full preceding congruence in the current history and align by Lemma~\ref{lem:layer-alignment}. The charge in a layer satisfies
+\begin{equation}\label{eq:strict-layer}
+           \dim_F C_0\Le\dim_F C\Le\dim_F U_i\Le\dim_F M<m .
+\end{equation}
+The residue charge is at most $\dim_F M$ as well. A non-full permutation restriction is necessary for every exact solution. Return it immediately.
+
+For a common cut use Lemma~\ref{lem:history-cut} in the coordinates of the current history. The procedures have already accounted for the translations. In the notation of \eqref{eq:layer-cut}, conditions $p\in E^\times a$ and $q\in b E^\times$ give translating units $a v,w b$ in the old coordinates. Restore the spans by Proposition~\ref{prop:spanning-history} and on success restart with the residue of the strictly smaller history.
+
+In the absence of a cut, nilpotence gives $J^i=0$ after at most $\dim_F M+1$ steps, since equality of consecutive powers would persist. Full success then means exact success for every label. In advancing from one power to the next, full success means existence of lifts for each permutation. It need not give a description of all those lifts. Discard the temporary systems and recover the whole source kernel and generator lifts of the successful congruence in the original history. Only a common cut changes the history itself.
+
+There are at most $m$ strict history decreases. Between them there are at most $2m$ residue coefficient decreases and at most $m$ decreases of the current kernel algebra in each layer. Every component comparison has the strict dimension saving of \eqref{eq:strict-layer}. Projections and comparisons request recursion only upon terminating failure. Hence one family suffices, including the stated strict decrease in \textup{(a)}.
+
+Keep the original vector space for the histories. Use fresh bases in every subalgebra and actual matrices for accumulated products. Construct quotient and tensor spaces anew at each layer from data of dimension at most $m$, using Proposition~\ref{prop:algebra-cost} and Lemma~\ref{lem:fresh-field}. Compress permutation generators and evaluate their lifts by words. Projective discrepancies are absorbed by the units. Each ordinary request carries two vectors, lift matrices and at most the square of its dimension in basis matrices per algebra. For orbit requests the conversions of Propositions~\ref{prop:fixed-rectangle} and~\ref{prop:path-comparison} give the same format upon normalization. Resolve zero-dimensional entries locally. In positive dimension the extension degree is bounded by the charged dimension. The local cost follows, with compressed cosets for all replies.
+\end{proof}
+\fi
+
+\section{The exact transporter}\label{sec:the-exact-transporter}
+\ifoutline\else
+The preceding construction began with a restriction and could end with another restriction. To obtain an exact answer we now use the recursion proved in Chapter~\ref{ch:restrictions}. In particular, all individual comparisons on a failed orbit must be solved exactly. A proper containing coset for each entry would give no assurance that the table of these cosets was compatible.
+
+% PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::thm::vectors
+\begin{theorem}\label{thm:two-units}
+Let $H\Le S_s$ act projectively on an explicit finite-dimensional space over a finite field $F$, with generator lifts commuting with two elementwise commuting unital algebras $A,B$. For any $x,y$ the entire set
+\begin{equation*}
+               \{h\in H:x\rho(h)ab=y
+                       \text{ for some }a\in A^\times,\ b\in B^\times\}
+\end{equation*}
+can be computed as the empty set or a right coset in deterministic bit time $2^{O(s)}N^{O(1)}$, with the characteristic included by value. For a specified successful label with a chosen lift the correcting units are recoverable in polynomial time.
+\end{theorem}
+\begin{proof}
+Check the alternatives of Section~\ref{sec:necessary-restrictions-and-exact-answers} for Proposition~\ref{prop:normalized-restriction}. Family \textup{(a)} uses the same normalized group in strictly smaller dimension and ends the present restriction. A failed orbit of size $t\Ge2$ in \textup{(b)} gives at most $t^2$ translated comparisons. Each has answer empty or a coset by the comparison laws. On every normalized translate the conversion of Proposition~\ref{prop:fixed-rectangle} or~\ref{prop:path-comparison} gives dimension at most $m/\sqrt t$ over $F$. Put $b=t$. Then
+\begin{equation*}
+                         t^2\Le b^3,\qquad
+                         m/\sqrt t\Le m/b^{1/16} .
+\end{equation*}
+The conversion needs the alternating series only after normalization. Indeed an arbitrary pair stabilizer need not have such a series. The cost of enumerating normalized translates was included in \eqref{eq:normal-index}. Family \textup{(c)} already has the required probe bound by \eqref{eq:final-probe}.
+
+In \textup{(d)} the degree is at most $3s/4$, including the terminating side request with at most $2s/3$ letters. The count and dimension growth are at most $2^{cs}$ for a sufficiently large absolute $c$. The local cost and representation bounds were proved in Proposition~\ref{prop:normalized-restriction}. Thus Proposition~\ref{prop:restriction-recursion} applies and gives \eqref{eq:restriction-time}. Use a word for a returned label to evaluate a lift and apply Lemma~\ref{lem:specified-two}. If that lift is multiplied by a scalar, divide the first unit by the same scalar.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span
+\begin{proposition}\label{prop:sharp-span}
+One deterministic algorithm solves the single-subspace problem of Definition~\ref{def:subspace-task} on $t$ letters with no external requests, in
+\begin{equation}\label{eq:sharp-span}
+                              2^{O(t)}N^{O(1)}
+\end{equation}
+bit operations. It returns the entire coset when nonempty and a correcting unit for its representative.
+\end{proposition}
+\begin{proof}
+Reject unequal ranks. At rank zero return the whole group with identity correction, including the case of ambient dimension zero. At common rank $r>0$ return to the two row bases $X,Y$ of \eqref{eq:two-bases}. Equality of the transported row spaces is equivalent to
+\begin{equation*}
+                     LX\rho(h)c=Y,\qquad L\in\GL_r(F),\quad c\in C^\times .
+\end{equation*}
+On the space of $r$ by $m$ matrices use the projective right action $X\mapsto X\rho(h)$. Left multiplication by all $r$ by $r$ matrices and right multiplication by $C$ give commuting algebras which also commute with the lifts. The first uses the opposite product since applying $L$ and then $L'$ gives $L'LX$. Matrices with a single nonzero entry show faithfulness of both actions. The units give precisely the desired basis changes and corrections.
+
+Apply Theorem~\ref{thm:two-units}. For the successful representative read the right unit from its action on basis rows. A scalar change of lift has no effect on the subspace equality. The new dimension $rm\Le m^2$ occurs just once at the entrance to the algorithm. Constructing the two algebras and recovering the answer therefore cost only a fixed polynomial in the original size. This proves \eqref{eq:sharp-span}.
+\end{proof}
+\fi
+
+\section{A common unit for a list}\label{sec:a-common-unit-for-a-list}
+\ifoutline\else
+The graph algorithm will need one subspace on each side. A stronger conclusion costs little more. Return to the example at the beginning of Chapter~\ref{ch:synchronization}. To distinguish the two occurrences of the same line, put them in different summands of a direct sum. To insist that they have the same image when the summands are identified again, use just one algebra acting diagonally on the sum.
+
+% PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::thm::auxiliary
+\begin{theorem}\label{thm:common-unit}
+Let $H$ be a section of a permutation group on $s$ letters, acting projectively on an explicit finite-dimensional $F$-space $V$. Let $C\Le\End_F(V)$ be a unital algebra commuting with the lifts. For ordered lists of subspaces $U_i,U'_i$ we can compute
+\begin{equation}\label{eq:list-unit}
+               \{h\in H:\text{some }c\in C^\times
+                       \text{ satisfies }U_i\rho(h)c=U'_i\text{ for every }i\}
+\end{equation}
+as the empty set or a right coset in deterministic bit time $2^{O(s)}N^{O(1)}$. A positive answer gives a common correcting unit for the representative. The polynomial exponent is independent of $s$, the ranks, the field degrees and the algebra. The characteristic is included by value.
+\end{theorem}
+\begin{proof}
+Work on the permutation cover. Reject mismatched lengths or unequal corresponding dimensions. Empty lists impose no condition and admit the identity correction. For $k>0$ entries take $k$ copies of $V$ and use the diagonal images of the lifts and of $C$. For a fixed label and correction,
+\begin{equation*}
+      \biggl(\bigoplus_i U_i\biggr)\diag(\rho(h)c,\ldots,\rho(h)c)
+                    =\bigoplus_i U'_i
+        \quad\Longleftrightarrow\quad
+                U_i\rho(h)c=U'_i\ \text{ for all }i .
+\end{equation*}
+Projection to each summand gives the forward implication and direct sum the reverse. The diagonal algebra forces one and the same $c$ in the $k$ positions. Apply Proposition~\ref{prop:sharp-span} once. The dimension $k\dim_F V$ is polynomial in the explicit size since the lists themselves are given.
+
+Every element of the denominator acts by a scalar. The answer on the cover therefore contains each successful fiber in full. Project the representative and subgroup generators by Lemma~\ref{lem:presentations-maps}. The first block of the diagonal unit is the required correction in \eqref{eq:list-unit}.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::cor::ordinary
+\begin{corollary}\label{cor:ordinary-list}
+Ordinary transport of an ordered list of subspaces under a projective action of a permutation section on $s$ letters has deterministic bit cost $2^{O(s)}N^{O(1)}$.
+\end{corollary}
+\begin{proof}
+Take the scalar algebra in Theorem~\ref{thm:common-unit}. Its units fix every subspace, so they leave the set of successful labels unchanged.
+\end{proof}
+\fi
+
+\section{The main theorem}\label{sec:main-proof}
+\ifoutline\else
+We can now read Figure~\ref{fig:argument} from the bottom up. There are two places where the local calculation is needed. In one the subspace records all possible contributions from a complement, in the other it is a line recording a single point. Figure~\ref{fig:one-reply} displays the choice we have at either place. What reaches the next calculation is one answer, including the group of all successful differences.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/one-reply}
+  \caption{Two uses of the same question and two ways of answering it. In a nonempty reply $K$ is given by generators and $c_0$ works for $h_0$. The paths through the middle are alternatives. The number of labels tried on either path never enters the size of the reply.}
+  \label{fig:one-reply}
+\end{figure}\FloatBarrier
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::service
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main
+\phantomsection\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In \eqref{eq:batch-spans} we compare the span of the entire ambient complement after translating the target by a coset representative. The remaining group $M^\circ$ acts faithfully on the batch. Thus $t=|B|=O(d)$ by \eqref{eq:batch-width}, even for a large span dimension. Proposition~\ref{prop:sharp-span} returns the coset and the one correcting unit required in Definition~\ref{def:subspace-task}. Substitution in \eqref{eq:batch-span-cost} gives $2^{O(d)}N^{O(1)}$ including the enumeration of local arrays.
+
+In the alternating case of \eqref{eq:point-as-line}, Proposition~\ref{prop:effective-letters} supplies the faithful action on $t=k\Le d$ letters. Use the scalar algebra in Proposition~\ref{prop:sharp-span}. Each line meets the slice of last coordinate one at exactly one point, so the test preserves the prescribed vector. In both uses the characteristic is charged as in Chapter~\ref{ch:algebras}. The bound \eqref{eq:sharp-span} introduces no further requests into the intersection calculation.
+
+This verifies the second choice $L(t)=t$ of \eqref{eq:local-choice}. Lemma~\ref{lem:flag-service} now generates each full flag stabilizer in $2^{O(D)}(n+2)^{O(1)}$ bit operations with $D$ as in \eqref{eq:working-degree}. By Theorem~\ref{thm:transfer}, \eqref{eq:transfer-time} gives
+\begin{equation*}
+                            T(n,d)\Le C\,2^{ad}(n+2)^b .
+\end{equation*}
+The program and the integers $C>0$, $a,b\Ge0$ are fixed before the input. The measured degree comes from the graph presentations. The transfer includes restoration of the vertex labels and writing the output, also for the empty pair. This proves \eqref{eq:main-bound}.
+\end{proof}
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::cor::window
+In particular Corollary~\ref{cor:window} now gives polynomial time throughout $d\Le c\log(n+2)$ for every fixed $c>0$. The graph procedure is the one in Chapter~\ref{ch:graph-reduction}. At the last radius, an exchanging generator restricts to a map of the original component. Restrict one for each matched pair and join the lists in the original order.
+
+\phantomsection\label{ex:petersen-output}Return to the two drawings in Figure~\ref{fig:petersen}. The first trial pairs $u_0$ with $1$, whereas \eqref{eq:petersen} sends $u_0$ to $4$. Rotate the outer nine-cycle of the target back three places, fixing $10$. This permutes the three chords and preserves the set of neighbors of $10$. Composing with this rotation gives the list of images
+\begin{equation*}
+                            (1,9,8,3,2,10,5,7,4,6)
+\end{equation*}
+in the drawing's labels. This map and its inverse together exchange the roots, so an exchange survives to the last radius. The generator found there may give a different bijection. If it gives this one, the output word in the notation of \eqref{eq:unary} and \eqref{eq:input-word} is
+\begin{equation*}
+                         1\,L\bigl((0,8,7,2,1,9,4,6,3,5)\bigr).
+\end{equation*}
+The sixth entry still sends the marked vertex to the center. Its three neighbors go to $1,7,4$ in the drawing. The other six entries let us check the rest of \eqref{eq:adjacency} directly.
+\Needspace{21\baselineskip}
+\fi
+
+\section{Further questions}\label{sec:further-questions}
+\ifoutline\else
+How much of the exponential dependence on the degree is necessary? The bound in Theorem~\ref{thm:main} leaves open the possibility of $2^{o(d)}(n+2)^{O(1)}$ time. Already the span of a batch illustrates a difficulty. The number of letters in \eqref{eq:batch-width} can be proportional to $d$, and the cosets for the local maps in \eqref{eq:batch-span-cost} are tried separately. A faster subspace algorithm alone would still leave that enumeration. A second place to look is the cost of recognizing the allowed identifications of repeated simple factors in Chapter~\ref{ch:nonabelian-layers}.
+
+There is also the exponent on $n$. The recurrence \eqref{eq:faithful-recurrence} permits a fixed polynomial amount of work at each reduction, including the construction of whole tables of comparisons. The proof uses very little about how many different entries those tables have on a graph input. Which parts of a table can be recovered from a few entries by symmetry, while still returning the full source subgroup? An answer here could improve the polynomial exponent even with the same bound on the parameter.
+
+Finally, a verification of the single-exponential estimate would have to account for computations which leave the final witness unchanged. The two paths in Figure~\ref{fig:one-reply} have exactly that feature. A check of the returned bijection tells us that the graphs agree. To check the time estimate we also have to count unsuccessful comparisons, retain the history of changes of the permutation group, and justify the dimension charged when a computation passes to an extension field.
+\fi

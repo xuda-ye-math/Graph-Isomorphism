@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+  row/.style={circle,draw=Ink,line width=.75pt,minimum size=7.4mm,inner sep=0pt,fill=white},
+  a/.style={draw=Accent,line width=1.05pt},
+  b/.style={draw=Ink,dashed,line width=.88pt}]
+  \foreach \x/\lab in {0/1,1.34/2,2.68/3,4.02/4} {
+     \node[row] (u\lab) at (\x,2.12) {$\lab$};
+     \node[row] (v\lab) at (\x,0) {$\lab$};}
+  \node[left=8pt] at (u1.west) {$A$};
+  \node[left=8pt] at (v1.west) {$Bu$};
+  \draw[a] (u1)--(u2) (u3)--(u4);
+  \draw[b] (v2)--(v3);
+  \draw[b] (v4) to[out=-108,in=-72,looseness=.56] (v1);
+  \foreach \j in {1,...,4} \draw[Ink!48,densely dotted] (u\j)--(v\j);
+  \node[font=\footnotesize] at (2.01,3.04) {the two partitions};
+  \node[row,fill=Accent!10] (r1) at (7.6,2.12) {$1$};
+  \node[row] (r2) at (11.18,2.12) {$2$};
+  \node[row] (r3) at (11.18,0) {$3$};
+  \node[row] (r4) at (7.6,0) {$4$};
+  \draw[a,-{Stealth[length=5pt]}] (r1)--node[above]{$x$}(r2);
+  \draw[b,-{Stealth[length=5pt]}] (r2)--node[right]{$x$}(r3);
+  \draw[a,-{Stealth[length=5pt]}] (r3)--node[below]{$x$}(r4);
+  \draw[b,-{Stealth[length=5pt]}] (r4)--node[left]{$xs$}(r1);
+  \node at (9.39,1.06) {$x=xs\,?$};
+  \node[font=\footnotesize] at (9.39,3.04) {continuation from row $1$};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\footnotesize,
+    letter/.style={circle,draw=Ink,fill=white,inner sep=0pt,minimum size=16pt,
+                    text=Ink,line width=.6pt},
+    chosen/.style={draw=Accent,line width=1.45pt},
+    pivot/.style={letter,fill=Ink,text=white}]
+  \begin{scope}
+    \foreach \i in {0,...,4} {
+      \coordinate (a\i) at ({90-72*\i}:2.16);
+      \coordinate (b\i) at ({90-72*\i}:1.05);
+    }
+    \draw[gi edge] (a0)--(a1)--(a2)--(a3)--(a4)--cycle;
+    \draw[gi edge] (b0)--(b2)--(b4)--(b1)--(b3)--cycle;
+    \foreach \i in {0,...,4} \draw[gi edge] (a\i)--(b\i);
+    \draw[chosen] (a0)--(b0)--(b2) (b0)--(b3);
+    \foreach \i in {0,...,4} {
+      \node[letter] at (a\i) {$u_{\i}$};
+      \ifnum\i=0 \node[pivot] at (b\i) {$v_0$};
+      \else \node[letter] at (b\i) {$v_{\i}$};\fi
+    }
+  \end{scope}
+  \draw[gi arrow,line width=.85pt] (3.05,.05)--node[above] {$\sigma$} (4.48,.05);
+  \begin{scope}[xshift=7.55cm]
+    \foreach \i in {1,...,9} \coordinate (p\i) at ({130-40*\i}:2.16);
+    \draw[gi edge] (p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--cycle;
+    \draw[gi edge] (p2)--(p6) (p3)--(p8) (p5)--(p9);
+    \foreach \i in {1,4,7} \draw[chosen] (0,0)--(p\i);
+    \foreach \i in {1,...,9} \node[letter] at (p\i) {$\i$};
+    \node[pivot] at (0,0) {$10$};
+  \end{scope}
+\end{tikzpicture}

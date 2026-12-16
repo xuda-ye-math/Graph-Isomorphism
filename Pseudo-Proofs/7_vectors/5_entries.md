@@ -62,7 +62,7 @@ whenever $B$ contains a $K$-translate of $F$ and $J\le K$ preserves $B$. Buildin
 <a id="7_vectors/5_entries::def::oracle"></a>`def::oracle` << [5_positions/3_batches::def::mixed](../5_positions/3_batches.md#5_positions/3_batches::def::mixed), [5_positions/4_ordinary::def::tasks](../5_positions/4_ordinary.md#5_positions/4_ordinary::def::tasks), [7_vectors/4_sources::def::weight](4_sources.md#7_vectors/4_sources::def::weight)
 
 **Definition (Mixed inputs with small local groups).**
-Assume $d\ge5$, $D\le d^{10}$, $\ell_v\le10^5 r^2$ at every position and position image in $\Gamma_d$. The symbol $N$ measures the explicit input including the listed local groups and the characteristic by value. Keep
+Assume $d\ge5$, $D\le d^{10}$, $\ell_v\le10^5 r_d^2$ at every position and position image in $\Gamma_d$. The symbol $N$ measures the explicit input including the listed local groups and the characteristic by value. Keep
 $$
     t=\max\left(1,\lceil\log(D+1)\rceil,\max_v\lceil\ell_v\rceil\right)
 $$
@@ -76,7 +76,7 @@ fixed throughout, omitting the last term on an empty domain. The auxiliary test 
 Use [oracle](#7_vectors/5_entries::def::oracle). In one aligned branch suppose we have the entire coset for the span condition on $M_B$. Then we can compute the relaxed entry in that branch with
 $$
  \begin{aligned}
-  &2^{O(r^4)} &&\text{recursive vector calls},\\
+  &2^{O(r_d^4)} &&\text{recursive vector calls},\\
   &2^{O(D+d)}N^{O(1)} &&\text{additional bit operations}.
  \end{aligned}
 $$
@@ -106,10 +106,10 @@ No external intersections are needed. The vector space dimension never increases
 
    Indeed if the target row is $q$ and $g=g_1 l$ with $l\in L'$, its source row is $q^{g^{-1}}=q^{l^{-1}g_1^{-1}}=q^{g_1^{-1}}$. This is the reason for using $g_1 L'$ here. In general $L'g_1$ does not have this property.
 
-   The number of marked regular identity points is at most $t+1=O(r^2)$, with at most $D2^t$ images apiece. There are also at most $p(|B|)=O(r^3)$ watched positions with at most $D$ images apiece. Thus the logarithm of the number of jobs, including the enumeration of the triples, is
+   The number of marked regular identity points is at most $t+1=O(r_d^2)$, with at most $D2^t$ images apiece. There are also at most $p(|B|)=O(r_d^3)$ watched positions with at most $D$ images apiece. Thus the logarithm of the number of jobs, including the enumeration of the triples, is
 
    $$
-           O\bigl((t+1)(t+\log(D+1))+p(|B|)\log(D+1)\bigr)=O(r^4).
+           O\bigl((t+1)(t+\log(D+1))+p(|B|)\log(D+1)\bigr)=O(r_d^4).
    $$
 
    By [units](../5_positions/2_lifts.md#5_positions/2_lifts::lem::units), the cyclic subspace test asks for $xs(g)\rho(v)f_{L'}=z$ for a unit of $D_{L'}$. Throughout $g_1L'$ the coset $s(g)D_{L'}^\times$ is constant. Make one recursive vector call in $Y_B$ with coefficient algebra $D_{L'}$, source $xs(g_1)$ and target $z$. It uses the space $U$ and the restricted action of the full complementary ambient group. Pair its answer with $g_1L'$ and merge the pieces of the same entry by [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets).
@@ -118,7 +118,7 @@ No external intersections are needed. The vector space dimension never increases
 
    To check the reverse inclusion in this computation, express any $l\in L'$ as a word in the Schreier generators and their inverses. The product of their chosen lifts is $s(l)a$ for some $a\in A_B^\times$. Multiplication by $a^{-1}$ recovers $s(l)$ inside the computed algebra. It then contains $s(l)A_B$ for every $l$, hence contains the defining sum. The generators all lie in that sum, which is already an algebra.
 
-4. **All rows.** Use [subsets](../4_tables/1_labels.md#4_tables/1_labels::lem::subsets) on the invariant family of triples. Intersections are computed by [equalizer](../5_positions/4_ordinary.md#5_positions/4_ordinary::lem::equalizer) on at most $D$ positions, first in $P_B\times Y_B$ for the row tests and later in $M_B\times Y_B$ to restore the original constraint. The regular domains have size at most $D2^t$. The entire additional cost is $2^{O(D+d)}N^{O(1)}$, using $r^4=O(d)$.
+4. **All rows.** Use [subsets](../4_tables/1_labels.md#4_tables/1_labels::lem::subsets) on the invariant family of triples. Intersections are computed by [equalizer](../5_positions/4_ordinary.md#5_positions/4_ordinary::lem::equalizer) on at most $D$ positions, first in $P_B\times Y_B$ for the row tests and later in $M_B\times Y_B$ to restore the original constraint. The regular domains have size at most $D2^t$. The entire additional cost is $2^{O(D+d)}N^{O(1)}$, using $r_d^4=O(d)$.
 
    For a fixed surviving pair put $w=xs(g)\rho(v)$. Both $s(g)$ and $\rho(v)$ are invertible on $U$, and $s(g)$ commutes with all complementary ambient matrices. Since multiplication by $v$ permutes the ambient labels, up to scalar on their lifts, the vectors $w\rho(a)$ for $a\in\widehat Y_B$ span $U$. If $f_1,f_2$ are the correcting units for two rows, then
 
@@ -156,7 +156,7 @@ bit operations.
 
    $$
                 |B|\le 2b+t=O(d),\qquad
-                \sum_{v\in B}\ell_v\le 2ba+t^2=O(d+r^4).
+                \sum_{v\in B}\ell_v\le 2ba+t^2=O(d+r_d^4).
    $$
 
    For any child at $B$, restrict $K$ to the inverse image of the position image of $H_B^\circ$ in the current domain. Call this subgroup $J$. It preserves $B$ and the retained complement, and induces the child's exact position image there by [products](../5_positions/3_batches.md#5_positions/3_batches::lem::products). This tracks the subgroup even if some discarded positions still move. Selection uses only the current class and the original hierarchy.
@@ -169,10 +169,10 @@ bit operations.
 
    For the array argument, write $g$ as a permutation of positions with a local map at each source position. If $g,g'$ have the same array, a point above $i^g$ is moved back to $i$ by $g^{-1}$ and then forward by $g'$. The two local maps cancel. Thus $g^{-1}g'$ lies in the subgroup with identity local maps. This bounds its index by the number of arrays, regardless of which position permutations occur in $M_B$.
 
-   For each right coset move the target back by the representative. One call of [span](../6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) on the faithful subgroup gives its entire contribution to the span transporter. Use the original coefficient algebra. Combine the answers by ternary closure of the span condition. There are at most $2^{O(d+r^4)}$ cosets. Since $|B|=O(d)$ and $r^4=O(d)$, the total cost of all these tests for this batch pair is
+   For each right coset move the target back by the representative. One call of [span](../6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) on the faithful subgroup gives its entire contribution to the span transporter. Use the original coefficient algebra. Combine the answers by ternary closure of the span condition. There are at most $2^{O(d+r_d^4)}$ cosets. Since $|B|=O(d)$ and $r_d^4=O(d)$, the total cost of all these tests for this batch pair is
 
    $$
-                 2^{O(d+r^4)}\,2^{O(|B|)}N^{O(1)}
+                 2^{O(d+r_d^4)}\,2^{O(|B|)}N^{O(1)}
                      = 2^{O(d)}N^{O(1)}.
    $$
 
@@ -181,20 +181,20 @@ bit operations.
 3. **Branching.** The number of batches is at most $|F^K|(D_0+1)^t$. For the number $m$ of recursive calls at the current node, charge pairs of batches, the at most $48^{|B|}$ branches per pair from [products](../5_positions/3_batches.md#5_positions/3_batches::lem::products), and the jobs in [supports](#7_vectors/5_entries::lem::supports). Since $|B|\le |F|+t$, for every child $J$ we obtain
 
    $$
-        m\,\Phi(J)^2\le 2^{O(|F|h(a)+r^4)}\,\Phi(K)^2 .
+        m\,\Phi(J)^2\le 2^{O(|F|h(a)+r_d^4)}\,\Phi(K)^2 .
    $$
 
    Indeed if $F=E$ its orbit is trivial. Otherwise apply [choose](#7_vectors/5_entries::lem::choose) and $Q(d,b)\le\binom{d+b}{b}\le(e(1+2a))^b$, since $d\le 2ab$. The square pays for both batch indices, and no orbit bound in isolation is required.
 
-   To see the bound on $Q$, pad a subset of size $i\le b$ with $b-i$ copies of one extra symbol. This embeds the family in the size-$b$ multisets over $d+1$ symbols, counted by $\binom{d+b}{b}$. Since $d/b\le2a$, the elementary binomial bound gives $\log Q(d,b)=O(b h(a))$. For a child of the selected batch, both hypotheses of the orbit estimate hold. Its subgroup preserves the batch, which contains a translate of $F$. The two factors of $D_0$, the ordered batch extensions and the support tests cost $2^{O(r^4)}$. Also $48^{|B|}\le 2^{O(|F|+t)}$. These are exactly the factors charged in the displayed inequality.
+   To see the bound on $Q$, pad a subset of size $i\le b$ with $b-i$ copies of one extra symbol. This embeds the family in the size-$b$ multisets over $d+1$ symbols, counted by $\binom{d+b}{b}$. Since $d/b\le2a$, the elementary binomial bound gives $\log Q(d,b)=O(b h(a))$. For a child of the selected batch, both hypotheses of the orbit estimate hold. Its subgroup preserves the batch, which contains a translate of $F$. The two factors of $D_0$, the ordered batch extensions and the support tests cost $2^{O(r_d^4)}$. Also $48^{|B|}\le 2^{O(|F|+t)}$. These are exactly the factors charged in the displayed inequality.
 
-   At a full step $|F|\ge b\ge d/(2a)$ and $a\le 10^5 r^2$. Thus $r^4=O(|F|)$ using $r^6=O(d)$. A shorter step removes the entire class. With at most $10^5r^2$ distinct integer widths, these shorter steps contribute $O(r^6)=O(d)$ on a path. Every child discards a translate of $F$, so the sum of $|F|h(a)$ along the path is at most $\omega$.
+   At a full step $|F|\ge b\ge d/(2a)$ and $a\le 10^5 r_d^2$. Thus $r_d^4=O(|F|)$ using $r_d^6=O(d)$. A shorter step removes the entire class. With at most $10^5r_d^2$ distinct integer widths, these shorter steps contribute $O(r_d^6)=O(d)$ on a path. Every child discards a translate of $F$, so the sum of $|F|h(a)$ along the path is at most $\omega$.
 
    For successive groups $K_i$ and positive branching numbers $m_i$, multiply down any path on the original hierarchy. The intermediate potentials cancel, giving
    $$
        \prod_i m_i
        \le \frac{\Phi(R)^2}{\Phi(K_{\rm last})^2}
-            2^{O(\sum_i |F_i|h(a_i)+\sum_i r^4)}
+            2^{O(\sum_i |F_i|h(a_i)+\sum_i r_d^4)}
        \le 2^{O(\omega+d)}
    $$
    since $1\le\Phi(K_{\rm last})$ and $\Phi(R)^2\le 2^{582D_0}$ with $D_0\le\omega$. Each step removes at least one position. Apply [tree](../1_model/2_machine.md#1_model/2_machine::lem::tree) with equal shares and depth at most $D_0$ to obtain $2^{O(\omega+d)}$ visits.
@@ -214,13 +214,13 @@ bit operations.
 **Proposition (Cost of a homogeneous leaf).**
 Let $\Omega$ bound $\omega$ in every mixed call from this leaf with $\log m\le d^5$, taking $\Omega=0$ if there are none. The ordinary vector transporter uses one table on the actual group, with size polynomial in $N$. Outside the table solver it costs at most
 $$
-                       2^{O(\Omega)} F_d^{O(1)}N^{O(1)}
+                       2^{O(\Omega)} \mathfrak{e}_d^{O(1)}N^{O(1)}
 $$
 bit operations and makes no external requests.
 
 **Proof.**
 
-1. **Entries.** Apply [coordinate](3_coordinates.md#7_vectors/3_coordinates::lem::coordinate). If $\log m\le d^5$, [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce) gives all hypotheses for [mixed](#7_vectors/5_entries::prop::mixed). Its input has size $P^{O(1)}N^{O(1)}$. If $\log m>d^5$, all positions are local and their number is at most $\log m$. Their log orders are at most $2\eta$ and the position image is a section of the acting group by [formal](3_coordinates.md#7_vectors/3_coordinates::lem::formal). Apply [local](../5_positions/4_ordinary.md#5_positions/4_ordinary::thm::local) with $\ell=2\eta$. Now $\eta^3=O(d^5)=O(\log m)$, so these calls take polynomial time in $N$. The fields have polynomial degree by [common_field](1_slots.md#7_vectors/1_slots::lem::common_field). Each entry on the original cover keeps only a compressed coset.
+1. **Entries.** Apply [coordinate](3_coordinates.md#7_vectors/3_coordinates::lem::coordinate). If $\log m\le d^5$, [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce) gives all hypotheses for [mixed](#7_vectors/5_entries::prop::mixed). Its input has size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. If $\log m>d^5$, all positions are local and their number is at most $\log m$. Their log orders are at most $2\eta$ and the position image is a section of the acting group by [formal](3_coordinates.md#7_vectors/3_coordinates::lem::formal). Apply [local](../5_positions/4_ordinary.md#5_positions/4_ordinary::thm::local) with $\ell=2\eta$. Now $\eta^3=O(d^5)=O(\log m)$, so these calls take polynomial time in $N$. The fields have polynomial degree by [common_field](1_slots.md#7_vectors/1_slots::lem::common_field). Each entry on the original cover keeps only a compressed coset.
 
 2. **Table.** Take $x^{\otimes4}$ and $y^{\otimes4}$ for the two vectors. The genuine coordinate maps compose and invert by [labels](3_coordinates.md#7_vectors/3_coordinates::lem::labels), so the computed entries have ternary closure. Matching them all is equivalent to carrying the full fourth powers to one another by injectivity. There are at most $m^{264}$ entries. The action on their labels and the entry records are explicit.
 

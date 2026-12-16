@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink,
+  group/.style={draw=Ink,line width=.65pt,fill=white,inner sep=5pt,align=center},
+  textnote/.style={text=Accent,font=\footnotesize}]
+  \node[group,fill=Accent!10] (g) at (6.45,2.45) {$H,\ m$};
+  \node[group] (l) at (1.12,.25) {$H_1,\ m_1$};
+  \node[group] (r) at (5.67,.25) {$H_k,\ m_k$};
+  \node at (3.39,.25) {$\cdots$};
+  \node[group,fill=Accent!10] (u) at (11.1,.25) {$U,\ m$};
+  \draw[gi arrow] (g.south)--(l.north);
+  \draw[gi arrow] (g.south)--(r.north);
+  \draw[gi arrow,dashed] (g.south)--(u.north);
+  \node[textnote] at (2.2,1.87) {$k\Le b^c$ probes};
+  \node[textnote] at (10.65,1.87) {one continuation};
+  \draw[Accent,line width=.6pt] (.12,-.27)--(.12,-.43)--(6.72,-.43)--(6.72,-.27);
+  \node at (3.42,-.82) {$m_i\Le m/b^{1/16}$};
+  \node at (11.1,-.82) {$y\rho(z)^{-1}$};
+\end{tikzpicture}

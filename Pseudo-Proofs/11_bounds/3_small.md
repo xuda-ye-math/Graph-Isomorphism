@@ -50,7 +50,7 @@ Suppose a permutation quotient $L\in\widehat\Gamma_d$ is given with a faithful i
 $$
                        m,p\le(d+2+\log N)^{O(1)} .
 $$
-Every short request over $L$ can be solved in $F_d^{O(1)}N^{O(1)}$ time without a recursive intersection routine.
+Every short request over $L$ can be solved in $\mathfrak{e}_d^{O(1)}N^{O(1)}$ time without a recursive intersection routine.
 
 **Proof.**
 
@@ -70,7 +70,7 @@ Every short request over $L$ can be solved in $F_d^{O(1)}N^{O(1)}$ time without 
    Use the action on cosets of $D$ and on the factors $B_i/A$ by conjugation. Use the elements of the elementary factors and $a_i$ copies of $\Delta(T_i)$ for a nonabelian layer by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The degree, allowing a dummy point, is at most
 
    $$
-                           u+u^2+P^{512}\log u+1 .
+                           u+u^2+\mathfrak{q}_d^{512}\log u+1 .
    $$
 
    The sum of the orders of the nontrivial elementary factors is bounded by their product, with the empty sum treated as zero.
@@ -91,7 +91,7 @@ Every short request over $L$ can be solved in $F_d^{O(1)}N^{O(1)}$ time without 
 
    Next impose equality modulo $A^{bq}$ by part 1 of [layers](#11_bounds/3_small::lem::layers) on the copies of $E/A$. Finish by part 2 on the cyclic copies of $A$. The prime divisor assumption follows from [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section), since $J$ is a section of $L$. At these two steps the independent factors can be taken in the containing wreath action, and the actual candidates remain the previously constrained pairs.
 
-   In the first test the degree is at most $q$ times the sum of the $Z$-degree, the $b$ summand labels, one outer label and $b$ copies of the displayed domain for $J/E$. In the next tests the degrees are at most $bq u^2$ and $bq d$. All these quantities and their squares are $P^{O(1)}(1+\log N)^{O(1)}$ since $bu=m$ and $q\le d$. The number of tests is polynomial since $\log|A|$ is bounded by the log order of the cover. Apply [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and retain the coupled pair at every step. $\blacksquare$
+   In the first test the degree is at most $q$ times the sum of the $Z$-degree, the $b$ summand labels, one outer label and $b$ copies of the displayed domain for $J/E$. In the next tests the degrees are at most $bq u^2$ and $bq d$. All these quantities and their squares are $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$ since $bu=m$ and $q\le d$. The number of tests is polynomial since $\log|A|$ is bounded by the log order of the cover. Apply [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and retain the coupled pair at every step. $\blacksquare$
 
 ---
 
@@ -104,7 +104,7 @@ Suppose $H\in\widehat\Gamma_d$ has a supplied cyclic normal subgroup $A$, possib
 $$
                         \log |H/A|\le (d+2+\log N)^{O(1)} .
 $$
-Internal intersection in $H$ and all short requests over $H$ take $F_d^{O(1)}N^{O(1)}$ time.
+Internal intersection in $H$ and all short requests over $H$ take $\mathfrak{e}_d^{O(1)}N^{O(1)}$ time.
 
 **Proof.**
 
@@ -120,4 +120,4 @@ Internal intersection in $H$ and all short requests over $H$ take $F_d^{O(1)}N^{
 
 2. **Wreath products and a cyclic kernel.** In $H\wr S_q$ use [agreement](../2_groups/1_presentations.md#2_groups/1_presentations::lem::agreement) on the quotient by $A^q$. The quotient is $(H/A)\wr S_q$ of log order at most $d\log|H/A|+d\log(d+1)$, so the preceding case applies. The retained pairs agree on the block permutation. Their remaining differences lie in the $q$ cyclic copies of $A$, to which part 2 of [layers](#11_bounds/3_small::lem::layers) applies. Project the equal pairs to obtain the answer.
 
-   In a short request split off $Z\wr S_q$ using [paired](../2_groups/3_services.md#2_groups/3_services::lem::paired). Its diagonal test uses [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). This preserves the coupling, covers all sections by full preimages, and includes ordinary intersection by choosing $q=1$, $Z=1$. The number and sizes of the inner calls are polynomial in $N$ and $P$. Enlarging $N$ to $P^{O(1)}N^{O(1)}$ in a bound on a logarithm keeps it polynomial in $d+2+\log N$. This gives the asserted cost. $\blacksquare$
+   In a short request split off $Z\wr S_q$ using [paired](../2_groups/3_services.md#2_groups/3_services::lem::paired). Its diagonal test uses [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). This preserves the coupling, covers all sections by full preimages, and includes ordinary intersection by choosing $q=1$, $Z=1$. The number and sizes of the inner calls are polynomial in $N$ and $\mathfrak{q}_d$. Enlarging $N$ to $\mathfrak{q}_d^{O(1)}N^{O(1)}$ in a bound on a logarithm keeps it polynomial in $d+2+\log N$. This gives the asserted cost. $\blacksquare$

@@ -48,7 +48,7 @@ On a transitive family of indices $z$ over centers $i$, an arrow is a $K_i$-line
 $$
                N_z:P(i)\longrightarrow Q_z\otimes_{E_z}D_z
 $$
-where $E_z/K_i$ is a finite extension. Use a target arrow $N'_z$ of the same type. The leaf field motions extend $\gamma_{i,h}$ and compose exactly. Prescribed invertible semilinear maps $d_{z,h}$ on $D_z$ have those motions and compose up to scalar. A comparison at $h$ requires
+where $E_z/K_i$ is a finite extension. Both tensor factors are nonzero, and their respective dimensions over $E_z$ are constant on the index orbit. Use a target arrow $N'_z$ of the same type. The leaf field motions extend $\gamma_{i,h}$ and compose exactly. Prescribed invertible semilinear maps $d_{z,h}$ on $D_z$ have those motions and compose up to scalar. A comparison at $h$ requires
 $$
                     N_z(T_z\otimes d_{z,h})=S_i N'_{z^h}
 $$
@@ -145,7 +145,7 @@ Only in the table case are exact requests needed. There are at most $2^s b^2$ on
 
    Its units are exactly the invertible tuples by inverse closure. By [lift](2_tables.md#6_auxiliary/2_tables::lem::lift) their projected units fill the unit group of the projected algebra. Each witness conjugates this algebra onto the corresponding destination algebra. Indeed conjugate the center and leaf coordinates by $S_i,T_z$ respectively and substitute into the equations. Inverse transport proves equality.
 
-   Test every source generator on the source and the identity to the target at all parents. This is equivalent to full target projection by composition and inversion. On success the projected algebras are all proper by transitivity. Each allowed source map at a parent is a projected unit times a fixed pass, by composing with the inverse pass. Target maps have the additional final identity witness. This supplies the claimed cosets.
+   First test the identity to the target at every parent. If all these tests pass, test every generator on the source. This is equivalent to full target projection by composition and inversion. On success the projected algebras are all proper by transitivity. Each allowed source map at a parent is a projected unit times a fixed pass, by composing with the inverse pass. Target maps have the additional final identity witness. This supplies the claimed cosets.
 
    These tests are carried out on individual parent movements, with no agreement imposed between center maps of different parents. On success keep the projected algebra, one projected map per generator movement, and one projected identity target map per parent. The kernel at a parent is obtained by projecting the **linear** solution space for the homogeneous equations. The unit lifting argument then justifies using the units of that projection. No enumeration of the possible center maps is required.
 

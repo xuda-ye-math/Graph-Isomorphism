@@ -1,0 +1,1036 @@
+\chapter{Compatible tables and local actions}\label{ch:tables}
+\ifoutline\else
+A permutation of the boundary of a neighborhood has to pass all the tests on pairs of incidences at once. We put the allowed choices in a table and ask when the common answer can still be given by generators and a representative. The same question will let us combine local linear calculations. We give a first algorithm for the particular subspace comparison whose cost will determine the dependence on the degree.
+\fi
+
+\section{Ternary closure}\label{sec:ternary-closure}
+\ifoutline\else
+In the flag calculation a row can be an ordered pair of incidences. Its color says whether the two incidences end at the same vertex, what degree the first endpoint has, and whether the endpoints are adjacent. Take two copies of this string. A row in one copy can go to a row in the other only if the colors agree. Once this equality holds we may use any member of the current group sending the first row to the second. The test on that row has just two possible outcomes, an empty entry or the entire point transporter.
+
+In a calculation on larger objects, a row may itself contain a problem that we have solved. We would like to put the answer in its entry. A map sending a set of flags to a prescribed set can still fail a test inside that set. Hence an entry can be a proper subcoset of the point transporter. The condition we retain is the rectangle law \eqref{eq:table-law}. It allows us to pass from one level of objects to another without replacing the set of surviving maps by a list.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/rectangle}
+  \caption{Three entries force a fourth. The solid path uses the middle map backwards. The shaded entries contain the forward maps $g,h,k$. The unshaded entry must contain the dashed composite.}
+  \label{fig:rectangle}
+\end{figure}
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::solution_coset
+\begin{lemma}\label{lem:bipartite}
+Suppose a group $H$ acts on a set of objects, and the two sides of a table are lists of distinct objects on each side. Require $T_{ij}$ to send object $i$ to object $j$ and require the rectangle inclusion of \eqref{eq:table-law}. For any two sublists the elements of $H$ carrying one bijectively to the other through the indicated entries form an empty set or a right coset. If we group the objects into parts on each side, the entries of complete matches between parts again satisfy the rectangle inclusion.
+\end{lemma}
+
+\begin{proof}
+Let $g,h,k$ match respective sublists $I\to J$, $I'\to J$, $I'\to J'$. Starting at $i\in I$ let $j=i^g$, $i'=j^{h^{-1}}$ and $j'=(i')^k$, using the object names as indices. Since $h$ maps $I'$ onto $J$, the index $i'$ exists in $I'$. The three entries in Figure~\ref{fig:rectangle} give $gh^{-1}k\in T_{ij'}$. This holds for every $i$, and the composite is a bijection from $I$ to $J'$. It proves the assertion for parts. Taking the same two sublists in all three places gives ternary closure for their set of matches. Equation \eqref{eq:ternary} then gives the coset assertion.
+\end{proof}
+
+We will use this argument to combine branches. If the branches are proved to cover all the matches between two sublists and contain only matches, the union can be compressed by Lemma~\ref{lem:presentations-cosets}. A union of cosets without such a proof could give a strictly larger answer on taking the generated subgroup. For example, the union of the two singleton cosets $\{1\}$ and $\{(1\,2\,3)\}$ is missing the square of the cycle.
+
+The objects need not be points on the input domain. Suppose we have a large set of equivalent ways to number the elements of a structure. After looking at some positions we want to remember all numberings still possible on these positions, including their correlations. Restricting each numbering gives a set of injections. The description below is related to the labeling cosets of \citet{SW19}. We use it for transport between two given lists.
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::def::labels
+\begin{definition}\label{def:label-state}
+Let $\pi:H\to Q\Le\Sym(E)$ be onto and let $\bar M\Le Q$ preserve each of two disjoint sets $A,C\subseteq E$. Write $D=A\cup C$. A \emph{label} is a set of injections from $D$ to $E$ of the form
+\begin{equation}\label{eq:restricted-label}
+                L_D(\gamma)=\{(m\gamma)|_D:m\in\bar M\},
+                         \qquad\gamma\in Q .
+\end{equation}
+A \emph{label state} has such a list on each side and a table in $H$ as in Lemma~\ref{lem:bipartite}. Labels within a side are distinct and have a common restriction to $C$, which may differ between sides. The action is postcomposition by $\pi(h)$. Call $A$ the \emph{active set} and $C$ the \emph{common set}. A solution must biject the lists.
+\end{definition}
+
+We store $A,C$, generators of $\bar M$ and one $\gamma$ per label. Every injection in a label has image $D^\gamma$, but equality of images is too weak a test for equality of labels. With $D=E$ of size three and $\bar M=A_3$, an even and an odd representative both have image $E$. The two sets of injections are disjoint. The representation in \eqref{eq:restricted-label} contains the missing information even when the common set is empty.
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::lem::labels
+\begin{lemma}\label{lem:label-transport}
+The elements of $Q$ transporting $L_D(\gamma)$ to $L_D(\delta)$ form
+\begin{equation}\label{eq:label-transporter}
+                     \gamma^{-1}\bar M Q_{(D)}\delta .
+\end{equation}
+The condition on $H$ can be imposed on a given coset by one intersection in $H$ and polynomial work. Equality of labels is preserved by restriction to every subset of $D$.
+\end{lemma}
+
+\begin{proof}
+If $g$ transports the label, then $(\gamma g)|_D=(m\delta)|_D$ for some $m\in\bar M$, so $\gamma g\delta^{-1}m^{-1}$ fixes $D$ pointwise. Conversely suppose $\gamma g\delta^{-1}=p m$ with $p\in Q_{(D)}$. For $n\in\bar M$, the images of $D$ under $n$ remain in $D$. Thus
+\begin{equation*}
+        (n\gamma g)|_D=(np m\delta)|_D=(nm\delta)|_D .
+\end{equation*}
+As $n$ varies, $nm$ runs through all of $\bar M$. This gives equality of the transported sets. The two middle subgroups in \eqref{eq:label-transporter} can be interchanged because $\bar M$ normalizes the pointwise stabilizer. Compute the latter by a stabilizer chain, take the preimage under the surjection $\pi$ and intersect with the given entry. Restriction commutes with postcomposition on each injection, proving the last assertion.
+\end{proof}
+
+The proof also shows that labels for a fixed $\bar M,D$ are either identical or disjoint. One common injection supplies the same equation after cancelling its two representatives. Thus we can recognize coincidence by testing the identity in \eqref{eq:label-transporter}. In the next section we use the two ways of changing such a description. Shrinking the domain can make labels coincide. Shrinking the subgroup can break one label into many.
+\fi
+
+\section{Sparse labels}\label{sec:sparse-labels}
+\ifoutline\else
+Suppose $Q$ permutes a partition of $E$ into $r\Ge1$ sets, called clusters. We shall use two kinds of information about a cluster. It might be a copy of a small group on which every local map has a known formula. We can then list the possible maps between two clusters. Or a cluster might consist of $q$ letters, on which as many as $q!$ maps are possible. In this case we shall split sets of letters without enumerating the maps. The recursion on labels is common to the two situations.
+
+\subsection*{Grouping and splitting}
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::lem::split
+\begin{lemma}\label{lem:label-split}
+Put $M=\bar M^D$, the induced group on $D$, and suppose the lists have equal size $t\Ge2$ with $|A|\Ge2$. If $M$ is intransitive on $A$, we may split $A$ into two nonempty invariant sets and use only problems on smaller active sets. Otherwise, for any proper subgroup $M'<M$, put
+\begin{equation}\label{eq:split-indices}
+                       I=[M:M'],\qquad J=[M^C:(M')^C].
+\end{equation}
+We may use $J$ problems with the same active set, each with $tI/J$ labels per side and with the preimage of $M'$ in $\bar M$ as its new subgroup. The answers suffice to recover the entire set of matches.
+\end{lemma}
+
+\begin{proof}
+Write $A=A_1\sqcup A_2$ in the intransitive case. Group labels according to their restrictions to $C\cup A_1$. By Lemma~\ref{lem:label-transport} a match sends each class into a class, and applying the same argument to the inverse sends that class back. Thus sizes must agree, and we may reject unequal distributions of class sizes. For every pair of classes of the same size, solve a problem on $A_2$ with common set $C\cup A_1$. We use the original entries, which already test the full label. Each resulting entry means that one element works on the entire source class. By Lemma~\ref{lem:bipartite} these entries form a compatible table between the distinct restricted labels. Solve it with active set $A_1$ and common set $C$. A solution works on every original label by the meaning of its class entries. Conversely a full solution works in every one of the required class entries.
+
+For the second construction lift representatives $\tau$ of the right cosets $M'\tau$ to $\bar M$. Split the label of $\gamma$ into $I$ \emph{fragments} using the representatives $\tau\gamma$ and the smaller subgroup. They partition the old label into sets of injections, because $M$ is the image on the entire domain $D$. On $C$ they have just $J$ distinct values. Indeed the preimage in $M$ of a coset of $(M')^C$ is a coset of $M'\ker(M\to M^C)$. Each has
+\begin{equation}\label{eq:fragment-count}
+                  [M'\ker(M\to M^C):M']=I/J
+\end{equation}
+cosets of $M'$. Multiplying by the parent representative gives the same count for injections. On a given side all parents have the same restriction to $C$. The partition of this restriction into sets of injections for $(M')^C$ depends only on the set itself. Indeed it is the partition into orbits under precomposition by $(M')^C$. Thus the $J$ values available are common to every parent on that side.
+
+Choose one of these values on the source side and try the $J$ target values in turn. Keep just the fragments with the selected restrictions. Each parent retains $I/J$ fragments by \eqref{eq:fragment-count}. For a fragment pair intersect its parent entry with the preimage of \eqref{eq:label-transporter} for the two fragments. The two conditions compose around an inverse, so their intersection preserves the rectangle law.
+
+Postcomposition by a full solution takes the entire partition into fragments to the corresponding target partition, since it commutes with precomposition. Hence the solution occurs in the branch determined by the image of the chosen source restriction. Conversely any solution on the retained fragments imposes a parent entry for every source parent, since each has at least one retained fragment. This entry carries the whole parent label to its target. Two different parents have different translates, and the list sizes agree, so the induced map on parents is a bijection. We have both inclusions for the union, which can therefore be compressed by Lemma~\ref{lem:presentations-cosets}.
+\end{proof}
+
+Before making either change we reject unequal list sizes. Two empty lists impose no condition and a single pair uses its given entry. If $A=\varnothing$, common restriction already gives at most one label on either side. The other stopping rule, $|A|=1$, deserves attention. We shall use the calculation on its own several times.
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::lem::terminal
+\begin{lemma}\label{lem:terminal-labels}
+Suppose the active set consists of a single point. The problem reduces to computing the complete matches between pairs of clusters and using at most $4^r$ pairs of cluster subsets. With at most $2^u$ listed possibilities for each local map the total work and number of requests to $\CI(H)$ are bounded by $2^{O(r+u)}$ times a polynomial in the explicit input size.
+\end{lemma}
+
+\begin{proof}
+The point in $A$ is fixed by $\bar M$. Its image distinguishes labels on each side since all injections in a label have that same value there and the remaining set of restrictions is common. Mark these distinct images in $E$ and put the corresponding entries on the marked points. Add a dummy row for each unmarked point on either side. Only marked-to-marked and unmarked-to-unmarked entries are allowed, the latter with the full point transporter under $\pi$. The rectangle law holds because a nonempty path stays within one kind. A bijection on the marked sets by a permutation of $E$ already sends their complements to each other.
+
+For two clusters and one listed bijection between them intersect the point entries at all pairs specified by the bijection. Any surviving element acts as that bijection. We need only that the list include every possible local action, since a bijection unavailable in $H$ gives an empty intersection. The union over the list gives the complete cluster entry, a coset when nonempty by Lemma~\ref{lem:bipartite}.
+
+Write $C_{ij}$ for these entries. For two equally large subsets $R,S$ of the cluster indices compute the coset $B(R,S)$ of all complete matches. Start with $B(\varnothing,\varnothing)=H$. For a fixed $i\in R$ use
+\begin{equation}\label{eq:subset-table}
+   B(R,S)=\bigcup_{j\in S}
+        \bigl(C_{ij}\cap B(R\setminus\{i\},S\setminus\{j\})\bigr).
+\end{equation}
+Every match makes one of these choices for $i$, and the intersection ensures that the same group element works on both pieces. Each union is a coset or empty by the same lemma. Fill the table in order of increasing subset size. There are at most $4^r$ subset pairs and at most $r$ choices in a union. This proves the bounds.
+\end{proof}
+
+\subsection*{The number of rows and the number of calls}
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::def::labels
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::def::natural
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::lem::natural
+We shall compare two cluster models. In the \emph{listed model} the clusters have a common size at most $2^u$, $u\Ge1$. In fixed identifications with a common set every local bijection of $Q$ belongs to a listed group of order at most $2^u$. In the \emph{natural model} clusters have size at most $q$, with no list assumed. Only equal sizes can match. Here the terminal calculation first applies \eqref{eq:subset-table} to subsets of the points within a proposed pair of clusters. Each nonempty entry is a coset in the original $H$, so any correlations with other clusters are still present. The number of subset pairs per cluster pair is at most $4^q$. Apply \eqref{eq:subset-table} again to the clusters.
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::thm::sparse
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::lem::natural
+\begin{proposition}\label{prop:sparse-labels}
+For an $M$-orbit $O$ in $A$, let $s$ be the number of clusters it meets and $v$ the number of its points in each such cluster. Put
+\begin{equation}\label{eq:label-weight}
+     w(O)=
+     \begin{cases}
+       3(s-1)+u\,\mathbf 1_{\{|O|>1\}},&\text{listed model},\\
+       3(s-1)+3v,&\text{natural model},
+     \end{cases}
+     \qquad w=\max_O w(O).
+\end{equation}
+With $t\Ge1$ labels per side and $|A|\Ge1$, the recursion can be organized to have at most
+\begin{equation}\label{eq:label-budget}
+       2^{4w}(2|A|-1)t^3\ \text{nodes},\qquad
+       2^wt\ \text{rows per side at any node before dummy rows}.
+\end{equation}
+The work and number of requests to $\CI(H)$ are bounded by a polynomial in the input size times $2^{O(r+u)}$ or $2^{O(r+q)}$, respectively.
+\end{proposition}
+
+\begin{proof}
+The number $v$ is well defined by transitivity on $O$ and preservation of the cluster partition. In a grouping step every active orbit that remains has the old weight. In a transitive step $O=A$, and we choose the subgroup in Lemma~\ref{lem:label-split} to secure a drop of at least $\log I$ in $w$.
+
+If $s>1$, stabilize a chosen set of $\lfloor s/2\rfloor$ of the active clusters in the induced action on their intersections with $A$. The stabilizer is proper by transitivity, and its index is at most $2^s$ by counting images of the chosen subset. Each new orbit meets at most $\lceil s/2\rceil$ clusters, with at most the former number of points in each. Since $3\lfloor s/2\rfloor\Ge s$ for $s\Ge2$, the weight drop suffices. If $s=1$ in the listed model, take the pointwise stabilizer of $A$. Its index is at most $2^u$, since the active action is a restriction of the action on one cluster, and every new orbit has weight zero. In the natural model with $s=1$ and $v>1$, stabilize $\lfloor v/2\rfloor$ active points setwise. The index is at most $2^v$ and the new orbits have size at most $\lceil v/2\rceil$, again giving the required drop. All these transversals can be formed by traversal of the relevant subset orbit or, for the pointwise stabilizer, of the orbit of the ordered active tuple. The latter orbit has at most $2^u$ members. Stabilizer generators and lifts are available by the orbit and stabilizer calculations of Chapter~\ref{ch:graph-reduction}.
+
+We prove \eqref{eq:label-budget} by induction, first on $|A|$ and at fixed size on the weight. In a grouping step let $p_j,q_j$ count the classes of size $j$ on the two sides. The total of the cubes of the row counts in the first round satisfies
+\begin{equation}\label{eq:grouping-cubes}
+      \sum_j p_jq_jj^3
+       \Le t\Bigl(\sum_jp_jj\Bigr)\Bigl(\sum_jq_jj\Bigr)=t^3.
+\end{equation}
+The remaining call has at most $t$ rows. Its active set is $A_1$ and those of the first round are $A_2$. Adding the multipliers $2|A_i|-1$ gives $2|A|-2$, so \eqref{eq:grouping-cubes} leaves at least one node for the parent. At a split into fragments with indices \eqref{eq:split-indices}, the sum of the child bounds is at most
+\begin{equation}\label{eq:fragment-budget}
+    J\,2^{4(w-\log I)}(2|A|-1)(tI/J)^3
+             =\frac{2^{4w}(2|A|-1)t^3}{IJ^2}.
+\end{equation}
+The denominator is at least two, which pays for the parent. Terminal states require just one node. Along any path only a fragment step increases the number of rows, by at most $I$, and the sum of the $\log I$ on the path is at most the original $w$. This gives the second bound.
+
+All subgroups in a label description remain on the original domain, and intersections of table entries are in the original group $H$. The matrices of entries, lists of representatives and transversals have polynomial size in the current row count, the domain size and the enumerations just bounded. Compress every returned coset. Thus there is no iteration of an input-size exponent along a path. Use $w\Le3(r-1)+u$ or $w\Le3(r-1)+3q$ and the terminal calculations to obtain the stated total.
+\end{proof}
+
+The separate estimates in \eqref{eq:label-budget} are useful even when the clusters are large. A transitive split within a cluster uses only the current \emph{active} points. It can be cheap even when enumerating all subsets of the cluster at a terminal is costly. The next section changes the terminal calculation but retains \eqref{eq:fragment-budget}.
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::cor::orbit
+\begin{lemma}\label{lem:induced-rows}
+Suppose the specified row action of a compatible table in $H$ factors through an image $Q$ of $H$ supplied faithfully on $D\Ge1$ points. The table can be solved using $2^{O(D)}$ times polynomial work and that many intersections in $H$.
+\end{lemma}
+
+\begin{proof}
+In each row orbit take one row and its stabilizer $\bar M$ in $Q$. Compute $\bar M$ by mapping the stabilizer in $H$ onto its image, possible because the row action factors through $Q$. Use an orbit transversal to identify each row with a right coset of $\bar M$. This is \eqref{eq:restricted-label} on the entire faithful domain with the common set empty. Apply Proposition~\ref{prop:sparse-labels} with one natural cluster of size $D$ and intersect the resulting cosets over the row orbits. Empty row sets impose no condition.
+\end{proof}
+
+% PP Pseudo-Proofs/4_tables/1_labels.md#4_tables/1_labels::lem::subsets
+% New argument. Complete the entries with the actual transporters and use
+% the induced-row corollary on the underlying point set.
+\begin{lemma}\label{lem:subset-rows}
+Let $H$ act on $D$ points. A table on their subsets, on ordered triples of subsets, or on an invariant subfamily of either, can be solved with at most $2^{O(D+1)}$ intersections in $H$ and $2^{O(D+1)}$ times polynomial local work. It suffices that the entries are cosets or empty and satisfy the rectangle inclusion. An element $g$ is tested in the entry at $(i,i^g)$ for each row $i$.
+\end{lemma}
+
+\begin{proof}
+There are at most $2^{3D}$ rows. Write down the induced generator actions and intersect each entry with the actual transporter of its row to its column. The latter is available by orbit and stabilizer calculations on these explicit rows. No desired element is lost, since it was tested only at its actual image. The new entries satisfy both conditions of \eqref{eq:table-law}, since the actual transporters themselves compose around rectangles. The row action factors through the permutation image on the original $D$ points. Apply Lemma~\ref{lem:induced-rows} there. For $D\Ge1$ each orbit has $t\Le 2^{3D}$ and $w\Le3D$, so \eqref{eq:label-budget} bounds both the nodes and the rows at a node by $2^{O(D)}$. Each fragment pair requires one intersection, and each terminal uses at most $D4^D$ within its single cluster. There are at most $2^{3D}$ orbits to combine. This bounds the number of intersections independently of the length of the group input. Any fixed polynomial in the expanded table size still costs $2^{O(D)}$ times a polynomial in the initial data. For $D=0$ there is at most one row, with just its own entry to test.
+\end{proof}
+\fi
+
+\section{Short wreath requests}\label{sec:short-wreath-requests}
+\ifoutline\else
+The factor $2^{O(D)}$ of Lemma~\ref{lem:induced-rows} can be too large even when $D$ is comparable to $d$. The procedure in this section will be used where \emph{both} the work and the number of requests must meet the request bound $\mathfrak{q}_d^{O(1)}N^{O(1)}$ of \eqref{eq:work-requests}. It may submit intersections of the form \eqref{eq:short-wreath}. We develop it first for a single primitive action, keeping a fixed series of normal subgroups. The use of a fixed series is what lets us bound the number of times we pay for an abelian factor.
+
+\subsection*{Reading a chief series from the bottom}
+
+% PP Pseudo-Proofs/4_tables/2_wreath.md#4_tables/2_wreath::lem::fixed
+\begin{lemma}\label{lem:fixed-series}
+Let $H$ have a primitive permutation image of degree $b\Ge2$. Lift a chief series of the image to
+\begin{equation}\label{eq:fixed-series}
+ H=R_0\triangleright R_1\triangleright\cdots\triangleright R_s,\qquad
+                      F_i=R_{i-1}/R_i ,
+\end{equation}
+where $R_s$ is the kernel on the image. Suppose a compatible table has $t\Ge1$ rows with action factoring through $H/R_j$, $0\Le j\Le s$. Its entries may be arbitrary compatible cosets in $H$. Given an operation for matching children at a nonabelian link, the algorithm below solves the table in at most $t^2 b^{16}$ visits. A visit scans at most $st^2$ pairs of parent orbits for its current row count $t$ and includes the nonabelian matches there. New visits solve tables on at most $b^4$ rows at abelian links. The other operations use only polynomial work and polynomially many intersections in $H$ per visit.
+\end{lemma}
+
+\begin{proof}
+For each $R_i$ from $R_j$ up to $R_0$, store an entry between two $R_i$-orbits consisting of all elements taking the first orbit onto the second and satisfying the original table throughout the first. At $i=j$ the orbits are singletons. At $i=0$ intersect the answers on the individual $H$-orbits. By normality the intermediate partitions are $H$-invariant. Compatibility of the entries follows from Lemma~\ref{lem:bipartite}.
+
+Consider a source parent $B$ at $R_{i-1}$ and a target parent $B'$. Their children are the $R_i$-orbits they contain. If no member of $H$ takes $B$ to $B'$, their entry is empty. Otherwise choose one such $z$ by orbit search on the parents. Translate the target children back by $z^{-1}$, intersect each corresponding entry with $H_B z$ and translate it back as in \eqref{eq:restrict-table}. The unknown now belongs to the setwise stabilizer $H_B$. A single match between all these children is exactly the desired parent entry after restoring $z$. A parent with one child requires no new match. At a nonabelian link use the stated operation in $H_B$ on the entries already computed.
+
+Suppose $F_i$ is abelian. The group $R_{i-1}$ acts transitively on the children of $B$, through $F_i$. Fix a child $C_0$ and try its target child, making at most $|F_i|$ choices. Align this child as well, using a representative in $R_{i-1}$ and restricting to the corresponding coset as before. We are left with maps fixing $C_0$. If $f\in F_i$, the child $C_0^f$ is independent of the chosen lift because $C_0$ is an $R_i$-orbit. For $h$ fixing $C_0$,
+\begin{equation}\label{eq:child-conjugation}
+                         (C_0^f)^h=C_0^{h^{-1}fh}.
+\end{equation}
+Here $h^{-1}fh$ is computed in the section. Conjugation on $F_i$ by the \emph{original} $H$ factors through $H/R_{i-1}$ by commutativity of $F_i$.
+
+We can therefore use all elements of $F_i$ as a new row set. In entry $(f,f')$ put the aligned entry between $C_0^f$ and $C_0^{f'}$, intersected with $H_{C_0}$ and the transporter for $h^{-1}fh=f'$. Each of these three conditions satisfies the rectangle law. Repeated names for the same child introduce no restriction, since \eqref{eq:child-conjugation} sends every name of a child to a name for its actual image. Conversely every child has a name. This proves that after both alignments the new table in $H$ has precisely the required solutions. Use the same series \eqref{eq:fixed-series} with $j$ replaced by $i-1$. Restore the representatives in reverse order and combine the complete answers for the choices of target of $C_0$. The union is the full match for the parent pair, so Lemma~\ref{lem:presentations-cosets} applies.
+
+An orbit partition has at most $t^2$ ordered pairs of parts. For each pair at an abelian link, at most $|F_i|$ visits are started on $|F_i|$ rows. For a bound $t^2 c_j$ on the total number of visits it therefore suffices to set
+\begin{equation}\label{eq:visits-abelian}
+       c_j=1+\sum_{\substack{i\Le j\\F_i\ \mathrm{abelian}}}|F_i|^3 c_{i-1}
+          =\prod_{\substack{i\Le j\\F_i\ \mathrm{abelian}}}(1+|F_i|^3).
+\end{equation}
+Taking successive differences in \eqref{eq:visits-abelian} gives the product formula with $c_0=1$. With $j=0$ only intersections of entries on fixed rows are needed. Each factor in the product is at most $|F_i|^4$. The product of abelian chief-factor orders is exactly the product of abelian composition-factor orders of the primitive image, at most $b^4$ by Lemma~\ref{lem:primitive-bounds}. This proves both asserted size bounds. In particular we can list $F_i$ at an abelian step using the elementary abelian coordinates of Lemma~\ref{lem:presentations-maps}. Stabilizers in the aligned problems are recorded as subgroups of $H$, so their intersections cost no additional change of domain.
+\end{proof}
+
+\subsection*{The letters used by a small-index subgroup}
+
+It remains to implement a nonabelian match. If a factor is $A_v$ in its natural action, $v$ can be too large to use all the letters in \eqref{eq:label-weight}. A small number of children means that the child stabilizer has small index. We shall turn this index into a bound on the number of letters that need active consideration. Write $A_X$ for the alternating group on a subset $X$, fixing its complement.
+
+% PP Pseudo-Proofs/4_tables/2_wreath.md#4_tables/2_wreath::lem::support
+\begin{lemma}\label{lem:canonical-support}
+Let $U\Le A_v$, $v\Ge7$, with $[A_v:U]\Le t$. We can choose $X$ equivariantly under relabeling with
+\begin{equation}\label{eq:canonical-support}
+                A_X\Le U,\qquad v-|X|=O(1+\log t).
+\end{equation}
+The computation takes polynomial time in the natural degree with a membership test in $U$.
+\end{lemma}
+
+\begin{proof}
+Join triples supporting three-cycles in $U$ to form a hypergraph on the letters. The alternating group on each nonsingleton connected component lies in $U$ by the overlapping-triple argument in Lemma~\ref{lem:double-base}. Choose the unique component of size greater than $3v/4$ if there is one, and use $X=\varnothing$ otherwise. This construction commutes with all relabelings and needs at most $\binom v3$ membership tests, since either orientation of a triple supplies the other.
+
+If every $U$-orbit has size at most $3v/4$, an orbit or a union of orbits has size between $v/4$ and $3v/4$. In fact, in the absence of such a single orbit, accumulate smaller orbits until the total first reaches $v/4$. The setwise stabilizer of the smaller side, of size $a$, has index $\binom va$ in $A_v$, since $A_v$ is transitive on $a$-subsets. A relabeling of the wrong parity can be corrected by swapping two letters within one side. Now $\binom va\Ge(v/a)^a\Ge2^{v/4}$, so even $v$ is $O(\log t)$.
+
+Otherwise let a large orbit have size $w>3v/4$. If its induced action is imprimitive with $b$ blocks of size $c$, $b,c\Ge2$, the index in $S_w$ of the block system stabilizer is at least
+\begin{equation*}
+             \Bigl(\binom{2c}{c}/2\Bigr)^{\lfloor b/2\rfloor}
+                   \Ge2^{w/6}.
+\end{equation*}
+Pair up blocks and repartition each pair independently. Interchanging the two new blocks has no effect. Use $\binom{2c}{c}\Ge2^c$, $c-1\Ge c/2$ and $\lfloor b/2\rfloor\Ge b/3$. If instead the action is primitive and misses $A_w$, its order is at most $4^w$ by Lemma~\ref{lem:primitive-order}. Hence its index in $S_w$ is at least $w!/4^w$, which is at least $2^w$ for $w\Ge24$ by $w!\Ge(w/3)^w$. In both cases use $(v-w)!$ as an upper bound on the action on the remaining letters and allow a factor two in passing from $S_v$ to $A_v$. This gives $v=O(1+\log t)$.
+
+Finally suppose the image on the large orbit contains $A_w$. The subgroup of $U$ fixing its complement pointwise still induces a group containing $A_w$. Otherwise that normal image meets $A_w$ trivially by simplicity, since $w\Ge6$. The quotient of the orbit image by the normal image would contain $A_w$, making $A_w$ a section of the group on the complement. This is impossible since $w!/2>(v-w)!$. Thus every triple in the large orbit occurs and the orbit is contained in $X$. Its set stabilizer gives $t\Ge\binom v{v-w}\Ge2^{v-w}$, proving \eqref{eq:canonical-support}.
+\end{proof}
+
+\subsection*{Two columns for one coordinate}
+
+% PP Pseudo-Proofs/4_tables/2_wreath.md#4_tables/2_wreath::def::columns
+Fix a parent $B$ after aligning its target. Write $D=R_{i-1}$ and $D'=R_i$ for a nonabelian link of \eqref{eq:fixed-series}, and write $F=D/D'=T^a$. With $C_0$ a chosen child, put
+\begin{equation}\label{eq:child-stabilizer}
+                  L=(H_B)_{C_0},\qquad M=(D\cap L)/D',
+                  \qquad t_0=[F:M].
+\end{equation}
+The children are the $t_0$ right cosets $Mx$ via $C_0^x$, and $H_B=LD$ by transitivity of $D$ on them. Unlike the abelian link, the conjugation action on $F$ need not factor through $H/D$. We retain a second coordinate to account for it. Use
+\begin{equation}\label{eq:joint-lifts}
+       \widetilde H=\{(h,l)\in H_B\times L:l^{-1}h\in D\},\qquad
+           x^{(h,l)}=l^{-1}xh=(l^{-1}xl)(l^{-1}h)\pmod {D'}.
+\end{equation}
+The subgroup condition is equality of two images modulo $D$. The formula defines a right action, since applying $(h,l)$ and then $(h',l')$ gives $(ll')^{-1}xhh'$. The diagonal copy of $L$ and $D\times1$ generate $\widetilde H$, by writing $(h,l)=(l,l)(l^{-1}h,1)$. This avoids an intersection to construct the pair group.
+
+Write $\theta:\widetilde H\to Z$ for the map onto the permutation image on $F$ defined by \eqref{eq:joint-lifts}. The image of the child $C_0^x$ is $C_0^{l^{-1}xh}=C_0^{xh}$, so this action induces the actual child movement of $h$. Let $S\Le Z$ stabilize $M$ as a child and write $\tau_x$ for right translation by $x\in F$. Then
+\begin{equation}\label{eq:child-label}
+               Mx\longleftrightarrow S\tau_x,\qquad
+               S\tau_x=S\tau_y\ \Longleftrightarrow\ xy^{-1}\in M .
+\end{equation}
+Indeed a right translation stabilizes $M$ exactly when its translating element belongs to $M$. These labels are equivariant under $Z$, since $S$ is the stabilizer in its transitive child action. Keep the joint image $J\Le H_B\times Z$ of $(h,l)\mapsto(h,\theta(h,l))$. Its first projection is onto. Pull every child entry back through that projection, including its kernel. The second projection then handles labels, while the original child constraints still hold on the first. In particular, finding a label action has not enlarged the set of admissible $h$.
+
+We never list the points of $F$ when $|T|^a$ is large. Obtain the factors by applying Proposition~\ref{prop:quotient-algorithms} to $F$ itself, which has trivial solvable radical. Conjugation by $l$ permutes the factors and gives isomorphisms between them. An element $f=l^{-1}h\bmod D'$ is determined in each simple factor by the conjugation it induces there, since the factor is centerless. Use Proposition~\ref{prop:effective-letters} to find these maps. For a small element domain compare conjugation with the enumerated inner actions, and for an alternating letter domain use the unique letter permutation. The child representatives $x$ are obtained by orbit search with lifts in $D$. The stabilizer $S$ is generated by the conjugations of $L$, which preserve $M$, and the translations by members of $M$, since a map of \eqref{eq:joint-lifts} fixing $M$ must have $f\in M$. Use generators of $L$ for the conjugations and generators of $D\cap L$ for the translations. The intersection is available because $D$ is normal.
+
+For example let $H_B=S_7$ act on seven children, so $D=A_7$, $D'=1$, $L=S_6$ and $M=A_6$. A transposition of two letters different from the fixed child acts by conjugation and preserves $M$. No conjugation by an element of $D\cap L$ gives that map, by uniqueness of the conjugating permutation in Lemma~\ref{lem:outer}. Nor can a translation repair the omission, since the required map fixes the identity of $F$. The distinction between the two generating sets survives even in this small action.
+
+For $T$ outside the family $A_v$, $v\Ge7$, use $a$ disjoint copies of $T$ as clusters. A coordinate travels to another by an automorphism followed by right translation. In the fixed identifications of the factors all local maps lie in the holomorph of $T$, the group of all such composites. Its order is at most $|T|^3$ by \eqref{eq:automorphism-order}, and the pair search of Proposition~\ref{prop:effective-letters} lists it. The action on the disjoint union is faithful for $Z$. In the tuple action the image of the identity recovers the translation, after which varying one coordinate recovers its destination and automorphism. Conversely these data determine the tuple action. Thus \eqref{eq:child-label} gives a state on the entire domain in the listed model. By \eqref{eq:simple-order} one may take $u=O(r_d^2)$.
+
+For $T=A_v$, $7\Le v\Le d$, use two columns of $v$ letters per factor. Suppose coordinate $i$ goes to $j$ by
+\begin{equation}\label{eq:two-columns}
+           z_i\longmapsto \sigma_i^{-1}z_i\sigma_i f_j ,
+                    \qquad \sigma_i\in S_v,\quad f_j\in A_v.
+\end{equation}
+Draw $z_i$ as a bijection between the columns. Act by $\sigma_i$ on the first column and by $\sigma_i f_j$ on the second. The edge $(b,b^{z_i})$ goes to $(b^{\sigma_i},b^{z_i\sigma_i f_j})$, exactly the graph of the map in \eqref{eq:two-columns}. This checks the action law. Uniqueness of the conjugating permutation in Lemma~\ref{lem:outer} and the same identity-tuple argument show that this is a faithful representation of $Z$. Give each column its own additional two-point cluster. Order the letters of each column and exchange the two sign points precisely for an odd map to the destination column. Signs multiply, so these extra points still give an action.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/columns}
+  \caption{A coordinate $z_i=(1\,2\,3)$ with $\sigma_i=(1\,2)$ and $f_j=(1\,2\,3)$. Only the three moved letters appear. Relabel the columns by $(1\,2)$ and $(1\,3)$. The new matching is the identity. Both maps swap their sign points.}
+  \label{fig:columns}
+\end{figure}
+
+In Figure~\ref{fig:columns} the edge from $1$ to $2$ becomes the edge from $2$ to $2$. A mere record of the new matching would lose the fact that each column changed by an odd permutation. We use the signs precisely when we stop keeping track of individual letters.
+
+% PP Pseudo-Proofs/4_tables/2_wreath.md#4_tables/2_wreath::lem::active
+\begin{lemma}\label{lem:active-letters}
+In the alternating case there is an $S$-invariant active set $A$ with $O(1+\log t_0)$ points in each of the $4a$ clusters, counting the sign clusters. The restricted labels $L_A(\gamma)$ with $\bar M=S$ distinguish all the cosets $S\gamma$ in $Z$, also after postcomposition by any member of $Z$.
+\end{lemma}
+
+\begin{proof}
+Put $U_i=M\cap A_v^{(i)}$ in the $i$th simple factor. Its index in that factor is at most $t_0$, since the natural map of cosets into $M\backslash F$ is injective. Obtain $X_i$ by Lemma~\ref{lem:canonical-support}. For the triple tests lift a three-cycle from that factor to $D$ and check whether it fixes $C_0$. This works by \eqref{eq:child-stabilizer} and requires no general subgroup intersection.
+
+For $m\in U_i$ lift $m$ to $D\cap L$. Conjugation by that lift gives the pair $(m,m)$ on the two columns of factor $i$ alone. Translation by $m$ gives $(1,m)$. Both lie in $S$ and fix the sign points. Products and inverses give two independent copies of $A_{X_i}$ with all other points fixed. This works separately for every $i$.
+
+By normality of $D\cap L$ in $L$, conjugation by $L$ preserves $M$ and transports $U_i$ to the corresponding $U_j$. Equivariance of \eqref{eq:canonical-support} carries $X_i$ to $X_j$ under the first column map. For $f\in M$, its $j$th component normalizes $U_j$, as is seen by conjugation inside $M$. It therefore preserves $X_j$. By \eqref{eq:two-columns} the second column has the same transport property. Take all the sign points and just the letters outside $X_i$ in the two columns of each factor. This gives the required invariant set and size bound.
+
+If two restricted labels have an injection in common, choose representatives $\alpha,\beta$ agreeing on $A$. Then $\alpha\beta^{-1}$ fixes $A$ pointwise. Fixing the sign points fixes each column as a set and makes its permutation even. Fixing the retained letters leaves support only inside $X_i$. Thus $\alpha\beta^{-1}$ belongs to the independent alternating product already shown to lie in $S$. The full cosets coincide. Restriction commutes with postcomposition, which proves the transported assertion.
+\end{proof}
+
+\subsection*{Returning to the original action}
+
+% PP Pseudo-Proofs/4_tables/2_wreath.md#4_tables/2_wreath::thm::tables
+\begin{proposition}\label{prop:short-tables}
+For $H\in\widehat\Gamma_d$ a compatible table in any explicit action of $H$ or of a section of $H$ can be solved with bounds
+\begin{equation}\label{eq:short-table-cost}
+         \bigl(\mathfrak{q}_d^{O(1)}N^{O(1)},\,\mathfrak{q}_d^{O(1)}N^{O(1)},\,\mathfrak{q}_d^{O(1)}N^{O(1)}\bigr)
+\end{equation}
+using short wreath requests over $H$. Each answer is returned on its original presentation. No auxiliary action constructed in a merge is used as the base group for another merge.
+\end{proposition}
+
+\begin{proof}
+Consider first a nonabelian match in Lemma~\ref{lem:fixed-series}. The multiplicity $a$ in $F=T^a$ is at most $3\log b$ by \eqref{eq:primitive-bounds}. The number of children $t_0$ is bounded by the current row count, at most the larger of the original count and $b^4$. The group $Z$ in \eqref{eq:joint-lifts} is a quotient of a subgroup of a product of two subgroups of the acting group. Thus $Z\in\widehat\Gamma_d$ by Lemma~\ref{lem:presentations-section}. In the listed case the faithful degree is $a|T|$, and in the alternating case it is $2a(v+2)$. Both are at most $\mathfrak{q}_d^{O(1)}(1+\log N)$ for the applications here. The joint group $J$ is a subgroup of $H_B\times Z$. Intersections in it are short requests with $q=1$. In the listed case Proposition~\ref{prop:sparse-labels} costs $2^{O(a)}\mathfrak{q}_d^{O(1)}$ times a polynomial in the explicit data. This includes writing out the holomorph but never the Cartesian product of the $a$ clusters.
+
+In the alternating case use the active set of Lemma~\ref{lem:active-letters} with empty common set. The ordinary columns and the sign clusters form separate invariant systems. An active orbit meets only one system, and meets its clusters in equal numbers of points. Its weight in the natural model of \eqref{eq:label-weight} is initially $O(a+1+\log t_0)$. Use the same cluster splits and then point splits as in Proposition~\ref{prop:sparse-labels}. Every orbit enumeration uses only the current active clusters or the current active points in one cluster, and their counts never increase. Thus the transversals, row counts and number of nodes in \eqref{eq:label-budget} are all at most $2^{O(a)}(t_0+1)^{O(1)}$ times a polynomial in the explicit data.
+
+At a one-point terminal the dummy rows restore the whole domain. A column can have $v$ letters even if few were active. The $4^v$ bound for subset pairs would spoil \eqref{eq:short-table-cost}. Instead, for clusters $C,C'$ find $z\in J$ carrying $C$ to $C'$ by orbit search, rejecting an unreachable pair. Inside the stabilizer $J_C$ use the entries
+\begin{equation}\label{eq:terminal-column}
+                  (T_{i,j^z}\cap J_C z)z^{-1}\qquad(i,j\in C).
+\end{equation}
+These entries are compatible by \eqref{eq:restrict-table}. The table has $v$ rows or two rows. The constant-row embedding \eqref{eq:constant-row} of Proposition~\ref{prop:one-wreath} solves it in one request with $q\Le d$, since $J_C$ is a subgroup of $H_B\times Z$. Restore $z$ to obtain the cluster entry. The subset calculation on the clusters themselves uses at most $4^{4a}$ subset pairs. Its intersections still have $q=1$. The only use of a full column as the row set of a wreath request has thus occurred at a terminal. Project the completed matches of the joint group back to $H_B$. The full preimages in \eqref{eq:joint-lifts} guarantee that no original solution was lost in either direction.
+
+For the general row action take each orbit separately. Within a nonsingleton orbit take an invariant subdivision with primitive induced action by Lemma~\ref{lem:presentations-blocks}. Continue inside a child using its setwise stabilizer. This stabilizer acts transitively there, since an element taking one child point to another must preserve the entire child. Transport the subdivision to the other children by chosen transporters. The result is independent of the transporter by invariance under the child stabilizer. Continuing in this way gives a forest of blocks, with fewer than twice as many nodes as rows when the row set is nonempty.
+
+Compute matches between translates of each block starting from singleton entries. Other block pairs cannot be carried to one another. For each pair align the target and apply Lemma~\ref{lem:fixed-series} to the child action of the block stabilizer with $j=s$, using Proposition~\ref{prop:quotient-algorithms} for the series. The child entries have already been computed and are reused. In particular a terminal calculation such as \eqref{eq:terminal-column} returns a coset to the parent, which still works in its own block stabilizer. There are polynomially many pairs and polynomially many visits per pair by \eqref{eq:visits-abelian}, with primitive degrees bounded by the original row count. Intersect the resulting answers on the original orbits. On an empty row set return the whole group.
+
+For a section of $H$, take full preimages using \eqref{eq:wreath-quotient}, also keeping the $Z$-coordinate unchanged. All preliminary alignments and ordinary intersections are allowed with $q=1$. The factor $2^{O(a)}$ at a merge is polynomial in $b$. Every action, table and generating list just used has size $\mathfrak{q}_d^{O(1)}N^{O(1)}$ after compression. The next block pair starts with entries in the original group, so the enumerations internal to different merges add. This proves \eqref{eq:short-table-cost}.
+\end{proof}
+
+We have treated the row of a table as a position to be moved. Sometimes a position also carries its own group of changes. An element fixing the position can still act on all the data stored there. To compare those data we must say exactly what it means to fix a position trivially.
+\fi
+
+\section{Supports and lifts}\label{sec:supports-and-lifts}
+\ifoutline\else
+Let a position carry three elements, numbered by $\Z/3\Z$. The instruction to keep the position where it is can be obeyed by adding one to every element above it. The instruction to fix the position and its local data rules out this translation. A faithful action displaying the difference is obtained by putting the whole local group above each position and using right multiplication there.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/regular-fiber}
+  \caption{Two regular fibers for $\Z/3\Z$. The position permutation is the identity. Only the position on the right is fixed trivially. On the left the dashed arrow records $2+1=0$ in the fiber.}
+  \label{fig:regular-fiber}
+\end{figure}
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::def::slots
+\begin{definition}\label{def:positions}
+Let $R\Le S_D$ preserve the types of the $D$ positions. Use identical finite groups $G_i$ at positions of the same type, allowing trivial groups. The group of \emph{position permutations and local maps} is
+\begin{equation}\label{eq:positions}
+           \cG=\Bigl(\prod_{i=1}^D G_i\Bigr)\rtimes R,\qquad
+       (i,z)^{(u,\pi)}=(i^\pi,zu_i),\qquad \ell_i=\log|G_i| .
+\end{equation}
+The points $(i,z)$ for $z\in G_i$ form the \emph{regular fiber} at $i$. An element \emph{fixes $i$ trivially} if $i^\pi=i$ and $u_i=1$. The \emph{support} of a subgroup consists of the positions it does not fix trivially. For $S\Le\cG$ and an integer $t\Ge1$, let $K_t(S)$ be generated by all perfect subgroups of $S$ supported on at most $t$ positions.
+\end{definition}
+
+The domain in \eqref{eq:positions} is faithful. To read off the local map it suffices to follow the identity in its fiber, as in Figure~\ref{fig:regular-fiber}. The product law is \eqref{eq:wreath-law}. Conjugation moves supports by the position permutation, so $K_t(S)\trianglelefteq S$. There is a concrete way to find it. For each set $I$ of at most $t$ positions, take the pointwise stabilizer in $S$ of all fibers outside $I$. Iterate its derived series to equality. The last term is perfect and contains every perfect subgroup supported on $I$, since each such subgroup lies in every term by induction. Generate $K_t(S)$ with these last terms. Only subsets, stabilizers and derived groups need be computed. The number of subsets must still be charged.
+
+Why collect these particular subgroups? Suppose that after imposing some equations we can show that all of $K_t(S)$ already preserves the object being compared. We may then try to complete the comparison using a solvable subgroup and a list of representatives. For this to succeed, the number of representatives must depend on the number of positions in a much milder way than $D!$. We now prove a bound that works even for the full symmetric group on the positions.
+
+\subsection*{Where a simple quotient acts}
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::def::forest
+Use the block forest constructed in the proof of Proposition~\ref{prop:short-tables}, now for the position image of $S$. The roots are its orbits. At each internal node $U$ the setwise stabilizer $S_U$ acts primitively on $a_U$ children, each of size $e_U$, so $|U|=a_U e_U$. The children of translates are chosen by transport. Denote the action by $\pi_U:S_U\to Q_U$. At a leaf $i$ use instead the homomorphism from $S_i$ to the local group $G_i$, taking $Q_i$ to be its image. A path down the tree follows a position until even the local map can be tested.
+
+We use a simple observation about lifting a perfect group under a surjection. If $f:B\to T$ is onto and $T$ perfect, the intersection of all normal subgroups mapping onto $T$ still maps onto it by Lemma~\ref{lem:perfect-image}. Call this subgroup $J$. If $J_0\trianglelefteq J$ maps onto $T$, the intersection of its $B$-conjugates is normal in $B$ and still maps onto $T$, by the same lemma applied in $J$. Thus $J_0=J$. Applying this to $[J,J]$ shows that $J$ is perfect. When $T$ is also simple, any nontrivial homomorphic image of $J$ has $T$ as a quotient. Indeed the kernel in $J$ has normal image in $T$, and a full image would make that kernel all of $J$.
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::lem::mark
+\begin{lemma}\label{lem:mark}
+Lift a composition series of $S/K_t(S)$ to $S$. For a nonabelian link $A\triangleleft B$ with $T=B/A$, let $J$ be the least normal subgroup of $B$ mapping onto $T$. There are disjoint nodes $U$ covering the support of $J$, each preserved by $J$, such that at each of these marked nodes
+\begin{equation}\label{eq:mark}
+          [\pi_U(B_U):\pi_U(A_U)]=|T|,\qquad
+          \pi_U(J)/\pi_U(J\cap A)\simeq T .
+\end{equation}
+Here $B_U=B\cap S_U$ and $A_U=A\cap S_U$.
+\end{lemma}
+
+\begin{proof}
+Start at the roots, which are preserved by $S$. Whenever the image $\pi_U(J)$ is nontrivial mark $U$ and go no further below it. Otherwise $J$ fixes all its children as sets and we may descend to each of them. At a leaf the image tests the local element itself. A path that reaches an unmarked leaf has therefore ended at a position fixed trivially by $J$. The marks are disjoint and cover its support.
+
+At a mark the kernel in $J$ is contained in $A$ by the preceding observation. This proves the isomorphism in \eqref{eq:mark}. Put $N_U=\ker(\pi_U|_{B_U})$. The commutator $[N_U,J]$ is contained in $J$ by normality and acts trivially at the node, so it lies in $A$. Hence the image of $N_U$ in $T$ centralizes all of $T$ and must be trivial. We have $N_U\Le A_U$ and $B_U$ maps onto $T$ because it contains $J$. Taking the index in the node image gives \eqref{eq:mark}.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::lem::charge
+\begin{lemma}\label{lem:node-charge}
+Let nonnegative $w_U$ sum to at least $t$ over the marks of each nonabelian link. Then
+\begin{equation}\label{eq:node-charge}
+                 t\log\beta(S/K_t(S))\Le\sum_U w_U\log|Q_U| .
+\end{equation}
+The choice $w_U=\min(t,|U|)$ is admissible.
+\end{lemma}
+
+\begin{proof}
+Write the lifted series in ascending order as $K_t(S)=B_0\triangleleft\cdots\triangleleft B_m=S$. At a fixed node the groups $Q_{U,i}=\pi_U(B_i\cap S_U)$ are nested. At a mark for link $i$ we have $\log[Q_{U,i}:Q_{U,i-1}]=\log|B_i/B_{i-1}|$ by \eqref{eq:mark}. Every other logarithmic index is nonnegative. Multiplying by the weights and adding first over links gives
+\begin{equation*}
+       t\log\beta(S/K_t(S))
+       \Le \sum_U w_U\sum_{i=1}^m\log[Q_{U,i}:Q_{U,i-1}]
+       =\sum_U w_U\log[Q_U:Q_{U,0}] .
+\end{equation*}
+This proves \eqref{eq:node-charge}. The telescoping uses the one original series, even though the perfect groups chosen at different links need not be nested. At each nonabelian link $J$ has support larger than $t$, since otherwise $J\Le K_t(S)\Le A$. Its support is covered by the disjoint marks, so truncating their sizes at $t$ still leaves total weight at least $t$.
+\end{proof}
+
+A node with many children can have $Q_U=S_{a_U}$. Its order would then put a logarithmic factor back into \eqref{eq:node-charge}. At certain such nodes five children will do the work of the entire node. The main point is to make the same choice of a subgroup at \emph{every} mark belonging to one link.
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::lem::five
+\begin{lemma}\label{lem:five-children}
+Call an internal node \emph{special} if, writing $a=a_U$ and $e=e_U$,
+\begin{equation}\label{eq:special}
+    a\Ge7,\qquad A_a\Le Q_U,\qquad e<a-1,\qquad
+                       |G_i|<|A_{a-1}|\quad(i\in U).
+\end{equation}
+At every special node one may use $w_U=\min(t,5e_U)$ in \eqref{eq:node-charge}, with the preceding weights elsewhere.
+\end{lemma}
+
+\begin{proof}
+Fix a nonabelian link and the group $J$ of Lemma~\ref{lem:mark}. At a special mark $\pi_U(J)$ is a nonidentity perfect subnormal subgroup of $S_a$. Indeed $J$ is normal in $B$ and $B$ is subnormal in $S$ along the lifted composition series. Intersect the chain with $S_U$ and take images. Its last term $Q_U$ is either $A_a$ or $S_a$. Every nonidentity normal subgroup of $S_a$ contains $A_a$, by simplicity and the trivial centralizer of $A_a$. Repeating down the chain, the only possible nonidentity subnormal subgroups are $A_a$ and $S_a$, of which only $A_a$ is perfect. We have $\pi_U(J)=A_a$. Thus \eqref{eq:mark} identifies $T$ with $A_a$, and $\pi_U(J\cap A)=1$.
+
+All special marks of this link have the same $a$ by the order of $T$. Choose a copy $V$ of $A_5$ on five letters of $T$ in one of these identifications. By Lemma~\ref{lem:outer} the other identifications differ only by permutations of the children. Hence the same $V$ has five-letter support at each special mark, though the five children can have different names. If there is no special mark the old estimate suffices.
+
+For any perfect $W\Le T$ take the least normal subgroup $J(W)$ in the preimage of $W$ in $J$ mapping onto $W$. The observation preceding Lemma~\ref{lem:mark} applies to this preimage. In particular $J(W)$ is perfect. If $V\Le W$, then $J(V)\Le J(W)$, because intersecting $J(W)$ with the preimage of $V$ gives a normal subgroup of that preimage mapping onto $V$.
+
+At a special mark take a child outside the selected five and let $W\simeq A_{a-1}$ be its stabilizer in $T$. It contains $V$. Since the action of $J$ there factors through the indicated identification of $T$, $J(W)$ preserves this child. Any nontrivial image of $J(W)$ would have $W$ as a quotient. Its action on the $e$ positions of the child is therefore trivial, since $e!\Le(a-2)!<|W|$. Now we can take its local image at each position. The last inequality in \eqref{eq:special} forces every such image to be trivial as well. Thus $J(V)$ fixes the entire child trivially, including its local maps.
+
+The single group $J(V)$ is supported inside the original marks, using at most $5e_U$ positions at every special one. Its image in $T$ is nontrivial, so it is outside $A$ and, being perfect, has support larger than $t$. Truncating the indicated bounds at $t$ leaves total weight at least $t$ for this link, as required.
+\end{proof}
+
+\subsection*{The remaining index}
+
+First we choose a solvable subgroup in the original faithful action. We will want the freedom to specify a normal subgroup only later, even one defined by the solution of a comparison.
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::lem::selection
+\begin{lemma}\label{lem:common-solvable}
+On explicit regular fibers we can find in polynomial time a solvable subgroup $R_0\Le S$ with
+\begin{equation}\label{eq:common-solvable}
+                  [S:NR_0]\Le\beta(S/N)
+                       \qquad\text{for every }N\trianglelefteq S .
+\end{equation}
+The same $R_0$ works for every $N$.
+\end{lemma}
+
+\begin{proof}
+Use the last construction of Proposition~\ref{prop:quotient-algorithms}, taking a chief series $S=S_0>\cdots>S_h=1$. From the trivial quotient lift the chosen subgroup through each link, taking the full preimage at abelian links and a supplement with nilpotent kernel at nonabelian links. At every stage the next group maps onto the chosen group. Thus the final solvable group $R_0$ satisfies $S_i\Le R_0 S_{i+1}$ at every abelian link.
+
+For fixed $N$ use bars for images modulo $N$. Multiplying ratios along the two induced series gives
+\begin{equation*}
+       [\bar S:\bar R_0]
+       =\prod_{i=0}^{h-1}
+           \frac{[\bar S_i:\bar S_{i+1}]}
+           {[\bar R_0\cap\bar S_i:\bar R_0\cap\bar S_{i+1}]} .
+\end{equation*}
+An abelian link gives ratio one since $\bar S_i=(\bar R_0\cap\bar S_i)\bar S_{i+1}$. Bound the other ratios by their numerators. Each chief factor maps trivially or injectively to its link since the kernel is $S$-invariant. The surviving nonabelian factors are products of nonabelian simple groups. Their orders multiply to $\beta(S/N)$, proving \eqref{eq:common-solvable}.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/1_support.md#5_positions/1_support::lem::residual
+\begin{proposition}\label{prop:residual}
+For an arbitrary action \eqref{eq:positions} on $D\Ge1$ positions and an integer $t\Ge1$ with $t\Ge\log D$ and $t\Ge\ell_i$ for all $i$,
+\begin{equation}\label{eq:residual}
+                 \log\beta(S/K_t(S))\Le245D,\qquad
+                 [S:K_t(S)R_0]\Le 2^{245D}.
+\end{equation}
+Given $K_t(S)$, the subgroup in the second estimate is obtained in polynomial time on the regular fibers. Its quotient by $K_t(S)$ is solvable.
+\end{proposition}
+
+\begin{proof}
+We bound the right side of \eqref{eq:node-charge} by $245tD$. We need to sum over the entire forest, including levels where both a block and its children are large. To see which terms are necessary, write $n=ae$ for the size of a node, with $a$ children of size $e$. At a special node the weight $5e$ makes a term of order $n\log a$ sufficient. Such terms accumulate as logarithms of successive size ratios. At other nodes of large order the local group sizes will provide a second bound. We cap that part of the sum at a multiple of $t$.
+
+For $1\Le n\Le D$ define the integers
+\begin{equation}\label{eq:node-budget}
+\begin{aligned}
+        b(n)&=\lfloor\log n\rfloor,\qquad c(n)=\min(24t,2n b(n)),\\
+        h(n)&=10 b(n)+c(n),\\
+        R(n)&=n\bigl(34t-h(n)\bigr)+t\bigl(4b(n)+210\bigr).
+\end{aligned}
+\end{equation}
+We have $h(n)\Le34t$ and $R(n)\Ge0$. Charge each node $\lceil w_U\log|Q_U|\rceil$, using the weights of Lemma~\ref{lem:five-children}. The charge at a leaf is at most $t$, and $R(1)=244t$. We shall show that every internal charge is at most $aR(e)-R(n)$. On summing, all internal terms except for the negative terms at the roots then cancel.
+
+Since $b(e)+b(a)\Le b(n)\Le b(e)+a$ and $c$ is nondecreasing, we have $h(n)-h(e)\Ge10 b(a)$ and
+\begin{equation}\label{eq:node-difference}
+\begin{aligned}
+ aR(e)-R(n)
+    &=n(h(n)-h(e))+t\bigl(4ab(e)-4b(n)+210(a-1)\bigr)\\
+    &\Ge n(h(n)-h(e))+t\bigl(4(a-1)b(e)+206a-210\bigr)\\
+    &\Ge n(h(n)-h(e))+ta\bigl(101+b(e)\bigr).
+\end{aligned}
+\end{equation}
+The last subtraction leaves $t((3a-4)b(e)+105(a-2))\Ge0$. All the upper bounds on charges below are integers, so rounding up will be harmless.
+
+If $\log|Q_U|\Le100a$, the charge is at most $100ta$. This includes $a\Le2^{100}$ by the factorial bound and all primitive images missing $A_a$ by Lemma~\ref{lem:primitive-order}. If $a\Le e+1$, use $a\Le2^{b(e)+1}$ to bound the charge by $ta(b(e)+1)$. In either case the last term of \eqref{eq:node-difference} suffices. At a special node use instead $w_U\Le5e$ and $\log a\Le2 b(a)$ to obtain $10n b(a)$, covered by the first term.
+
+In the remaining case $a\Ge7$, $A_a\Le Q_U$, $e<a-1$, and some local group has order at least $(a-1)!/2$. Therefore $(a-1)!/2\Le2^t$. Write $k=\lfloor(a-1)/2\rfloor$. Then $k\Ge3$, $a\Le3k$, $a\Le k^2$ and
+\begin{equation*}
+              2k^k\Le k!\,k^k\Le(2k)!\Le(a-1)! .
+\end{equation*}
+It follows that $2^{k b(a)}\Le a^k\Le k^{2k}\Le2^{2t}$, hence $a b(a)\Le6t$. For $e=1$ this gives $c(n)-c(e)=2a b(a)$. For $e\Ge2$ both $24t$ and $2n b(n)$ are at least $4a b(a)$, while $c(e)\Le2e b(e)\Le2a b(a)$. Thus the capped term in \eqref{eq:node-budget} has enough increase in either case. Using $w_U\Le n$ we get
+\begin{equation*}
+       \lceil w_U\log|Q_U|\rceil
+          \Le 2na b(a)\Le n(c(n)-c(e))\Le n(h(n)-h(e)).
+\end{equation*}
+
+Summing the internal differences and the leaf charges, also for trees consisting of one leaf, gives
+\begin{equation}\label{eq:forest-sum}
+     \sum_U\lceil w_U\log|Q_U|\rceil
+       \Le D\bigl(t+R(1)\bigr)-\sum_{U\ \mathrm{root}} R(|U|)
+       \Le245tD .
+\end{equation}
+Divide \eqref{eq:node-charge} by $t$ and use \eqref{eq:forest-sum}. The second assertion follows from \eqref{eq:common-solvable} with $N=K_t(S)$. The quotient of $K_t(S)R_0$ by $K_t(S)$ is an image of $R_0$.
+\end{proof}
+
+The role of $K_t(S)$ is now quantitative. There are few enough cosets in \eqref{eq:residual} to allow one computation per coset at cost singly exponential in $D$. What remains is a qualitative question. How can we tell, using only tests on small sets of positions, that a perfect subgroup of short support has no further effect on the object?
+
+\Needspace{13\baselineskip}
+\subsection*{Tests on positions}
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::def::tests
+\begin{definition}\label{def:position-tests}
+Let $\Pi$ be a group as in \eqref{eq:positions}, or a subgroup, on a set $B$ of at most $s$ positions, $s\Ge1$. For $I\subseteq B$ let $L_I\Le\Pi$ fix every position in $I$ trivially. Let $\Pi_{(J)}$ fix the positions of $J$ pointwise with no condition on their local elements. The \emph{test subgroups} for $I$ are
+\begin{equation}\label{eq:position-tests}
+       L(I,U_0,J)=L_{I\cup U_0}\cap\Pi_{(J)},\qquad
+       |U_0|\Le1,\qquad |J|\Le \kappa(s),
+\end{equation}
+where $U_0,J\subseteq B$ and $\kappa(s)$ is from Proposition~\ref{prop:cubic-point}. Overlaps are allowed, and $U_0=J=\varnothing$ gives $L_I$.
+\end{definition}
+
+The intersections in \eqref{eq:position-tests} can be computed as successive point stabilizers on the regular fibers and the position image. Only $I$ and the possible extra point in $U_0$ require local maps to be fixed. Imposing this stronger condition throughout $J$ would cost an additional local group order at each point.
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::lem::slot_points
+\begin{lemma}\label{lem:slot-points}
+If $Y\Le\Pi$ maps onto a nonabelian simple group $T$ by $\phi$, then for some $U_0,J$ of the indicated sizes the image of $Y\cap L(\varnothing,U_0,J)$ is proper in $T$.
+\end{lemma}
+
+\begin{proof}
+Let $V$ be the kernel of the position permutation in $Y$. If $\phi(V)=1$, apply Proposition~\ref{prop:cubic-point} in the position image and use only $J$. Otherwise $\phi(V)=T$. The subgroup $V$ lies in a direct product of the local groups. By Lemma~\ref{lem:perfect-image} the quotient map on $V$ factors through one coordinate $i$. Take $U_0=\{i\}$ and $J=\varnothing$. The subgroup $D_0$ of $Y$ fixing $i$ trivially is normal in the stabilizer $Y_i$, which contains $V$. Thus $[D_0,V]\Le D_0\cap V\Le\ker\phi$. The image of $D_0$ centralizes $T$ and is trivial.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::lem::orbits
+\begin{lemma}\label{lem:perfect-orbit}
+Let $K\Le\Pi$ be perfect and supported on $I$. Suppose $\Pi$ acts on a set and a point $\lambda$ satisfies
+\begin{equation}\label{eq:orbit-tests}
+             \lambda^K\subseteq\lambda^{L(I,U_0,J)}
+                   \qquad\text{for every test in \eqref{eq:position-tests}}.
+\end{equation}
+Then every element of $K$ fixes $\lambda$.
+\end{lemma}
+
+\begin{proof}
+Put $L=L_I$. Disjoint supports give an internal direct product $KL$. The test with no extra positions says that for each $u\in K$ there is $l\in L$ with $\lambda^u=\lambda^l$. Thus $\Pi_\lambda\cap KL$, denoted by $H$, contains $ul^{-1}$ and projects onto $K$. In particular $H\cap K$ is normal in $K$, since we can lift conjugation by any member of $K$ to $H$.
+
+If $H\cap K<K$, the quotient $K/(H\cap K)$ is nontrivial and perfect. Taking a maximal proper normal subgroup gives a nonabelian simple quotient $T$. The map from $H$ to $T$ through $K$ kills $H\cap K$, the kernel of projection to the $L$-coordinate. It therefore induces a surjection from the image $Y$ of $H$ in $L$ to $T$. Apply Lemma~\ref{lem:slot-points} to $Y$. The resulting test gives proper image in $T$ on the $L$-side, since $Y\Le L_I$. But \eqref{eq:orbit-tests} still supplies $ul^{-1}\in H$ for every $u\in K$, now with $l$ in that very test subgroup. The corresponding $L$-coordinates therefore map onto $T$, a contradiction.
+\end{proof}
+
+\subsection*{Lifts determined up to a unit}
+
+Consider a second action in which a position permutation specifies a linear map only up to an allowed change of coordinates. Scalars are the simplest example. The next argument also works when the allowed changes form the group of units of a noncommutative algebra.
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::def::lifts
+\begin{definition}\label{def:lift-algebra}
+Let $U$ be a finite-dimensional space over a finite field $F$ and let $A\Le\End_F(U)$ be a unital subalgebra. A system of \emph{lifts modulo $A^\times$} for $\Pi$ consists of invertible matrices $s(g)$ with
+\begin{equation}\label{eq:lift-law}
+      s(1)=1,\qquad s(g)^{-1}A s(g)=A,\qquad
+                     s(g)s(h)\in s(gh)A^\times .
+\end{equation}
+For $L\Le\Pi$ define the \emph{lift algebra}
+\begin{equation}\label{eq:lift-algebra}
+                        D_L=\sum_{l\in L}s(l)A .
+\end{equation}
+\end{definition}
+
+Indeed $A\subseteq D_L$, and products of terms for $l,l'$ belong to the term for $ll'$ by normalization and \eqref{eq:lift-law}. The algebra is unchanged by any of the permitted changes of representatives. Conjugation by $s(g)$ takes $D_L$ to $D_{g^{-1}Lg}$. We will repeatedly use the fact that an invertible matrix in a unital matrix algebra is a unit there, since its inverse is a polynomial in it by Cayley--Hamilton.
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::thm::separate
+\begin{proposition}\label{prop:algebra-separation}
+Let $K\Le\Pi$ be perfect with support contained in $I$. Under \eqref{eq:lift-law},
+\begin{equation}\label{eq:algebra-separation}
+     s(K)\subseteq D_{L(I,U_0,J)}\quad\text{for every test}
+               \quad\Longrightarrow\quad s(K)\subseteq A^\times .
+\end{equation}
+No complete reducibility of the given action on $U$ is assumed.
+\end{proposition}
+
+\begin{proof}
+There is nothing to prove for $U=0$. We first separate the simple types visible in the successive quotients for the radical, then the different copies of a simple type. At the end we must still account for maps such as the shears in \eqref{eq:first-shear}, which act trivially on every quotient.
+
+Take a finite extension $k/F$ containing copies of all the centers in \eqref{eq:wedderburn} for $A$. An extension of degree the least common multiple of their degrees suffices. This extension is used only in the proof and is never constructed by the algorithm. Write $A_k=A\otimes_F k$, $U_k=U\otimes_F k$ and $J_0=J(A_k)$. By \eqref{eq:split-center} the quotient of $A_k$ by $J(A)\otimes_F k$ is a product of full matrix algebras over $k$. The ideal is nilpotent, so it equals $J_0$. Every lift preserves the spaces $U_kJ_0^j$ by normalization. Form their associated graded space
+\begin{equation}\label{eq:graded-space}
+               M=\bigoplus_{j\Ge0} U_kJ_0^j/U_kJ_0^{j+1}.
+\end{equation}
+The sum terminates by nilpotence. The kernel ideal of the $A_k$-action on $M$ contains $J_0$. Every member of the kernel moves each term of the filtration into the next. A sufficiently long product of them annihilates $U_k$ and hence vanishes in $A_k$, since the original inclusion of matrix spaces stays injective over $k$. The kernel is nilpotent and is therefore exactly $J_0$.
+
+Put $\bar A=A_k/J_0$ in this faithful action. By \eqref{eq:matrix-tensor} we have
+\begin{equation}\label{eq:graded-blocks}
+         M=\bigoplus_{\lambda\in\Lambda} X_\lambda\otimes_k Z_\lambda,
+         \qquad
+         \bar A=\bigoplus_{\lambda\in\Lambda}
+                          \End_k(X_\lambda)\otimes 1_{Z_\lambda}
+\end{equation}
+with all factors nonzero. The lifts permute these summands by conjugating the primitive central idempotents. They induce a genuine action of $\Pi$ on $\Lambda$, since units of $\bar A$ preserve each summand. If $s(u)\in D_L$, use \eqref{eq:lift-algebra} to write it as $\sum_{l\in L}s(l)a_l$. On $M$ the image of the $\lambda$-summand lies in the sum over $\lambda^L$, because each $a_l$ preserves all the summands. The image is the full nonzero summand indexed by $\lambda^u$, so $\lambda^u\in\lambda^L$. Apply this to $u\in K$ for each test. Lemma~\ref{lem:perfect-orbit} now shows that $K$ fixes every $\lambda$.
+
+Fix such a label. By \eqref{eq:normalizer-tensor}, for $g\in\Pi_\lambda$ the restriction of its graded lift has the form $c_g\otimes d_g$ on $X_\lambda\otimes Z_\lambda$. The class of $d_g$ modulo nonzero scalars is well defined. It is a homomorphism into $\PGL(Z_\lambda)=\GL(Z_\lambda)/k^\times$ because the unit in \eqref{eq:lift-law} acts on the first factor only. For $l\in L_I\cap\Pi_\lambda$ and $u\in K$, disjoint supports imply $lu=ul$. Therefore $d_l$ and $d_u$ commute up to a scalar. For fixed $l$ write
+\begin{equation*}
+                     d_l^{-1}d_u d_l=\chi_l(u)d_u.
+\end{equation*}
+Multiplying the equalities for $u,v\in K$ shows $\chi_l(uv)=\chi_l(u)\chi_l(v)$, since the scalar relating $d_ud_v$ and $d_{uv}$ cancels on the two sides. Perfectness of $K$ forces this character to be trivial.
+
+Use now the test $L_I$. Take the diagonal block at $\lambda$ in the expression for $s(u)\in D_{L_I}$. Only terms with $l$ fixing $\lambda$ contribute. Consequently
+\begin{equation*}
+          c_u\otimes d_u=\sum_{l\in L_I\cap\Pi_\lambda} b_l\otimes d_l
+\end{equation*}
+for suitable matrices $b_l$ on $X_\lambda$. The right side commutes with $1\otimes d_v$ for every $v\in K$ by the character argument. Since $c_u$ is invertible, $d_u$ commutes with every $d_v$. Their projective image is abelian and is an image of the perfect group $K$. It is trivial. Thus each $d_u$ is scalar, and on the whole of \eqref{eq:graded-blocks} each graded lift of $K$ belongs to $\bar A^\times$.
+
+For $u\in K$ lift this unit to $a_u\in A_k^\times$ by Lemma~\ref{lem:semisimple}. Then $s(u)a_u^{-1}$ normalizes $A_k$ and acts trivially on all the quotients in \eqref{eq:graded-space}. In a basis adapted to the filtration such matrices are block unitriangular. They generate a solvable group. For example, commutators of maps differing from the identity by at least $i$ and $j$ filtration levels differ from it by at least $i+j$ levels, as seen by multiplying modulo maps lowering by $i+j$. The derived series eventually reaches the identity.
+
+In the normalizer of $A_k$ modulo $A_k^\times$, the cosets $s(u)A_k^\times$ thus belong to the image of a solvable group. They form a perfect group by \eqref{eq:lift-law} and perfectness of $K$. A solvable perfect group is trivial, so $s(u)\in A_k^\times$. Finally membership in $A$ is given by linear equations over $F$. A matrix over $F$ in $A_k$ already belongs to $A$, and its inverse is there by Cayley--Hamilton. This proves \eqref{eq:algebra-separation}.
+\end{proof}
+
+The argument has used a family of tests to force one conclusion about an entire group of operators. In a computation the individual tests will often return only the existence of some correction for a vector or a subspace. We next give the exact test for one such correction.
+\fi
+
+\section{A unit on a subspace}\label{sec:a-unit-on-a-subspace}
+\ifoutline\else
+An algebra of allowed corrections can be given by a short basis even when its unit group is very large. We need to solve two problems with it. For vectors the entire orbit under the units can be recognized from a span. For subspaces a single unit must work on all vectors simultaneously, and taking the span of all possible images loses this information.
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::lem::units
+\begin{lemma}\label{lem:unit-lift}
+Let $C$ be a finite-dimensional unital algebra over a finite field and $J$ a right ideal. If $aC+J=C$, then $a+J$ contains a unit. In particular units lift under surjective unital algebra homomorphisms. For $v,w$ in a right $C$-module,
+\begin{equation}\label{eq:cyclic-units}
+                  vC=wC\quad\Longleftrightarrow\quad
+                  w\in vC^\times\quad\Longleftrightarrow\quad
+                  vC^\times=wC^\times .
+\end{equation}
+All constructions, including a unit from $v$ to $w$ on success, take polynomial time in the data of Chapter~\ref{ch:algebras}.
+\end{lemma}
+
+\begin{proof}
+First reduce modulo $J(C)$, keeping the image of the specified right ideal $J$. The two ideals play different roles. The radical permits us to test invertibility in the quotient, while $J$ prescribes the changes we may make to $a$. In the product \eqref{eq:wedderburn} the image of $J$ splits into its individual block projections, by right multiplication by the central idempotents. In one block $\Mat_m(E)$ a right ideal consists exactly of matrices whose columns lie in a fixed subspace $Y\Le E^m$ of column vectors. Indeed right multiplication by a matrix unit copies any specified column into any chosen position with all other columns zero. Addition gives all columns in their span, independently.
+
+In that block the condition on $a$ says that its columns span $E^m/Y$ after projection. Make invertible column operations putting a quotient basis first and columns in $Y$ last. There are $\dim_E Y$ of the latter. Replace them by any basis of $Y$, changing each by a member of $Y$. The resulting columns form a basis. Undo the column operations. The change still belongs to the right ideal, so this gives an invertible element in the prescribed additive coset. Perform this in every block and lift the combined change from the image of $J$ to $J$ by linear equations. The adjusted $a$ is a unit by Lemma~\ref{lem:semisimple}. If the image of $a$ under a surjection is a unit, taking $J$ to be the kernel satisfies $aC+J=C$ by lifting an inverse.
+
+If $vC=wC$, solve $w=va$ and $v=wb$ for $a,b\in C$. The right annihilator $J=\{c:vc=0\}$ contains $1-ab$. Thus $aC+J=C$ and the unit just constructed still takes $v$ to $w$. Conversely a unit $u$ with $w=vu$ gives both $wC=vC$ and $wC^\times=vC^\times$. Equality of the unit orbits implies membership since $1$ is a unit. The zero vector is included in this reasoning. The algorithms use the explicit matrix coordinates of Proposition~\ref{prop:module-factors} and linear equations.
+\end{proof}
+
+Now let $X,W$ be spaces over $F$, and let $C\Le\End_F(X)$ be a unital algebra. Think of a second coordinate as recording where a condition was imposed. For example, let $X=F^2$ with the algebra \eqref{eq:triangular}, write $e_1,e_2$ for the two standard rows and take $w_1,w_2$ independent in $W$. Consider
+\begin{equation}\label{eq:two-corrections}
+\begin{aligned}
+        U &=\Span_F\{e_1\otimes w_1,\ e_1\otimes w_2\},\\
+        U'&=\Span_F\{e_1\otimes w_1,\ (e_1+e_2)\otimes w_2\}.
+\end{aligned}
+\end{equation}
+The first condition can be met by $u_0$ in \eqref{eq:first-shear}, the second by $u_1$. But equality $U(b\otimes1)=U'$ would require the line of $e_1b$ to be both $Fe_1$ and $F(e_1+e_2)$. Nor do the spans generated under $C$ distinguish the two spaces. Both generate $X\otimes\Span_F\{w_1,w_2\}$. The issue is precisely that the two conditions ask for the same $b$.
+
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::lem::unit_test
+\begin{proposition}\label{prop:unit-test}
+Given subspaces $U,U'\Le X\otimes_F W$, one can find $b\in C^\times$ with
+\begin{equation}\label{eq:unit-test}
+                          U(b\otimes1_W)=U'
+\end{equation}
+or certify that none exists, by linear equations and one module isomorphism test. The deterministic cost is polynomial in the explicit input including $p$ by value.
+\end{proposition}
+
+\begin{proof}
+Reject unequal ranks. At rank zero use the identity. On two copies of $X\otimes_F W$ form the algebra
+\begin{equation}\label{eq:two-copy-algebra}
+ E=\{z\in\Mat_2(C):(U\oplus U')(z\otimes1_W)\subseteq U\oplus U'\}.
+\end{equation}
+Here $\Mat_2(C)$ acts on $X\oplus X$, with $W$ unchanged. Testing a basis of $U\oplus U'$ after projection to the quotient gives homogeneous linear equations in the four blocks. The preservation condition is closed under multiplication, and $E$ contains the two coordinate projections $e_1,e_2$. Use the right ideals $e_1E,e_2E$ as right $E$-modules. We can compute their bases and action matrices by multiplication in $E$.
+
+A module map $e_1E\to e_2E$ is determined by the image $c$ of $e_1$. We have $e_2c=c=ce_1$, and $e_1z$ maps to $cz$. Conversely each $c\in e_2Ee_1$ gives such a map by left multiplication. Its inverse, when it exists, is left multiplication by some $d\in e_1Ee_2$. The two identities for the composites are $dc=e_1$ and $cd=e_2$. Consequently the blocks have the form
+\begin{equation}\label{eq:two-copy-maps}
+           c=\begin{pmatrix}0&0\\a&0\end{pmatrix},
+           \qquad
+           d=\begin{pmatrix}0&b\\0&0\end{pmatrix},
+           \qquad ab=ba=1_X .
+\end{equation}
+It is the upper right block of $d$ that takes the first row space to the second. Membership in \eqref{eq:two-copy-algebra} gives $U(b\otimes1)\subseteq U'$ and $U'(a\otimes1)\subseteq U$. The inverses in \eqref{eq:two-copy-maps} force equality. Conversely a unit giving \eqref{eq:unit-test} and its inverse supply both displayed matrices in $E$, proving the module isomorphism.
+
+Apply Proposition~\ref{prop:module-isomorphism} to $e_1E,e_2E$. On success restrict the exchange \eqref{eq:exchange-lift} to $e_1E$ and invert that restriction. Evaluate the two maps at the respective projections and read off $b$ from \eqref{eq:two-copy-maps}. The dimension of $E$ is at most $4\dim_F C$ and the remaining vector spaces have polynomial dimension in the given data. In particular no list of units is used.
+\end{proof}
+
+For a single space take $W=F$. For a prescribed invertible map $a$ of $W$ the condition $U(b\otimes a)=U'$ is handled by moving $U$ first by $1\otimes a$. For several prescribed subspaces of $X$ use independent basis vectors $w_i$ of $W$ and take $\bigoplus_i U_i\otimes Fw_i$ on the source and the corresponding sum on the target. The condition \eqref{eq:unit-test} is then equivalent to $U_i b=U_i'$ for every $i$ with one common unit. This direct sum gives the condition missing from the separate tests in \eqref{eq:two-corrections}.
+
+In the next calculation we will sometimes use this procedure for many fixed choices of a permutation. It is important to distinguish the cost of testing one choice from the number of times we pass to a smaller problem. We shall arrange for many different permutations to share a single answer to that smaller problem.
+\fi
+
+\section{Batch tables and exactness}\label{sec:batch-tables-and-exactness}
+\ifoutline\else
+Suppose a permutation of positions acts also on a vector space. We can examine a set of positions together and store the successful comparisons as a table. The tempting procedure is to try each permutation of these positions and, for each trial, start a new comparison on the complement. A batch of $b$ positions could then contribute $b!$ children. Even a fast computation inside each child would have to be repeated $b!$ times. Our aim is to let different permutations consult the same calculation on the complement.
+
+We first give the group and matrix data, including the exact commutation assumptions. Then we enlarge each table entry in a controlled way. The enlargement is useful only if we can recover the exact answer after the table has been solved.
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::def::projective
+\begin{definition}\label{def:projective}
+A \emph{projective action} on a nonzero $F$-space $V$ is a homomorphism to $\PGL(V)$. We are given invertible matrices lifting the images of the generators. Write $\rho(g)$ for a lift, with $\rho(1)=1$. Thus
+\begin{equation}\label{eq:projective}
+            \rho(g)\rho(h)=\alpha(g,h)\rho(gh),\qquad
+                         \alpha(g,h)\in F^\times .
+\end{equation}
+A \emph{linearization} is a choice of lifts satisfying the ordinary action law, possibly over an extension. The action is \emph{absolutely irreducible} if the lifts have no common nonzero proper invariant subspace over an algebraic closure.
+\end{definition}
+
+No linearization is assumed. A program in the generators for $g$ gives a usable lift by evaluating the same products and inverses of matrices. Any two such programs give matrices differing by a scalar. The subspace $U\rho(g)$ is well defined, as is conjugation on $\End_F(V)$. The vector $x\rho(g)$ itself can depend on the choice.
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::def::mixed
+\begin{definition}\label{def:mixed-transport}
+Partition $D$ positions into letter sets $\Omega_i$ of size at least five and sets $\Lambda_j$ of local positions, with identical local group $L_j$ on each member of $\Lambda_j$. Put
+\begin{equation}\label{eq:mixed-group}
+         H\Le\widehat G=
+          \prod_i\Alt(\Omega_i)\times
+          \prod_j\bigl(L_j\wr\Sym(\Lambda_j)\bigr).
+\end{equation}
+Specify each $L_j$ on its regular domain. Give generators of both $\widehat G$ and $H$ on the letters and the regular fibers. Write $\ell_v=0$ on letters and $\ell_v=\log|L_j|$ for $v\in\Lambda_j$. The \emph{position image} forgets all local elements.
+
+Supply matrix lifts of the generators of $\widehat G$ for a projective action on $V$, and a unital algebra $C\Le\End_F(V)$ commuting with the lifts. Require that lifts of elements of the product of the local wreath factors with disjoint supports commute as matrices, including within one wreath factor. For $x,y\in V$ the \emph{mixed transport problem} asks for the full coset
+\begin{equation}\label{eq:mixed-transport}
+                   \{h\in H:(xC)\rho(h)=yC\}.
+\end{equation}
+\end{definition}
+
+The two kinds of positions in \eqref{eq:mixed-group} play different roles. The independent moves of $\widehat G$ will be used to define subspaces even if $H$ imposes relations between the moves. The required labels are always in $H$. Since $C$ commutes with the lifts, \eqref{eq:cyclic-units} shows that \eqref{eq:mixed-transport} is equivalent to $x\rho(h)c=y$ for some $c\in C^\times$. A change of scalar in a lift is absorbed by the unit. If either vector is zero, return $H$ when both are zero and the empty set otherwise. This covers the zero space without projective notation. We assume nonzero vectors for the rest of the construction.
+
+\subsection*{A batch and its complement}
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::def::batch
+\begin{definition}\label{def:batches}
+For an integer $t\Ge1$ choose an $H$-invariant family of nonempty sets of positions, called \emph{batches}. Every nonempty set of at most $t$ positions must be contained in some batch. For a batch $B$ let $M_B$ be the product of the alternating groups on $\Omega_i\cap B$ and the full local wreath products on $\Lambda_j\cap B$, fixing the complement trivially. Let $\widehat Y_B$ consist of the full local wreath factors on $\Lambda_j\setminus B$ and the alternating groups on those $\Omega_i\setminus B$ of size at least five. All other positions are fixed trivially. Define
+\begin{equation}\label{eq:batch-groups}
+     H_B^\circ=H\cap(M_B\times\widehat Y_B),\qquad
+     Y_B=\operatorname{pr}_{\widehat Y_B}(H_B^\circ).
+\end{equation}
+The \emph{source span} at $B$ and the corresponding target span are
+\begin{equation}\label{eq:batch-spans}
+         U_B=\Span_F\{x\rho(v):v\in\widehat Y_B\},\qquad
+         U'_B=\Span_F\{y\rho(v):v\in\widehat Y_B\}.
+\end{equation}
+\end{definition}
+
+The use of three different groups in \eqref{eq:batch-groups}--\eqref{eq:batch-spans} is deliberate. For instance, in a subgroup of a product consisting of the pairs $(g,g)$, a candidate on the first coordinate determines the second. Looking only at the two projections leaves every pair available. We shall work temporarily with independent coordinates, use $Y_B$ for the actual complementary variable and impose the original relation $H_B^\circ$ before accepting a pair. In contrast the span uses the whole ambient complement $\widehat Y_B$. Future calculations on smaller sets may introduce independent moves from this larger group.
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::lem::products
+\begin{lemma}\label{lem:batch-products}
+Lifts of $M_B$ commute as matrices with lifts of $\widehat Y_B$. For the setwise stabilizer $H_B$ we have
+\begin{equation}\label{eq:batch-sign}
+                       H_B^\circ\trianglelefteq H_B,\qquad
+                       [H_B:H_B^\circ]\Le48^{|B|}.
+\end{equation}
+The position image of $Y_B$ is a section of the position image of $H$. The action of $\widehat Y_B$ on $U_B$ is computable from the generator data.
+\end{lemma}
+
+\begin{proof}
+For commuting group elements the commutator of their lifts is scalar. With one element fixed this scalar is multiplicative on every subgroup of its centralizer, by \eqref{eq:projective}. It is one on a perfect subgroup. In a split letter set the retained complementary group is trivial or an alternating group of degree at least five, hence perfect. Between distinct whole factors with a letter factor one can use the original perfect letter group, even when the part in the batch is very small. Between disjoint local wreath elements use the hypothesis in Definition~\ref{def:mixed-transport}. These assertions on the individual factors give commutation for their products, since scalar choices do not affect a commutator.
+
+First compute $H_B$ by traversing the orbit of $B$ in the batch family. The cost of visiting that orbit is separate from the index bound in \eqref{eq:batch-sign}. For each letter set meeting both sides take the sign of the permutation on the batch side. The complementary sign is determined by this sign, since the full permutation is even. If fewer than five letters remain on the complementary side, also record their entire permutation. These are homomorphisms on $H_B$. Their common kernel is exactly $H_B^\circ$, because local wreath elements preserving $B$ split into independent moves on the two sides in the ambient product. There are at most $|B|$ cut letter sets, each contributing at most $2\cdot4!=48$ possibilities. This proves \eqref{eq:batch-sign}. Compute the image, kernel and coset representatives by generator traversal of this image and the stabilizer calculations of Chapter~\ref{ch:graph-reduction}.
+
+Restrict the position permutations of $H_B^\circ$ to the retained complement. Their image is the position image of $Y_B$, giving the section assertion. To construct $U_B$ begin with $Fx$ and close the span under lifts of generators of the full $\widehat Y_B$. Use three-cycles on retained letter sets, local generators at individual positions and transpositions within each local type. The generator programs of Lemma~\ref{lem:presentations-sift} give their lifts up to scalar. At stability these matrices preserve the resulting space and so do their inverses by dimension. Restrict them to an explicit basis of this space. Apart from the batch orbit and the image in \eqref{eq:batch-sign}, this construction takes polynomial work on the given domains.
+\end{proof}
+
+\subsection*{Which changes may be left to the complement?}
+
+We shall need all batch maps capable of returning the source span to itself after a correction. These maps can be taken from $M_B$, even when the original group would forbid some of them. For the moment put $U=U_B$.
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::def::entry
+\begin{definition}\label{def:relaxed-entry}
+Define a subgroup, a restricted algebra and lifts on the source span by
+\begin{equation}\label{eq:batch-algebra}
+\begin{aligned}
+     P_B&=\{g\in M_B:U\rho(g)c_g=U\text{ for some }c_g\in C^\times\},\\
+     A_B&=\{c|_U:c\in C,\ Uc\subseteq U\},\\
+     s(g)&=(\rho(g)c_g)|_U\quad(g\in P_B),\qquad s(1)=1 .
+\end{aligned}
+\end{equation}
+For every nonempty $I\subseteq B$ of size at most $t$, use all tests \eqref{eq:position-tests} inside $P_B$ with bound $s=|B|$. For these test subgroups $L$ put
+\begin{equation}\label{eq:batch-intersection}
+         D_L=\sum_{g\in L}s(g)A_B,\qquad D_{*,B}=\bigcap_L D_L.
+\end{equation}
+The \emph{relaxed entry} from $B$ to $B'$ consists of all $h\in H$ with $B^h=B'$ for which
+\begin{equation}\label{eq:relaxed-entry}
+    U_B\rho(h)c=U'_{B'},\qquad
+    y=x f\rho(h)c,\qquad c\in C^\times,\quad f\in D_{*,B}^\times .
+\end{equation}
+The same $c$ occurs in both equalities, and the extra map $f$ acts only on $U_B$.
+\end{definition}
+
+A restriction $c|_U$ in \eqref{eq:batch-algebra} makes sense as an endomorphism only for an element preserving $U$. We find the subalgebra of such elements by requiring that the composite $U\to V\to V/U$, with first map given by $c$, vanish. These are linear equations in the coefficients of $c$. Restrict a basis of the solution space and take its span. This constructs $A_B$ without extending arbitrary endomorphisms of $U$ to $V$.
+
+\Needspace{7\baselineskip}
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::lem::compatible
+\begin{lemma}\label{lem:relaxation}
+The choices in \eqref{eq:batch-algebra} satisfy the lift rule \eqref{eq:lift-law} modulo $A_B^\times$. All the algebras $D_L$ commute with the action of $\widehat Y_B$ on $U_B$. The relaxed entries form a compatible table containing every exact transport in its prescribed entries. Moreover for a perfect $K\Le P_B$ supported on at most $t$ positions,
+\begin{equation}\label{eq:remove-relaxation}
+             s(K)\subseteq D_{*,B}^\times
+                   \quad\Longrightarrow\quad s(K)\subseteq A_B^\times .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The subalgebra of $C$ preserving $U$ maps onto $A_B$. Its units are precisely the units of $C$ preserving $U$, since an invertible map sending $U$ into itself sends it onto itself. These units map onto $A_B^\times$ by Lemma~\ref{lem:unit-lift}. Products and inverses of the corrected maps in \eqref{eq:batch-algebra} are again allowed corrected maps, using commutation with $C$ and absorbing the scalar in \eqref{eq:projective}. Thus $P_B$ is a group. Two corrections for the same $g$ differ on the right by a unit preserving $U$, and every such change is allowed. Conjugation by $\rho(g)c_g$ preserves $C$ and the subalgebra preserving $U$, so it induces an automorphism of $A_B$. The set of restricted corrections for $g$ is therefore exactly
+\begin{equation*}
+                         s(g)A_B^\times=A_B^\times s(g).
+\end{equation*}
+This proves the lift rule. Commutation with $\widehat Y_B$ follows from Lemma~\ref{lem:batch-products} and the hypothesis on $C$. For a nontrivial $K$ use its support as $I$. The intersection in \eqref{eq:batch-intersection} includes every test in Proposition~\ref{prop:algebra-separation}, which gives \eqref{eq:remove-relaxation}. For trivial $K$ use $s(1)=1$.
+
+It remains to check the algebra on changing the source. For an allowed map of spans $a=\rho(h)c$ from $U_B$ to $U'_{B'}$, conjugation by $a$ carries $A_B$ onto the corresponding algebra defined with the target vector. Indeed it normalizes $C$ on $V$ and takes the first span to the second. Also $h^{-1}M_B h=M_{B'}$, and conjugating a corrected lift gives a corrected lift on the target, up to the units just described. Trivial fixation of positions and ordinary pointwise fixation are both preserved by relabeling. Thus the test groups, their lift algebras and the intersection in \eqref{eq:batch-intersection} are carried to the corresponding target objects.
+
+In particular, if $fa$ and $f'b$ are two consecutive allowed vector maps of the form in \eqref{eq:relaxed-entry}, their product is
+\begin{equation}\label{eq:relaxed-composition}
+               (fa)(f'b)=f(af'a^{-1})(ab).
+\end{equation}
+The parenthesized unit is in the first source algebra $D_{*,B}$, and $ab$ is a corrected span map. The same conjugation argument places the inverse of an allowed vector map among the allowed maps with source and target exchanged. Composing forward, backward and forward along Figure~\ref{fig:rectangle} proves the rectangle law. In particular every nonempty entry is a coset by \eqref{eq:ternary}.
+
+Finally, if $y=x\rho(h)c$ and $B^h=B'$, then $h^{-1}\widehat Y_B h=\widehat Y_{B'}$. The images under $\rho(h)c$ of the spanning vectors of $U_B$ are nonzero scalar multiples of the corresponding spanning vectors of $U'_{B'}$. This gives equality of spans. Taking $f=1$ proves inclusion of every exact transport.
+\end{proof}
+
+\subsection*{One calculation per test coset}
+
+Suppose we have reached a pair $B,B'$ in the same orbit of batches. Find one map between them and use \eqref{eq:batch-sign} to write the entire set of maps as cosets $H_B^\circ h_0$. We work in one such branch. The first task is a comparison of spans. It may cost as much as trying all the elements in the batch group. We want to pay this cost as local work, before counting any subproblems on the complement.
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::lem::entry_coset
+\begin{lemma}\label{lem:test-coset}
+In a fixed branch $H_B^\circ h_0$, the relaxed entry can be computed with at most one mixed transport call for each test subgroup $L$ and each coset $rL$ in $P_B$. Such a call uses the group $Y_B$ with ambient group $\widehat Y_B$ on the space $U_B$. The other work consists of enumeration in $M_B$, construction of the tests, linear algebra, the unit test of Proposition~\ref{prop:unit-test} and permutation group operations including intersections.
+\end{lemma}
+
+\begin{proof}
+Pull the target back to $y_1=y\rho(h_0)^{-1}$. Its span for $\widehat Y_B$ is $U'_{B'}\rho(h_0)^{-1}$ by conjugation of the complementary groups. First allow all pairs of $M_B\times Y_B$ before the factor $h_0$. Find $g_0\in M_B$, $c_0\in C^\times$ with
+\begin{equation}\label{eq:align-span}
+                      U_B\rho(g_0)c_0=U'_{B'}\rho(h_0)^{-1}.
+\end{equation}
+Enumerate $M_B$ and use Proposition~\ref{prop:unit-test} with a one-dimensional second factor for each fixed $g_0$. If no choice works, the branch is empty. Indeed the complementary variable preserves $U_B$ and commutes with both the batch lifts and $C$. The same unit tests give $P_B$ and its lifts $s(g)$. From the lists for $P_B$ we can form bases for \eqref{eq:batch-intersection} by elimination.
+
+Set $y_2=y_1(\rho(g_0)c_0)^{-1}\in U_B$. In the independent product, every batch element meeting the span condition belongs to $P_Bg_0$, and conversely every member of this coset works for the span. This follows by composing with the inverse of the corrected map in \eqref{eq:align-span}. Write the candidate as $g g_0 v h_0$ with $g\in P_B$ and $v\in Y_B$. To see the order of the corrections, cancel the chosen alignment on the right. By \eqref{eq:projective} and Lemma~\ref{lem:batch-products}, for some $\alpha\in F^\times$ depending on the chosen lifts,
+\begin{equation*}
+   \rho(g g_0 v h_0)c\,\rho(h_0)^{-1}(\rho(g_0)c_0)^{-1}
+      =\rho(g)(\alpha c c_0^{-1})\rho(v).
+\end{equation*}
+For fixed group elements, $c'=\alpha c c_0^{-1}$ ranges bijectively over $C^\times$ as $c$ does. The maps $\rho(g)c'$ satisfying $U_B\rho(g)c'=U_B$ restrict to exactly $s(g)A_B^\times$ on $U_B$. The extra source unit can be moved to the right of $s(g)$ because conjugation by $s(g)$ permutes the tests and preserves their intersection. It commutes with $\rho(v)$. Absorbing the unit of $A_B$ and all scalar choices, we obtain exactly
+\begin{equation}\label{eq:aligned-vector}
+                       y_2=x s(g)\rho(v) f,\qquad f\in D_{*,B}^\times .
+\end{equation}
+Each cancellation is reversible. In particular every unit of $A_B$ has a lift preserving $U_B$ by Lemma~\ref{lem:unit-lift}.
+
+Consider first just one test $L$, allowing $f\in D_L^\times$ in \eqref{eq:aligned-vector}. If $g=r l$ for $l\in L$, then
+\begin{equation}\label{eq:one-test-coset}
+                        s(g)D_L^\times=s(r)D_L^\times ,
+\end{equation}
+since $s(l)$ and the units of $A_B$ belong to $D_L^\times$. The unit on the right commutes with $\rho(v)$. By \eqref{eq:one-test-coset} the set of possible $v$ therefore depends only on $rL$. This is a left coset, and no normality of $L$ is assumed. Invert the representatives of a right transversal if necessary. For each $rL$ make the single call
+\begin{equation}\label{eq:test-call}
+         V_{L,rL}=
+           \{v\in Y_B:((x s(r))D_L)\rho(v)=y_2 D_L\}.
+\end{equation}
+By \eqref{eq:cyclic-units} this gives exactly the $v$ allowed by this test. All maps act on $U_B$. The ambient lifts come from Lemma~\ref{lem:batch-products}, the algebra commutes with them, and commutation for disjoint local supports persists on restriction. This is a valid smaller mixed problem. Store its entire answer, including the empty case.
+
+For each $g\in P_B$ now intersect the stored cosets $V_{L,gL}$ over the tests. Denote the result by $V_g$. At first sight this would allow a different correction $f_L$ for every test. Fix $v\in V_g$. All the $f_L$ carry
+\begin{equation*}
+                              w=x s(g)\rho(v)
+\end{equation*}
+to the same $y_2$. The vectors $w\rho(u)$ for $u\in\widehat Y_B$ span $U_B$. Indeed $v$ belongs to this group, so $vu$ runs through it, scalar choices leave the span unchanged, and $s(g)$ commutes with the lifts and is invertible on $U_B$. Each $f_L$ commutes with all these lifts as well. It therefore takes every $w\rho(u)$ to $y_2\rho(u)$. Agreement on this spanning set forces one and the same matrix $f$ for all tests. Its inverse belongs to each $D_L$, so $f\in D_{*,B}^\times$. This proves the sufficiency of the intersections for \eqref{eq:aligned-vector}. Necessity follows by using the same $f$ in every test.
+
+Finally restore the condition that the independent choices occur together. For each $g$ take
+\begin{equation}\label{eq:restore-pairs}
+                         \bigl((g g_0 V_g)\cap H_B^\circ\bigr)h_0 .
+\end{equation}
+The intersection is in $M_B\times Y_B$, before restoring $h_0$. A value $v$ accepted by every test can still fail this last membership condition. The union over all $g$ and branches is the full entry of \eqref{eq:relaxed-entry}. It is a coset when nonempty by Lemma~\ref{lem:relaxation}. The scan in \eqref{eq:restore-pairs} reuses stored answers and makes no further calls of \eqref{eq:test-call}.
+\end{proof}
+
+As a small illustration of the reuse in \eqref{eq:test-call}, take $P_B=C_2\times C_2$ acting by local translations at two positions. Consider just the two tests $L_1,L_2$ fixing the first and second fiber, respectively. The cosets of $L_1$ are indexed by the first coordinate $i$ of $g=(i,j)$ and those of $L_2$ by the second coordinate $j$. With answers $A_i,B_j$ for these tests, their contributions at the four choices of $g$ are
+\begin{equation*}
+                    \begin{pmatrix}
+                      A_0\cap B_0&A_0\cap B_1\\
+                      A_1\cap B_0&A_1\cap B_1
+                    \end{pmatrix}.
+\end{equation*}
+Each row uses $A_i$ twice and each column uses $B_j$ twice. In larger groups the ratio between the number of elements and the number of cosets of a single test can be very large. The spanning argument after \eqref{eq:test-call} explains why a separate calculation of the correcting unit for each pair of tests would add no information.
+
+\subsection*{Restoring exactness}
+
+% PP Pseudo-Proofs/5_positions/3_batches.md#5_positions/3_batches::prop::exact
+\begin{proposition}\label{prop:exact-batches}
+Suppose $D\Ge1$, $t\Ge\log D$ and $t\Ge\ell_v$ for every position. Given the relaxed table entries one can recover \eqref{eq:mixed-transport} with at most $2^{245D}$ solvable subspace transports. The other work and number of intersections in $H$ are at most $2^{O(D)}$ times a polynomial in the explicit data and table lengths. The solvable subspace tests use genuine linear representations.
+\end{proposition}
+
+\begin{proof}
+Solve the compatible table on the invariant family of batches by Lemma~\ref{lem:subset-rows}. Failure excludes all exact transports by Lemma~\ref{lem:relaxation}. Write a nonempty answer as $Sz$. Every $u\in S$ satisfies the relaxed source-to-source conditions at every batch, since $u=(uz)z^{-1}$ and both factors before inversion solve the source-to-target problem. This uses the inverse and composition calculation \eqref{eq:relaxed-composition}.
+
+Take any nontrivial perfect $K\Le S$ supported on at most $t$ positions. By the covering condition there is a batch $B$ containing this support. Elements of $K$ act trivially off $B$. In particular the permutation on the batch part of each letter set is even, so $K\Le M_B$. The source span condition gives $K\Le P_B$. For each $u\in K$, the vector condition gives
+\begin{equation}\label{eq:cyclic-fix}
+                       x=x s(u)f,\qquad f\in D_{*,B}^\times .
+\end{equation}
+Here one may move the extra unit past $s(u)$ since $s(u)$ normalizes $D_{*,B}$, and absorb a change of the chosen lift in $A_B^\times$. Both operators on the right commute with the full complement $\widehat Y_B$. Consequently $s(u)f$ fixes $x\rho(v)$ for every $v\in\widehat Y_B$, and \eqref{eq:batch-spans} makes $s(u)f=1$ on all of $U_B$. This argument for every $u$ gives the group inclusion $s(K)\subseteq D_{*,B}^\times$ needed in \eqref{eq:remove-relaxation}.
+
+It follows that $s(u)\in A_B^\times$. Lift $s(u)^{-1}$ to a unit $b$ of $C$ preserving $U_B$, as in Lemma~\ref{lem:relaxation}. Then $x\rho(u)c_u b=x$. Thus $u$ preserves $xC$. Applying this to every perfect subgroup in Definition~\ref{def:positions} gives
+\begin{equation}\label{eq:small-perfect-exact}
+                   N_0=K_t(S)\Le\Stab_S(xC).
+\end{equation}
+The passage from \eqref{eq:cyclic-fix} to \eqref{eq:small-perfect-exact} has used the whole ambient complement. Its translates span $U_B$, so an equality on one vector has determined an operator on the space where the algebra tests apply.
+
+Construct $N_0$ using at most $2^D$ subsets and find the explicit solvable permutation group $R_0\Le S$ of Lemma~\ref{lem:common-solvable}. Proposition~\ref{prop:residual} gives $[S:N_0R_0]\Le2^{245D}$. Traverse the cosets $N_0R_0r$ using generators of $S$ and membership in $N_0R_0$ to recognize equal cosets. Impose the original subspace condition in each branch $N_0R_0 r z$. By \eqref{eq:small-perfect-exact} we can compare $xC$ with $yC$ moved back by $(rz)^{-1}$, using only $R_0$.
+
+There is one last issue. The original action was projective. For a subspace $Z\Le V$ put
+\begin{equation}\label{eq:subspace-encoding}
+            \cE(Z)=\{A\in\End_F(V):VA\subseteq Z\}.
+\end{equation}
+This space determines $Z$ by the sum of its images, since one may send a chosen basis vector to any member of $Z$ and the others to zero. Direct substitution gives
+\begin{equation}\label{eq:linear-encoding}
+             \cE(Z\rho(g))=\rho(g)^{-1}\cE(Z)\rho(g).
+\end{equation}
+Scalar factors cancel in conjugation. Thus the maps in \eqref{eq:linear-encoding} give a genuine right linear action on $(\dim_F V)^2$ coordinates. Apply Proposition~\ref{prop:solvable-transport} to the encoded spaces with the solvable permutation group $R_0$ itself. In particular the algorithm is never asked to treat the possibly nonsolvable preimage $N_0R_0$ as solvable.
+
+If the result in $R_0$ is $R_1w_0$ with source stabilizer $R_1$, restore the branch as $N_0R_1 w_0 r z$. The product $N_0R_1$ is a subgroup by normality of $N_0$ in $S$. Drop unsuccessful branches. All exact solutions were in $Sz$ and each branch now enforces the original equality, so the union gives precisely \eqref{eq:mixed-transport} and can be compressed. The construction uses one solvable test per coset, with the endomorphism space used only for these last tests. All traversals, linear calculations and compressions satisfy the asserted bound.
+\end{proof}
+
+\subsection*{Closing the calculation on local positions}
+
+The construction so far specifies how to form relaxed entries by smaller mixed problems and how to recover an exact answer from them. We now give a first setting in which all these calls can be carried out within a single time estimate. The only intersections involved will be in groups on explicit positions and regular fibers. We solve them here so that no call to a larger intersection problem is hidden in the local algorithm.
+
+% PP Pseudo-Proofs/5_positions/4_ordinary.md#5_positions/4_ordinary::lem::equalizer
+\begin{lemma}\label{lem:position-intersection}
+In a faithful position action with $D$ positions and explicit regular fibers, internal coset intersection can be computed in at most $2^{6D}$ recursive visits and $2^{O(D)}$ times polynomial work in the explicit data. The same holds for a product of independent groups on disjoint position sets of total size at most $D$.
+\end{lemma}
+
+\begin{proof}
+Let $S$ be the acting group. In the product of the two given cosets seek pairs $g=(g_1,g_2)$ with $\delta(g)=g_1g_2^{-1}=1$. More generally, on a set $I$ of positions require $\delta(g)\in L_I$, meaning that the images of the identity points of those fibers agree. Use a coset $Kz$ in $S\times S$ whose subgroup has first projection preserving $I$ setwise. This holds initially for the whole position set. The function $\delta$ need not be a homomorphism, but the successful pairs in this coset are ternary closed. For three of them $g,h,k$, let $a=g_1 h_1^{-1}$. Cancellation gives
+\begin{equation}\label{eq:agreement-identity}
+         \delta(gh^{-1}k)
+          =a\bigl(\delta(k)\delta(h)^{-1}\bigr)a^{-1}\delta(g)\in L_I .
+\end{equation}
+Indeed $gh^{-1}\in K$, so $a$ preserves $I$ and normalizes $L_I$. The second projection need not preserve $I$.
+
+When $|I|\Ge2$ choose $J\subset I$ of size $\lfloor |I|/2\rfloor$. The orbit of $J$ under the first projection of $K$ has at most $2^{|I|}$ members. Split $Kz$ into right cosets of the subgroup of $K$ whose first projection preserves $J$, using this orbit and restoring $z$. In each branch solve first on $J$. Within a positive answer solve on $I\setminus J$. The subgroup of the answer is contained in the branch subgroup, so its first projection still preserves the other half. The two tests together are precisely agreement on $I$. Combine all successes by \eqref{eq:agreement-identity} and Lemma~\ref{lem:presentations-cosets}.
+
+An empty $I$ imposes no condition. For a singleton take the $K$-orbit of the pair of identity points of the indicated fiber, one point in each copy. For every orbit point apply the two coordinates of $z$ and check equality. A successful point contributes its transporter under $K$ with $z$ restored. Merge the answers. The orbit has size at most the square of the total regular degree. Agreement at the identity determines the local map as well as the destination, by \eqref{eq:positions}.
+
+For $v=|I|\Ge2$ and $j=\lfloor v/2\rfloor$ the visit count is bounded inductively by
+\begin{equation*}
+                   1+2^v\bigl(2^{6j}+2^{6(v-j)}\bigr)\Le2^{6v}.
+\end{equation*}
+Indeed $6j\Ge v+2$ for $v\Ge2$. The orbit calculations and merging use at most $2^{O(D)}$ times polynomial work per visit, including compression on entry and return. On all positions agreement is equality by faithfulness. Project the resulting coset to the first coordinate. For disjoint factors use the action on the union of their faithful domains.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/4_ordinary.md#5_positions/4_ordinary::thm::local
+\begin{proposition}\label{prop:local-transport}
+Suppose all positions in \eqref{eq:mixed-group} are local. Let $R$ be the position image of $H$ and choose an integer $\ell\Ge\eta(R)$ with $\ell\Ge\ell_v$ for all positions. The exact mixed transporter can be computed without external intersection requests in
+\begin{equation}\label{eq:local-cost}
+                         2^{O(D+\ell^3)}N^{O(1)}
+\end{equation}
+bit operations. Here $N\Ge16$ bounds the explicit permutation, field, matrix, vector and algebra data, including the regular fibers and the characteristic by value.
+\end{proposition}
+
+\begin{proof}
+With no positions the faithful group is trivial and one compares the cyclic spaces directly. For $D\Ge1$ use the original $D$ to fix
+\begin{equation}\label{eq:local-batch-size}
+                t=\ell+\lceil\log(D+1)\rceil,\qquad b=t^2
+\end{equation}
+throughout the recursion. At most $D$ positions remain at any node and the position image $R'$ is a section of $R$ by Lemma~\ref{lem:batch-products}. Thus $\eta(R')\Le\ell$. When at most $b$ positions remain, take all as one batch. Otherwise we need batches of size at least $b$ without having to try every $b$-subset.
+
+Choose a $b$-set $B_0$ by taking whole orbits in a fixed order until the next orbit would exceed the prescribed size, stopping if exactly $b$ positions have been taken. In the one partially used orbit do the same with the children of its block tree, descending into at most one child at each level. Continue until the remainder is zero. Fixing every child setwise at each node on this partial path suffices to preserve $B_0$. Starting at the root, each new restriction costs index at most the order of the primitive image on the children, since the preceding restrictions already preserve the current node. If the child counts on the path are $a_i$, their product is at most $D$ by the equal child sizes. The primitive estimate \eqref{eq:primitive-bounds} gives
+\begin{equation}\label{eq:batch-orbit}
+            \log |B_0^{R'}|\Le14\ell\sum_i\log a_i\Le14\ell\log(D+1).
+\end{equation}
+
+Take all unions of a translate of $B_0$ with a nonempty subset of at most $t$ current positions. The added subset may already be in the translate. This invariant family covers every required support by containment. Its members have sizes between $b$ and $b+t$, and its size is at most
+\begin{equation}\label{eq:batch-count}
+             |B_0^{R'}|\sum_{j=1}^{\min(t,D)}\binom Dj
+                   \Le (D+1)^{14\ell+t}=2^{O(t^2)}.
+\end{equation}
+To see the subset bound, use an increasing list of positions padded to length $t$ with an extra symbol. Compute the orbit in \eqref{eq:batch-orbit} and all relevant batch transporters by generator traversal. Even the number of ordered pairs of batches has the last bound in \eqref{eq:batch-count}.
+
+For a batch of size $v\Le b+t$ and a test $L$ in $P_B$, fixing the regular identity points at $I\cup U_0$ costs at most $(v2^\ell)^{t+1}$ in index. Watching the extra positions in $J$ costs at most $v^{\kappa(v)}$, since their local values are unrestricted. The number of choices of the two kinds of sets is at most $(v+1)^{t+1+\kappa(v)}$, by padding again. Thus the logarithm of the number of tests and that of each index $[P_B:L]$ are bounded by
+\begin{equation}\label{eq:local-indices}
+      O\bigl((t+1)(t+\log(v+1))+(1+\log(v+1))^4\bigr)=O(t^2).
+\end{equation}
+Here we used the cubic point bound of Proposition~\ref{prop:cubic-point} and \eqref{eq:absorb} with $v\Le t^2+t$. There are no letter signs to handle, so $H_B^\circ=H_B$. By Lemma~\ref{lem:test-coset} there is at most one child per test coset per ordered batch pair. Equations \eqref{eq:batch-count} and \eqref{eq:local-indices} bound the number of children by $2^{O(b)}$. Each call removes at least $b$ positions unless it removes all the remaining ones. Depth is at most $\lceil D/b\rceil$, so the number of nodes is at most $2^{O(D+b)}$.
+
+We now pay for the enumeration in \eqref{eq:align-span} and \eqref{eq:restore-pairs}. The full batch group has order at most
+\begin{equation}\label{eq:batch-enumeration}
+                     2^{(b+t)(\ell+\log(b+t))}=2^{O(t^3)} .
+\end{equation}
+This order multiplies the local work. It did not enter the number of children. Intersections in the actual group, in the complementary group or in their required independent products take $2^{O(D+\ell)}N^{O(1)}$ by Lemma~\ref{lem:position-intersection}, since all faithful domains have size at most $D2^\ell$. That lemma also implements the requests of Proposition~\ref{prop:exact-batches}. The individual tests involve subspaces of the current space, the field stays fixed, and we store fresh action matrices for the complementary generators, a basis of each algebra and compressed groups on their permutation domains. Each record passed to a child therefore has length polynomial in $N+D2^\ell$ with an exponent independent of the depth. The endomorphism space in \eqref{eq:subspace-encoding} is never passed on.
+
+By induction on the number of remaining positions, \eqref{eq:test-call} supplies complete answers to construct the entries, and Proposition~\ref{prop:exact-batches} gives the exact answer at each return. The work per node is $2^{O(D+t^3)}N^{O(1)}$ including the final solvable tests and reading the answers. Multiplying by the node count adds $O(D+b)$ to the exponent. Finally $t^3=O(\ell^3+\log^3(D+1))=O(\ell^3+D)$ by \eqref{eq:absorb}. This proves \eqref{eq:local-cost}.
+\end{proof}
+
+\subsection*{One subspace with a correcting unit}
+
+The preceding estimate permits us to enumerate the elements in \eqref{eq:batch-enumeration}. With a large alternating letter set this can be the most expensive part of a comparison. We isolate the question in \eqref{eq:align-span} in a form in which the method of answering it can change. The input will now consist of an arbitrary permutation action on a small number of letters and a projective action on a possibly much larger space. There is no hypothesis that the action on the space sees every permutation.
+
+% PP Pseudo-Proofs/5_positions/4_ordinary.md#5_positions/4_ordinary::def::tasks
+% PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span
+% Only the input and output are specified here. The sharper algorithm comes later.
+\begin{definition}\label{def:subspace-task}
+Let a permutation quotient act projectively on $V$ over an explicit finite field $F$. Given two ordered lists of subspaces $U_i,U'_i$ of equal length, \emph{ordinary subspace transport} asks for all labels $h$ taking $U_i$ to $U'_i$ for every $i$. In \emph{transport with a correcting unit} we are given also a unital algebra $C\Le\End_F(V)$ commuting with the lifts and permit one common $c\in C^\times$ after the action.
+
+The \emph{single-subspace problem} uses one subspace on each side and a faithful permutation group $H\Le S_t$ given by generators. Its answer is
+\begin{equation}\label{eq:single-subspace}
+                    \{h\in H:U\rho(h)c=U'
+                                \text{ for some }c\in C^\times\}.
+\end{equation}
+Return the empty answer or a representative $h_0$, compressed generators for the full source subgroup in $H$, and a correcting unit for $h_0$. The input size $N$ includes $t$, the matrices of generator lifts, bases of $U,U',C$, the field data and the characteristic by value. No external requests are allowed.
+\end{definition}
+
+Here $t$ denotes the number of letters of this particular permutation group, independently of the support threshold in \eqref{eq:local-batch-size}. To see why the required output exists, put $[U]_C=\{Uc:c\in C^\times\}$. The rule
+\begin{equation}\label{eq:unit-orbit}
+                     [U]_C^h=[U\rho(h)]_C
+\end{equation}
+is independent of the choice of $U$ in the orbit by commutation. Scalars are units of $C$, so the choice of lift is immaterial and \eqref{eq:projective} gives an actual action on these orbits. Consequently \eqref{eq:single-subspace} is a transporter and a nonempty answer has the form $\Stab_H([U]_C)h_0$ by \eqref{eq:transporter}. The same observation works for a list by acting diagonally, with just one orbit of the whole list under $C^\times$.
+
+% New argument. Enumerate the faithful permutation labels, with no request
+% outside the problem. Retain one unit and sift the successful differences.
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::lem::sift
+% PP Pseudo-Proofs/5_positions/2_lifts.md#5_positions/2_lifts::lem::unit_test
+% PP Pseudo-Proofs/3_algebra/1_fields.md#3_algebra/1_fields::lem::module_isomorphism
+\begin{proposition}\label{prop:elementary-span}
+A deterministic algorithm solves the single-subspace problem without requests in time
+\begin{equation}\label{eq:elementary-span}
+                    t!\,N^{O(1)}\Le 2^{O(t\log(t+2))}N^{O(1)}.
+\end{equation}
+The output length is polynomial in $N$ with an absolute exponent.
+\end{proposition}
+
+\begin{proof}
+Reject unequal ranks. For two zero subspaces return compressed generators of $H$ with the identity permutation and identity correction. This also covers $V=0$ with its unique identity map. Build a stabilizer chain on the $t$ letters. Enumerate the permutations in a fixed order, discarding those outside $H$ by sifting. For each retained $h$ evaluate a membership program in the supplied generator matrices as in Lemma~\ref{lem:presentations-sift}. It gives a lift of $h$, and the scalar ambiguity has no effect on $U\rho(h)$. Use Proposition~\ref{prop:unit-test} with $X=V$ and $W=F$ to compare $U\rho(h)$ with $U'$. This returns a correcting unit whenever the comparison succeeds. For the trivial group one test at the identity suffices, also on zero letters.
+
+If no comparison succeeds, the answer is empty. Otherwise keep the first successful $h_0$ and its unit. For each success $h$, sift $hh_0^{-1}$ into a generating list, adjoining it only when it enlarges the group. By \eqref{eq:unit-orbit} the successful differences lie in the source stabilizer, and every member of that stabilizer occurs as a difference because its product with $h_0$ is a success. Compression therefore returns the full subgroup. The unit for $h_0$ is a single matrix and the permutation part satisfies \eqref{eq:reply-size}. Enumeration can be performed with polynomial work between successive permutations, and all operations for a retained element have polynomial cost in $N$ by Chapters~\ref{ch:graph-reduction} and~\ref{ch:algebras}. This proves \eqref{eq:elementary-span}, including recovery and compression.
+\end{proof}
+
+We have reached a useful separation between a mathematical answer and the time spent finding it. Whether the group of successful differences is generated by two permutations or by a long search through $S_t$, the next calculation receives one coset and one matrix. In particular the list of permutations examined in \eqref{eq:elementary-span} need never appear as a list of recursive calls.
+
+The next part takes up vector transport for the groups coming from permutation actions. We shall use the same output specification with either of two local time allowances,
+\begin{equation}\label{eq:two-local-rates}
+          2^{O(t\log(t+2))}N^{O(1)}
+                     \qquad\text{and}\qquad
+          2^{O(t)}N^{O(1)} .
+\end{equation}
+Proposition~\ref{prop:elementary-span} supplies the first. The second requires a further argument in Part~V. The distinction already matters at $t=d$. The elementary search can visit all $d!$ permutations in a single call. In that case even a bound of one on the number of calls would leave the factorial in the running time.
+
+For either rate in \eqref{eq:two-local-rates} the immediate question is how to reach a problem on few letters while keeping the coefficient space, the rank of the subspace and the number of calls under control. That question begins with the affine action on one elementary abelian section.
+\fi

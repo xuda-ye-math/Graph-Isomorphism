@@ -1,0 +1,31 @@
+% Public interface checked in Lean-M1/Isomorphism/FPT.lean,
+% Lean-M1/GITheory/FPT/Classification.lean and Lean-M1/GIModel/FPT.lean.
+\ifpartialcopy\else\clearpage\fi
+\phantomsection
+\addcontentsline{toc}{part}{Formal verification}
+\ifpartialcopy\section*{Formal verification}\else
+  \markboth{Formal verification}{}
+  \chapter*{Formal verification}\label{note:verification}
+\fi
+The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M1}{accompanying Lean 4 development} establishes a conditional result about the graph problem. The statement proved there is
+\begin{equation*}
+       \texttt{GI.CFSG}\quad\Longrightarrow\quad\texttt{GI.UniformFPTGI}.
+\end{equation*}
+The theorem is named \texttt{GI.fpt\_of\_cfsg}. The two propositions specify its scope.
+
+The hypothesis is the covering direction of the classification of finite simple groups. Every finite simple group must be isomorphic to a group in the list represented in the development. The alternatives are a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six indexed sporadic presentations. The hypothesis permits overlaps. It makes no separate assertion that each presentation defines a finite simple group.
+
+The conclusion gives a single deterministic program, a positive computable function $f$ and an absolute natural number $c$ such that the program answers every valid encoded graph pair of order $n$ and maximum degree at most $d$ within
+\begin{equation*}
+                             f(d)(n+2)^c
+\end{equation*}
+in the formal cost model. The program sees the graph pair alone. The quantifiers over the program, function and exponent precede those over the graphs, their order, the degree bound and the input word. A positive answer includes a vertex bijection.
+
+The theorem assumes the classification hypothesis and leaves the dependence on $d$ unspecified. The estimate \eqref{eq:main-bound}, including the quantitative argument of Part~V, has not been verified in Lean.
+
+\ifpartialcopy\else
+  \phantomsection
+  \addcontentsline{toc}{part}{Declaration of AI use}
+\fi
+\section*{Declaration of AI use}
+The authors used GPT-6.3~Astra to develop the algorithm and its proof, prepare this manuscript and write Lean~4 code. The authors take full responsibility for the paper.

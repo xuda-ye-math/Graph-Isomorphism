@@ -26,7 +26,7 @@ On a nontrivial group normalized with $\delta=1/12$ a restriction procedure for 
 
 Here $m$ is the caller’s dimension over its field. The request bounds count actual occurrences, including unsuccessful tests. A new dimension is charged after multiplying by the degree of the new field over that field. Use explicit field data. Zero-dimensional comparisons are handled in the local work. Ordinary requests use fresh vectors, bases and compressed permutation generators with their lift matrices. Answers are compressed cosets.
 
-A same-letter request may be on a right translate of a subgroup, with a promised empty or coset answer. In this case require a local conversion to an ordinary instance on each translate of a normalized subgroup, with the same dimension bound. It suffices for this conversion to work on normalized groups with the series of [series](1_forest.md#6_auxiliary/1_forest::def::series). Its work is included in the local cost per translate.
+A same-letter request on a right translate must have an empty or coset answer. On each normalized translate with the series of [series](1_forest.md#6_auxiliary/1_forest::def::series), allow a local answer or a local conversion to an ordinary instance within the dimension bound. If $m/b^{1/16}<1$, no positive dimension fits. Charge normalization and all conversions to the caller. Its local work bounds the number submitted, each with at most $2^{O(s)}$ normalized translates.
 
 ---
 
@@ -58,7 +58,7 @@ Starting with $s_0,m_0\ge1$, the number of visits in [exact](#6_auxiliary/17_rec
 
 **Proof.**
 
-1. **Tree.** Contract every chain of terminating smaller restrictions, retaining the probes of the final member. The possible continuation of the enclosing problem is a sibling of these probes. In particular a path into a probe cannot return to a larger dimension by taking the continuation. Count each actual probe, including repeated and unsuccessful ones. Treat a normalization as one split of index the product of its enumerated indices. Omit identity splits.
+1. **Tree.** Contract every chain of terminating smaller restrictions, retaining the probes of the final member. The possible continuation of the enclosing problem is a sibling of these probes. In particular a path into a probe cannot return to a larger dimension by taking the continuation. Count each nonlocal probe, including repeated and unsuccessful ones. For a translated probe admitting positive dimension, count even the branches answered locally, assigning these terminal leaves dimension one over the caller’s field. Treat a normalization as one split of index the product of its enumerated indices. Omit identity splits.
 
 2. **Dimension.** Charge a current dimension $m$ over $F$ as $M=m[F:F_0]$, where $F_0$ is the initial field. A continuation retains the enclosing $M$. A same-degree probe with parameter $b$ multiplies it by at most $b^{-1/16}$. Passing to fewer letters at degree $s$ costs a factor of at most $2^{cs}$. Write $s_j$ for the degrees at fresh forest starts on a path. Then
    $$

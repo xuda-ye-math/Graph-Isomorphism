@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+ \foreach \u in {0,7.85}{
+   \foreach \i in {0,1}{
+     \filldraw[draw=Accent!70,fill=Accent!6,rounded corners=4pt]
+       ({\u+2.91*\i-.28},-.27) rectangle ({\u+2.91*\i+2.52},.27);
+     \node at ({\u+2.91*\i+1.12},-.62) {$a$ letters};
+     \node at ({\u+2.91*\i+1.12},0) {$\cdots$};
+   }
+ }
+ \foreach \i in {0,1}{
+   \draw[gi edge] (10.425,2.03)--({8.97+2.91*\i},1.14);
+   \foreach \j in {0,.54,1.7,2.24}{
+     \draw[gi edge] (2.575,2.03)--({2.91*\i+\j},0) node[gi point] {};
+     \draw[gi edge] ({8.97+2.91*\i},1.14)--({7.85+2.91*\i+\j},0) node[gi point] {};
+   }
+   \node[gi point,fill=Accent] at ({8.97+2.91*\i},1.14) {};
+ }
+ \node[gi root] at (2.575,2.03) {};
+ \node[gi root] at (10.425,2.03) {};
+ \node at (2.575,2.56) {$A_{2a}$};
+ \node at (10.425,2.56) {$(S_a\times S_a)\cap A_{2a}$};
+ \draw[gi arrow] (5.82,1.10)--(7.18,1.10);
+ \node[font=\footnotesize] at (6.50,1.39) {cut};
+\end{tikzpicture}

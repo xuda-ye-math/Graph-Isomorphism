@@ -29,7 +29,7 @@ No action on $J$ or on the ambient algebra is required.
 
 **Proof.**
 
-1. **A missing idempotent.** Compute the simple factors and primitive central idempotents of $C$ by [field_cost](../3_algebra/1_fields.md#3_algebra/1_fields::thm::field_cost). If an idempotent outside $J$ has orbit $I$, use the distinct equivariant vectors $t_i$ of [labels](3_representations.md#6_auxiliary/3_representations::cor::labels) in a module $U$ for this one orbit. Identify $i$ with its idempotent. Take the space
+1. **A missing idempotent.** For $s=0$ take the span of the identity and any element of $C$ outside $J$. Otherwise compute the simple factors and primitive central idempotents of $C$ by [field_cost](../3_algebra/1_fields.md#3_algebra/1_fields::thm::field_cost). If an idempotent outside $J$ has orbit $I$, use the distinct equivariant vectors $t_i$ of [labels](3_representations.md#6_auxiliary/3_representations::cor::labels) in a module $U$ for this one orbit. Identify $i$ with its idempotent. Take the space
    $$
                      \left\{\sum_{i\in I}\phi(t_i)i:\phi\in U^*\right\}.
    $$
@@ -43,7 +43,7 @@ No action on $J$ or on the ambient algebra is required.
 
 3. **A missing implementer.** Now $Ke\subseteq J$, so $[K:F]\le a$. Each $g\in G_0$ acts on the corner by conjugation by $u_g\in\operatorname{GL}_n(K)$, determined up to scalar by [inner](7_descent.md#6_auxiliary/7_descent::lem::inner). Membership of $u_g$ in $J$ is independent of this choice. Let $R_0$ be generated inside $G_0$ by the permutations supported on at most $3\sqrt s$ letters. Use [short](1_forest.md#6_auxiliary/1_forest::cor::short) for the list and index bound.
 
-   If one listed $u_g$ lies outside $J$, take its $H$-span. The $G_0$-translates are $K$-proportional to implementers of conjugates of $g$, by the projective product law. The support count of [short](1_forest.md#6_auxiliary/1_forest::cor::short) bounds the number of such conjugates by $2^{O(s)}$. This gives $F$-dimension at most $2^{O(s)}a$ before passing to the at most $a2^s$ cosets of $G_0$.
+   If one listed $u_g$ lies outside $J$, take its $H$-span and adjoin the identity. The $G_0$-translates are $K$-proportional to implementers of conjugates of $g$, by the projective product law. The support count of [short](1_forest.md#6_auxiliary/1_forest::cor::short) bounds the number of such conjugates by $2^{O(s)}$. This gives $F$-dimension at most $2^{O(s)}a$ before passing to the at most $a2^s$ cosets of $G_0$.
 
 4. **All short implementers are present.** In this case $u_g\in J$ for all $g\in R_0$. Inverses in the finite corner group are positive powers, and all corner scalars belong to $J$. Choose any $z\in eC$ outside $J$. The $R_0$-orbit belongs to the span of the $bzc$ for $b,c\in J$, of dimension at most $a^2$ by expanding two bases. Use $[H:R_0]\le a2^{O(s)}$ and adjoin the identity to the $H$-span.
 

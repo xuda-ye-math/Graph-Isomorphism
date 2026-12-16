@@ -119,7 +119,7 @@ One can reject, give a coset of a proper subgroup of $G$ containing all solution
                    (x_j T)\rho(\sigma)R_{S'}
                         =(y_l\rho(r)^{-1})T
    $$
-   for arbitrary invertible $S'$. To see this, move $\rho(r)$ to the far right. The matrix $S$ is changed by an invertible entrywise field automorphism to $S'$. The map $\rho(\tau)$ is a unit of $T$ commuting with $\rho(\sigma)$ and the right multiplication algebra $A$. We can therefore move $\rho(\tau)$ beside $x_jT$ and absorb it there. This proves independence of $\tau$.
+   for arbitrary invertible $S'$. To see this, move $\rho(r)$ to the far right. This replaces $S$ by $S'=\gamma_r^{-1}(S)$ entrywise. The map $\rho(\tau)$ is a unit of $T$ commuting with $\rho(\sigma)$ and the right multiplication algebra $A$. We can therefore move $\rho(\tau)$ beside $x_jT$ and absorb it there. This proves independence of $\tau$.
 
    More explicitly, if the successful first components form $Lz\subseteq X_0$, then the successful labels of this branch are $(L\times Y_0)zr$. The fixed $r$ still carries all correlations between the two sides imposed by the original stabilizer. The second test uses the analogous formula with $X_0$ and $Y_0$ interchanged.
 

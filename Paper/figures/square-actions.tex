@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+  \node at (2.65,3.22) {$E\ \dot\cup\ E$};
+  \node at (10.05,3.22) {$E\times E$};
+  \foreach \y/\a in {2.04/g,.71/h}{
+    \draw[draw=Accent,fill=Accent!6,line width=.6pt,rounded corners=8pt]
+        (.16,\y-.32) rectangle (5.14,\y+.32);
+    \node[anchor=east] at (-.05,\y) {$\a$};
+    \foreach \i in {0,...,4}
+      \node[gi point] at ({.65+\i},\y) {};
+  }
+  \draw[Ink!40,line width=.5pt] (6.62,-.25)--(6.62,3.38);
+  \foreach \i in {0,...,4}{
+    \draw[Ink!32,line width=.45pt] ({8.85+.6*\i},.18)--({8.85+.6*\i},2.58);
+    \draw[Ink!32,line width=.45pt] (8.85,{.18+.6*\i})--(11.25,{.18+.6*\i});
+  }
+  \foreach \i in {0,...,4}
+    \foreach \j in {0,...,4}{
+      \ifnum\i=\j
+        \node[gi point,fill=Accent,draw=Accent,minimum size=6.8pt] at ({8.85+.6*\i},{.18+.6*\j}) {};
+      \else
+        \node[gi point,minimum size=4.7pt] at ({8.85+.6*\i},{.18+.6*\j}) {};
+      \fi
+    }
+  \node at (2.65,-.48) {$2v$ points};
+  \node at (10.05,-.48) {$v^2$ points};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+\begin{tikzpicture}[font=\small,text=Ink,
+   vertex/.style={circle,draw=Ink,fill=white,minimum size=15pt,inner sep=1pt,line width=.7pt},
+   title/.style={font=\small\bfseries,text=Ink},
+   yend/.style={circle,draw=Ink,fill=Accent!15,minimum size=13pt,inner sep=1pt},
+   zend/.style={rectangle,draw=Ink,fill=white,minimum size=12pt,inner sep=1pt}]
+ \node[title] at (1.7,2.6) {New layer};
+ \node[title] at (6.5,2.6) {Split incidences};
+ \node[title] at (11.7,2.6) {String on pairs};
+ \draw[Accent,dashed] (2.47,-1.72)--(2.47,1.72);
+ \node[vertex,fill=Ink,text=white] (r) at (0,0) {$r$};
+ \node[vertex] (a) at (1.48,1.05) {$a$};
+ \node[vertex] (b) at (1.48,-1.05) {$b$};
+ \node[yend] (y) at (3.48,1.05) {$y$};
+ \node[zend] (z) at (3.48,-1.05) {$z$};
+ \draw[gi edge] (a)--(r)--(b) (a)--(y)--(b) (a)--(z)--(b) (y)--(z);
+ \node[vertex] (aa) at (5.18,1.03) {$a$};
+ \node[vertex] (bb) at (5.18,-1.03) {$b$};
+ \foreach \i/\s/\t/\ypos/\style in {1/aa/y/1.51/yend,3/aa/z/.56/zend,2/bb/y/-.56/yend,4/bb/z/-1.51/zend}{
+   \node[\style] (f\i) at (7.03,\ypos) {$\t$};
+   \draw[gi edge] (\s)--node[midway,above,sloped,font=\footnotesize] {$f_{\i}$} (f\i);
+ }
+ \draw[Accent,line width=.8pt,{Stealth[length=3pt]}-{Stealth[length=3pt]}]
+   (7.44,1.51) to[out=0,in=0,looseness=1.9] (7.44,.56);
+ \node[font=\footnotesize,anchor=west] at (7.96,1.035) {$\alpha$};
+ \begin{scope}[shift={(9.91,1.18)},x=.79cm,y=-.79cm]
+   \foreach \i in {1,...,4}{
+     \node at (\i-.5,-.48) {$f_{\i}$};
+     \node at (-.51,\i-.5) {$f_{\i}$};
+     \foreach \j in {1,...,4}{
+       \pgfmathtruncatemacro{\same}{(\i<3)==(\j<3)}
+       \ifnum\same=1
+         \fill[Accent!17] (\j-1,\i-1) rectangle (\j,\i);
+         \node at (\j-.5,\i-.5) {$\mathsf E$};
+       \else
+         \fill[black!3] (\j-1,\i-1) rectangle (\j,\i);
+         \node at (\j-.5,\i-.5) {$\mathsf A$};
+       \fi
+     }
+   }
+   \foreach \i in {0,...,4}
+     \draw[Ink!40,thin] (0,\i)--(4,\i) (\i,0)--(\i,4);
+   \draw[gi edge] (2,0)--(2,4) (0,2)--(4,2);
+ \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,570 @@
+\chapter{The abelian discrepancy}\label{ch:abelian-layers}
+\ifoutline\else
+The two lifts in a surviving pair need only agree modulo an abelian group. Our task is to make them equal while respecting all the restrictions already imposed on the pair. We express their difference as an affine equation and use the calculations of Chapter~\ref{ch:vector-transport} to solve it. We keep track of every smaller intersection this entails, since these calls determine the cost of removing a layer.
+\fi
+
+\section{The difference of two lifts}\label{sec:the-difference-of-two-lifts}
+\ifoutline\else
+A pair of lifts has survived every comparison in Chapter~\ref{ch:nonabelian-layers}. Write it as $(a,ae)$, where $e$ belongs to the abelian group in \eqref{eq:remaining-layer}. Even if we know how to remove $e$ from the second entry, there is a restriction on doing so. The two entries have to remain in the prescribed coset of pairs. To see the effect of this restriction, multiply by another pair $(c,ct)$. We obtain
+\begin{equation}\label{eq:pair-product}
+                       (a,ae)(c,ct)=(ac,ac\cdot c^{-1}ec\,t).
+\end{equation}
+The discrepancy $e$ moves once more before $t$ is added. This is the source of the linear part of the affine actions in Chapter~\ref{ch:vector-transport}. It also tells us which coordinate acts and on which side to put the inverse of a representative.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::def::layer
+\begin{definition}\label{def:discrepancy-layer}
+Let $H$ have top kernel $S_H=\prod_i P_i$. A \emph{local abelian layer} is a normal product $Z=\prod_i Z_i$ of abelian groups, with subgroups
+\begin{equation}\label{eq:central-parts}
+                  Z_i\Le F_i\trianglelefteq P_i,\qquad [F_i,Z_i]=1 .
+\end{equation}
+Conjugation in $H$ transports the families of $Z_i$ and $F_i$ with the factors. We are given a coset of pairs agreeing modulo $Z$ and seek the subcoset of equal pairs, possibly empty.
+\end{definition}
+
+For \eqref{eq:two-stages} take the abelian part of each witness, using the copies present at the second stage. The other direct factors of the witness centralize this part. If a preceding quotient has removed some of them, the quotient by the remaining witness is still $P_i/F_i$ in the original notation. We shall also use \eqref{eq:central-parts} with $Z_i$ the center of a subgroup of $P_i$.
+
+Process one top orbit of factors at a time. Within the orbit use primary parts, and in a $p$-part $A$ use the sequence $A,pA,p^2A,\ldots,0$. All parts still awaiting their turn are included on both sides of the current quotient. These operations are invariant under isomorphisms, so they give a normal filtration of $Z$ in $H$. Write $E\Ge E_0$ for a step and use additive notation in its quotient. Then
+\begin{equation}\label{eq:elementary-parts}
+                E/E_0=\bigoplus_i M_i,\qquad
+                \sum_{\text{steps}}\sum_i(\dim_{\F_p}M_i)\log p
+                           =\sum_i\log|Z_i| .
+\end{equation}
+Here $M_i$ is the local quotient at this step, possibly zero. The characteristic can change between steps. The equality follows by multiplying the orders of the successive quotients. The top controls the permutation of the $M_i$, and the action of $S_H$ on $M_i$ factors through $P_i/F_i$ by \eqref{eq:central-parts}.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::prop::equation
+\begin{proposition}\label{prop:pair-equations}
+Equality in Definition~\ref{def:discrepancy-layer} reduces to successive cocycle equations $f(g)=w$ on simple $\F_p$-modules $V$. The \emph{charge} of an equation is $v=(\dim V)\log p$, and the sum of the charges is at most $\sum_i\log|Z_i|$. An equation can be solved by additive corrections or by transport in the current top, or has one of the following forms.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item A nonprincipal cocycle on a faithful simple linear image $R$ with a nontrivial normal subgroup $K$ induced by the local kernel.
+\item Linear transport in the first projection $D$ of the current group of pairs, with nontrivial image $K$ of the local kernel on $V$.
+\end{enumerate}
+In both cases $V$ is a subquotient of the current elementary layer for the action of $D$.
+\end{proposition}
+\begin{proof}
+For a step of \eqref{eq:elementary-parts} the pairs agreeing modulo $E$ form a subgroup of $H^2$. Define $f(a,b)=a^{-1}b\bmod E_0$ on this subgroup and write $v^c=c^{-1}vc$ in the quotient. By \eqref{eq:pair-product}, with $h=(c,d)$ and $z=(z_1,z_2)$,
+\begin{equation}\label{eq:pair-cocycle}
+            f(gh)=f(g)^c+f(h),\qquad
+            f(gz)=0\quad\Longleftrightarrow\quad
+            f(g)=-f(z)^{z_1^{-1}} .
+\end{equation}
+If the surviving coset is $Lz$, its representative and its entire source group lie in this subgroup. Solve the equation on the right in $L$. An answer $L_1r$ gives $L_1(rz)$ as the coset agreeing modulo $E_0$. The representative $r$ is a pair, so even at steps with several possible lifts of the same first coordinate no relation between the coordinates is lost.
+
+Within a step use Lemma~\ref{lem:affine-descent}, updating the equation by \eqref{eq:affine-descent} after each successful comparison. Use $L,f$ for the restricted group and the resulting cocycle on a simple quotient $V$. The original linear maps depend only on the first coordinate. This remains true on taking invariant subspaces, quotients and restrictions, proving the subquotient assertion. The dimensions removed telescope even if the composition series changes. Summing over \eqref{eq:elementary-parts} gives the charge bound, also when a comparison fails early.
+
+Let $D$ be the first projection of this $L$ and put
+\begin{equation}\label{eq:equation-groups}
+      \Gamma=D\cap S_H,\qquad Q_0=D/\Gamma,\qquad
+      R=\bar D\Le\GL(V),\qquad K=\bar\Gamma\trianglelefteq R .
+\end{equation}
+Use the image of $D$ in the current top to present $Q_0$. On the kernel $J$ of $L\to R$ the cocycle is additive. If $f(J)\ne0$, Lemma~\ref{lem:translation-kernel} gives all solutions by additive corrections. Otherwise $f$ is constant on fibers of $L\to R$, hence also on fibers of $L\to D$. We can now solve the problem on $D$ and take a full preimage. In particular if $K=1$, even the translations descend to $Q_0$. Apply Proposition~\ref{prop:relative-affine} there as in Section~\ref{sec:a-specified-quotient}.
+
+Suppose $K\ne1$. Test \eqref{eq:principal} on generators by linear algebra. Failure gives (i), since the affine action has descended to $R$. On success we can shift the origin. For a solution $t$ of the generator equations we have
+\begin{equation}\label{eq:linear-shift}
+             f(g)=t\bar g-t,\qquad f(g)=w\quad\Longleftrightarrow\quad
+                             t\bar g=t+w .
+\end{equation}
+This gives (ii). After each answer take the full preimage in the acting group of pairs and restore the representative on the right as in \eqref{eq:pair-cocycle}. At the last step the two projections agree, and either one gives the intersection in the aligned coordinates.
+\end{proof}
+
+\subsection*{What can be decided one summand at a time}
+
+The two cases of Proposition~\ref{prop:pair-equations} lead to different decompositions of $V$. They share a difficulty even when every component map is linear. Suppose the same sign must be used on two copies of $\F_3$. It is possible to take $(1,1)$ to $(1,-1)$ with independent signs, and both component tests pass at the only top value. The diagonal sign group cannot do it. For this reason we shall compute a whole coset for the independent signs, including its kernel, before imposing their equality.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::def::parts
+\begin{definition}\label{def:component-entries}
+Let $D$ map onto $Q_0$ with kernel $\Gamma$ and act affinely on $V=\bigoplus_\alpha V_\alpha$. Suppose the linear parts permute the summands through $Q_0$. For $\delta=\alpha^g$ the \emph{component map} of $g$ takes $x_\alpha$ to $x_\alpha\bar g_{\alpha\delta}+f(g)_\delta$, denoted by $x_\alpha^g$. For $x,y\in V$ put
+\begin{equation}\label{eq:component-entries}
+        K_\alpha=\Gamma^{V_\alpha},\qquad
+        T_{\alpha\delta}=\{g\in D:\alpha^g=\delta,\ x_\alpha^g=y_\delta\}.
+\end{equation}
+The superscript on the group denotes its induced affine image.
+\end{definition}
+
+In particular the translation is read at the arriving summand. If $\delta^h=\epsilon$, the translation in the composite is $f(g)_\delta\bar h_{\delta\epsilon}+f(h)_\epsilon$. This is exactly $f(gh)_\epsilon$ by \eqref{eq:affine-target}, since only one summand arrives at $\epsilon$. Thus component maps compose and invert even when the affine transformation of the whole space takes a summand outside the union of the summands.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::lem::entry
+\begin{lemma}\label{lem:component-entry}
+Choose $t\in D$ taking $\alpha$ to $\delta$ if possible. Let $\sigma:D_\alpha\to I$ be a surjection through which the component action factors. If $C$ is the transporter in $I$ from $x_\alpha$ to $y_\delta^{t^{-1}}$, then
+\begin{equation}\label{eq:component-pullback}
+                            T_{\alpha\delta}=\sigma^{-1}(C)t .
+\end{equation}
+If there is no such $t$, the entry is empty.
+\end{lemma}
+\begin{proof}
+Every element making the required movement is uniquely $ht$ with $h\in D_\alpha$. The component law gives $x_\alpha^{ht}=y_\delta$ exactly when $x_\alpha^h=y_\delta^{t^{-1}}$, with the translation included in the inverse. The preimage is taken in $D_\alpha$ with the full kernel of $\sigma$.
+\end{proof}
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::def::preliminary
+\begin{definition}\label{def:preliminary}
+Write $D^\circ$ for the joint image of $D$ on $Q_0$ and the affine action. Enlarge it by a copy of each $K_\alpha$ with trivial top acting on its own summand alone. In the resulting group $\cE$ a \emph{preliminary intersection}, denoted by $\mathrm R$, asks for
+\begin{equation}\label{eq:preliminary}
+                    D^\circ\ \cap\ \{e\in\cE:x^e=y\} .
+\end{equation}
+The second operand is supplied as a coset. Keep the cover with its pointwise condition, a supporting parent factor for each coordinate, and positive charges $v_\alpha$. Set $m_{\mathrm R}=\sum_\alpha v_\alpha$ and $\Phi=\max_{K_\alpha\ne1}\varphi(K_\alpha)$ when this maximum exists. A trivial kernel requires only the top calculation.
+\end{definition}
+
+The charge here will be a dimension times a logarithm. It need not bound the mass $\tau(K_\alpha)$ of the group whose action we store. Section~\ref{sec:preliminary-intersections} is devoted to this difference.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::lem::copies
+\begin{lemma}\label{lem:independent-copies}
+Given the full entries in \eqref{eq:component-entries}, vector transport in $D$ uses one compatible table in $Q_0$ and at most one preliminary intersection. Over the identity of $Q_0$ the kernel of $\cE$ is $\prod_\alpha K_\alpha$. The first operand in \eqref{eq:preliminary} projects onto each of these factors in its kernel, and the source kernel of the second is a product of independent subgroups.
+\end{lemma}
+\begin{proof}
+Project each entry to $Q_0$. To check the ternary rule lift three compatible top choices separately to their entries. The first map followed by the inverse of the second and then the third has the required source, target and vector value by the component law. Projecting this product proves the rule. Apply Proposition~\ref{prop:short-tables} on the top. An empty answer excludes a transporter in $D$.
+
+Conjugation by $D^\circ$ transports the independent copies among themselves, since $\Gamma$ is normal and the component maps compose. The product of the copies contains the entire kernel of $D^\circ\to Q_0$. It is therefore exactly the kernel of $\cE\to Q_0$, and the smaller kernel projects onto each $K_\alpha$ by definition.
+
+For a passing top value $q$, choose one lift $g\in D$ and, separately for each $\alpha$, a lift $g_\alpha\in T_{\alpha,\alpha^q}$ of $q$. Each $g_\alpha g^{-1}$ belongs to $\Gamma$. Use its component at the source $\alpha$ as an independent correction, then apply the joint image of $g$. This realizes the desired transport in $\cE$. Conversely every transporter there is a product of independent corrections followed by a common lift. Lift each correction separately to $\Gamma$ to see that the top passes the table.
+
+This argument constructs the right operand of \eqref{eq:preliminary} as a coset. Correct a lift of the top representative and a lift of each top source generator times that representative. Multiplying each of the latter answers by the inverse of the first gives lifts of the source generators. Over the identity one still needs the full product $\prod_\alpha\Stab_{K_\alpha}(x_\alpha)$. For each $\alpha$ restrict the source subgroup of a successful entry in its row to $\Gamma$ and take the component image. Indeed every local stabilizer element lifts to $\Gamma$, and such a lift satisfies exactly the source test for that row. All these operations use Lemma~\ref{lem:presentations-maps}.
+
+Finally impose \eqref{eq:preliminary} and pull back to $D$. Only here are the corrections required to come from one element. A row with $K_\alpha=1$ could already have rejected a top value. It can be discarded from the independent kernel only after the table test.
+\end{proof}
+\fi
+
+\section{Nonprincipal equations}\label{sec:nonprincipal-equations}
+\ifoutline\else
+When the affine action has no fixed point, the cocycle itself singles out a normal subgroup. This is a useful reversal. We started with a large product of local groups acting on a layer, and many of its projections may have been lost in passing to a simple quotient. On that quotient we can now recover enough simple factors to describe the entire affine action on each summand.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::def::data
+Use case (i) of Proposition~\ref{prop:pair-equations} and the groups of \eqref{eq:equation-groups}. By Lemma~\ref{lem:nonprincipal-minimal}, $R$ has a unique minimal normal subgroup $U=T_1\times\cdots\times T_r$, with isomorphic nonabelian simple factors. Since $K$ is nontrivial and normal, it contains $U$. Write $V_j$ for the span of the differences under $T_j$ in \eqref{eq:component-differences}. Proposition~\ref{prop:affine-components} gives $V=\bigoplus_j V_j$. For each orbit $O$ of $K$ on the factors set
+\begin{equation}\label{eq:orbit-sums}
+                    U_O=\prod_{j\in O}T_j,\qquad V_O=\bigoplus_{j\in O}V_j .
+\end{equation}
+The group $R$ is transitive on the factors and normalizes $K$, so it permutes the orbit sums transitively. Their permutation by $D$ factors through $Q_0$. Denote the conjugation image of the setwise stabilizer $R_O$ on $U_O$ by $B_O$ and the image of $K$ there by $K_O$.
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::lem::faithful
+\begin{lemma}\label{lem:orbit-faithful}
+The affine and linear images of $R_O$ on $V_O$ are both isomorphic to $B_O$. On each simple $K$-constituent of $V_O$ the image of $K$ is isomorphic to $K_O$. For some computable local index $i$ the map from $\Gamma$ onto $K_O$ factors through its projection to $P_i/F_i$. The group $B_O$ is local in the sense of \eqref{eq:local-group}, and
+\begin{equation}\label{eq:orbit-order}
+          |O|\Le\log|K_O|\Le\log|P_i|\Le M_0,\qquad
+          \sum_O\log|K_O|\Le16\eta\dim V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+An element centralizing $U_O$ centralizes each of its factors. The last part of the proof of Proposition~\ref{prop:affine-components} makes its action on every corresponding $V_j$ trivial, including the translation. Conversely $U_O$ acts faithfully on $V_O$. Each factor acts nontrivially on its own summand, and the kernel in the product is a product of factors. Thus a linear identity on $V_O$ centralizes $U_O$, by taking commutators. An affine identity has trivial linear part, so both kernels are precisely $C_{R_O}(U_O)$.
+
+The restriction of $V$ to $K$ is semisimple, since the $R$-translates of one simple $K$-submodule span $V$. Let $X$ be any simple $K$-submodule of $V_O$. Its constituents on $U_O$ have nonempty singleton supports by the decomposition in \eqref{eq:orbit-sums}. The set of supports occurring is $K$-invariant, hence contains all positions in $O$. It follows that $U_O$ acts faithfully on $X$. The kernel of $K$ on $X$ is normal in $K$, so its commutator with $U_O$ is in $U_O$ and acts trivially on $X$. It therefore centralizes $U_O$. The converse follows from the first paragraph. This identifies the image on just one constituent, even if $V_O$ has many.
+
+View $X$ as a $\Gamma$-module. It occurs in a composition series of the layer in \eqref{eq:elementary-parts}, since $V$ is a subquotient for the current first projection. Each $M_i$ is $\Gamma$-invariant. Thus $X$ occurs in some $M_i$. To find $i$, use the same generators of $\Gamma$ on $X$ and on all local spaces and apply Propositions~\ref{prop:module-factors} and~\ref{prop:module-isomorphism} to their simple factors. The actions in this test include the restrictions made at all preceding equations.
+
+Write $\pi_i:\Gamma\to P_i/F_i$ for the projection and $\kappa_O:\Gamma\to K_O$ for the action. The kernel of $\pi_i$ acts trivially on $M_i$ and hence on $X$. By the preceding kernel computation,
+\begin{equation}\label{eq:factor-through-support}
+                       \ker\pi_i\Le\ker\kappa_O .
+\end{equation}
+For the surjection from $\pi_i(\Gamma)$, lift to $\Gamma$ and apply $\kappa_O$. This gives the required section with its map.
+
+Finally $K_O$ contains all inner maps on $U_O$ and is transitive on the positions. The same holds for $B_O$, a quotient of $R_O$ and hence a section of the current $H$. Since $|T_j|\Ge2$, the inner maps give the lower bound on $\log|K_O|$ and the section gives the upper bound in \eqref{eq:orbit-order}. This verifies the position limit in the definition of a local group. The position permutation costs at most $14\eta|O|$ in log order by Lemma~\ref{lem:primitive-bounds}. The automorphisms cost at most $2\eta$ per position by \eqref{eq:automorphism-order}. Sum over the orbits and use $r\Le\dim V$, since every $V_j$ is nonzero.
+\end{proof}
+
+% PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::prop::nonprincipal
+\begin{proposition}\label{prop:nonprincipal-children}
+A nonprincipal equation of charge $v$ gives at most one preliminary intersection, of mass at most $v$. Its factors $K_O$ are mutually isomorphic and each acts faithfully on a simple $\F_p$-module of dimension at most $\dim V_O$. Other requests for the equation are relative to the top or to a local group.
+\end{proposition}
+\begin{proof}
+Transport zero to $w$ for the affine action. For a possible movement $O\mapsto O'$ use \eqref{eq:component-pullback} with the map from the stabilizer in $D$ onto $B_O$. Lemma~\ref{lem:orbit-faithful} permits the whole affine calculation on this image. Lift generators to obtain its matrices and use Proposition~\ref{prop:relative-affine} with $G=B_O$. The result gives the full entry after lifting and translation. In particular we need no enumeration of $B_O$.
+
+Apply Lemma~\ref{lem:independent-copies} with $v_O=(\dim V_O)\log p$. These charges sum to $v$ by \eqref{eq:orbit-sums}. Conjugation before the restriction to successful top values identifies the $K_O$ with one another, and the simple faithful actions were obtained in Lemma~\ref{lem:orbit-faithful}.
+
+For the cover use the old top and the actual conjugation maps on copies of $\Delta(T_j)$, grouped by $O$. Proposition~\ref{prop:effective-letters} supplies the maps between these sets. Two elements with the same top and the same maps have quotient centralizing every $U_O$. Its affine action is trivial by the lemma. The permutation data therefore determine the joint image, and the independent copies act on their respective parts with the pointwise condition of \eqref{eq:ordinary-cover}.
+\end{proof}
+
+There are two different size estimates here. The order estimate \eqref{eq:orbit-order} still contains $\eta$. The charge of the task counts only vector coordinates. We must keep the latter estimate when the computation is repeated, since payment of a factor depending on $d$ at every repetition would affect the exponent of the input length.
+\fi
+
+\section{Principal equations}\label{sec:principal-equations}
+\ifoutline\else
+For a principal cocycle the shift in \eqref{eq:linear-shift} removes the translations. This time $K$ may have many minimal normal subgroups, and an individual one may act trivially on some constituents. We can obtain a canonical partition directly from the local kernel. Two simple summands with the same action type must stay together, since an element centralizing the kernel can mix the copies arbitrarily. The dimension used to pay for such a component will be the dimension of one copy.
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::vector
+\begin{definition}\label{def:homogeneous-task}
+A \emph{homogeneous vector task}, denoted by $\mathrm V$, asks for the full linear transporter between two vectors of an $\F_p$-space $V$. Its group $L$ maps onto a current top $Q_0$ with kernel $K\in\widehat\Gamma_d$ acting faithfully on $V$, and
+\begin{equation}\label{eq:homogeneous-task}
+       V|_K\simeq U^{\oplus\ell},\qquad
+       U\ \text{simple},\qquad u=\dim U\Ge1,\qquad \ell\Ge1,\qquad
+       m_{\mathrm V}=u\log p\Le M_0 .
+\end{equation}
+The mass is $m_{\mathrm V}$ and the potential for $K\ne1$ is $\varphi(K)$. The cover has a top part and a single local part. A lift with trivial top fixing the local part pointwise must be trivial in $L$.
+\end{definition}
+
+Faithfulness is required only of the kernel. An element acting trivially on the vectors may still carry a top value that is needed elsewhere in the calculation.
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::types
+\begin{definition}\label{def:type-support}
+In case (ii) of Proposition~\ref{prop:pair-equations} take the isotypic components $V_\alpha$ of $V$ for $\Gamma$ in \eqref{eq:equation-groups}, over the prime field. Denote their simple types by $U_\alpha$ and the images of $\Gamma$ by $K_\alpha$. A local index $i$ \emph{supports} $\alpha$ if $U_\alpha$ occurs in a composition series of $M_i$ for $\Gamma$. Write $B_\alpha$ for the set of all such indices.
+\end{definition}
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::support
+\begin{lemma}\label{lem:type-support}
+The types form a transitive $Q_0$-set of size $z$, have a common simple dimension $u$, and $V_\alpha$ is simple for $D_\alpha$. The sets $B_\alpha$ are computable, permuted with the types, and have common size $j\Ge1$. We have
+\begin{equation}\label{eq:support-incidences}
+              jzu\log p\Le\sum_i(\dim M_i)\log p,\qquad u\log p\Le M_0 .
+\end{equation}
+For every $i\in B_\alpha$ the group $K_\alpha$ is a section of $P_i/F_i$, and $\log |K_\alpha|\Le14\eta u\log p$.
+\end{lemma}
+\begin{proof}
+The $D$-translates of a simple $\Gamma$-submodule span $V$ and are simple for $\Gamma$ by normality. This proves semisimplicity and transitivity on the types, with equal dimensions. Each element of $\Gamma$ fixes every isotypic component setwise. Thus $Q_0$ controls the permutation, and a proper nonzero $D_\alpha$-submodule of $V_\alpha$ would give a proper nonzero $D$-submodule of $V$ by taking its translates in the distinct components.
+
+The layer of \eqref{eq:elementary-parts} contains every type as a composition factor on restriction to $\Gamma$, since $V$ is a subquotient. Some $M_i$ therefore supports it. The tests for all incidences use Propositions~\ref{prop:module-factors} and~\ref{prop:module-isomorphism}, just as for \eqref{eq:factor-through-support}. Conjugation transports the composition factors in both modules being compared. Consequently $B_{\alpha^q}=B_\alpha^q$ for $q\in Q_0$, giving a common cardinality $j$.
+
+For a fixed $i$ choose one composition series of $M_i$. Distinct types supported by $i$ require distinct terms of this series even if one type has high multiplicity. Hence
+\begin{equation*}
+              u\,|\{\alpha:i\in B_\alpha\}|\Le\dim M_i,\qquad
+              \sum_i|\{\alpha:i\in B_\alpha\}|=\sum_\alpha |B_\alpha|=zj .
+\end{equation*}
+This proves the first bound of \eqref{eq:support-incidences}. At any one supporter, $u\log p\Le(\dim M_i)\log p\Le\log|P_i|\Le M_0$ by \eqref{eq:local-limit}. The kernel of $\Gamma\to P_i/F_i$ acts trivially on $U_\alpha$ and hence on its direct sum of copies. This gives the section map as in \eqref{eq:factor-through-support}. The image acts faithfully and irreducibly on a single copy, so Lemma~\ref{lem:primitive-bounds} gives the asserted order bound.
+\end{proof}
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::prop::principal
+\begin{proposition}\label{prop:principal-children}
+A principal equation of charge $v$ in case (ii) gives at most $z^2$ homogeneous vector tasks of mass $u\log p\Le v/z$ and at most one preliminary intersection of mass at most $zu\log p\Le v$. Their local groups are the mutually isomorphic $K_\alpha$.
+\end{proposition}
+\begin{proof}
+Transport $t$ to $t+w$ as in \eqref{eq:linear-shift}. For each of the $z^2$ ordered pairs use Lemma~\ref{lem:component-entry} with the image of
+\begin{equation}\label{eq:principal-joint}
+       D_\alpha\longrightarrow (Q_0)_\alpha\times\GL(V_\alpha),\qquad
+                     g\longmapsto\bigl(\pi(g),\bar g|_{V_\alpha}\bigr),
+\end{equation}
+where $\pi$ is the top map. Every lift of an element of $(Q_0)_\alpha$ preserves $V_\alpha$. The image therefore has top $(Q_0)_\alpha$ and kernel $K_\alpha$. Its transporter is a homogeneous task by Lemma~\ref{lem:type-support}, and the full preimage translated as in \eqref{eq:component-pullback} gives the entry.
+
+Use Lemma~\ref{lem:independent-copies} with $v_\alpha=u\log p$. The isomorphisms between the kernel groups are induced by the original transitive action, even if the successful top subgroup no longer acts transitively. The bound on both kinds of mass follows from $\dim V\Ge zu$.
+
+For \eqref{eq:principal-joint} the union of the old parts $\Delta_i$ for $i\in B_\alpha$ is invariant under the preimage of $D_\alpha$. Use this union as the local part and retain the top part. For the preliminary intersection make disjoint copies
+\begin{equation}\label{eq:principal-copies}
+                     \Delta'_\alpha=\coprod_{i\in B_\alpha}\Delta_i^{(\alpha)} .
+\end{equation}
+The old lifts of $D$ act simultaneously, carrying $(\alpha,i)$ to $(\alpha^q,i^q)$ by the old maps on points. The lifts of $\Gamma$ also act independently on each single $\Delta'_\alpha$. The identity $B_{\alpha^q}=B_\alpha^q$ in the proof of Lemma~\ref{lem:type-support} makes this construction equivariant. Choosing just one supporter per type could destroy this property.
+
+To verify the pointwise condition, move the simultaneous action to the right, using normalization of the independent product. At trivial top the simultaneous action comes from a lift of $\Gamma$. If the product fixes $\Delta'_\alpha$ pointwise, the old lift obtained from the $\alpha$-correction followed by that simultaneous map fixes each supporting part pointwise. Its projection to every supporting $P_i$ is trivial by \eqref{eq:ordinary-cover}. Lemma~\ref{lem:type-support} makes its action on $V_\alpha$ trivial. Applying this argument on every part to an identity permutation shows that the proposed joint image is well defined. Without independent corrections it proves the same assertion for \eqref{eq:principal-joint}.
+\end{proof}
+
+The incidence count allows a part to be used several times. In return it makes every copy in \eqref{eq:principal-copies} visible to the accounting. There is still a possible repetition of the vector problem itself. In the extreme case $z=1$ the only entry asks for transport on the original space. A reduction of the simple dimension in \eqref{eq:homogeneous-task} will be needed here.
+\fi
+
+\section{Homogeneous splitting}\label{sec:homogeneous-splitting}
+\ifoutline\else
+Once $V|_K$ is homogeneous, decomposing it into individual copies of $U$ is of little use. The top need not permute a chosen decomposition. Instead we look for a subgroup normal in $L$ on which even one copy of $U$ has several types. Their isotypic components will be permuted without any choice of bases. If the search fails, it will produce a cyclic normal subgroup accounting for all but a controlled index in $K$.
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::cyclic
+\begin{lemma}\label{lem:cyclic-split}
+Under the action hypotheses of Definition~\ref{def:homogeneous-task}, without the bound involving $M_0$, one can find either a cyclic $A\Le K$ normal in $L$ with
+\begin{equation}\label{eq:terminal-index}
+                              \log[K:A]\Le64\eta\log(u+1),
+\end{equation}
+or a subgroup $B\Le K$ normal in $L$ on which $V$ is nonhomogeneous. The search takes polynomially many group and linear algebra operations on the presentation, with $p$ counted by value.
+\end{lemma}
+\begin{proof}
+Start with $A=1$. Whenever we find a strictly larger abelian subgroup of $K$ containing $A$ and normal in $L$, test homogeneity on it. Return the subgroup if the test fails. Otherwise replace $A$ by this subgroup and start again. All restrictions used here are semisimple. Indeed, on each copy of $U$ the $K$-translates of a simple submodule for the normal subgroup span the copy. The tests use the decompositions and isomorphism computations of Chapter~\ref{ch:algebras}.
+
+At each restart the algebra $E=\F_p[A]$ on $U$ is a field. It is commutative and acts on copies of one simple module, so its image is a quotient by one maximal ideal. Since the action of $K$ on $U$ is faithful, $A\Le E^\times$ is cyclic. Conjugation by $K$ preserves $E$, with kernel $D=C_K(A)$ since $A$ generates the algebra. Thus
+\begin{equation}\label{eq:field-centralizer}
+                    [K:D]\Le|\Aut(E)|=[E:\F_p]\Le u .
+\end{equation}
+
+\subsection*{Enlarging the abelian subgroup}
+
+Within $D$ we now look for independent reasons why its elements might fail to centralize one another. Suppose $B_1,\ldots,B_{j-1}$ have been chosen. As long as $C_D(B_1\cdots B_{j-1})$ is larger than $A$, choose a minimal normal subgroup of $L/A$ inside
+\begin{equation*}
+                         C_D(B_1\cdots B_{j-1})/A
+\end{equation*}
+and take its preimage $B_j$. For the first choice the available group is $D/A$. All centralizers here are normal in $L$ and contain $A$. To choose the subgroup, intersect an ascending chief series of $L/A$ with the available group and take the first nontrivial intersection. It embeds equivariantly into the corresponding chief factor, since the preceding intersection is trivial. Its image is a nontrivial normal subgroup for the whole action and hence the whole chief factor. This proves minimality and gives a construction by Proposition~\ref{prop:quotient-algorithms}.
+
+An abelian $B_j$ gives the enlargement already described. Otherwise $Z(B_j)=A$. In fact $A$ is central in $B_j$, and for a nonabelian chief factor the quotient $B_j/A$ is centerless. For an elementary abelian chief factor commutation gives a nonzero alternating pairing into $A$. Its radical is invariant under $L$ and is proper, hence zero by minimality. In both cases a noncentral element of $B_j$ belongs to the previous centralizer and leaves the next one. Thus each choice strictly decreases the available centralizer or restarts with a larger $A$. The number of strict changes in either chain is bounded by $\log|K|$.
+
+When the centralizer reaches $A$, put $B=A\prod_j B_j$. Different $B_j$ commute, and each intersects the product of the others and $A$ in exactly $A$, by its center. Also $C_D(B)=A$. Test homogeneity on $B$ itself and return $B$ if the test fails. We can now assume $U|_B$ homogeneous. It remains to show that $A$ satisfies \eqref{eq:terminal-index}.
+
+\subsection*{Two uses of the simple dimension}
+
+For the elementary layers take one representative of each class in their product modulo $A$. All are $E$-linear, since they centralize $A$. In $\End_E(U)$ the corresponding matrices are simultaneous eigenvectors for conjugation by the elementary layers. The eigenvalues are the commutators in $A\Le E^\times$. The pairings are nondegenerate and distinct layers commute, so different classes give different characters. Such eigenvectors are independent. In a shortest dependence, conjugate by an element distinguishing two characters and subtract a scalar multiple of the dependence to remove one of them while retaining the other. Consequently
+\begin{equation}\label{eq:elementary-square}
+                 \prod_{j:\,B_j/A\ {\rm elementary}}|B_j/A|
+                         \Le(\dim_E U)^2\Le u^2 .
+\end{equation}
+In particular no characteristic issue arises in this count. A nonidentity commutator for an elementary layer has order its defining prime, which cannot be $p$ in $E^\times$.
+
+For a nonabelian layer write $B_j/A=T_j^{r_j}$. Each simple constituent of $U|_B$ is faithful on $B$ because the restriction is homogeneous and faithful. Lemma~\ref{lem:perfect-lifts} supplies $r_j$ commuting perfect lifts in $B_j$. They commute also with the other layers, and together with the elementary preimages and $A$ these lifts generate $B$. Apply Lemma~\ref{lem:perfect-degree} to one simple constituent. We obtain
+\begin{equation}\label{eq:nonabelian-log}
+                           \sum_{j:\,B_j/A\ {\rm nonabelian}}r_j\Le\log u .
+\end{equation}
+
+To bound $D/A$, take the conjugation images of $D$ on all $B_j$. Their joint kernel is $C_D(B)=A$. On an elementary quotient $B_j/A$ the action is completely reducible, by restricting the simple action of $L$ to its normal subgroup $D$. The log order of the image is at most $14\eta\log|B_j/A|$ by Lemma~\ref{lem:primitive-bounds}. On $T_j^{r_j}$ the position permutation costs at most $14\eta r_j$, and the automorphisms at most $2\eta r_j$ by \eqref{eq:automorphism-order}.
+
+The remaining automorphisms of $B_j$ are trivial on the quotient and fix $A$ pointwise. Taking the difference from the identity embeds this kernel into $\Hom(B_j/A,A)$ because $A$ is central. The latter group has order at most $|B_j/A|$ for an elementary quotient by cyclicity of $A$, and is trivial for a perfect quotient. Adding the costs in \eqref{eq:field-centralizer}, \eqref{eq:elementary-square} and \eqref{eq:nonabelian-log} gives
+\begin{equation*}
+                  \log[K:A]\Le\bigl(1+2(14\eta+1)+16\eta\bigr)\log u
+                                  \Le64\eta\log(u+1).
+\end{equation*}
+This also covers $u=1$, when $K=A$.
+\end{proof}
+
+\subsection*{Which kernel acts on a block}
+
+Suppose we found a splitting subgroup $B$. On one copy of $U$ the $B$-types form a transitive $K$-set. Every $K$-isomorphism between copies carries each $B$-isotypic component to the component of the same type. Thus the types on that one copy already give all the types on $V$, with the same permutation by $K$. Normality of $B$ in $L$ makes the full set an $L$-set.
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::blocks
+\begin{definition}\label{def:split-groups}
+Take a maximal proper $L$-invariant partition of the $B$-types, allowing the partition into singletons. Group the isotypic components in each block, giving $V=\bigoplus_{j=1}^b V_j$ with $b\Ge2$. Let $L_j,K_j$ be the stabilizers of block $j$ and $K_\circ$ the kernel of $K$ on all the blocks. Define the \emph{block images}
+\begin{equation}\label{eq:split-images}
+                   J_j=(K_j)^{V_j},\qquad
+                   R_j=(K_\circ)^{V_j}\trianglelefteq J_j .
+\end{equation}
+\end{definition}
+
+Here maximality means that the only strictly coarser invariant partition is the one-block partition. To find it, start with the singleton partition. Try identifying two classes and closing under the generators and equivalence. Whenever the result is still proper, adopt it and repeat. If there is a proper coarsening it contains one of the tried identifications and its closure. The search is polynomial and leaves a primitive $L$-action on the blocks. The $K$-action remains transitive. In particular $K_\circ$ is normal in $L$.
+
+% PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::prop::split
+\begin{proposition}\label{prop:homogeneous-split}
+In the cyclic case of Lemma~\ref{lem:cyclic-split} the homogeneous task is terminal. A split gives at most $b^2$ homogeneous tasks with kernel images $J_j$ and simple dimension $u/b$, and at most one preliminary intersection of mass at most $u\log p$ with kernel factors $R_j$. All are sections of $K$. The action of $L$ transports the pairs $(J_j,R_j)$.
+\end{proposition}
+\begin{proof}
+In the cyclic case use the whole $L$ as a terminal top and apply Proposition~\ref{prop:relative-affine}. The added kernel $K$ has a cyclic subgroup normal in $L$ with the index bound \eqref{eq:terminal-index}. This last extension is used only for relative requests. There is no further structural call from this task. This includes $K=1$.
+
+In a split, intersect the block decomposition with one copy of $U$. The piece in $V_j$ is simple for $K_j$, since the translates of a proper nonzero submodule in the distinct blocks would sum to a proper nonzero $K$-submodule of $U$. The pieces have equal dimension $u/b$. Every isomorphism between copies of $U$ respects this decomposition. Thus $V_j$ is homogeneous on $K_j$ with this simple dimension.
+
+For $j\mapsto k$ choose $t\in K$ making that movement. In Lemma~\ref{lem:component-entry} use the image of
+\begin{equation}\label{eq:block-joint}
+                   L_j\longrightarrow Q_0\times\GL(V_j),\qquad
+                   g\longmapsto\bigl(\pi(g),\bar g|_{V_j}\bigr).
+\end{equation}
+Every top element lifts into $L_j$. Correct the block movement of any lift on the right by an element of the transitive $K$. Thus the image has the old top and kernel $J_j$. The transporter there is a homogeneous task and pulls back to the full entry in $L_jt$. Keep the old cover restricted to the preimage of $L_j$, taking the joint kernel of the two maps as denominator.
+
+For the table on all blocks we need the movement itself. Use the joint image of the old top and the block permutation, so the groups in Definition~\ref{def:component-entries} are now $D=L$ and $\Gamma=K_\circ$. This is the top controlling the component maps in the entry calculation, even though \eqref{eq:block-joint} needed only $Q_0$ on its stabilizer. By \eqref{eq:primitive-kernel} the new top $Q_1$ satisfies
+\begin{equation}\label{eq:split-top}
+         Q_1=L/K_\circ,\qquad Q_1/(K/K_\circ)\simeq Q_0,\qquad
+                           \log[K:K_\circ]\Le32\eta\log b .
+\end{equation}
+Indeed the induced $K$ is normal and transitive in the primitive image of $L$. Lemma~\ref{lem:independent-copies} applied to the entries already computed in $L$ therefore uses $R_j$ as its independent factors. Assign charge $v_j=(u/b)\log p$ to each. Normality of $K,K_\circ$ in $L$ gives the transport of pairs in \eqref{eq:split-images}. Each factor is a section of $K$, with
+\begin{equation*}
+                  \log|R_j|\Le\log|J_j|\Le14\eta (u/b)\log p
+\end{equation*}
+by Lemma~\ref{lem:primitive-bounds} on the simple type of $J_j$.
+
+For the preliminary cover adjoin the $b$ block points to the old top domain. Use one copy of the old local part per block, transporting the copies by $L$. Add the preimage of $K_\circ$ on each copy independently. At trivial new top the simultaneous element lies over $K_\circ$. If the $j$th copy is fixed pointwise, the independent correction there followed by that element has trivial image by the old pointwise condition. This proves the required condition for $R_j$ as in the proof of Proposition~\ref{prop:principal-children}.
+\end{proof}
+
+An element fixing one block may still move all the others. It can be used to fill a table entry, but cannot be copied independently once a movement of all the blocks has been prescribed. The difference between $J_j$ and $R_j$ in \eqref{eq:split-images} is exactly this freedom. It will determine which group can be used to recognize a large normal subgroup in the final reduction.
+\fi
+
+\section{Preliminary intersections}\label{sec:preliminary-intersections}
+\ifoutline\else
+The charge of one summand remembers the size of a vector, whereas the mass in an ordinary intersection measures a group. Even for an irreducible group, bounding its order by that of the full linear group would replace a dimension by its square. This loss would recur at every change from a vector question to an intersection. We need a linear comparison. The reason one is possible is that, when the comparison fails for the whole group, almost all its mass lies in a single normal section. On that section we can use the linked projections of Chapter~\ref{ch:nonabelian-layers}.
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::def::heavy
+\begin{definition}\label{def:large-test}
+Let $K$ be finite with solvable radical $S$. For each minimal normal subgroup of $K/S$ take its preimage $P$ and the last derived term $E=P^{(\infty)}$ of $P$. Put $Z=Z(E)$. The \emph{large-factor test} accepts $E$ if $[E,S]=1$, if $E/Z=T^r$ for a nonabelian simple $T$ with $K$ transitive on the factors, and if
+\begin{equation}\label{eq:large-test}
+                         \tau(E/Z)>2\bigl(\tau(K/E)+\log|Z|\bigr).
+\end{equation}
+An empty list gives no success.
+\end{definition}
+
+The test mentions neither a field nor a representation. This matters when two blocks have been identified by transport and the groups on them are presented in different coordinates. We will use an irreducible representation to prove that the test finds the required section whenever the mass exceeds the linear allowance.
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::normalizer
+\begin{lemma}\label{lem:dual-bounds}
+Let $K\Le\GL_m(p)$ be irreducible, $p$ prime and $w=m\log p$. For $N\trianglelefteq K$ with $C=C_K(N)$,
+\begin{align}
+                    \tau(K/NC)&\Le46w,\label{eq:outer-mass}\\
+                    \tau(K/N)&\Le47w &&\text{if }\log|N|>w,\label{eq:normal-mass}\\
+                    \tau(K/C)&\Le47w &&\text{if }\log|N|\Le w.\label{eq:central-mass}
+\end{align}
+\end{lemma}
+\begin{proof}
+The group of translations extended by $K$ is primitive on the $p^m$ vectors. A block containing zero is carried onto itself by translation by any of its elements, since the translate meets the block. It is therefore an additive subgroup and hence an $\F_p$-subspace. It is also invariant under $K$, proving primitivity. By the bound on $a(D)$ in \eqref{eq:primitive-bounds} the sum of the log orders of the abelian composition factors of $K$ is at most $4w$. We shall use this bound for a solvable subnormal section.
+
+On restriction to $N$ the space is semisimple and the $t$ isotypic components are permuted transitively by $K$. Each consists of $a$ copies of a simple module of dimension $v$ with commuting field $\F_{p^f}$, so $m=tav$. Let $N_i$ be the image on one copy in component $i$. Their joint action is faithful. An element of $N_i$ acts in dimension $v/f$ over the commuting field. In the other direction a map centralizing $N$ preserves each component and acts on its $a$ copies by an array of intertwiners in that field. Thus
+\begin{equation}\label{eq:dual-dimensions}
+                  \log|N|\Le tv^2(\log p)/f,\qquad
+                  \log|C|\Le tfa^2\log p .
+\end{equation}
+These inequalities measure, respectively, the dimension of a simple type and its multiplicity. Their right sides have product $w^2$.
+
+Let $K_1$ be the kernel on the $t$ components. The permutation costs at most $10t$ in mass by \eqref{eq:mass-permutation}, including zero cost if $t=1$. Conjugation by an element of $K_1$ preserves the kernel of every map $N\to N_i$. The induced automorphism of $N_i$ is realized by a linear normalizer on just one simple copy. Indeed it carries that copy to an isomorphic one. Compose with an $N$-isomorphism back to the first.
+
+Put $H_i=N_{\GL_v(p)}(N_i)$. For $p^v>3^{16}$ apply \citet[Theorem~10.4]{GMP17} to $N_i\trianglelefteq H_i$. The required irreducibility over $\F_p$ holds by the choice of a simple copy, and the theorem gives $[H_i:N_i]<p^v$. In the remaining range $v\Le16\log 3<26$, so $\log|H_i|\Le v^2\log p\Le32v\log p$. In either range the image in $\Out(N_i)$ costs at most $32v\log p$ in log order, since it is a section of $H_i/N_i$.
+
+Let $K_2$ be the kernel in $K_1$ of all these outer actions. Write $D$ for the group of automorphisms of $N$ induced by $K_2$, and $I$ for the image of $N$ there. Then
+\begin{equation*}
+               I\trianglelefteq D\Le\prod_{i=1}^t\Inn(N_i),\qquad
+                            D/I\simeq K_2/NC .
+\end{equation*}
+Indeed the $N_i$ separate points and $C$ fixes each component. The subgroup $I$ projects onto every factor. Consequently every coordinate kernel in $D$ maps onto $D/I$, since an element of $I$ can cancel that coordinate. If $D/I$ were nonsolvable, take the preimage in $D$ of its last nontrivial derived term. The coordinate kernels in this preimage would all map onto that nontrivial perfect term by the same cancellation. Their intersection is trivial, contradicting Lemma~\ref{lem:perfect-image}. Thus $D/I$ is solvable.
+
+As $K_2\trianglelefteq K_1\trianglelefteq K$, all factors of this solvable quotient occur among the abelian composition factors counted at the start. By additivity,
+\begin{equation*}
+                        \tau(K/NC)\Le10t+32tv\log p+4w\Le46w .
+\end{equation*}
+If $\log|N|>w$, then \eqref{eq:dual-dimensions} gives $\log|C|<w$. Passing in \eqref{eq:outer-mass} to $K/N$ adds less than $w$ in mass. If $\log|N|\Le w$, passing to $K/C$ adds at most $\tau(N)\Le w$. These are the two claimed bounds.
+\end{proof}
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::thm::heavy
+\begin{proposition}\label{prop:large-alternative}
+For $K,w$ as in Lemma~\ref{lem:dual-bounds} the large-factor test accepts at most one candidate. If none is accepted, $\tau(K)\Le512w$. A successful $E$ is characteristic, perfect and satisfies
+\begin{equation}\label{eq:large-complement}
+                          \tau(K/E)+\log|Z(E)|\Le512w .
+\end{equation}
+On a permutation quotient in $\widehat\Gamma_d$ the test uses the cover and small domains for the simple factors.
+\end{proposition}
+\begin{proof}
+Suppose $\tau(K)>512w$. The order of $K$ exceeds $2^w$. In a chief series take the consecutive terms $N<M$ straddling this threshold, so $\log|N|\Le w<\log|M|$. By \eqref{eq:normal-mass} for $M$, \eqref{eq:central-mass} for $N$ and additivity,
+\begin{equation}\label{eq:crossing-chief}
+        \tau(K/M)\Le47w,\quad \tau(N)\Le w,\quad
+        \tau(K/C_K(N))\Le47w,\quad \tau(M/N)>464w .
+\end{equation}
+The last factor is nonabelian by the $4w$ estimate in the proof of Lemma~\ref{lem:dual-bounds}. Put $E_0=M\cap C_K(N)$. If $E_0\Le N$, then $M/N$ would be a quotient of $M/E_0$, a subgroup of $K/C_K(N)$. This would bound its mass by $47w$. The image of $E_0$ in $M/N$ is normal under $K$, hence full by minimality.
+
+The kernel on $E_0$ is $Z(N)$, central in $E_0$. By Lemma~\ref{lem:perfect-lifts}, $E=E_0'$ is perfect with $E/Z(E)\simeq M/N$, equivariantly for $K$. In particular $K$ is transitive on the simple factors. With $S$ as in Definition~\ref{def:large-test}, $E\cap S$ has solvable normal image in this product and is therefore contained in $Z(E)$. Conversely $Z(E)$ is abelian and normal in $K$, hence lies in $S$. Each element of $S$ induces an automorphism of $E$ trivial modulo $Z(E)$, so it centralizes $E$ by Lemma~\ref{lem:perfect-lifts}.
+
+It follows that $ES/S$ is minimal normal in $K/S$. Moreover $(ES)^{(\infty)}=E$, since $E$ is perfect and $ES/E$ is solvable. This is one of the candidates, and subtracting the mass of $M/N\simeq E/Z(E)$ gives
+\begin{equation*}
+                    \tau(K/E)+\log|Z(E)|=\tau(K/M)+\tau(N)\Le48w .
+\end{equation*}
+Twice this allowance is less than the $464w$ lower bound in \eqref{eq:crossing-chief}, so \eqref{eq:large-test} holds.
+
+For uniqueness consider any accepted $E$. It maps onto the corresponding minimal normal subgroup of $K/S$, since that subgroup is perfect. Again $E\cap S=Z(E)$, this time directly from the centralization test and normality of the center. If two distinct candidates passed, the second minimal normal subgroup would embed in $K/(E_1S)$ because its intersection with the first is trivial. Its mass would be at most $\tau(K/E_1)$, less than half the mass of the first minimal normal subgroup. Interchanging the two gives a contradiction. All conditions are invariant under automorphisms, so the unique success is characteristic. If $\tau(K)\Le512w$ then \eqref{eq:large-complement} follows at once by additivity.
+
+For the construction use Proposition~\ref{prop:quotient-algorithms} to compute $S$ and list the minimal normal subgroups of the radical-free quotient. Lift each, descend its derived series to equality and compute its center. Test the prescribed actions on the factors and the commutators on generators. Each mass is the logarithm of an integer obtained by multiplying the orders or power-of-two caps of \eqref{eq:mass-simple}. Thus \eqref{eq:large-test} is an integer comparison, including equality at the boundary.
+\end{proof}
+
+\subsection*{Restoring the relations among summands}
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::def::direct
+Call a preliminary intersection produced by Proposition~\ref{prop:nonprincipal-children} or Proposition~\ref{prop:principal-children} a \emph{direct preliminary intersection}. Write $K_i$ for its mutually isomorphic independent factors in $\cE$. Each has a faithful simple representation of dimension times $\log p$ at most $v_i$. The two operands of \eqref{eq:preliminary} are the joint image and the transporter. Restrict them to the common top coset, rejecting if empty, and multiply both on the right by the inverse of a lift of a representative in the first operand. We can thus write them as $A$ and $Bz$ with the same source top and with $z$ of trivial top.
+
+Let $\Delta$ be the top kernel of $A$. It projects onto every $K_i$. The top kernel of $B$ is independent across coordinates by Lemma~\ref{lem:independent-copies}. The restrictions and translation have preserved these two source kernels. Retain the identifications of the original groups $K_i$ even when the restricted top loses transitivity.
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::direct
+\begin{lemma}\label{lem:direct-preliminary}
+If the large-factor test fails on the direct factors, one ordinary task of mass at most $512m_{\mathrm R}$ suffices. Otherwise write $E_i$ for the accepted groups and $Z_i=Z(E_i)$. We need one ordinary task with factors $K_i/E_i$, linked row comparisons and the abelian procedure on $\prod_i Z_i$. All remaining kernel factors are sections of individual $K_i/E_i$, and
+\begin{equation}\label{eq:direct-mass}
+       \sum_i\bigl(\tau(K_i/E_i)+\log|Z_i|\bigr)\Le512m_{\mathrm R},\qquad
+                    \tau(K_i/E_i)<\tfrac12\tau(K_i) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By invariance the outcome is the same for every factor. On failure retain $\cE$ and use Proposition~\ref{prop:large-alternative} to bound its ordinary mass. On success \eqref{eq:large-complement} and \eqref{eq:large-test} give \eqref{eq:direct-mass}. We explain how to remove the large products without creating a second copy of this mass.
+
+First pass to the quotient by $Z_*=\prod_i Z_i$, retaining $A,Bz,\Delta$ for the images. Put
+\begin{equation}\label{eq:direct-factors}
+        D_i=K_i/Z_i,\qquad F_i=E_i/Z_i\simeq T^r,\qquad
+        P_i^*=\im\bigl(D_i\longrightarrow\Aut(F_i)\bigr).
+\end{equation}
+All $P_i^*$ are isomorphic. Each contains the inner group of $F_i$, identified with $F_i$, and acts transitively on its factors. Thus $F_i$ is its unique minimal normal subgroup. A normal subgroup disjoint from $F_i$ would centralize $F_i$ and hence be trivial in $\Aut(F_i)$. The section bounds give $r\Le\log|K_i|\Le M_0$ positions.
+
+Consider the maps from $\Delta$ to all $P_i^*$ and all $D_i/F_i$. Each map is onto. They are jointly faithful, since trivial residual images put the coordinates in $F_i$, where the inner action is faithful. Group the $P_i^*$ by equality of projection kernels. Unequal kernels on this list are incomparable because the indices are equal. No kernel on the residual list can be contained in one on the first list. Such a containment would make $P_i^*$ a quotient of some $D_j/F_j$, whereas
+\begin{equation*}
+              \tau(D_j/F_j)=\tau(K_j/E_j)<\tau(F_i)\Le\tau(P_i^*)
+\end{equation*}
+by \eqref{eq:large-test} and the identifications between coordinates.
+
+Lemma~\ref{lem:minimal-projection} now puts an independent diagonal copy of $F_i$ on each class in the first list, with identity on every other class and in every residual image. The last requirement matters. It places every coordinate of a lift in its $F_j$. Since conjugation is injective on this product, a trivial conjugation map outside the class means an actual identity there. The independent diagonals thus lie in $\Delta$ on the full coordinates of \eqref{eq:direct-factors}.
+
+Take the joint map $\rho$ on the top and the conjugation action on $F_*=\prod_i F_i$. Enlarge $\rho(A)$ to $\widehat A$ by adjoining its kernel projections independently on the classes just formed. The classes are permuted by the source top, since $A$ normalizes $\Delta$ and transports the projection kernels. One coordinate determines the whole class value. The other side $\rho(B)$ already has independent kernel choices on the singleton rows. The ambient stabilizer image at row $i$ contains $P_i^*$, acts transitively on the $r$ positions and is a section of the ambient row stabilizer. It is local by \eqref{eq:local-group}. Thus Proposition~\ref{prop:linked-intersection} computes
+\begin{equation}\label{eq:direct-linked}
+                                \widehat A\cap\rho(Bz).
+\end{equation}
+
+Pull this answer back inside $Bz$. In the quotient by $F_*$ intersect the image of the restricted second side with that of $A$. This is the ordinary child, with factors $D_i/F_i\simeq K_i/E_i$. Pull the result back inside the restricted second side. To verify the intersection modulo $Z_*$, take a surviving $b$ and choose $a\in A$ with the same image modulo $F_*$. Then $ba^{-1}\in F_*$ and $\rho(ba^{-1})\in\widehat A$ by the linked comparison. On each class its inner maps are identified by the equal-kernel isomorphisms, which transport the unique minimal normal subgroups. The independent diagonals in $\Delta$ give an element of $\Delta\cap F_*$ with this very tuple. Injectivity on $F_*$ forces it to be $ba^{-1}$, so $b\in A$. Conversely every common value survives both comparisons.
+
+We now have the full intersection modulo $Z_*$. Lift all agreeing pairs by Lemma~\ref{lem:paired-pullback} and use Proposition~\ref{prop:pair-equations} on the centers. In \eqref{eq:central-parts} the centralizing groups are $E_i$. Lemmas~\ref{lem:orbit-faithful} and~\ref{lem:type-support} therefore give only sections of $K_i/E_i$. Restoring the common right translation finishes the calculation.
+\end{proof}
+
+\subsection*{One action on all blocks}
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::def::split
+A \emph{split preliminary intersection} is one produced by Proposition~\ref{prop:homogeneous-split}. Now the top is $Q_1$ of \eqref{eq:split-top} and the actual kernel of $H=\cE$ is $\prod_j R_j$. Retain the containing groups $J_j$ of \eqref{eq:split-images}, the simultaneous image of $L$ and the charges $v_j=(u/b)\log p$. The table may have cut the allowed top values down considerably. We impose that restriction on the two cosets only, keeping the whole ambient group $H$.
+
+The reason for using this larger action can be seen even before testing for a large factor. The group $J_j$ acts irreducibly on one simple piece, whereas $R_j$ may preserve several subspaces of that piece. After a successful test, the analogous failure of transitivity on simple factors would prevent the use of one local group on the block. We will use transitivity on the entire set of positions across the blocks.
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::aggregate
+\begin{lemma}\label{lem:split-preliminary}
+A split preliminary intersection either converts to an ordinary task of mass at most $512m_{\mathrm R}$ or has the following reduction. The successful subgroups $E_j$ in $J_j$ lie in $R_j$. With $Z_j=Z(E_j)$ and $E_j/Z_j\simeq T^r$,
+\begin{equation}\label{eq:split-mass}
+           \tau(R_j/E_j)+\log|Z_j|\Le512v_j,\qquad
+           \tau(R_j/E_j)<\tfrac12\tau(R_j) .
+\end{equation}
+Intersect once in the product of the top and a local group on $br\Le u\Le M_0$ positions. Use one ordinary task with two copies of each $R_j/E_j$ and the abelian procedure on $\prod_j Z_j$. Its kernel factors are sections of $R_j/E_j$.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{prop:large-alternative} to $J_j$ on the simple type of dimension $u/b$. On failure $\tau(R_j)\Le\tau(J_j)\Le512v_j$. On success the image of $R_j\cap E_j$ in $E_j/Z_j$ is normal under $J_j$, hence trivial or full. In the first case
+\begin{equation*}
+                     \tau(R_j)\Le\tau(J_j/E_j)+\log|Z_j|\Le512v_j .
+\end{equation*}
+In either small case we may convert to the ordinary task on $H$. In the full case $E_j=(R_j\cap E_j)Z_j$, so taking derived groups gives $E_j\Le R_j$ by perfectness. Now $R_j/E_j\Le J_j/E_j$ and the strict test \eqref{eq:large-test} gives $\tau(E_j/Z_j)>2\tau(R_j/E_j)$. Additivity and \eqref{eq:large-complement} give \eqref{eq:split-mass}. The transport of the pairs $(J_j,R_j)$ and the invariance of the test make the alternatives uniform.
+
+Pass to $\bar H=H/Z_*$ with $Z_*=\prod_j Z_j$ and let $B$ be the image of $\bar H$ by conjugation on $F=\prod_j(E_j/Z_j)$. These products are normal because the independent groups normalize their own factors and the simultaneous action transports them. The group $B$ contains all inner maps. A lift from $K$ can take a chosen block to any prescribed block. The stabilizer in $K$ of the latter induces $J_j$ there and can then move the arriving simple factor to any desired position in that block. Both maps belong to the full simultaneous action in $H$, so $B$ is transitive on the $br$ positions even if no $R_j$ is transitive on its $r$ positions.
+
+To bound their number, restrict the faithful simple type for $J_j$ to $E_j$. It is semisimple by normality, and its simple constituents are jointly faithful. By Lemma~\ref{lem:perfect-lifts} there are $r$ commuting perfect lifts generating $E_j$. On a constituent where $s$ have nontrivial image, apply Lemma~\ref{lem:perfect-degree} to the image group to get dimension at least $2^s$. Every lift contributes at least once by faithfulness. Summing with multiplicity gives
+\begin{equation}\label{eq:aggregate-positions}
+             r\Le\sum_{\text{constituents}}s\Le u/b,\qquad
+             br\Le u\Le u\log p\Le M_0 .
+\end{equation}
+The last bound starts at \eqref{eq:support-incidences} and persists under division of the simple dimension. Since $B$ is a quotient of the ambient group, it also has the required parameter bound. This proves locality.
+
+Modulo $Z_*$ compare the two cosets first in the joint image $\rho$ on $Q_1\times B$. Lift all agreeing pairs by Lemma~\ref{lem:paired-pullback}. To require equality also modulo $F$, intersect the image of these pairs with the diagonal in
+\begin{equation*}
+          (\bar H/F)\times_{Q_1}(\bar H/F)
+                =\{(x,y)\in(\bar H/F)^2:\pi(x)=\pi(y)\},
+\end{equation*}
+where $\pi$ denotes the induced top map. As in \eqref{eq:paired-upper} this gives a single ordinary task with two independent copies of each $R_j/E_j$. The cover uses the paired local parts with the corresponding larger denominators. Pull the diagonal answer back inside the paired coset already agreeing under $\rho$. For a surviving pair $(a,b)$ we have $ab^{-1}\in F\cap\ker\rho=1$, since the inner action of $F$ is faithful. Every equal pair survives, so the intersection modulo $Z_*$ is exact.
+
+Project these equal pairs to either coordinate. Apply Lemma~\ref{lem:paired-pullback} to this intersection and the original cosets to lift all pairs agreeing modulo $Z_*$. The centralizing groups in \eqref{eq:central-parts} are again the $E_j$, now inside $R_j$. Proposition~\ref{prop:pair-equations} followed by the two support lemmas gives only sections of $R_j/E_j$.
+\end{proof}
+
+\subsection*{The cost of changing the question}
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::cor::charges
+\begin{proposition}\label{prop:preliminary-children}
+For either kind of preliminary intersection, conversion to an ordinary task preserves the potential. Call all other nonterminal preliminary tasks \emph{exceptional}. At an exceptional task each edge to a child with nontrivial kernel decreases the potential by at least one. In all cases the total mass of ordinary children is at most $1024m_{\mathrm R}$, and the total charge of the simple equations is at most $512m_{\mathrm R}$.
+\end{proposition}
+\begin{proof}
+Conversion retains precisely the old kernel factors, so the maximum of $\varphi$ is unchanged. In the exceptional cases every remaining nontrivial factor is a section of a quotient with less than half the old local mass by \eqref{eq:direct-mass} or \eqref{eq:split-mass}. Its height cannot increase by Proposition~\ref{prop:height}, and the term $\log\tau$ drops by more than one. For the center equations, Lemmas~\ref{lem:direct-preliminary} and~\ref{lem:split-preliminary} place the children's factors in sections of the same quotients. The linked comparison in \eqref{eq:direct-linked} and the action on the positions counted by \eqref{eq:aggregate-positions} require only relative requests. In each case sum the estimates, allowing two quotient copies for the paired comparison. Proposition~\ref{prop:pair-equations} bounds the equation charges by the sum of the log orders of the centers.
+\end{proof}
+
+Figure~\ref{fig:homogeneous-split} follows one split to the ordinary intersection that may result from it. The two right-hand branches are alternatives. In the exceptional case comparing centers may also produce vector tasks and preliminary intersections. The center charge is an allowance for their equations, before counting their children.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/homogeneous-split}
+  \caption{A split into $b$ blocks. The masses in the vector and preliminary boxes are per task. The ordinary branches are alternatives. The center charge belongs to the exceptional branch.}
+  \label{fig:homogeneous-split}
+\end{figure}
+
+For use in the next chapter collect the estimates in Table~\ref{tab:structural-costs}. At an ordinary task the upper and projected children are counted in \eqref{eq:ordinary-children}. The remaining equations have total charge at most $4m$ by Proposition~\ref{prop:ordinary-children}. Their kernel factors are sections of $P_i/F_i$ by Lemmas~\ref{lem:orbit-faithful} and~\ref{lem:type-support}. By the choice of witness in \eqref{eq:ordinary-potential}, height drops by at least one on passage from $P_i$ to $P_i/F_i$. This applies to the factors of these children too. We can use the smaller common margin $\Delta_0$ of \eqref{eq:potential-margins} for every ordinary edge. At a vector split the section property of Proposition~\ref{prop:homogeneous-split} prevents an increase of potential, even though the top in \eqref{eq:split-top} can grow.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    Parent of mass $m$ & Total $\mathrm C$ mass & Equation charge & Drop in $\Phi$ \\
+    \midrule
+    Ordinary $\mathrm C$ & $\Le57m$ & $\Le4m$ & $\Ge\Delta_0$ \\
+    Converting $\mathrm R$ & $\Le512m$ & $0$ & $0$ \\
+    Exceptional $\mathrm R$ & $\Le1024m$ & $\Le512m$ & $\Ge1$ \\
+    \midrule
+    Source & $\mathrm V$ tasks & $\mathrm R$ tasks & Drop in $\Phi$ \\
+    \midrule
+    Nonprincipal, charge $v$ & none & $1$ of mass $\Le v$ & inherited \\
+    Principal, charge $v$ & $z^2$ of mass $\Le v/z$ & $1$ of mass $\Le v$ & inherited \\
+    Splitting $\mathrm V$, mass $m$ & $b^2$ of mass $m/b$ & $1$ of mass $\Le m$ & $\Ge0$ \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Upper bounds for one reduction, with $z$ types or $b$ blocks. Masses in the lower half are per task. Equation rows inherit the drop of their parent for children with nontrivial kernel. A local solution creates no task.}
+  \label{tab:structural-costs}
+\end{table}
+
+\subsection*{Nine successful entries and an empty intersection}
+
+Consider the signed permutation matrices on $\F_3^3$ for which the product of the three nonzero entries is one. Let $L=K$ be this group, with trivial top. The diagonal subgroup $B$ of even sign changes has three distinct characters on the coordinate lines. Its invariant subspaces are sums of these lines, as we see by applying the projections $(1+g)/2$ for the three diagonal elements $g$ changing two signs. The permutations of the axes are transitive, so the module is simple. Thus $u=3$ and $\ell=1$ in \eqref{eq:homogeneous-task}, taking $M_0\Ge 3\log 3$.
+
+The subgroup $B$ supplies a split into three blocks. The stabilizer of any one block induces both signs on it, and so does the subgroup fixing all blocks. Hence $J_j=R_j=\{1,-1\}$ in \eqref{eq:split-images}, although $K_\circ=B$ has only four elements. The new top $Q_1$ is $S_3$. Compare the vectors
+\begin{equation*}
+                            x=(1,1,1),\qquad y=(-1,1,1).
+\end{equation*}
+Each of the nine ordered pairs of axes gives a successful entry. Even after prescribing the entire permutation we can realize the required sign at any one arriving axis by using a second sign change elsewhere if needed. The enlarged group of Definition~\ref{def:preliminary} allows all eight sign patterns. Its transporter has six elements, one over each permutation.
+
+The preliminary intersection is empty. The product of the coordinates is invariant under $K$, and it takes different values at the two displayed vectors. For comparison, replace the target by $(-1,-1,1)$. Now all six elements of the enlarged transporter survive. Their coset is the permutation subgroup followed on the right by $\diag(-1,-1,1)$. The top table is identical in the two calculations. The independent corrections and the final intersection distinguish them.
+
+The equations in the lower half of Table~\ref{tab:structural-costs} are part of the calculation at their parent. They do not create an intervening level of recursion. The distinction has a numerical consequence. At a vector split the sum of the masses of the vector children alone could be $bm$. Their fourth powers, however, sum to at most $b^2(m/b)^4=m^4/b^2$. The saving comes from paying for one simple copy in \eqref{eq:homogeneous-task}. To use it we must still count the visits to intersections and control the permutation domains on which the surviving choices are stored. These are the two questions to which we turn next.
+\fi

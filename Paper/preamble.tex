@@ -1,0 +1,182 @@
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[amsmath,thmmarks,framed]{ntheorem}
+\usepackage{authblk}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\definecolor{Ink}{HTML}{192F42}
+\definecolor{Accent}{HTML}{285F64}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+
+\newcommand{\PaperKeywords}{graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting}
+
+% Define the shared title page before hyperref wraps the contact footnotes.
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+    \centering
+    \null\ifoutline\vspace*{.16\textheight}\else\vspace*{.075\textheight}\fi
+    \ifoutline
+      {\color{Accent}\large\scshape Manuscript outline\par}
+    \else
+      \ifpartfour
+        {\color{Accent}\large\scshape
+         \ifpartone Part I\quad The graph problem\else
+           \ifparttwo Parts I and II\else
+             \ifpartthree Parts I--III\else\ifpartfour Parts I--IV\fi\fi\fi\fi\par}
+      \fi
+    \fi
+    \vspace{20pt}
+    {\color{Ink}\fontsize{25}{31}\selectfont\bfseries\@title\par}
+    \vspace{21pt}
+    {\color{Accent}\rule{4em}{.6pt}\par}
+    \vspace{19pt}
+    {\renewcommand{\Authfont}{\Large}\@author\par}
+    \vspace{20pt}
+    {\large\@date\par}
+    \vfill
+    \ifoutline\else
+      \begin{minipage}{.85\textwidth}
+        \centering{\large\bfseries\color{Ink}\abstractname\par}
+        \medskip
+        \begin{minipage}{\linewidth}
+          \input{abstract}
+
+          \medskip
+          {\raggedright\noindent\textbf{\color{Accent}Keywords}\quad\PaperKeywords.\par}
+        \end{minipage}
+      \end{minipage}
+      \vfill
+    \fi
+    \@thanks
+  \end{titlepage}
+  \setcounter{footnote}{0}%
+}
+\makeatother
+
+\usepackage[colorlinks=true,linkcolor=red,linktoc=all,bookmarksnumbered=true,bookmarksdepth=1,citecolor=darkgreen,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Graph Isomorphism at Bounded Maximum Degree is FPT},
+  pdfauthor={Xuda Ye, Deming Chu and Guang Lin},
+  pdfkeywords={\PaperKeywords}
+}
+
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+% The report class numbers equations within each chapter.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theorembodyfont{\normalfont}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\unskip\nobreak\hfill\enskip\mbox{$\square$}\par\medskip}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\card}[1]{\lvert #1 \rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\CI}{\operatorname{CI}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\setcounter{tocdepth}{0}
+\raggedbottom
+\emergencystretch=1em
+
+% Title, affiliations and contact footnotes are shared by both layouts.
+\renewcommand{\Authfont}{\large}
+\renewcommand{\Affilfont}{\normalsize}
+\setlength{\affilsep}{1.4em}
+
+\makeatletter
+
+% The outline collects a whole part on one page. In the full manuscript
+% the contents also give individual chapter page numbers.
+\newlength{\OutlineIndent}
+\newcommand{\NextContentsPage}{%
+  \ifoutline\else
+    \newpage
+    \noindent{\color{Ink}\Huge\bfseries\contentsname\par}
+    \vspace{7pt}\hrule\vspace{4pt}
+  \fi}
+\setlength{\OutlineIndent}{.83in}
+\renewcommand{\l@part}[2]{%
+  \par\addvspace{10pt}\noindent
+  {\color{Ink}\large\bfseries\@tempdima=\OutlineIndent #1\hfill #2\par}\nobreak\vskip 2pt}
+\renewcommand{\l@chapter}[2]{%
+  \begingroup
+    \parindent=0pt\leftskip=2em\@tempdima=\dimexpr\OutlineIndent-2em\relax
+    \normalsize\baselineskip=15pt\relax #1\ifoutline\else\hfill #2\fi\par
+  \endgroup}
+\renewcommand{\tableofcontents}{%
+  \noindent{\color{Ink}\Huge\bfseries\contentsname\par}
+  \vspace{7pt}\hrule\vspace{4pt}
+  \@starttoc{toc}}
+\makeatother
+\ifoutline\else\input{layout}\fi

@@ -1,0 +1,170 @@
+\chapter{A second proof for alternating groups}\label{app:alternating}
+\ifoutline\else
+How many letters does one linear measurement of a vector need to see? In Section~\ref{sec:alternating-representations} we chose a functional by looking at the eigenvalues of permutations on disjoint blocks. Here we obtain the same estimate by looking at the shape of a partition. A long first row will give a functional involving few letters. To make this useful, we must bound both the number of letters below that row and the number of ways of choosing them.
+
+There is a preliminary difficulty. The partitions we use describe simple linear representations of the symmetric group. Proposition~\ref{prop:alternating-line} starts with a projective action of the alternating group. We shall see that if the scalar ambiguity cannot be removed, the dimension already pays for keeping every letter.
+\fi
+
+\section{Partitions and the tabloid form}\label{sec:partitions-and-the-tabloid-form}
+\ifoutline\else
+Work over an algebraic closure $K$ of a finite field of characteristic $p$. Imagine writing a list of letters in several rows, then forgetting their order within each row. There are two operations we can still perform. We can permute all the letters, and we can form an alternating sum over the possible orders in the columns of our original list. The distinction between rows and columns will allow us to change the first row while keeping a large part of a matrix of inner products intact.
+
+% PP Pseudo-Proofs/7_vectors/2_alternating.md#7_vectors/2_alternating::def::specht
+\begin{definition}\label{def:tabloid}
+A \emph{partition} $\lambda$ of $j$ is a weakly decreasing sequence of positive integers with sum $j$. It is \emph{$p$-regular} if every part occurs fewer than $p$ times. A \emph{tableau} $t$ fills the left-justified rows of lengths $\lambda_i$ with the $j$ letters, once each. Its \emph{tabloid} $\{t\}$ remembers the set of entries in each row, retaining the order of the rows. Let $M^\lambda$ be the permutation module on these tabloids, with the symmetric bilinear form for which the tabloids are orthonormal.
+
+Write $C_t$ for the group permuting the letters in each column independently. The \emph{polytabloid} $e_t$ and the \emph{Specht module} $S^\lambda$ are given by
+\begin{equation}\label{eq:polytabloid}
+ \kappa_t=\sum_{\pi\in C_t}\sgn(\pi)\pi,\qquad
+ e_t=\{t\}\kappa_t,\qquad S^\lambda=\Span_K\{e_t:t\text{ of shape }\lambda\}.
+\end{equation}
+The quotient by the radical of the restricted form is
+\begin{equation}\label{eq:tabloid-quotient}
+                    D^\lambda=S^\lambda/\bigl(S^\lambda\cap(S^\lambda)^\perp\bigr).
+\end{equation}
+\end{definition}
+
+We adapt the tabloid convention of \citet[Sections 2.1--2.2]{Law22} to right actions. A change of letters takes $e_t$ to the polytabloid of the new tableau by conjugacy of the column groups. The form is invariant, so both the span and the quotient carry actions of $S_j$.
+
+The need to take some care with the form shows up on five letters. Consider the two tableaux
+\begin{equation}\label{eq:reversed-tableaux}
+ t=\begin{array}{ccc}1&2&3\\4&5&\end{array}
+ \qquad\text{and}\qquad
+ t'=\begin{array}{ccc}3&2&1\\5&4&\end{array}.
+\end{equation}
+Each sum in \eqref{eq:polytabloid} has four distinct terms. In characteristic two both self-pairings are zero. Yet the two sums have precisely one tabloid in common. The second row of a common term must meet each of $\{1,4\},\{2,5\}$ and each of $\{3,5\},\{2,4\}$ in one letter. This forces the row $\{4,5\}$, so the mutual pairing is one. Reversing the rows in this way will give a nonzero pairing for every $p$-regular shape.
+
+% PP Pseudo-Proofs/7_vectors/2_alternating.md#7_vectors/2_alternating::lem::classification
+\begin{lemma}\label{lem:tabloid-simples}
+For the $p$-regular partitions of $j$, the modules $D^\lambda$ are nonzero and simple. They give all the simple $K S_j$-modules, once each.
+\end{lemma}
+\begin{proof}
+Fix a tableau $t$ of shape $\lambda$. If two letters from one of its columns lie in the same row of a tabloid $R$ of shape $\mu$, their transposition fixes $R$. Pairing terms by this transposition gives $R\kappa_t=0$, also in characteristic two. In the absence of such a pair, the first $a$ rows of $R$ use at most $\min(a,b)$ letters from a column of height $b$. Summing over the columns gives
+\begin{equation}\label{eq:tabloid-dominance}
+                       \sum_{i\Le a}\mu_i\Le\sum_{i\Le a}\lambda_i
+                       \qquad(a\Ge1),
+\end{equation}
+where missing parts are zero. For $\mu=\lambda$ each column attains its bound at every $a$. Thus row $i$ contains one letter from each column of height at least $i$. These choices give a unique $\pi\in C_t$ with $R=\{t\}\pi$. In this case $R\kappa_t=\sgn(\pi)e_t$ and $\sgn(\pi)$ is the coefficient of $R$ in $e_t$. In the vanishing case that coefficient is zero. Hence
+\begin{equation}\label{eq:tabloid-rank-one}
+                      v\kappa_t=\langle v,e_t\rangle e_t
+                              \qquad(v\in M^\lambda).
+\end{equation}
+A submodule of $S^\lambda$ containing any vector outside the radical contains some $e_t$ and then all its translates. This proves simplicity whenever the quotient is nonzero.
+
+We now compute the pairing suggested by \eqref{eq:reversed-tableaux}. Let $m_b$ count rows of length $b$ and obtain $t'$ by reversing the entries in every row of $t$. We claim that
+\begin{equation}\label{eq:tabloid-reversal}
+                          \langle e_t,e_{t'}\rangle=\prod_{b\Ge1}(m_b!)^b .
+\end{equation}
+Each letter has two column numbers $c,c'$, one in each tableau. Their sum is one more than its original row length. Let $b$ be the greatest row length. In a common tabloid a row of length $b$ receives a letter from every column of $t$ and from every column of $t'$. Summing $c+c'$ over its $b$ letters gives $b(b+1)$. Since each summand is at most $b+1$, each of these letters comes from an original row of length $b$. Removing all these rows exhausts the letters of that length. The same argument now applies to the next length.
+
+For each $b$ we may therefore permute its $m_b$ rows independently in each of the first $b$ columns. These permutations determine the common tabloid uniquely. They are read in reverse column order for $t'$, so the signs of the two terms agree. This proves \eqref{eq:tabloid-reversal}. For a $p$-regular partition each factorial is nonzero in $K$. In particular $e_t$ survives in the quotient, and applying \eqref{eq:tabloid-rank-one} to $e_{t'}$ shows that $\kappa_t$ acts nontrivially there.
+
+If $D^\mu\simeq D^\lambda$ for two such partitions, $\kappa_t$ must also act nontrivially on $M^\mu$, since $D^\mu$ is a subquotient of that module. We obtain \eqref{eq:tabloid-dominance} and, on interchanging the shapes, its reverse. Thus the labels are distinct.
+
+It remains to count how many simple modules there can be. Their traces are linearly independent as functions on the group. Indeed the quotient of the group algebra by its Jacobson radical is a product of full matrix algebras over $K$ by the Artin--Wedderburn theorem. A lift of one diagonal matrix unit in one factor has trace one on its simple module and zero on all the others. Any relation on group elements extends by linearity to these lifts.
+
+Write a permutation as the product of its commuting $p$-part and prime-to-$p$ part, taking powers in the cyclic group it generates. The latter acts diagonally in a suitable basis. On each eigenspace the former acts unipotently, so deleting the $p$-part preserves every trace. Thus these functions are determined by their values on classes of permutations of order prime to $p$. Their cycle partitions have all parts prime to $p$.
+
+To count these partitions, write the multiplicity of each part $b$ in base $p$. A digit $d$ in position $e$ contributes $d$ parts of size $bp^e$. This gives a $p$-regular partition of the same integer. Conversely, split each part into its prime-to-$p$ part and a power of $p$ to recover the digits. The number of available classes equals the number of simple modules already obtained.
+\end{proof}
+
+Suppose now that only $r$ boxes lie below the first row. Choosing which $r$ letters occupy these boxes costs about $r\log(j/r)$ bits. We would like to pay for that choice out of the dimension. Counting tableaux would overestimate the dimension twice, since the polytabloids can be dependent and the restricted form can have a radical. We count independent pairings instead.
+
+% PP Pseudo-Proofs/7_vectors/2_alternating.md#7_vectors/2_alternating::lem::gram
+\begin{lemma}
+Let\label{lem:row-pairings} $\lambda=(j-r,\nu)$ be $p$-regular, with $r\Ge1$ and $j\Ge3r$. Then
+\begin{equation}\label{eq:row-pairings}
+                          \dim D^\lambda\Ge
+                       \binom{j-2\nu_1}{r}\dim D^\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reserve two disjoint sets $A,B$ of $\nu_1$ letters each. For every $r$-subset $S$ of the other letters take all tableaux of shape $\nu$ on $S$. Add a top row in two ways. In the first list put $A$ in its first $\nu_1$ places, in the second put $B$ there. In each list put the remaining unused letters at the end of this row. All columns beyond the first $\nu_1$ have height one.
+
+Pair the polytabloids from the first list with those from the second. In a common term for $S,S'$ the letters below the new row belong to
+\begin{equation*}
+                            (S\cup A)\cap(S'\cup B)=S\cap S'.
+\end{equation*}
+There must be $r$ such letters, forcing $S=S'$. In that case the letters below the row are exactly $S$, so every column permutation occurring in a common term fixes its top entry. Deleting the top row leaves the column permutations for $\nu$ with the same signs. Conversely, a common term below the row extends uniquely since the top tabloid row is the complement of $S$.
+
+The pairing matrix is block diagonal, with one Gram matrix for $\nu$ on each diagonal block. A spanning list gives the rank of the form even with dependent entries. Indeed the associated linear map factors through a surjection onto the space and, on the other side, the injection dual to that surjection. By \eqref{eq:tabloid-quotient} the rank of each block is $\dim D^\nu$, which is positive by Lemma~\ref{lem:tabloid-simples} since deleting a row preserves $p$-regularity. The entire pairing factors through $D^\lambda$ and its dual. Counting the possible $S$ proves \eqref{eq:row-pairings}.
+\end{proof}
+\fi
+
+\section{Projective lifts}\label{sec:projective-lifts}
+\ifoutline\else
+Return to the dual of the module in Proposition~\ref{prop:alternating-line}. Extend scalars to $K$. A \emph{linearization} is a choice of one matrix for each projective operator, indexed by the group elements, such that the chosen matrices form a linear representation. An obstruction can be detected on a bounded set of letters.
+
+% PP Pseudo-Proofs/7_vectors/2_alternating.md#7_vectors/2_alternating::lem::seven
+\begin{lemma}\label{lem:seven-lifts}
+Let a projective action of $A_j$, $j\Ge7$, be given by lifts over a finite field. If it has no linearization over the algebraic closure, its dimension $h$ satisfies
+\begin{equation}\label{eq:seven-lifts}
+                              h\Ge 2^{\lfloor j/7\rfloor}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose first that the action on each natural seven-set can be linearized. Here we restrict the group to the alternating group supported on that set and keep the whole vector space. The linearization is unique, since the ratios of two choices form a scalar character of a perfect group. On two seven-sets differing by one letter the choices agree on the common $A_6$ for the same reason. All seven-sets containing a given triple are connected by exchanges of one letter at a time. Each three-cycle thus receives an unambiguous lift.
+
+Use the presentation \eqref{eq:three-presentation}. Its order argument starts at three letters and applies for every $j$ here. Each of its relations involves at most four letters. We can check the relation inside one seven-set, where all the matrices involved belong to a single linearization. Thus the chosen lifts of the generators give a linearization of the whole action. In the absence of such a lift at least one seven-set fails, and conjugation by a lift of an even permutation carries that failure to every seven-set.
+
+Choose $\lfloor j/7\rfloor$ disjoint seven-sets. For each set take the group of matrices generated over the original finite field by lifts of its permutations. These matrix groups commute with one another. For any fixed lift from one set its commutators with the lifts from another are scalar, independent of rescaling, and give a character of the other $A_7$. Perfectness again makes this character trivial.
+
+We can therefore regard the given space over $K$ as a module for the direct product of the finite matrix groups. Take a simple subquotient. It is an external tensor product of simple modules of the individual factors. To see this, the tensor product of the group algebras is the group algebra of the product. The ideal obtained by inserting the radical in any one position is nilpotent, so annihilates the simple subquotient. Factoring out their sum leaves a tensor product of split semisimple algebras. By \eqref{eq:matrix-tensor} its simple modules are the indicated tensor products.
+
+Each scalar in one matrix group acts on the subquotient by that very scalar. A one-dimensional tensor factor would give a character $\eta$ of this matrix group agreeing with the scalars on its scalar subgroup. For a chosen lift $U_g$ the matrix $\eta(U_g)^{-1}U_g$ would be independent of the lift in that group. The scalar errors of multiplication cancel, giving a linearization on that seven-set. Thus each tensor factor has dimension at least two. The dimension of the subquotient is at most $h$, giving \eqref{eq:seven-lifts}.
+\end{proof}
+\fi
+
+\section{The retained-set estimate}\label{sec:the-retained-set-estimate}
+\ifoutline\else
+A linear action brings the partitions back into play. There are two changes of group to make. We have to pass from $A_j$ to $S_j$ to read the first row. We then have to bring a vector fixed by a group of unused letters back to the particular alternating constituent we started with. The second change needs care in characteristic two, when averaging over the two cosets is unavailable.
+
+% PP Pseudo-Proofs/7_vectors/2_alternating.md#7_vectors/2_alternating::lem::second_bound
+\begin{proposition}\label{prop:second-line}
+Under the hypotheses of Proposition~\ref{prop:alternating-line} one can find an integer $u$ and a dual line invariant under the alternating group off a prescribed $u$-set, with
+\begin{equation*}
+                      u+\log\binom ju\Le24\log h,\qquad
+                      u=j\ \text{or}\ j-u\Ge5 .
+\end{equation*}
+\end{proposition}
+\begin{proof}
+If the dual action does not linearize over $K$, keep every letter. By \eqref{eq:seven-lifts} we have $j<7(1+\log h)\Le14\log h$. Otherwise write $W$ for a linearization over $K$. This $A_j$-module is simple, since any invariant subspace would also be invariant for the absolutely simple projective action.
+
+Induce $W$ to $S_j$ and take a simple quotient $Y$. The induced space is the direct sum of two translates of $W$. The first has nonzero image since its translates generate, so maps injectively. By normality the two images are simple $A_j$-modules. They span $Y$, and their intersection is zero or both images coincide. Hence
+\begin{equation}\label{eq:two-translates}
+             h\Le h'=\dim Y\Le2h,\qquad
+             Y\big|_{A_j}\text{ admits an }A_j\text{-linear surjection onto }W .
+\end{equation}
+In particular the projection exists even when the characteristic divides the index.
+
+By Lemma~\ref{lem:tabloid-simples}, both $Y$ and $Y\otimes\sgn$ have $p$-regular labels. Choose the one with longer first row, either in a tie, and write its label as $\lambda=(j-r,\nu)$. The sign is trivial on $A_j$, so \eqref{eq:two-translates} still holds for the selected module. Since the shape $(j)$ gives dimension one, $r\Ge1$.
+
+Apply Theorems B and C of \citet{KMT20} to this simple $S_j$-module. In odd characteristic the parameter in Theorem B is the maximum of $r$ and the least $a$ for which restriction to $S_{j-a}$ has a one-dimensional submodule. In characteristic two the sign twist has no effect. Thus
+\begin{equation}\label{eq:partition-dimension}
+                         h'\Ge
+             \begin{cases}
+                    2\cdot3^{(r-2)/3},&p\ne2,\\
+                    2^r,&p=2 .
+             \end{cases}
+\end{equation}
+For $r\Ge2$, the logarithm of the first bound in \eqref{eq:partition-dimension} is at least $1+(r-2)/2$. For $r=1$ use $h'\Ge h\Ge2$. Together with \eqref{eq:two-translates} this gives
+\begin{equation}\label{eq:boxes-below}
+                          r\Le2\log h'\Le4\log h .
+\end{equation}
+
+\Needspace{21\baselineskip}
+When $j\Le4r$ we can keep all the letters by \eqref{eq:boxes-below}. We can do the same if $j-2r<5$, since then $j\Le2r+4$. In the remaining case put $u=2r$. We still have to pay for the choice of the retained set. Since $\nu_1\Le r$ and $j>4r$, Lemma~\ref{lem:row-pairings} gives
+\begin{equation*}
+                   h'\Ge\binom{j-2\nu_1}{r}\Ge\biggl(\frac{j}{2r}\biggr)^r .
+\end{equation*}
+Use the binomial estimates from the proof of Proposition~\ref{prop:alternating-line}. Together with \eqref{eq:boxes-below} this yields
+\begin{equation*}
+  2r+\log\binom j{2r}
+       \Le 2r(1+\log\mathrm e)+2\log h'\Le24\log h .
+\end{equation*}
+
+Finally follow the polytabloids through \eqref{eq:tabloid-quotient} and the surjection in \eqref{eq:two-translates}. At least one has nonzero image in $W$. Only $r+\nu_1$ letters of its tableau belong to columns of height at least two. A permutation supported on the other letters fixes the tabloid and commutes with every column permutation. It therefore fixes the polytabloid. Enlarge those $r+\nu_1$ letters to $2r$ and carry that set to the prescribed one by an even permutation. The corresponding translate in $W$ spans the required line over $K$.
+
+For descent take the commutators in \eqref{eq:cycle-commutator} on the complementary letters. They fix the line pointwise. Their joint fixed space has the same dimension over the given field as after scalar extension. The search in the proof of Proposition~\ref{prop:alternating-line} for a minimum of $2^u\binom ju$ therefore finds a line within the bound. Only this linear search is needed in the algorithm. The partitions and the two translates prove that it succeeds.
+\end{proof}
+\fi

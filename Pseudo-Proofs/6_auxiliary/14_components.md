@@ -19,7 +19,7 @@ The two unit systems may share a permutation label. Their corrections act on the
 
 **Definition (Comparison on a charged subspace).**
 
-Use [systems](7_descent.md#6_auxiliary/7_descent::def::systems) on $W$. Let $H\le S_s$ be a direct product on three disjoint parts each with between $s/4$ and $s/2$ letters and a large alternating series, allowing trivial factors. Let $V\le W$ be an $F$-linear subspace stable under right $A$ and left $B$, with
+Use [systems](7_descent.md#6_auxiliary/7_descent::def::systems) on $W$. Let $s\ge1$ and let $H\le S_s$ be a direct product on three disjoint parts each with between $s/4$ and $s/2$ letters and a large alternating series, allowing trivial factors. Let $V\le W$ be an $F$-linear subspace stable under right $A$ and left $B$, with
 $$
             r_h^{-1} V p_h=V,\qquad
             m=\dim_F V\ge\max(\dim_F A,\dim_F B).

@@ -203,7 +203,7 @@ $$
 <a id="7_vectors/4_sources::def::weight"></a>`def::weight` << [5_positions/3_batches::def::mixed](../5_positions/3_batches.md#5_positions/3_batches::def::mixed), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
 **Definition (Weights for listed groups).**
-Write $r=\lceil\log(d+2)\rceil$ and $P=2^{r^2}$. At position $v$ let $\ell_v$ be the log order of the local group, zero at a letter. Use the integer width $a_v=\max(1,\lceil\ell_v\rceil)$ and its binary length $h(a_v)=1+\lfloor\log a_v\rfloor$. Put
+Write $r_d=\lceil\log(d+2)\rceil$ and $\mathfrak{q}_d=2^{r_d^2}$. At position $v$ let $\ell_v$ be the log order of the local group, zero at a letter. Use the integer width $a_v=\max(1,\lceil\ell_v\rceil)$ and its binary length $h(a_v)=1+\lfloor\log a_v\rfloor$. Put
 $$
               \omega(S)=\sum_{v\in S}h(a_v),\qquad
               \omega=\omega(\text{all positions}).
@@ -224,10 +224,10 @@ For a leaf of dimension $m$ with $\log m\le d^5$, consider any mixed instance pr
 
 1. **Source.** A listed local group at a small slot $v$ is an image of a subgroup of $\operatorname{Aut}(T_v)$ by [formal](3_coordinates.md#7_vectors/3_coordinates::lem::formal). Its weight is $O(\log(2+\log|\operatorname{Aut}(T_v)|))$. Sum over the original small slots using [cost](#7_vectors/4_sources::thm::cost). At large slots each retained letter contributes exactly one. There are at most $128\log m$ such letters in total by [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce). The source is used on the original leaf, before passing to tensor powers.
 
-2. **Dimension.** The same reduction gives at most $129\log m$ positions of width at most $10^5r^2$. Therefore
+2. **Dimension.** The same reduction gives at most $129\log m$ positions of width at most $10^5r_d^2$. Therefore
    $$
-     \omega=O\bigl(\log m\,\log(r+2)\bigr)
-             =O\bigl((r+\log(1+\log N))\log(r+2)\bigr)
+     \omega=O\bigl(\log m\,\log(r_d+2)\bigr)
+             =O\bigl((r_d+\log(1+\log N))\log(r_d+2)\bigr)
              =O(d+\log N)
    $$
    by [absorb](../2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb). For $m=1$ there are no positions and the weight is zero. $\blacksquare$

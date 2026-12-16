@@ -1,0 +1,21 @@
+% The circles are at distance one from the omitted root, the squares at two.
+\begin{tikzpicture}[font=\small,text=Ink,
+   old/.style={circle,draw=Ink,fill=white,line width=.75pt,minimum size=17pt,inner sep=1pt},
+   new/.style={rectangle,draw=Accent,fill=Accent!13,line width=.75pt,minimum size=15pt,inner sep=1pt}]
+  \foreach \i in {0,1,2,3}{
+    \node[old] (a\i) at ({90-90*\i}:1.59) {$a_{\i}$};
+    \node[new] (y\i) at ({45-90*\i}:1.59) {$y_{\i}$};
+  }
+  \foreach \i/\j in {0/1,1/2,2/3,3/0}
+     \draw[gi edge] (a\i)--(y\i)--(a\j);
+  \foreach \shift/\i/\j in {5.1/0/1,8.85/2/3}{
+    \begin{scope}[xshift=\shift cm]
+      \node[old] (p) at (-1.05,1.05) {$a'_{\i}$};
+      \node[new] (q) at ( 1.05,1.05) {$y'_{\i}$};
+      \node[old] (s) at ( 1.05,-1.05) {$a'_{\j}$};
+      \node[new] (t) at (-1.05,-1.05) {$y'_{\j}$};
+      \draw[gi edge] (p)--(q)--(s)--(t)--(p);
+    \end{scope}
+  }
+  \draw[thin,Ink!42] (2.84,-1.6)--(2.84,1.6);
+\end{tikzpicture}

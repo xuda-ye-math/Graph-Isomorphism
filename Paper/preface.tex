@@ -1,0 +1,44 @@
+\chapter*{Preface}
+\addcontentsline{toc}{part}{Preface}
+\markboth{Preface}{}
+
+Before we can count the ways to join a set of points, we have to decide when two drawings show the same arrangement. In 1874 Arthur Cayley \citep{Cayley1874} faced this question in the study of chemical isomers. He drew points for atoms and links for bonds, with a limit on the number of links at a point. A carbon atom could have four. For the hydrocarbons he considered, one could erase all the hydrogen atoms and recover them afterwards by filling the vacant places at each carbon. What remained to be counted, in the case of an open chain with possible branches and only single bonds, were trees of degree at most four.
+
+Here are three drawings on six points. How many trees do they represent?
+\begin{center}
+  \input{figures/six-vertices}
+\end{center}
+Each has a unique point of degree three, shown as a filled circle. From that point in $A$ the three ends are one, one and three edges away. In $B$ the distances are one, two and two. No redrawing can change these distances. In $C$ we find the distances of $A$ again, and this time we can give an exact correspondence. Follow the long arm from the marked point in each drawing. The two short arms can be paired either way. Thus there are two trees here, and there are two ways to identify the first drawing with the last.
+
+The distinction between these two counts is useful. A graph is a set of vertices together with a record of which pairs are adjacent. An isomorphism is a one-to-one correspondence between the vertices that preserves this record in both directions. The enumeration problem asks how many graphs remain when we identify isomorphic ones. We are given just two graphs and ask for one such correspondence, if it exists. Much of the work in this paper goes into finding a description of \emph{all} the correspondences between parts of the two graphs.
+
+Why keep so much information? In a tree, removing a vertex separates its branches. We can compare the branches recursively, beginning at their tips, and exchange branches of the same shape at will. In a graph two branches can meet again. A decision at one end of a long path may then oblige us to make a particular choice at the other. It is easy to imagine having to try all the combinations of the earlier choices. Even a connected graph of degree three can have a great many symmetries.
+
+To see how many, start with a square and draw one diagonal. The two ends of the diagonal can be interchanged while the other two corners stay fixed. Take $k\Ge3$ copies in a ring, joining a free corner of each square to a free corner of the next, using each free corner once. Every vertex now has three neighbors. The $k$ interchanges are independent, giving at least $2^k$ symmetries of a graph on $4k$ vertices.
+
+An idea from permutation groups changes what it means to keep a choice open. Suppose we have found one correspondence. Any symmetry of the first graph, followed by this correspondence, gives another. Conversely, following any other correspondence by the inverse of the first gives a symmetry of the first graph. A few permutations whose products generate the symmetries can therefore stand for a long list of answers. The algorithmic question is whether we can update these generators efficiently each time we learn something new.
+
+In 1979 Babai \citep{Babai79} gave a randomized algorithm for graphs whose vertices have colors, with a bounded number of vertices of each color. A match must preserve colors. Here the sets of vertices that might be interchanged are visible from the outset. Furst, Hopcroft and Luks \citep{FHL80} developed deterministic polynomial-time procedures for permutation groups that gave a deterministic test in this setting. Luks \citep[pp.~42--43]{Luks82} describes the influence of this work on the problem of bounded valence, the older name for bounded degree.
+
+The change from colors to degrees is substantial. In a connected graph in which every vertex has degree three, the degree alone permits the first vertex to go anywhere. Once its image is fixed, however, the set of possible images for its neighbors is small. Luks showed how to make use of this succession of small sets. His bounded-valence theorem, published in 1982, gave a polynomial-time test for every fixed bound on the degree \citep{Luks82}. The proof brought a question about the symmetries of a growing neighborhood into contact with the structure of finite groups.
+
+\Needspace{13\baselineskip}
+There is a second question hidden in the word \emph{fixed}. Suppose we have proved a bound of $n^{g(d)}$ on graphs of order $n$ and maximum degree at most $d$. We can let the graphs grow while keeping $d$ fixed. But if we ask for one exponent $b$ to serve for every degree, then even a very slow unbounded growth of $g$ matters. Choose a degree with $g(d)>b$. No finite allowance depending on that degree alone can bound $n^{g(d)-b}$ as $n$ grows. Could a different analysis or a different algorithm give a bound of the form
+\begin{equation*}
+                                  f(d)\,n^b
+\end{equation*}
+with $f$ computable and $b$ absolute? This is the question of fixed-parameter tractability. As Neuen \citep[p.~1]{Neuen26} recalls, Downey and Fellows \citep{DF99} asked it for graph isomorphism parameterized by maximum degree in 1999.
+
+Two lines of work bear on this question. In the 1980s, bounds on permutation groups obtained with the classification of finite simple groups reduced the exponent in the bounded-degree algorithm \citep{BKL83,BL83}. In 2016 Babai \citep{Babai16} presented a quasipolynomial-time algorithm for arbitrary graphs. Grohe, Neuen and Schweitzer \citep{GNS23} brought ideas from that algorithm back to graphs of small degree. Their exponent grows only as a fixed power of the logarithm of the degree. Chapter~\ref{ch:introduction} compares these bounds and a more recent preprint in detail.
+
+The difficulty can arise even when all the operations on a single neighborhood are inexpensive. Suppose, for instance, that at each level of a calculation we halve the number of vertices and try $d\Ge2$ possibilities, following each to the next level until one vertex remains. For $n$ a power of two the number of final trials is
+\begin{equation*}
+                                d^{\log_2 n}=n^{\log_2 d}.
+\end{equation*}
+No individual trial need be expensive for the degree to enter the exponent this way. Conversely, quite a costly local search may be affordable if its answer lets the rest of the calculation proceed just once.
+
+This observation suggests separating two questions. How often do we have to solve a local problem? How much does it cost to solve one? In Part~IV we reach a point where we can afford to try every permutation of a set of size at most a constant times $d+1$. The exponent of $n$ is already independent of $d$. In Part~V we ask how much of that search we can avoid. The two arguments meet at a precise requirement on the output of a local comparison. Whatever method we use to find one match, we must be able to tell the next comparison exactly how much freedom remains.
+
+Return to the three drawings. If a later condition singles out a tip of a short arm in $A$ and one in $C$, a correspondence chosen earlier might fail. Knowing that we can exchange the two short arms answers the new question without a fresh comparison of the trees. In a graph the available exchanges may be linked to one another, and the proof must keep track of the links as well.
+
+We begin with a path. We can read it from either end, and for a long time either way can look right.

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+  item/.style={align=center,inner sep=3pt},
+  tag/.style={font=\footnotesize,text=Accent,align=center}]
+  \node[item] (u) at (-3.55,3.08) {Span of a batch\\$t=|B|$};
+  \node[item] (v) at (3.55,3.08) {Lines in an affine comparison\\$t=k$};
+  \node[item,draw=Accent!65,rounded corners=3pt,fill=Accent!6] (query) at (0,2.0)
+      {$U\rho(h)c=U'$};
+  \node[item] (a) at (-3.55,.87) {Enumeration\\$t!\,N^{O(1)}$};
+  \node[item] (b) at (3.55,.87) {Restriction\\$2^{O(t)}N^{O(1)}$};
+  \node[item,draw=Accent!65,rounded corners=3pt,fill=Accent!6] (reply) at (0,-.28)
+      {Empty or $K h_0$ with a unit $c_0$};
+  \draw[gi arrow] (u.south)--(query.west);
+  \draw[gi arrow] (v.south)--(query.east);
+  \draw[gi arrow] (query.south west)--(a.north);
+  \draw[gi arrow] (query.south east)--(b.north);
+  \draw[gi arrow] (a.south)--(reply.west);
+  \draw[gi arrow] (b.south)--(reply.east);
+  \node[item] (outer) at (0,-1.55) {Return to the graph calculation};
+  \draw[gi arrow] (reply.south)--(outer.north);
+\end{tikzpicture}

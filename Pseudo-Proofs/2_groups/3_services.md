@@ -15,15 +15,15 @@ We separate local work from the number and size of intersection requests. In the
 <a id="2_groups/3_services::def::sizes"></a>`def::sizes` << [2_groups/1_presentations::def::presentation](1_presentations.md#2_groups/1_presentations::def::presentation), [2_groups/1_presentations::def::composition](1_presentations.md#2_groups/1_presentations::def::composition), [2_groups/1_presentations::def::parameters](1_presentations.md#2_groups/1_presentations::def::parameters), [1_model/2_machine::def::dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue)
 
 **Definition (Parameter estimates).**
-Use $d\ge5$, $r=\lceil\log(d+2)\rceil$ and $N\ge16$ for an upper bound on the explicit input measure, including $p$ by value when working over a field of characteristic $p$. Use the class $\widehat\Gamma_d$, including its restriction on prime cyclic factors. The denominator of a presentation can be arbitrary. Define
+Fix $d\ge5$ and let $N\ge16$ bound the explicit input measure, including $p$ by value when working over a field of characteristic $p$. Use the class $\widehat\Gamma_d$, including its restriction on prime cyclic factors. The denominator of a presentation can be arbitrary. Define
 $$
-                     P=2^{r^2},\qquad F_d=2^d.
+    r_d=\lceil\log(d+2)\rceil,\qquad \mathfrak{q}_d=2^{r_d^2},\qquad \mathfrak{e}_d=2^d.
 $$
 All exponents in bounds on work and calls are absolute. An external request is an internal coset intersection<sup>[intersection](1_presentations.md#2_groups/1_presentations::def::intersection)</sup>. Use the three quantities of [dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue) in order,
 $$
-  \left(F_d^{O(1)}N^{O(1)},\ P^{O(1)}N^{O(1)},\ P^{O(1)}N^{O(1)}\right).
+  \left(\mathfrak{e}_d^{O(1)}N^{O(1)},\ \mathfrak{q}_d^{O(1)}N^{O(1)},\ \mathfrak{q}_d^{O(1)}N^{O(1)}\right).
 $$
-Thus the larger allowance pays for local calculations. Restricting a request to a section uses full preimages by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). Write $\eta=\eta_d$ as in [parameters](1_presentations.md#2_groups/1_presentations::def::parameters) unless a local bound is specified.
+The first entry bounds local work. The last two bound the number of requests and the maximum length of one request. Restricting a request to a section uses full preimages by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). Write $\eta=\eta_d$ as in [parameters](1_presentations.md#2_groups/1_presentations::def::parameters) unless a local bound is specified.
 
 A **small domain** for a nonabelian simple composition factor $T$ of a group in $\Gamma_d$ will mean
 $$
@@ -40,11 +40,11 @@ A choice of isomorphism is part of the construction in the first case.
 <a id="2_groups/3_services::lem::rates"></a>`lem::rates` << [def::sizes](#2_groups/3_services::def::sizes), [1_model/2_machine::def::dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue)
 
 **Lemma (Fixed compositions).**
-The three bounds in [sizes](#2_groups/3_services::def::sizes) are preserved by a fixed number of substitutions at the same $d$ when all intermediate records presented to the next procedure have size $P^{O(1)}N^{O(1)}$. A factor bounded by a fixed power of $1+\log N$ in a short domain becomes at most $P^{O(1)}(1+\log N)^{O(1)}$.
+The three bounds in [sizes](#2_groups/3_services::def::sizes) are preserved by a fixed number of substitutions at the same $d$ when all intermediate records presented to the next procedure have size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. A factor bounded by a fixed power of $1+\log N$ in a short domain becomes at most $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$.
 
 **Proof.**
 
-For $N'\le CP^aN^b$, a bound $P^u(N')^v$ becomes at most $C^vP^{u+av}N^{bv}$. Also $1+\log N'=O(1+r^2+\log N)$ and $P\le F_d^{O(1)}$ by [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb). In [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) multiply counts by counts and add the local cost once per occurrence. Only the latter sum uses $F_d$. Repeating a fixed number of times leaves fixed exponents. An unbounded recursion requires a separate count. $\blacksquare$
+For $N'\le C\mathfrak{q}_d^aN^b$, a bound $\mathfrak{q}_d^u(N')^v$ becomes at most $C^v\mathfrak{q}_d^{u+av}N^{bv}$. Also $1+\log N'=O(1+r_d^2+\log N)$ and $\mathfrak{q}_d\le \mathfrak{e}_d^{O(1)}$ by [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb). In [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) multiply counts by counts and add the local cost once per occurrence. Only the latter sum uses $\mathfrak{e}_d$. Repeating a fixed number of times leaves fixed exponents. An unbounded recursion requires a separate count. $\blacksquare$
 
 ---
 
@@ -88,8 +88,8 @@ For a simple group outside the family $A_j$ with $j\ge7$ one also has $\log|T|\l
 All algorithms below are deterministic.
 
 1. On permutation quotients the following operations take polynomial time in the explicit data. Compute chief and composition series, the solvable radical, Sylow subgroups, normalizers of Sylow subgroups of normal subgroups, linear kernels and centralizers of normalized sections. Inside a nontrivial normal subgroup find one minimal normal subgroup of the ambient group. In a group with trivial solvable radical list all minimal normal subgroups and decompose each into simple direct factors. For $K\trianglelefteq H$ compute a supplement meeting $K$ in a nilpotent subgroup. Compute a solvable subgroup of $H$ of index at most $\beta(H)$.
-2. A nonabelian simple section $T$ in $\Gamma_d$ and its automorphisms have the action on $\Delta(T)$ of degree $P^{O(1)}$. All identifications and actions needed between copies are computable in $P^{O(1)}N^{O(1)}$ time.
-3. On a faithful domain of degree at most $P^{O(1)}(1+\log N)^{O(1)}$, binary string transport, diagonal tests and internal intersection take $F_d^{O(1)}N^{O(1)}$ time, including pullback.
+2. A nonabelian simple section $T$ in $\Gamma_d$ and its automorphisms have the action on $\Delta(T)$ of degree $\mathfrak{q}_d^{O(1)}$. All identifications and actions needed between copies are computable in $\mathfrak{q}_d^{O(1)}N^{O(1)}$ time.
+3. On a faithful domain of degree at most $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$, binary string transport, diagonal tests and internal intersection take $\mathfrak{e}_d^{O(1)}N^{O(1)}$ time, including pullback.
 
 **Proof.**
 
@@ -133,20 +133,20 @@ All algorithms below are deterministic.
 
    An isomorphism between the two identified alternating factors is conjugation by a unique permutation by [outer](2_sections.md#2_groups/2_sections::lem::outer). Try the image of one letter and propagate it under the given generators, checking the permutation obtained. This takes polynomial time in $d$ and the explicit data.
 
-   In every other case $|T|\le P^{512}$ by [letters](#2_groups/3_services::lem::letters). Use the elements of $T$ themselves as points, enumerating by generators. Generating pairs exist by [GK](../references.md#references::ref::GK). Testing the two images of one such pair and verifying the products suffices to find an isomorphism between two copies. This also permits listing the automorphisms. The alternating case uses a table only for $|T|\le b^8$.
+   In every other case $|T|\le \mathfrak{q}_d^{512}$ by [letters](#2_groups/3_services::lem::letters). Use the elements of $T$ themselves as points, enumerating by generators. Generating pairs exist by [GK](../references.md#references::ref::GK). Testing the two images of one such pair and verifying the products suffices to find an isomorphism between two copies. This also permits listing the automorphisms. The alternating case uses a table only for $|T|\le b^8$.
 
 3. **Diagonal.** Write $m$ for the faithful degree. Use [binary](1_presentations.md#2_groups/1_presentations::lem::binary) on the string domain or [product](1_presentations.md#2_groups/1_presentations::lem::product) on its square. The logarithm of the string cost satisfies
 
    $$
    \begin{aligned}
        O(\log^c(m^2+2))
-           &\le O\bigl((r^2+\log(1+\log N))^c\bigr)\\
-           &\le O\bigl(r^{2c}\bigr)+O\bigl(\log^c(1+\log N)\bigr)\\
+           &\le O\bigl((r_d^2+\log(1+\log N))^c\bigr)\\
+           &\le O\bigl(r_d^{2c}\bigr)+O\bigl(\log^c(1+\log N)\bigr)\\
            &\le O(d)+O(\log N).
    \end{aligned}
    $$
 
-   The first step substitutes the degree bound, the second uses $(a+b)^c\le 2^{c-1}(a^c+b^c)$, and the third uses [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb). Reading, compressing and lifting records of length polynomial in $m,N$ also fits $F_d^{O(1)}N^{O(1)}$.
+   The first step substitutes the degree bound, the second uses $(a+b)^c\le 2^{c-1}(a^c+b^c)$, and the third uses [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb). Reading, compressing and lifting records of length polynomial in $m,N$ also fits $\mathfrak{e}_d^{O(1)}N^{O(1)}$.
 
    An internal intersection of $Au$ and $Bv$ on this domain is obtained by imposing the diagonal on $(A\times B)(u,v)$, then projecting. For a correlated pair coset use its actual subgroup in the string call. In both cases lift the entire answer by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). $\blacksquare$
 
@@ -161,7 +161,7 @@ For a group $H\in\widehat\Gamma_d$ let a request of short length over $H$ be int
 $$
                    (H\times Z)\wr S_q,\qquad 1\le q\le d,
 $$
-where $Z\in\widehat\Gamma_d$ has a supplied faithful domain of degree $P^{O(1)}(1+\log N)^{O(1)}$. The group $Z$ can be trivial. Wreath products use the imprimitive action. A tuple of local maps $(u_i)_{i\in I}$ followed by a permutation $\pi$ of $I$ multiplies a second such pair $(v,\sigma)$ to give local maps $u_i v_{i^\pi}$ and permutation $\pi\sigma$.
+where $Z\in\widehat\Gamma_d$ has a supplied faithful domain of degree $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$. The group $Z$ can be trivial. Wreath products use the imprimitive action. A tuple of local maps $(u_i)_{i\in I}$ followed by a permutation $\pi$ of $I$ multiplies a second such pair $(v,\sigma)$ to give local maps $u_i v_{i^\pi}$ and permutation $\pi\sigma$.
 
 In lifting over a subgroup $H_1\le H$ with denominator $H_2$, the group $(H_1/H_2)\wr S_q$ is the quotient of $H_1\wr S_q$ by $H_2^q$. More generally these products are represented on $q$ copies of the given covers, adjoining block points when necessary. The diagonal pairs of images in two such products keep the very same outer permutation.
 

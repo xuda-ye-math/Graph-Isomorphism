@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+   lettr/.style={circle,draw=Ink,fill=white,line width=.65pt,inner sep=1pt,minimum size=5mm},
+   chosen/.style={fill=Accent!16,line width=1pt}]
+ \foreach \x/\t in {0/{first},2.6/{second},7.35/{first},9.95/{second}}{
+    \node[font=\footnotesize] at (\x,2.4) {\t};
+ }
+ \foreach \j in {1,2,3}{
+   \node[lettr] (a\j) at (0,{2.7-.9*\j}) {\j};
+   \node[lettr] (b\j) at (2.6,{2.7-.9*\j}) {\j};
+   \node[lettr] (c\j) at (7.35,{2.7-.9*\j}) {\j};
+   \node[lettr] (d\j) at (9.95,{2.7-.9*\j}) {\j};
+ }
+ \foreach \pt in {a1,b2,c2,d2}{\node[lettr,chosen] at (\pt) {\phantom{1}};}
+ \node at (a1) {1};
+ \foreach \pt in {b2,c2,d2}{\node at (\pt) {2};}
+ \draw[gi edge] (a2)--(b3) (a3)--(b1) (c1)--(d1) (c3)--(d3);
+ \draw[gi arrow,line width=1.1pt,preaction={draw=white,line width=3.4pt}] (a1)--(b2);
+ \draw[gi arrow,line width=1.1pt] (c2)--(d2);
+ \draw[gi arrow] (3.35,.9)--node[above]{$(1\,2),\ (1\,3)$}
+       node[below,font=\footnotesize]{relabel columns} (6.6,.9);
+ \node at (1.3,-.69) {$z_i$};
+ \node at (8.65,-.69) {$\sigma_i^{-1}z_i\sigma_i f_j$};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink,
+  task/.style={draw=Ink,line width=.65pt,inner xsep=8pt,minimum height=.95cm,align=center},
+  cond/.style={font=\footnotesize,align=center,text=Ink,inner sep=2pt}]
+  \node[task,fill=Accent!9] (root) at (0,0) {$\mathrm V$\\$m=u\log p$};
+  \node[task] (entries) at (5.05,1.17) {$\mathrm V$\\$m/b$};
+  \node[task,fill=Accent!9] (test) at (5.05,-1.17) {$\mathrm R$\\$m$};
+  \draw[gi arrow] (root.east)--(entries.west);
+  \draw[gi arrow] (root.east)--(test.west);
+  \node[cond] at (2.58,1.10) {at most $b^2$};
+  \node[cond] at (2.58,-1.13) {at most one};
+  \node[anchor=west,cond] at (5.94,1.17) {top $Q_0$, kernel $J_j$};
+  \node[cond] at (5.05,-2.08) {top $Q_1$, factors $R_j$};
+  \node[task] (convert) at (11.65,.12) {$\mathrm C$\\$\Le512m$};
+  \node[task] (exception) at (11.65,-2.46) {$\mathrm C$\\$\Le1024m$};
+  \draw[gi arrow] (test.east)--(convert.west);
+  \draw[gi arrow] (test.east)--(exception.west);
+  \node[cond] at (8.27,.08) {conversion};
+  \node[cond] at (8.26,-2.55) {exceptional case};
+  \node[cond] at (11.65,-3.40) {center charge $\Le512m$};
+\end{tikzpicture}

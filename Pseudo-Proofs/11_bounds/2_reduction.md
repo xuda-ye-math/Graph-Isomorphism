@@ -41,7 +41,7 @@ Here $J$ is a current top or a section used at such a top, $B$ is a product of a
 <a id="11_bounds/2_reduction::lem::data"></a>`lem::data` << [def::pass](#11_bounds/2_reduction::def::pass), [9_structure/1_matching::def::available](../9_structure/1_matching.md#9_structure/1_matching::def::available)
 
 **Lemma (Sizes and groups in a reduction).**
-The actual groups and the ambient groups for external requests lie in $\widehat\Gamma_d$. The number of structural tasks is polynomial in $N$. Each compressed record supplied to a relative algorithm and each external request has size $P^{O(1)}N^{O(1)}$. One may take
+The actual groups and the ambient groups for external requests lie in $\widehat\Gamma_d$. The number of structural tasks is polynomial in $N$. Each compressed record supplied to a relative algorithm and each external request has size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. One may take
 $$
           \log |J|\le\log|Q|+(d+2+\log N)^{O(1)}+M_0 .
 $$
@@ -57,7 +57,7 @@ For $Q=1$ such a $J$ has a computable cyclic normal subgroup $A$, possibly trivi
 
 2. **Domain sizes.** The task count and every mass are polynomial in $N$ by [count](1_tasks.md#11_bounds/1_tasks::lem::count). Let $s$ be the maximum local part size and $m$ the current mass. At a reset all nonabelian positions occur in the participating simple layers. Their number is polynomial in $N$, since every simple factor contributes at least one to the layer mass. In a nonprincipal affine reset the number of positions is at most the elementary layer dimension, bounded by the corresponding abelian charges.
 
-   A reset can have many positions. There are at most a constant number of copies **per participating position** in any one reset, including the copies for the paired upper groups. Each position uses at most $P^{512}$ points from $\Delta(T)$, or the natural alternating domain. Grouping several positions into one part adds their sizes. Thus each new part has size $P^{O(1)}N^{O(1)}$. This also bounds $sm$ immediately after a reset or at the root.
+   A reset can have many positions. There are at most a constant number of copies **per participating position** in any one reset, including the copies for the paired upper groups. Each position uses at most $\mathfrak{q}_d^{512}$ points from $\Delta(T)$, or the natural alternating domain. Grouping several positions into one part adds their sizes. Thus each new part has size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. This also bounds $sm$ immediately after a reset or at the root.
 
    Between resets write $(s',m')$ for the corresponding child data. For ordinary quotients the largest part does not grow and $m'\le2048m$ by [transitions](1_tasks.md#11_bounds/1_tasks::lem::transitions). For a principal equation let $j$ count supporters of each type. By [support](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::support) and the elementary-layer bound of [transitions](1_tasks.md#11_bounds/1_tasks::lem::transitions),
    $$
@@ -67,7 +67,7 @@ For $Q=1$ such a $J$ has a computable cyclic normal subgroup $A$, possibly trivi
 
    On V edges each new part is at most the old part and the mass does not increase. By [path](1_tasks.md#11_bounds/1_tasks::lem::path) the stretch from the latest reset or the root contains $k=O(\log N)$ C and R nodes, so its multiplier for $sm$ is at most $2048^k=N^{O(1)}$. Each retained local part has mass or charge at least one. Hence $sm$ bounds the total local degree. At a split only $b\le u\le m$ points are added to the top. Summed over the tasks these additions are polynomial in $N$.
 
-   Consequently degrees, squared degrees, field characteristics, dimensions and actual record lengths are $P^{O(1)}N^{O(1)}$. Presentations with arbitrary denominators have compressed generator lists on these same domains. An internal prime divides the order of the current cover and is at most its degree. Elementary dimensions are at most its squared degree and V edges do not increase the vector dimension. In a short request $q\le d$ and replacing $N$ by $P^{O(1)}N^{O(1)}$ changes the domain bound for $Z$ only by adjusting its absolute exponents. A wreath lift therefore preserves this bit-size estimate.
+   Consequently degrees, squared degrees, field characteristics, dimensions and actual record lengths are $\mathfrak{q}_d^{O(1)}N^{O(1)}$. Presentations with arbitrary denominators have compressed generator lists on these same domains. An internal prime divides the order of the current cover and is at most its degree. Elementary dimensions are at most its squared degree and V edges do not increase the vector dimension. In a short request $q\le d$ and replacing $N$ by $\mathfrak{q}_d^{O(1)}N^{O(1)}$ changes the domain bound for $Z$ only by adjusting its absolute exponents. A wreath lift therefore preserves this bit-size estimate.
 
 3. **Current top.** Restrictions and quotients do not increase log order. By [split](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::prop::split) a V-to-V edge keeps the old top, while the edge to an attached R replaces $L/K$ by $L/K'$. The added kernel $K/K'$ has log order at most $32\eta\log b$ by [primitive_kernel](../9_structure/1_matching.md#9_structure/1_matching::lem::primitive_kernel). Since $b\le u\le m$, we have $\log b=O(\log N)$. There are only $O(\log N)$ R nodes on a path, so the total increase before a terminal extension is at most $(d+2+\log N)^{O(1)}$.
 
@@ -82,9 +82,9 @@ For $Q=1$ such a $J$ has a computable cyclic normal subgroup $A$, possibly trivi
 <a id="11_bounds/2_reduction::prop::origin"></a>`prop::origin` << [7_vectors/4_sources::def::weight](../7_vectors/4_sources.md#7_vectors/4_sources::def::weight), [def::pass](#11_bounds/2_reduction::def::pass), [7_vectors/4_sources::def::source](../7_vectors/4_sources.md#7_vectors/4_sources::def::source)
 
 **Proposition (Sources for the structural reduction).**
-Use a structural reduction of input measure $N$. The homogeneous leaves in its relative vector computations arise from elementary normal sections on at most $P^{O(1)}N^{O(1)}$ points. At a leaf of dimension $m$ with $\log m\le d^5$, every mixed computation on a coordinate of the fourth tensor power satisfies
+Use a structural reduction of input measure $N$. The homogeneous leaves in its relative vector computations arise from elementary normal sections on at most $\mathfrak{q}_d^{O(1)}N^{O(1)}$ points. At a leaf of dimension $m$ with $\log m\le d^5$, every mixed computation on a coordinate of the fourth tensor power satisfies
 $$
-                 \omega=O(\log(N+2)+r^2).
+                 \omega=O(\log(N+2)+r_d^2).
 $$
 This bound is per computation.
 
@@ -94,7 +94,7 @@ This bound is per computation.
    $$
           \sigma^{-1}(E)/\sigma^{-1}(E')\ \longrightarrow\ E/E'
    $$
-   is a conjugation-equivariant isomorphism. The domain of the current cover has $P^{O(1)}N^{O(1)}$ points by [data](#11_bounds/2_reduction::lem::data). This includes any independent copies made before the step. Keep this source while following one equation, and start afresh at a new elementary step.
+   is a conjugation-equivariant isomorphism. The domain of the current cover has $\mathfrak{q}_d^{O(1)}N^{O(1)}$ points by [data](#11_bounds/2_reduction::lem::data). This includes any independent copies made before the step. Keep this source while following one equation, and start afresh at a new elementary step.
 
 2. **Following the three vector calls.** In [equation](../10_abelian/1_equations.md#10_abelian/1_equations::prop::equation) the linear action on the defect is conjugation by the first entry of the pair. Lift the first projection to a subgroup of the cover. Taking a simple quotient, restricting after an answer, and lifting a subgroup of a linear image back to its preimage all preserve the description of [source](../7_vectors/4_sources.md#7_vectors/4_sources::def::source). Translations do not affect this description.
 
@@ -104,12 +104,12 @@ This bound is per computation.
 
    These are all the relative vector calls of the structural algorithm. Preliminary intersection tasks start their own structural steps. Within the relative solver of [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector), simple quotients and linear kernels have the same pullback property. A principal cocycle changes only the input vectors. The decomposition in [chief_split](../7_vectors/1_slots.md#7_vectors/1_slots::lem::chief_split) uses scalar extension and invariant summands under stabilizers. This gives the required source for every homogeneous leaf before taking a tensor power.
 
-3. **Charging positions.** By [inherit](../7_vectors/4_sources.md#7_vectors/4_sources::lem::inherit) the restrictions, scalar extensions and subquotients above preserve the source domain. Let $a$ be its degree and $N'$ the size of the relative input. Both are at most $P^{O(1)}N^{O(1)}$. Apply [weights](../7_vectors/4_sources.md#7_vectors/4_sources::lem::weights) to each leaf as in [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector), using $m\le (N')^{O(1)}$. We get
+3. **Charging positions.** By [inherit](../7_vectors/4_sources.md#7_vectors/4_sources::lem::inherit) the restrictions, scalar extensions and subquotients above preserve the source domain. Let $a$ be its degree and $N'$ the size of the relative input. Both are at most $\mathfrak{q}_d^{O(1)}N^{O(1)}$. Apply [weights](../7_vectors/4_sources.md#7_vectors/4_sources::lem::weights) to each leaf as in [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector), using $m\le (N')^{O(1)}$. We get
 
    $$
        \omega=O(\log(a+2)+\log N')
-             =O(1+\log P+\log N)
-             =O(\log(N+2)+r^2).
+             =O(1+\log \mathfrak{q}_d+\log N)
+             =O(\log(N+2)+r_d^2).
    $$
 
    The estimate is applied individually to each call. The next proposition sums their costs using a separate bound on the number of calls. $\blacksquare$
@@ -121,8 +121,8 @@ This bound is per computation.
 **Proposition (Costs and location of external calls).**
 One structural reduction requires at most
 $$
-       F_d^{O(1)}N^{O(1)}\ \text{work outside external requests},
-       \qquad P^{O(1)}N^{O(1)}\ \text{external requests}.
+       \mathfrak{e}_d^{O(1)}N^{O(1)}\ \text{work outside external requests},
+       \qquad \mathfrak{q}_d^{O(1)}N^{O(1)}\ \text{external requests}.
 $$
 The size and order estimates of [data](#11_bounds/2_reduction::lem::data) hold for their full preimage presentations in the indicated ambient groups.
 
@@ -146,6 +146,6 @@ The size and order estimates of [data](#11_bounds/2_reduction::lem::data) hold f
    - **Alignment.** For [one](../9_structure/3_alignment.md#9_structure/3_alignment::lem::one) count classes, root images, row pairs and lifts. Each strict round in [align](../9_structure/3_alignment.md#9_structure/3_alignment::prop::align) or [stabilize](../9_structure/4_common.md#9_structure/4_common::lem::stabilize) at least halves one group order. The sum of squared degrees bounds the number of such rounds.
    - **Abelian layers.** At an abelian step count elementary layers, composition factors, supporter comparisons, types, blocks and their images. Both loops of [cyclic](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::cyclic) have at most the squared degree many strict changes. The candidate search of [heavy](../10_abelian/3_preliminary.md#10_abelian/3_preliminary::thm::heavy) uses at most this many minimal normal subgroups.
 
-   These are a fixed number of nested scans of polynomial lists at each task. Each uses the record bounds of [data](#11_bounds/2_reduction::lem::data). They include calls on already computed table entries, with the construction of each entry charged separately. Thus there are $P^{O(1)}N^{O(1)}$ direct or relative calls in all. The enumeration inside a mixed transport issues no further structural requests. By [compute](../8_height/3_closure.md#8_height/3_closure::thm::compute) the heights and all price comparisons take $P^{O(1)}N^{O(1)}$ work in total.
+   These are a fixed number of nested scans of polynomial lists at each task. Each uses the record bounds of [data](#11_bounds/2_reduction::lem::data). They include calls on already computed table entries, with the construction of each entry charged separately. Thus there are $\mathfrak{q}_d^{O(1)}N^{O(1)}$ direct or relative calls in all. The enumeration inside a mixed transport issues no further structural requests. By [compute](../8_height/3_closure.md#8_height/3_closure::thm::compute) the heights and all price comparisons take $\mathfrak{q}_d^{O(1)}N^{O(1)}$ work in total.
 
-   By [origin](#11_bounds/2_reduction::prop::origin) the factor $2^{O(\Omega)}$ in each relative vector computation is $P^{O(1)}N^{O(1)}$. Since $r^2=O(d)$, work per relative call is consequently $F_d^{O(1)}N^{O(1)}$. The short request count per call is $P^{O(1)}N^{O(1)}$ independently of this larger work estimate. The bounds now follow by [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) and [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates). The number of calls multiplies the respective local and external bounds separately. Only the latter count will multiply the cost of solving the external instances. $\blacksquare$
+   By [origin](#11_bounds/2_reduction::prop::origin) the factor $2^{O(\Omega)}$ in each relative vector computation is $\mathfrak{q}_d^{O(1)}N^{O(1)}$. Since $r_d^2=O(d)$, work per relative call is consequently $\mathfrak{e}_d^{O(1)}N^{O(1)}$. The short request count per call is $\mathfrak{q}_d^{O(1)}N^{O(1)}$ independently of this larger work estimate. The bounds now follow by [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) and [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates). The number of calls multiplies the respective local and external bounds separately. Only the latter count will multiply the cost of solving the external instances. $\blacksquare$

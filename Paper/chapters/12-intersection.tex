@@ -1,0 +1,322 @@
+\chapter{Smaller faithful actions and the FPT theorem}\label{ch:intersection}
+\ifoutline\else
+Controlling the logarithm of a group's order still leaves us with its original permutation domain. We use the reduction of Chapter~\ref{ch:task-count} twice to obtain smaller faithful actions. This gives a recurrence with a fixed polynomial exponent. Returning to the neighborhoods of the graph, we obtain fixed-parameter tractability even with the elementary subspace algorithm.
+\fi
+
+\section{Small logarithmic order}\label{sec:small-logarithmic-order}
+\ifoutline\else
+A small group can be handled by listing its elements. It is much less clear what one gains from a bound on the \emph{logarithm} of its order. Even a bound of $\log^2 N$ permits a list of length $N^{\log N}$. What it does give us is a short list of simple factors, and small dimensions for the elementary abelian sections. We shall use the first fact to build permutation actions and the second to solve affine equations. To keep the argument from referring back to itself, we begin at the last problem that such an equation can present.
+
+Keep the scales in Definition~\ref{def:cost-scales} and the choice in \eqref{eq:local-choice}. The following elementary observation will let us move from one action to the next without losing any of the constraints on a pair. It is useful even for a cyclic group too large to list.
+
+% PP Pseudo-Proofs/11_bounds/3_small.md#11_bounds/3_small::lem::layers
+\begin{lemma}\label{lem:kernel-fibers}
+Suppose a given coset of pairs $(a,b)$ agrees modulo a normal product $J^h$ in an ambient group. Suppose also that conjugation permutes the factors by given isomorphisms and that the coordinate maps on the kernel are available.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For listed $J$ we can impose equality by one binary string test on $h|J|$ points.
+\item For cyclic $J$ with prime divisors at most $d$ we can impose equality by at most $\log|J|$ binary tests, each on at most $hd$ points.
+\end{enumerate}
+All other work is polynomial in the presentations and the lists used. Both procedures return the entire coset of equal pairs, possibly empty.
+\end{lemma}
+\begin{proof}
+There is nothing to impose for a trivial product. The pairs agreeing in the quotient form a group, containing both the representative and the subgroup of our coset. They act on the kernel by
+\begin{equation}\label{eq:kernel-translation}
+                z^{(a,b)}=a^{-1}zb=z^a e,\qquad e=a^{-1}b .
+\end{equation}
+Here $z^a$ denotes conjugation. Acting next by $(c,f)$ gives $(ac)^{-1}z(bf)$, as required for a right action. The identity of the kernel is fixed precisely when $a=b$.
+
+There is no need to form the set of tuples. If $a$ takes factor $i$ to factor $j$, write $\theta_{i,a}$ for its conjugation map. On the disjoint union of the factors use
+\begin{equation*}
+                 (i,x)\longmapsto (j,\theta_{i,a}(x)e_j).
+\end{equation*}
+A tuple is now a subset with one point in each fiber. The displayed maps are permutations and compose by \eqref{eq:kernel-translation}, since every point occurs in a tuple and the index action composes. Preserve the subset of the $h$ identity points by Lemma~\ref{lem:small-domain}. Pulling the answer back inside the given coset proves (i).
+
+For (ii), take a prime $\ell$ dividing $|J|$ and replace each copy by its quotient by the subgroup of $\ell$-th powers. The power subgroup is characteristic and the quotient has order $\ell$. Apply (i) in the resulting quotient of the ambient group. The difference of every surviving pair now lies in the product of the power subgroups. Repeat there. The order of a single copy drops by a factor of at least two at each test.
+
+On a permutation cover of degree $a_0$, compute orders by division by the denominator orders. All prime divisors are at most $a_0$, so trial division up to $\min(d,a_0)$ suffices. Taking powers of the generators generates the power subgroup by commutativity. We need only list the cosets of that subgroup, which can be done by traversal and membership. This also supplies the maps between the successive fibers.
+\end{proof}
+
+A simple linear quotient gives a matrix group. Its faithful action on all vectors can have degree exponential in the dimension. Instead we shall build a small permutation action that forgets a cyclic group and a little more. The two parts of Lemma~\ref{lem:kernel-fibers} deal separately with what it forgets.
+
+% PP Pseudo-Proofs/11_bounds/3_small.md#11_bounds/3_small::lem::irreducible
+\begin{lemma}\label{lem:direct-linear}
+Let $\Lambda\in\widehat\Gamma_d$ be given on a permutation cover with a faithful irreducible representation of dimension $m$ over $\F_p$. Suppose that
+\begin{equation}\label{eq:direct-dimension}
+                         m,p\Le(d+2+\log N)^{O(1)} .
+\end{equation}
+Every short wreath request over $\Lambda$ can be answered in $2^{O(d)}N^{O(1)}$ operations using group and linear algebra computations and binary string tests on short domains.
+\end{lemma}
+\begin{proof}
+Start with the whole representation as one summand. On one summand at a time let $J$ be the image of its setwise stabilizer. Apply Lemma~\ref{lem:cyclic-split} with both the acting group and the kernel equal to $J$, so the top is trivial. If the restriction it finds is nonhomogeneous, split into blocks of types as in Definition~\ref{def:split-groups}. The stabilizer permutes the pieces transitively. Each piece is simple for its stabilizer, since the translates of a nonzero proper submodule would have a nonzero proper direct sum in the old summand.
+
+Transport this refinement to the other summands. Two choices of transporter give the same decomposition there because they differ at the source by a stabilizer permuting the pieces. At each refinement the representative dimension at least halves. We finish with $b$ transitively permuted summands of dimension $u=m/b$ and a final image $J$ on the first one. For $r_i$ carrying the first summand to the $i$-th, the transition of $g$ out of $i$ in these coordinates is induced by
+\begin{equation*}
+                              r_i g r_{i^g}^{-1}.
+\end{equation*}
+The intermediate transporters cancel on multiplication. Trivial transitions with trivial permutation give the identity on the entire direct sum. We have obtained an embedding $\Lambda\hookrightarrow J\wr S_b$ using the original cover and generator images. Only the search and the splitting in Chapter~\ref{ch:abelian-layers} were used here. We did not solve a vector transport problem at any summand.
+
+\subsection*{What the permutation action forgets}
+
+Keep the final cyclic normal subgroup $A$ of $J$, its centralizer $D=C_J(A)$ and the normal subgroups $B_i$ from the proof of Lemma~\ref{lem:cyclic-split}. In particular $B_i\Le D$ and $C_D(A\prod_i B_i)=A$. Act on the cosets of $D$ and by conjugation on the layers $B_i/A$. For elementary layers use their elements. For $B_i/A=T_i^{a_i}$ with $T_i$ nonabelian use $a_i$ copies of $\Delta(T_i)$ by Proposition~\ref{prop:effective-letters}. By \eqref{eq:field-centralizer}, \eqref{eq:elementary-square} and \eqref{eq:nonabelian-log}, the combined degree, allowing a spare point, is at most
+\begin{equation}\label{eq:direct-letters}
+                       u+u^2+\mathfrak{q}_d^{512}\log u+1 .
+\end{equation}
+Indeed, the sum of the orders of the nontrivial elementary layers is at most their product when there is at least one, and is zero otherwise. The other layers use Lemma~\ref{lem:small-letters}.
+
+Let $E$ be the kernel on this union. We have $A\Le E\Le D$ since $D$ is normal and $A$ centralizes the $B_i$. For $g\in E$ and $y\in B_i$ the difference $y^{-1}y^g$ lies in $A$. Centrality in $B_i$ makes this a homomorphism in $y$ and $g$ fixes $A$ pointwise. Consequently we have an injection
+\begin{equation}\label{eq:forgotten-kernel}
+          E/A\longrightarrow\prod_i\Hom(B_i/A,A),\qquad
+          gA\longmapsto\bigl(yA\mapsto y^{-1}y^g\bigr)_i .
+\end{equation}
+For multiplication in $E$, the difference for $gh$ is the difference for $h$ times the $h$-conjugate of that for $g$. The latter is unchanged. Vanishing of every difference puts $g$ in $C_D(A\prod_i B_i)=A$. A perfect layer contributes only the trivial map, and on an elementary layer the number of maps to a cyclic group is at most the layer order. Thus \eqref{eq:elementary-square} and \eqref{eq:forgotten-kernel} give $|E/A|\Le u^2$. Compute $E$ as a kernel and list this quotient by traversal.
+
+\subsection*{Imposing equality}
+
+Take full preimages for a section in \eqref{eq:short-wreath}. Use the embedding just constructed for each of the $q$ copies of $\Lambda$. First compare the two elements on the outer and summand labels, the given domains for $Z$ and $bq$ copies of \eqref{eq:direct-letters}. This is an intersection of the permutation images followed by the pullback of agreeing pairs in Lemma~\ref{lem:presentations-agreement}. If the degree for $Z$ is $z$, the comparison group has faithful degree at most
+\begin{equation*}
+               q\bigl(1+z+b+b(u+u^2+\mathfrak{q}_d^{512}\log u+1)\bigr).
+\end{equation*}
+In particular the block permutations agree. The remaining differences lie in $E^{bq}$ in the containing wreath product. Modulo $A^{bq}$ use Lemma~\ref{lem:kernel-fibers}(i) on $bq$ copies of $E/A$. Finally use (ii) on the cyclic copies of $A$. Their prime divisors are at most $d$ since $J$ is a section of $\Lambda$. Each test restricts the preceding coset of pairs. The product supplies coordinate maps even if only a few kernel elements occur as differences.
+
+The last two degrees are at most $bq u^2$ and $bq d$. Since $bu=m$ and $q\Le d$, all the domains are short by \eqref{eq:direct-dimension}. This remains true upon squaring a degree for a diagonal test. The number of layers is bounded by the log order of the cover, and all the presentations have size polynomial in $\mathfrak{q}_d,N$. Lemma~\ref{lem:small-domain} and \eqref{eq:short-absorption} give the assertion on projecting the equal pairs and restoring the quotient.
+\end{proof}
+\fi
+
+\section{A cyclic kernel}\label{sec:a-cyclic-kernel}
+\ifoutline\else
+The group controlled by \eqref{eq:pass-cyclic} is a quotient. Its order may still be far too large for enumeration. We now descend through that quotient one chief factor at a time. The cyclic subgroup below it can wait until the end.
+
+% PP Pseudo-Proofs/11_bounds/3_small.md#11_bounds/3_small::thm::small
+\begin{proposition}\label{prop:direct-cyclic}
+Let $H\in\widehat\Gamma_d$ have a given cyclic normal subgroup $A$, possibly trivial, such that
+\begin{equation}\label{eq:direct-index}
+                      \log|H/A|\Le(d+2+\log N)^{O(1)} .
+\end{equation}
+Under \eqref{eq:local-choice}, $\CI(H)$ and all short wreath requests over $H$ take $2^{O(L(d))}N^{O(1)}$ operations. No other intersection procedure is required.
+\end{proposition}
+\begin{proof}
+First consider just $\CI(H)$ with $A=1$. Take a chief series by Proposition~\ref{prop:quotient-algorithms}. Start with the product of the given cosets. At two successive terms $D>D'$ we have all pairs $(a,b)$ agreeing modulo $D$ and seek agreement modulo $D'$. The elements of the pair subgroup also agree modulo $D$. As in \eqref{eq:kernel-translation} the pairs act on $D/D'$ by conjugation followed by translation. Agreement modulo $D'$ means that the identity goes to itself.
+
+If $D/D'=T^h$ is nonabelian, compare the ordinary conjugation actions of $a$ and $b$ on the layer. Indeed, $a^{-1}b\in D$ and the layer has trivial center. Equality of the actions is thus equivalent to agreement modulo $D'$. Use Proposition~\ref{prop:effective-letters} for conjugation on $h$ copies of $\Delta(T)$ and test the diagonal of the two permutation images. This degree is short since $h\Le\log|H|$ and we have \eqref{eq:direct-index} with $A=1$.
+
+Suppose instead that $D/D'$ is elementary abelian. Its dimension over $\F_p$ is at most $\log|H|$ and $p\Le d$. The paired action on the layer is affine. For the current pair coset $Sw$ move the target zero back by $w^{-1}$, so the acting group is $S$. On the first simple linear quotient of Lemma~\ref{lem:affine-descent} take the kernel of the linear action. By Lemma~\ref{lem:translation-kernel} its translations either give the entire quotient or vanish. In the first case that lemma returns the full solution coset with generators for the stabilizer of zero. In the second the affine action descends to the faithful irreducible linear image $\Lambda$ of $S$.
+
+This image is a section of a subgroup of $H^2$ and satisfies \eqref{eq:direct-dimension}. Use Proposition~\ref{prop:relative-affine}(ii) with ambient group $\Lambda$. The dimension bound suffices here even without a permutation source for the linear action. Every short request it makes over $\Lambda$ is answered by Lemma~\ref{lem:direct-linear}. Lift the answer to $S$ and use \eqref{eq:affine-descent} for the remaining subspace. We may have to change $\Lambda$ when the subgroup changes. The sum of all the dimensions treated on simple quotients throughout the chief series is at most $\log|H|$.
+
+Thus the dependence in the elementary case runs in the following order, with only the leftmost calculation continuing along the chief series,
+\begin{equation*}
+  \text{agreement in }H
+  \ \longrightarrow\ \text{affine equation over }\Lambda
+  \ \longrightarrow\ \text{short requests over }\Lambda
+  \ \longrightarrow\ \text{binary tests}.
+\end{equation*}
+In particular the third calculation does not start a new chief series calculation of the first kind. When the series reaches $1$, project the equal pairs to either coordinate. At all intermediate stages keep compressed generators on the original pair of covers.
+
+For general $A$, use Lemma~\ref{lem:wreath-pair} to separate the short auxiliary factor $Z$ in \eqref{eq:short-wreath}. This leaves an intersection in $H\wr S_q$. First impose agreement in $(H/A)\wr S_q$ by Lemma~\ref{lem:presentations-agreement}. Its log order is at most
+\begin{equation*}
+                        d\log|H/A|+d\log(d+1).
+\end{equation*}
+It belongs to $\widehat\Gamma_d$ and the case just proved applies. All remaining differences are in $A^q$, with conjugation permuting these copies. Use Lemma~\ref{lem:kernel-fibers}(ii) and project. For ordinary intersection take $q=1$ and $Z=1$.
+
+The number and sizes of the inner calls in \eqref{eq:relative-affine} are polynomial in $\mathfrak{q}_d,N$. Replacing $N$ by a common upper bound $C\mathfrak{q}_d^a(N+2)^b$ with fixed $C,a,b$ increases its logarithm to at most $O(1+r_d^2+\log N)$. This preserves the form of \eqref{eq:direct-dimension} and of the short domain bound. The number of substitutions is fixed, and $\log \mathfrak{q}_d=O(d)$. Adding the work on the layers and the costs of the tests gives the assertion.
+\end{proof}
+
+For an example in which the last layer decides the question, take $H=S_4$ and let $D$ consist of the identity and the three double transpositions. Identify $D$ with the additive group of $\F_2^2$. The stabilizer $K$ of $4$ meets $D$ trivially and maps onto $H/D$ by order. Take $t=(12)(34)$. The cosets $K$ and $Kt$ have the same image in $H/D$. At the end of the comparison in that quotient, the pairs still available are exactly
+\begin{equation*}
+                        \{(k,kt):k\in K\}=\diag(K)(1,t).
+\end{equation*}
+Conjugation by $K$ permutes the three nonzero vectors transitively, so this last layer is simple. Moving zero back by $(1,t)^{-1}$ gives the nonzero target $t$. The subgroup $\diag(K)$ fixes zero, and the intersection is empty. If we enlarge just the first operand to $H$, the quotient comparison has the same two images. This time the pair subgroup contains $D\times1$, giving all translations. The intersection is the whole second coset $Kt$.
+\fi
+
+\section{Cutting orbits}\label{sec:cutting-orbits}
+\ifoutline\else
+We now have two useful ways to present a group. On a small faithful domain we can test equality directly. With a trivial top we can use Proposition~\ref{prop:direct-cyclic} on one part of each request. To pass from one presentation to the other we first leave some of the action at the top.
+
+Consider the two orbits in Figure~\ref{fig:orbit-cut}. There are $36$ points in all. Split the larger orbit into three blocks of eight and each of these into two blocks of four. The other orbit splits just once, into two blocks of six. We stop at different depths, always at the first block containing at most six points. In bounding the group that permutes these last blocks, count the five places where we \emph{split}, including the two roots. There may be many more blocks where we stop.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/orbit-cut}
+  \caption{Primitive subdivisions of orbits of sizes $24$ and $12$. Numbers give block sizes. The shaded blocks form the cut at $\sqrt{36}$, with one dot for each point.}
+  \label{fig:orbit-cut}
+\end{figure}
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::lem::cut
+\begin{lemma}\label{lem:faithful-cut}
+Let $G\Le S_s$ belong to $\widehat\Gamma_d$, where $s\Ge2$. Write $x=\log(s+2)$. In time polynomial in $s+2$ on compressed data, we can embed $G$ faithfully in an ordinary task with
+\begin{equation}\label{eq:cut-orders}
+                \log|Q|=O(\eta\sqrt{s}\,x^2),\qquad M_0\Le\sqrt{s}\,x .
+\end{equation}
+The intersection on the two embedded cosets gives exactly the original answer.
+\end{lemma}
+\begin{proof}
+Start with all orbits. At a block of more than $\sqrt{s}$ points, use Lemma~\ref{lem:presentations-blocks} for the transitive action of its setwise stabilizer. Subdivide all its translates by transporting this partition. Since the partition is invariant under the stabilizer, the result is well defined. Each child is itself a block with transitive stabilizer. Indeed, an element moving one of its points to another within the child must preserve the parent and then the child. Stop as soon as the square of the block size is at most $s$, also at an orbit that already satisfies this condition. This gives an invariant partition $\cD$ by the terminal blocks. The trees have at most $s$ leaves and fewer than $s$ internal vertices, so all stabilizers and transporters can be found in polynomial time.
+
+Let $G'$ be the kernel on $\cD$, and put $Q=G/G'$. To compute the order of $Q$, fix successive levels, retaining earlier terminal blocks. The kernel fixing the current level acts on the children of its internal blocks through a subgroup of the product of their primitive images. The kernel on those children is precisely the next level kernel. At the end it is $G'$, since each earlier block is the union of its terminal descendants.
+
+At each depth the internal blocks are disjoint and each has more than $\sqrt{s}$ points. There are at most $\sqrt{s}$ of them. Every split at least halves the size along a path. Each primitive image is a section of $G$, so \eqref{eq:primitive-bounds} gives
+\begin{equation*}
+                    \log|Q|\Le (1+\log s)\sqrt{s}\,14\eta x .
+\end{equation*}
+At a terminal block $D$ of size $k$, the image $G_D$ of $G'$ on its points satisfies $\log|G_D|\Le\log(k!)\Le\sqrt{s}\,x$. These are the two estimates in \eqref{eq:cut-orders}. The group $G'$ need not be the product of these images.
+
+Take the joint action of $G$ on the block labels and the original points. Adjoin a copy of each $G_D$ acting on $D$ alone with trivial top. The joint group normalizes the product of these copies, since $G'$ is normal in $G$. Its own top kernel is contained in the product. Thus in the enlarged group the top kernel is exactly the product and the top is still $Q$. Both belong to $\widehat\Gamma_d$ by Lemma~\ref{lem:presentations-section}, as does their extension. The pointwise condition in \eqref{eq:ordinary-cover} holds on the sets $D$. We may omit trivial factors, since a top kernel element is already trivial on their points.
+
+The joint action is faithful. More importantly, we embed the two original cosets by that action and do not adjoin a single new generator to either of them. Equality in the enlarged group is therefore equality of two original elements. Restrict back to the original points, or lift in the joint image if any points were omitted. This proves the assertion about the answer.
+\end{proof}
+\fi
+
+\section{Two reductions}\label{sec:two-reductions}
+\ifoutline\else
+Why work to bound the logarithm of an order if what we seek is a smaller number of points? One reason is that the number of positions in a local group is bounded by the log order of a \emph{single} initial factor. We can choose that factor to be the entire group delivered by the preceding reduction. Everything placed above it at the start can then be trivial.
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::lem::trivial
+\begin{lemma}\label{lem:trivial-top}
+Given a permutation quotient $G\in\widehat\Gamma_d$ with $\log|G|\Le l$, internal intersection reduces to internal intersections in groups of the same class given faithfully on at most
+\begin{equation}\label{eq:trivial-degree}
+                      \mathfrak{q}_d^{O(1)}(1+l)(1+\log N)^{O(1)}
+\end{equation}
+points. Under \eqref{eq:local-choice}, local work and the number of requests have the first two bounds in \eqref{eq:pass-cost}. A request on $v$ points needs only $O((v+2)^3\log(v+2))$ bits apart from the shared parameter $d$.
+\end{lemma}
+\begin{proof}
+For $G=1$ answer directly. Otherwise take one local part equal to the given permutation cover, one factor $G$ and $Q=1$. In \eqref{eq:local-limit} we have $M_0\Le l$. Use Proposition~\ref{prop:structural-reduction}. For a request in \eqref{eq:pass-request} take full preimages and apply Lemma~\ref{lem:wreath-pair} with first group $J$ and second group $B\times Z$. By \eqref{eq:pass-cyclic} we have exactly the data for Proposition~\ref{prop:direct-cyclic}. Thus the intersection in $J\wr S_q$ can be solved outright.
+
+Write $R=(B\times Z)\wr S_q$. We are left with a coset in $R^2$ to be intersected with the diagonal subgroup of $R^2$. The coset describes the pairs that agreed in the first projection. Keep these constraints even if both of its images in $R$ happen to be all of $R$. For a product of $c$ local groups with a total of at most $cM_0$ positions, the faithful degree of $B$ is at most $cl\mathfrak{q}_d^{512}$ by Lemma~\ref{lem:small-letters}. With $z$ points for $Z$ a faithful degree for $R^2$ is at most
+\begin{equation}\label{eq:two-disjoint}
+                         2q\bigl(cl\mathfrak{q}_d^{512}+z+1\bigr).
+\end{equation}
+Use one marker per block and \emph{two disjoint copies} of the domain for $R$. Since $q\Le d$, $c$ is absolutely bounded and $z$ is short, this proves \eqref{eq:trivial-degree}. The groups in this construction belong to $\widehat\Gamma_d$ by Lemmas~\ref{lem:pass-records} and~\ref{lem:presentations-section}.
+
+To form a request, number the points anew, compress generators of the ambient group and the two subgroups by Lemma~\ref{lem:presentations-sift}, and include the representatives. Each of the three lists contains at most $(v+1)^2$ permutations on $v$ points. Use the compressed permutations alone. The parent retains the maps, the kernel of the projected pair subgroup and lifts of the image generators. For a pair coset $Sw$ and projection $\pi$, a nonempty answer lies in $\pi(S)\pi(w)$. Multiply it on the right by $\pi(w)^{-1}$, lift its representative and subgroup generators by straight-line programs in the saved lifts, adjoin the kernel on $S$ and restore $w$ on the right. This is Lemma~\ref{lem:presentations-maps} applied inside the original pair coset.
+
+Each request of the structural reduction gives at most one such new request. The first projection costs $2^{O(L(d))}N^{O(1)}$ at the substituted size, and all preparation and recovery are polynomial in $\mathfrak{q}_d,N$. Summing by \eqref{eq:pass-cost} gives the claimed bounds.
+\end{proof}
+
+The two copies in \eqref{eq:two-disjoint} should be distinguished from a second use of a square in Lemma~\ref{lem:small-domain}. If $R$ acts faithfully on a set $E$ of size $v$, specify $(g,h)$ by the actions of $g$ on the first copy and $h$ on the second. To recognize $g=h$ by a binary string we used instead the $v^2$ ordered pairs in Figure~\ref{fig:square-actions}. Supplying that domain to the next intersection would replace a term linear in $l$ by a quadratic one.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/square-actions}
+  \caption{Two actions of $R^2$ for $|E|=5$. On the left $g$ acts on the upper copy and $h$ on the lower copy. On the right the colored points support the diagonal string on $E\times E$.}
+  \label{fig:square-actions}
+\end{figure}
+
+We can now put the two reductions together. Begin on $s\Ge2$ faithful points, write $x=\log(s+2)$ and use Lemma~\ref{lem:faithful-cut}. The initial record has length polynomial in $s+2$. Make one structural reduction, retaining for each request the full ambient group of \eqref{eq:pass-request}. We claim that a common length bound $N_1$ and a bound $l$ on the log orders of these ambient groups can be taken with
+\begin{equation}\label{eq:first-reduction}
+          N_1\Le \mathfrak{q}_d^{O(1)}(s+2)^{O(1)},\qquad
+          l\Le \mathfrak{q}_d^{O(1)}\sqrt{s}\,(1+x)^{O(1)} .
+\end{equation}
+For the length use \eqref{eq:pass-cost}. For the order the three contributions inside the base are quite different. By \eqref{eq:pass-top} and \eqref{eq:cut-orders}, the top contributes at most
+\begin{equation*}
+          O(\eta\sqrt{s}\,x^2)+(d+2+O(x))^{O(1)}+\sqrt{s}\,x .
+\end{equation*}
+For $B$ use \eqref{eq:pass-local-order} with $M_0\Le\sqrt{s}\,x$, so that $\log(M_0+2)=O(1+x)$. For $Z$ use $\log(z!)\Le z\log(z+1)$ with $z$ short at the current size. Multiplying their sum by $q\Le d$ and adding $\log(q!)$ proves \eqref{eq:first-reduction}, since $d,\eta\Le \mathfrak{q}_d^{O(1)}$.
+
+Use Lemma~\ref{lem:trivial-top} on each of these groups, now at size $N_1$. Its bound \eqref{eq:trivial-degree} converts the log order in \eqref{eq:first-reduction} to a faithful degree
+\begin{equation}\label{eq:second-reduction}
+                         v\Le \mathfrak{q}_d^{O(1)}\sqrt{s}\,(1+x)^{O(1)} .
+\end{equation}
+In fact $\log N_1=O(1+r_d^2+x)$. This is the second structural reduction. By Lemma~\ref{lem:substitution}, the work outside the new questions is $2^{O(L(d))}(s+2)^{O(1)}$ and their number is $\mathfrak{q}_d^{O(1)}(s+2)^{O(1)}$. A question may depend on the answers to earlier ones. We need the estimates for the questions actually asked, and have them for every sequence of valid replies.
+\fi
+
+\section{The recurrence}\label{sec:the-recurrence}
+\ifoutline\else
+There is a range of degrees in which the right side of \eqref{eq:second-reduction} exceeds the degree we started with. We need not locate the end of that range or estimate the constants in the two reductions. We have the proposed permutations in hand and can count their points.
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful
+\begin{proposition}\label{prop:faithful}
+Under \eqref{eq:local-choice}, internal coset intersection in a group in $\widehat\Gamma_d$ given by compressed permutations on $s$ faithful points takes $2^{O(L(d))}(s+2)^{O(1)}$ charged operations.
+\end{proposition}
+\begin{proof}
+For $s\Le1$ the group is trivial. If $s+2\Le \mathfrak{q}_d$, use Lemma~\ref{lem:small-domain} directly. At every larger degree make the two reductions of Section~\ref{sec:two-reductions}. For each proposed faithful request of degree $v$ use the rule
+\begin{equation}\label{eq:recurse-test}
+             \text{recurse if } v^4\Le s^3,\qquad
+             \text{solve directly if }v^4>s^3 .
+\end{equation}
+This includes the possibility that some requests at a vertex are solved directly while others lead to further reductions. Both stopping tests are integer comparisons, since $r_d$ is the least integer with $2^{r_d}\Ge d+2$.
+
+For the second alternative of \eqref{eq:recurse-test}, take logarithms in \eqref{eq:second-reduction} and use $v>s^{3/4}$. With $x=\log(s+2)$ we obtain absolute constants $C_1,C_2,C_3$ for which
+\begin{equation*}
+           \frac{x-1}{4}\Le\frac{\log s}{4}
+                     \Le C_1r_d^2+C_2\log(1+x)+C_3 .
+\end{equation*}
+The term $C_2\log(1+x)$ is at most $x/8+C_4$ by \eqref{eq:absorb}. Hence $x=O(r_d^2)$, and \eqref{eq:second-reduction} now gives $\log(v+2)=O(r_d^2)$. This is a domain of size $\mathfrak{q}_d^{O(1)}$. On it the direct computation costs $2^{O(d)}$ by \eqref{eq:binary-cost} and \eqref{eq:short-absorption}. This justifies the second test independently of the first.
+
+Fix $d$ and the choice of $L$ in \eqref{eq:local-choice}. Let $\mathsf{R}_{d,L}(s)$ be the worst cost on at most $s$ points. At a recursive call the input length is bounded in its own degree by Lemma~\ref{lem:trivial-top}. In particular it has no term for the length of the sequence of presentations that led to it. With the direct solutions included in the first term, we have above the initial threshold
+\begin{equation}\label{eq:faithful-recurrence}
+ \mathsf{R}_{d,L}(s)\Le 2^{O(L(d))}(s+2)^{O(1)}
+             +\mathfrak{q}_d^{O(1)}(s+2)^{O(1)}\mathsf{R}_{d,L}(\lfloor s^{3/4}\rfloor).
+\end{equation}
+The coefficient of the recursive term bounds the product of the two request counts. Projection, lifting the answer and any subsequent preparation at the parent are local work. The degree decreases on every recursive edge, and induction proves termination and correctness using the two reductions.
+
+At a vertex of actual degree $s_i$ with a recursive child we have $\mathfrak{q}_d<s_i+2$. Thus the multiplier in \eqref{eq:faithful-recurrence} gives at most $(s_i+2)^a$ children for some absolute $a$. The logarithms of the successive internal degrees on a path decrease by a factor of at least $4/3$, so that
+\begin{equation*}
+             \sum_{i\ \mathrm{internal}}\log(s_i+2)
+                 \Le 2\log s\sum_{j\Ge0}(3/4)^j=8\log s .
+\end{equation*}
+These are precisely the hypotheses and the path estimate of Proposition~\ref{prop:degree-tree}. There are at most $(s+1)s^{8a}$ visits for $s\Ge2$. Apply \eqref{eq:tree-local} to the first term of \eqref{eq:faithful-recurrence}, enlarging the constants to cover terminal vertices. The factor $2^{O(L(d))}$ occurs once in this sum.
+\end{proof}
+
+The degree of a group presenting a quotient may have no useful relation to the least faithful degree of that quotient. This causes no problem at the entrance to the calculation. The log order of the quotient is bounded by the log order of the cover, and we can afford a polynomial dependence on the original input size there.
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient
+\begin{proposition}\label{prop:all-quotients}
+Under \eqref{eq:local-choice}, internal coset intersection and compatible-table matching in an explicit action of a permutation quotient $G\in\widehat\Gamma_d$ take
+\begin{equation}\label{eq:all-quotients}
+                              2^{O(L(d))}N^{O(1)}
+\end{equation}
+charged operations. The denominator is arbitrary. The output on the given presentation is empty or a representative and compressed generators for the full source subgroup.
+\end{proposition}
+\begin{proof}
+For intersection take $l=N^2$ in Lemma~\ref{lem:trivial-top}, since the cover has degree at most $N$. The number of requests and every faithful degree are at most $\mathfrak{q}_d^{O(1)}N^{O(1)}$. Solve each by Proposition~\ref{prop:faithful}. Both substitution into a fixed polynomial and multiplication by the request count preserve the asserted estimate, since $\mathfrak{q}_d=2^{O(d)}$. The class assumption concerns $G$ and its sections. We handle the denominator on the cover.
+
+For a table apply Proposition~\ref{prop:short-tables} once. Its short wreath requests are intersections in the class by \eqref{eq:wreath-quotient} and Lemma~\ref{lem:presentations-section}. We have just solved these even on quotient presentations. Substitute into \eqref{eq:short-table-cost} and pull back all the answers, retaining the kernels. This proves the estimate for tables as well.
+\end{proof}
+\fi
+
+\section{The witness algorithm}\label{sec:the-witness-algorithm}
+\ifoutline\else
+Return to the marked path of Figure~\ref{fig:marked-path}. The identity survives every test on the two copies. Learning this one fact, even at the last radius, tells us nothing about an exchange of the roots. A successful exchange has to be found among the elements we have been at such pains to keep together.
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::service
+\begin{lemma}\label{lem:flag-service}
+With $D$ as in \eqref{eq:working-degree}, each flag stabilization of Proposition~\ref{prop:flags} takes $2^{O(L(D))}(n+2)^{O(1)}$ deterministic operations under \eqref{eq:local-choice}, returning generators on the original vertices and flags.
+\end{lemma}
+\begin{proof}
+Use the table \eqref{eq:flag-table} of Lemma~\ref{lem:flag-table} in the group $W$ of the extension. Its length bound \eqref{eq:graph-record} is polynomial in $n+2$, and $W\in\widehat\Gamma_D$. Apply \eqref{eq:all-quotients} with parameter $D$. The answer contains the identity, so it equals the source subgroup. This subgroup contains the kernel on the string positions. The action on the flag classes can now be computed by Lemma~\ref{lem:flag-extension}.
+\end{proof}
+
+% New argument: transfer the two local time bounds to graph isomorphism.
+\begin{theorem}\label{thm:transfer}
+Fix either function $L$ of \eqref{eq:local-choice}. Suppose one deterministic algorithm solves \eqref{eq:single-subspace} on $t$ letters with the output of Definition~\ref{def:subspace-task}, without external requests, in $2^{O(L(t))}N^{O(1)}$ bit operations. Then one deterministic algorithm decides graph isomorphism on the words \eqref{eq:input-word} and returns a vertex bijection on every positive instance. For absolute integers $C>0$ and $a,b\Ge0$ its bit cost for all $n,d\Ge0$ satisfies
+\begin{equation}\label{eq:transfer-time}
+                         T(n,d)\Le C\,2^{aL(d)}(n+2)^b .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Read the row lengths and use $D=\max(5,\delta)$ from Lemma~\ref{lem:padding}. Install Lemma~\ref{lem:flag-service} at the requests of Proposition~\ref{prop:flags}. For each rooted trial this returns generators of the whole group at the last radius. Test the generators individually on the roots. If every generator fixes them, the entire group does. Otherwise restrict an exchanging generator to the first component. This gives the required rooted map because the image of a path from its root starts at the other root. Conversely any such map together with its inverse exchanges the roots. This includes the trial with two isolated vertices, where the initial exchange already suffices.
+
+Save one successful restriction for each matched pair of components and take their disjoint union. Proposition~\ref{prop:flags} justifies both removal of a matched pair and rejection if a component has no match. Restore the original labels and write the bit $1$ followed by the ordered list of images, or write $0$ on rejection. For the empty pair the list is empty.
+
+By \eqref{eq:filter-count} there are at most $n^2$ stabilizations. Substitution in \eqref{eq:solved-requests} bounds the cost on the working data, including preparation and recovery, by
+\begin{equation*}
+                 (n+2)^{O(1)}+n^2\,2^{O(L(D))}(n+2)^{O(1)} .
+\end{equation*}
+All procedures are now implemented. As in Proposition~\ref{prop:graph-transfer}, apply Lemma~\ref{lem:realization} once to the entire calculation. The fixed power in \eqref{eq:graph-transfer} preserves the asserted form. Indeed $D\Le\max(5,d)$ and $L(D)=O(1+L(d))$ in both cases. The conversions in \eqref{eq:lengths} have polynomial cost. This proves \eqref{eq:transfer-time} with the same program for every promised degree bound.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{corollary}\label{cor:first-fpt}
+Graph isomorphism with a witness is fixed-parameter tractable in maximum degree. A deterministic bound in bit operations is
+\begin{equation*}
+                      2^{O(d\log(d+2))}(n+2)^{O(1)} .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:elementary-span} gives the first rate in \eqref{eq:two-local-rates}. Substitute $L(t)=t\log(t+2)$ into \eqref{eq:transfer-time}.
+\end{proof}
+
+On the marked path we can now say exactly when the two possible orientations separate. At distance $h+1$ in each copy the two new vertices have different degrees in the full path. The flag colors in \eqref{eq:flag-color} require the two new endpoints of degree one to correspond under an exchange. Thus the exchange interchanging the short and long arms is lost, and at the last radius any exchanging generator maps the vertex at distance $j$ on the shorter arm to the vertex at distance $j$ on the shorter arm of the other copy. Its restriction is the vertex list, read in the source order.
+
+Where does the logarithm in the exponent of Corollary~\ref{cor:first-fpt} enter? The first use of \eqref{eq:single-subspace} is on a span in \eqref{eq:batch-spans}. The letters there form the batch of \eqref{eq:batch-width}. The other use is on the two lines in \eqref{eq:point-as-line}, with at most $d$ letters from one alternating factor. In each case we use one coset and a correcting unit, however many permutations the elementary algorithm has inspected. Neither list of inspected permutations has entered the multiplier of \eqref{eq:faithful-recurrence}. It is therefore enough to improve the time for finding that coset.
+\fi

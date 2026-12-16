@@ -99,7 +99,7 @@ $$
           D\le129\log m\le d^{10},\qquad
           \ell_v\le 10^5\log^2(d+2).
 $$
-Its position group lies in $\Gamma_d$. The construction takes $P^{O(1)}N^{O(1)}$ bit operations. It includes the case of no positions.
+Its position group lies in $\Gamma_d$. The construction takes $\mathfrak{q}_d^{O(1)}N^{O(1)}$ bit operations. It includes the case of no positions.
 
 **Proof.**
 
@@ -124,14 +124,14 @@ Its position group lies in $\Gamma_d$. The construction takes $P^{O(1)}N^{O(1)}$
 
    Thus $D\le129\log m$. In this regime $129\log m\le129d^5\le d^{10}$ because $d\ge5$. The inequalities also give $D=0$ when $m=1$.
 
-   The position group is an image of a subgroup of the actual $H_\alpha$ and lies in $\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). The kernels on large slots use only their permutation on slots and the bounded quotients on the atoms. Each bounded quotient is given by signs and by permutations of at most four letters per small atom. Thus the data are computable in $P^{O(1)}N^{O(1)}$ time by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and the orbit searches, with no external requests. $\blacksquare$
+   The position group is an image of a subgroup of the actual $H_\alpha$ and lies in $\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). The kernels on large slots use only their permutation on slots and the bounded quotients on the atoms. Each bounded quotient is given by signs and by permutations of at most four letters per small atom. Thus the data are computable in $\mathfrak{q}_d^{O(1)}N^{O(1)}$ time by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and the orbit searches, with no external requests. $\blacksquare$
 
 ---
 
 <a id="7_vectors/3_coordinates::lem::coordinate"></a>`lem::coordinate` << [def::leaf](#7_vectors/3_coordinates::def::leaf), [def::atoms](#7_vectors/3_coordinates::def::atoms), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes), [5_positions/3_batches::def::mixed](../5_positions/3_batches.md#5_positions/3_batches::def::mixed)
 
 **Lemma (Exact coordinate entries).**
-Fix two fourth-power vectors and their families of coordinates as in [labels](#7_vectors/3_coordinates::lem::labels). For every ordered pair of labels one can compute all group elements carrying the first label to the second and the first coordinate vector exactly to the second. This uses at most $m^{838}$ mixed line transports per pair and polynomial work in $PN$ for $\log m\le d^5$. If $\log m>d^5$ it uses one such transport on local positions and polynomial additional work in $N$. Neither reduction makes external intersection requests.
+Fix two fourth-power vectors and their families of coordinates as in [labels](#7_vectors/3_coordinates::lem::labels). For every ordered pair of labels one can compute all group elements carrying the first label to the second and the first coordinate vector exactly to the second. This uses at most $m^{838}$ mixed line transports per pair and polynomial work in $\mathfrak{q}_dN$ for $\log m\le d^5$. If $\log m>d^5$ it uses one such transport on local positions and polynomial additional work in $N$. Neither reduction makes external intersection requests.
 
 **Proof.**
 

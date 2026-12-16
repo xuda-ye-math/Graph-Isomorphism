@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+    query/.style={draw=Ink,fill=white,rounded corners=2pt,inner xsep=8pt,inner ysep=5pt},
+    reply/.style={font=\footnotesize,fill=white,inner sep=2pt},
+    finish/.style={inner sep=3pt,align=center}]
+  \node[query] (q0) at (-5,0) {$1\mapsto 0$};
+  \node[query] (q1) at (-1.7,0) {$1\mapsto 1$};
+  \node[query] (q2) at (2.3,-.86) {$0\mapsto 2$};
+  \node[finish] (end) at (5.3,0) {return $\rho$};
+  \draw[gi arrow] (q0)--node[reply,above] {failure} (q1);
+  \draw[gi arrow] (q1.east) to[out=35,in=150]
+       node[reply,above] {$\rho$} (end.west);
+  \draw[gi arrow] (q1.south east)--node[reply,below] {identity} (q2.west);
+  \draw[gi arrow] (q2.east)--node[reply,below] {$\rho$} (end.west);
+\end{tikzpicture}

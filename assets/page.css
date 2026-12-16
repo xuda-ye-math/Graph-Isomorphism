@@ -99,3 +99,50 @@ html:lang(zh-CN) .label { font-size:15px; letter-spacing:.04em }
 @media (max-width:440px) {
   .eq { font-size:clamp(18px,5.4vw,23px) }
 }
+.example { display:block; justify-self:center; text-align:center; font:500 12px/1.5 var(--sans); color:var(--quiet) }
+.example img { display:block; max-width:292px; margin:0 auto 2px }
+.example:hover { color:var(--teal) }
+.thm .label,.thm .label span { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px 18px }
+.thm .label a { font-weight:550 }
+.reading { border-top:1px solid var(--edge); margin:18px 0 }
+.reading a { display:grid; grid-template-columns:105px minmax(0,1fr) 98px; gap:18px; border-bottom:1px solid var(--edge); padding:17px 0; align-items:baseline; color:var(--ink) }
+.reading a:hover,.reading a:focus-visible { background:var(--wash); text-decoration:none }
+.reading a:hover strong { text-decoration:underline; text-underline-offset:.18em }
+.reading strong { display:block; color:var(--teal); font-size:1.08em; line-height:1.35; margin:0 0 4px }
+.reading .part,.reading .pages { font:600 14px/1.5 var(--sans); color:var(--teal); font-variant-numeric:tabular-nums }
+.part small,.reading .pages { color:var(--quiet); font-size:13px; font-weight:450; white-space:nowrap }
+.reading .pages { text-align:right }
+.part small { display:block; margin-top:4px }
+.supplement { line-height:1.8; margin:4px 0 }
+.supplement a { display:inline-block }
+.landmarks a { font-weight:600 }
+@media (max-width:740px) {
+  .example { display:none }
+  .reading a { grid-template-columns:minmax(0,1fr) auto; gap:6px 8px }
+  .reading .part { grid-area:1 / 1 }
+  .reading .pages { grid-area:1 / 2 }
+  .reading a>span:nth-child(2) { grid-area:2 / 1 / auto / -1 }
+  .part small { display:inline; margin-left:10px }
+  .reading .part,.part small,.reading .pages { font-size:12px }
+  .thm .label { row-gap:6px }
+  .thm .label span { column-gap:16px }
+  .thm .label a { font-size:12px }
+}
+@media (max-width:370px) {
+  .top span { font-size:10px; letter-spacing:.04em }
+  .thm .label span { column-gap:9px }
+  .part small { margin-left:7px }
+}
+.reading a>span:nth-child(2),.landmarks,.thm p { text-wrap:pretty }
+@media (min-width:741px) {
+  .reading a>span:nth-child(2) { text-wrap:balance }
+}
+@media (max-width:740px) {
+  .reading { font-size:17px }
+  html:lang(zh-CN) .reading { font-size:16px }
+}
+@media (min-width:531px) and (max-width:740px) {
+  .intro { grid-template-columns:1fr 30%; gap:14px }
+  .example,.intro img { display:block }
+  .example { font-size:11px }
+}

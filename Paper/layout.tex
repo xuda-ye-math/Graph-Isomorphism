@@ -1,0 +1,101 @@
+% Chapter openings and running heads for the paper.
+\RequirePackage{needspace}
+\RequirePackage{placeins}
+\RequirePackage{multicol}
+\RequirePackage{longtable}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+% Keep the theorem counter and the anchors of the original definition.
+\tcolorboxenvironment{definition}{
+  enhanced,breakable,lines before break=16,
+  frame hidden,boxrule=0pt,sharp corners,colback=Accent!7,
+  borderline west={1.2pt}{0pt}{Accent!68},
+  boxsep=0pt,left=10pt,right=10pt,top=7pt,bottom=7pt,
+  before skip=9pt,after skip=9pt,parbox=false
+}
+\hypersetup{linkcolor=Accent,urlcolor=Accent,citecolor=Accent}
+\hypersetup{pdfsubject={A deterministic single-exponential algorithm for graph isomorphism parameterized by maximum degree}}
+\ifpartone
+  \hypersetup{pdfsubject={Part I. The graph problem}}
+\else
+  \ifpartialcopy
+    \ifparttwo
+      \hypersetup{pdfsubject={Parts I and II. The graph problem. Groups, algebras and tables}}
+    \else
+      \ifpartthree
+        \hypersetup{pdfsubject={Parts I through III. The graph problem. Groups, algebras and tables. The structure of an intersection}}
+      \else\ifpartfour
+        \hypersetup{pdfsubject={Parts I through IV. A uniform polynomial exponent for bounded-degree graph isomorphism}}
+      \fi\fi
+    \fi
+  \fi
+\fi
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{19pt}
+\setlength{\parindent}{1.5em}
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\intextsep}{15pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{7pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.72}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.72}
+\widowpenalty=6000
+\clubpenalty=6000
+\displaywidowpenalty=6000
+\fancyhf{}
+\fancyhead[L]{\small\color{Ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\hyperlink{contents.-1}{\small\scshape Contents}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{\@chapapp~\thechapter\quad #1}{}}
+% Each part has its own contents page and starts with its first chapter.
+\renewcommand{\part}[1]{%
+  \clearpage\refstepcounter{part}%
+  \addcontentsline{toc}{part}{\protect\numberline{Part \thepart}#1}%
+  \pagestyle{fancy}}
+\renewcommand{\l@chapter}[2]{%
+  \par\addvspace{14pt}\noindent
+  {\large\bfseries\color{Ink}\@tempdima=2.6em #1\hfill #2\par}%
+  \nobreak\vskip 5pt}
+\renewcommand{\l@section}[2]{%
+  \@dottedtocline{1}{3.1em}{3.1em}{#1}{#2}\nobreak\vskip 5pt}
+\renewcommand{\@makechapterhead}[1]{%
+  \begingroup
+  \parindent\z@\raggedright
+  {\large\scshape\color{Accent}\@chapapp\space\thechapter}\hfill
+  \hyperlink{contents.-1}{\small\scshape Contents}\par
+  \vspace{10pt}%
+  {\color{Ink}\LARGE\bfseries #1\strut\par}%
+  \vspace{8pt}\hrule\vspace{18pt}%
+  \endgroup}
+\renewcommand{\@makeschapterhead}[1]{%
+  \noindent{\color{Ink}\Huge\bfseries #1}\hfill
+  \hyperlink{contents.-1}{\small\scshape Contents}\par
+  \vspace{7pt}\hrule\vspace{13pt}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.1ex \@plus -1ex \@minus -.2ex}{1.45ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{Ink}}}
+\renewcommand{\@makecaption}[2]{%
+  \vskip\abovecaptionskip
+  \begingroup
+    \small
+    \setbox\@tempboxa\hbox{\textbf{\color{Ink}#1.}\enspace #2}%
+    \ifdim\wd\@tempboxa>\hsize
+      \noindent\textbf{\color{Ink}#1.}\enspace #2\par
+    \else
+      \global\@minipagefalse
+      \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+    \fi
+  \endgroup
+  \vskip\belowcaptionskip}
+\makeatother
+\tikzset{
+  gi edge/.style={draw=Ink,line width=.72pt,line cap=round},
+  gi point/.style={circle,minimum size=5.5pt,inner sep=0pt,draw=Ink,fill=white,line width=.75pt},
+  gi root/.style={diamond,inner sep=0pt,minimum size=9pt,draw=Ink,fill=Accent},
+  gi arrow/.style={-{Stealth[length=4pt,width=4pt]},draw=Accent,line width=.7pt},
+  gi label/.style={font=\small,text=Ink}
+}

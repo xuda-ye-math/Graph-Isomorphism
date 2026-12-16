@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small,text=Ink, x=1cm,y=1cm,
+  row/.style={circle,minimum size=6mm,inner sep=1pt,draw=Ink,line width=.75pt,fill=white},
+  lbl/.style={fill=white,inner sep=1.5pt},
+  via/.style={gi arrow,line width=.9pt}]
+  \node at (0,2.94) {source};
+  \node at (3.66,2.94) {target};
+  \node[row] (i) at (0,2.16) {$i$};
+  \node[row] (j) at (3.66,2.16) {$j$};
+  \node[row] (u) at (0,0) {$i'$};
+  \node[row] (v) at (3.66,0) {$j'$};
+  \draw[via] (i)--node[lbl,above]{$g$} (j);
+  \draw[via] (j)--node[lbl,pos=.38]{$h^{-1}$} (u);
+  \draw[via] (u)--node[lbl,below]{$k$} (v);
+  \draw[gi arrow,dashed,draw=Ink] (i)--node[lbl,pos=.29]{$gh^{-1}k$} (v);
+  \begin{scope}[xshift=6cm]
+    \fill[Accent!11] (0,1.08) rectangle (2.18,2.16);
+    \fill[Accent!11] (0,0) rectangle (4.36,1.08);
+    \draw[gi edge] (0,0) rectangle (4.36,2.16);
+    \draw[gi edge] (0,1.08)--(4.36,1.08) (2.18,0)--(2.18,2.16);
+    \node at (1.09,2.58) {$j$};
+    \node at (3.27,2.58) {$j'$};
+    \node at (-.44,1.62) {$i$};
+    \node at (-.44,.54) {$i'$};
+    \node at (1.09,1.62) {$g$};
+    \node at (1.09,.54) {$h$};
+    \node at (3.27,.54) {$k$};
+    \node at (3.27,1.62) {$gh^{-1}k$};
+  \end{scope}
+\end{tikzpicture}

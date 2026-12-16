@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+  \foreach \y/\p/\t in {2/i/t,0/{i^h}/{h^{-1}th}}{
+    \node[anchor=east] at (-.9,\y) {over $\p$};
+    \foreach \xx in {0,3.65,6.8,10.65}
+      \node[gi point] at (\xx,\y) {};
+    \draw[gi arrow] (.13,\y)--(3.50,\y);
+    \draw[gi edge,densely dotted] (3.88,\y)--(6.55,\y);
+    \draw[gi arrow] (6.95,\y)--(10.50,\y);
+  }
+  \node at (1.82,2.32) {$t$};
+  \node at (1.82,-.36) {$h^{-1}th$};
+  \foreach \xx in {0,3.65,6.8,10.65}
+    \draw[gi arrow] (\xx,1.86)--(\xx,.15);
+  \node[anchor=east] at (-.05,1) {$m(k)$};
+  \node[anchor=west] at (3.74,1) {$m_{jt,h}$};
+  \node[anchor=west] at (10.74,1) {$1$};
+  \node[text=Accent] at (0,2.62) {first};
+  \node[text=Accent] at (10.65,2.62) {last};
+  \node[font=\footnotesize] at (5.34,-.80) {$k=h_i h h_{i^h}^{-1}$};
+\end{tikzpicture}
