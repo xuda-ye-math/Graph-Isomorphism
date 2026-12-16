@@ -435,7 +435,7 @@ Start from the [source notes](../Pseudo-Proofs/references.md) and [current bibli
 - State the primitive-group alternatives, small degrees and exceptions where the estimates are applied. Give a separate source for each nontrivial consequence of classification. Explain the difference between finding a generating pair and proving that one exists.
 - In the optional second proof for alternating groups, distinguish linear symmetric-group modules, restriction to an alternating group and projective lifts. Verify the independent proof still works if the second proof is removed.
 
-The public [Lean statement](../Lean-M1/Isomorphism/FPT.lean) proves the implication from [its specified classification hypothesis](../Lean-M1/GITheory/FPT/Classification.lean) to [uniform FPT](../Lean-M1/GIModel/FPT.lean), with a positive computable parameter function and an absolute polynomial exponent. It gives no verification of the specific single-exponential estimate. Explain that distinction once in the verification note, separate from the proof. Retain an accurate declaration of AI use and the authors' responsibility for the manuscript.
+The [M2 theorem](../Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives a uniform bound of $2^{a d^4}(n+2)^b$ under [the specified classification hypothesis](../Lean-M2/GITheory/FPT/Classification.lean#L20). The same program and constants apply to the graph specification and the direct interpreter run. The single-exponential estimate of Part V remains to be formalized. Explain the distinction once in the verification note, separate from the proof. Retain an accurate declaration of AI use and the authors' responsibility for the manuscript.
 
 ## Writing and review order
 

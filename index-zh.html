@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>以最大度为参数的图同构问题属于 FPT</title>
-<meta name="description" content="以最大度数为参数的图同构问题属于 FPT。阅读论文与交互式证明提纲，查阅确定性单指数算法，并了解 Lean M1 在有限单群分类假设下验证的结论。">
+<meta name="description" content="以最大度数为参数的图同构问题属于 FPT。阅读论文与交互式证明提纲，查阅确定性单指数算法，并复验 Lean M2 在有限单群分类假设下给出的时间界。">
 <meta name="keywords" content="graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="以最大度数为参数的图同构问题的证明依赖图">
 <meta property="og:type" content="article">
 <meta property="og:title" content="以最大度为参数的图同构问题属于 FPT">
-<meta property="og:description" content="以最大度数为参数的图同构问题属于 FPT。阅读论文与交互式证明提纲，查阅确定性单指数算法，并了解 Lean M1 在有限单群分类假设下验证的结论。">
+<meta property="og:description" content="以最大度数为参数的图同构问题属于 FPT。阅读论文与交互式证明提纲，查阅确定性单指数算法，并复验 Lean M2 在有限单群分类假设下给出的时间界。">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
 <link rel="stylesheet" href="assets/page.css">
@@ -40,7 +40,7 @@ window.MathJax = {
 
 <header>
   <div class="top">
-    <span>预印本 · 2026 年 12 月 15 日修订</span>
+    <span>预印本 · 2026 年 12 月 16 日修订</span>
     <a href="index.html" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
   </div>
   <div class="intro">
@@ -58,7 +58,7 @@ window.MathJax = {
   <nav class="links" aria-label="项目资料">
     <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 269 页</small></a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
-    <a href="Lean-M1/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M1 证明</a>
+    <a href="Lean-M2/dependencies.html#quartic/QuarticMain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M2 证明</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
 </header>
@@ -72,8 +72,8 @@ window.MathJax = {
 </section>
 
 <section class="status">
-  <h2 class="label">Lean 4 目前仅完成 M1 <a href="#lean">查看验证范围 ↓</a></h2>
-  <p>在有限单群分类定理（CFSG）的假设下，Lean 已验证统一的 FPT 时间界 $f(d)\,(n+2)^c$，其中 $f$ 是可计算函数，$c$ 是绝对常数。<strong>论文中更强的单指数时间界 $2^{O(d)}\,n^{O(1)}$ 尚未通过 Lean 验证。</strong></p>
+  <h2 class="label">Lean 4 · M2 已完成 <a href="#lean">复验 M2 ↓</a></h2>
+  <p>在有限单群分类定理（CFSG）的假设下，Lean 已验证时间界 $2^{a d^4}(n+2)^b$，其中 $a,b$ 是绝对常数。<strong>论文中更强的单指数界 $2^{O(d)}\,n^{O(1)}$ 仍有待形式化。</strong></p>
 </section>
 
 <h2 id="guide">证明导读</h2>
@@ -130,60 +130,45 @@ window.MathJax = {
     <img src="assets/proof-graph.webp" width="936" height="622" alt="证明提纲的依赖图" loading="lazy">
     <div><strong>交互式证明提纲</strong><span>共 54 个文件，包含 339 个数学条目和 21 条文献。箭头从前置结论指向由它推出的结果。</span></div>
   </a>
-  <a class="card" href="Lean-M1/dependencies.html#proof/Main">
-    <img src="assets/lean-graph.webp" width="936" height="622" alt="Lean M1 证明的依赖图" loading="lazy">
-    <div><strong>Lean M1 证明</strong><span>从 CFSG 到统一 FPT 结论共 110 步，每一步都链接到对应的声明。</span></div>
+  <a class="card" href="Lean-M2/dependencies.html#quartic/QuarticMain">
+    <img src="assets/lean-graph.webp" width="936" height="622" alt="Lean M2 证明的依赖图" loading="lazy">
+    <div><strong>Lean M2 证明</strong><span>沿联合定理的 13 个节点查看分类假设、程序构造和比特 RAM 时间界。</span></div>
   </a>
 </div>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">各章源码与编译说明</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">提纲与论文对照</a> · <a href="#cite">引用格式</a></p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">各章源码与编译说明</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">提纲与论文对照</a> · <a href="Poster/poster.pdf">海报（PDF）</a> · <a href="#cite">引用格式</a></p>
 
-<h2 id="lean">Lean M1 的验证范围</h2>
-<p>Lean 4 已验证蕴含关系 <code>GI.CFSG → GI.UniformFPTGI</code>。有限单群分类定理是显式假设。目前的形式化工作尚未在 Lean 中证明该假设，也未消除对它的依赖。</p>
-<pre><code class="language-lean"><span class="kw">theorem</span> <span class="name">GI.fpt_of_cfsg</span> (cfsg : <span class="type">GI.CFSG</span>) :
-    <span class="type">GI.UniformFPTGI</span></code></pre>
-<details>
-<summary>展开 GI.UniformFPTGI 的定义</summary>
-<pre><code class="language-lean"><span class="kw">def</span> <span class="name">UniformFPTGI</span> : <span class="type">Prop</span> <span class="op">:=</span>
-  <span class="op">∃</span> (p : <span class="type">RAM.Program</span>) (f : <span class="type">ℕ</span> <span class="op">→</span> <span class="type">ℕ</span>) (c : <span class="type">ℕ</span>),
-    <span class="pred">Computable</span> f <span class="op">∧</span> (<span class="op">∀</span> d, <span class="num">0</span> &lt; f d) <span class="op">∧</span>
-    <span class="op">∀</span> (n d : <span class="type">ℕ</span>) (G H : <span class="type">SimpleGraph</span> (<span class="type">Fin</span> n))
-      (input : <span class="type">Bits</span>),
-      <span class="pred">DegreeBound</span> G d <span class="op">→</span> <span class="pred">DegreeBound</span> H d <span class="op">→</span>
-      <span class="pred">GraphEncoding</span> G H input <span class="op">→</span>
-      <span class="pred">Answers</span> p G H input (f d * (n + <span class="num">2</span>) ^ c)</code></pre>
-</details>
-<p>同一个确定性程序适用于所有 $n$ 和 $d$。程序只读取两个图的编码，判定是否同构，并在同构时给出同构映射。时间界 $f(d)\,(n+2)^c$ 包括确定性比特 RAM 上读取输入、执行计算和写出结果的开销，访存时按地址位数计费。M1 证明了 $f$ 可计算，尚未证明可以取 $f(d)=2^{O(d)}$。</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean">主定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/README.md#verification">M1 复验说明</a></p>
-
-<h2>复验 M1</h2>
-<p>在 <code>Lean-M1/</code> 目录下，用 Lean 4.37.0 运行以下命令。</p>
-<pre>lake exe cache get
+<h2 id="lean">复验 Lean M2</h2>
+<p><code>GI.quartic_joint_of_cfsg</code> 的唯一数学前提是 <code>GI.CFSG</code>，即每个有限单群都同构于指定清单中的某个群。定理用同一个程序和同一组常数 $a,b$ 同时验证图问题的规格与比特 RAM 解释器的运行。</p>
+<p>程序只读取两个图的邻接表，若同构则输出一个同构映射。对任意共同的度数上界 $d$，读取输入、执行计算和写出答案的总开销至多为 $2^{a d^4}(n+2)^b$。在解释器的表述中，$d$ 直接取两个图中最长邻接表的长度。</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109">联合定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/GITheory/FPT/Classification.lean#L20">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/Evaluator.lean">比特 RAM 规格</a></p>
+<p>安装 Elan 后，在仓库根目录运行以下命令。项目固定使用 Lean 4.36.0。首次构建时，第二条命令会下载 Mathlib 的编译缓存。</p>
+<pre class="verify-commands">cd Lean-M2
+lake exe cache get
 LEAN_NUM_THREADS=2 lake --wfail build \
-  GIModel GITheory GIReduce GIMachine \
-  Isomorphism GraphIso TauCeti
-
-lake env lean --stdin &lt;&lt;'LEAN'
-<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.FPT</span>
-<span class="kw">#check</span> <span class="name">GI.fpt_of_cfsg</span>
-<span class="kw">#print</span> <span class="type">GI.CFSG</span>
-<span class="kw">#print</span> <span class="type">GI.UniformFPTGI</span>
-<span class="kw">#print axioms</span> <span class="name">GI.fpt_of_cfsg</span></code>
+  Isomorphism.Quartic.OfCFSG
+lake env lean -j2 -DwarningAsError=true \
+  --stdin &lt;&lt;'LEAN'
+<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.Quartic.OfCFSG</span>
+<span class="kw">#check</span> <span class="name">GI.quartic_joint_of_cfsg</span>
+<span class="kw">#print</span> <span class="name">GI.CFSG</span>
+<span class="kw">#print axioms</span> <span class="name">GI.quartic_joint_of_cfsg</span></code>
 LEAN</pre>
-<p>最后一段会打印出类型 <code>GI.CFSG → GI.UniformFPTGI</code>、两个定义和三条公理 <code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>。<code>Verification/check</code> 会重跑全部审计。</p>
+<p>先看 <code>#check</code> 输出的定理类型，其中的 <code>(h : GI.CFSG)</code> 是显式前提。下一行命令展开该前提的定义。最后的 <code>#print axioms</code> 只列出 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>，不会列出定理的参数。</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Verification/M2/Evidence/Statements.log">预期输出</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/README.md#verification">构建说明</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Verification/M2/README.md">审计和内核复验</a></p>
 
 <h2 id="cite">引用</h2>
 <pre>@misc{YeChuLin2026,
   author = {Ye, Xuda and Chu, Deming and Lin, Guang},
   title  = {Graph Isomorphism at Bounded Maximum Degree is {FPT}},
   year   = {2026},
-  note   = {Preprint, revised 15 December 2026},
+  note   = {Preprint, revised 16 December 2026},
   url    = {https://xuda-ye-math.github.io/Graph-Isomorphism/}
 }</pre>
 <p>有问题或发现错误，请联系 Xuda Ye，<a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>。</p>
 
 </main>
 
-<footer>Xuda Ye、Deming Chu、Guang Lin · 普渡大学 · 更新于 2026 年 12 月 15 日</footer>
+<footer>Xuda Ye、Deming Chu、Guang Lin · 普渡大学 · 更新于 2026 年 12 月 16 日</footer>
 
 </body>
 </html>

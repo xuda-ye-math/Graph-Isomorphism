@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Refresh the README and the interactive graph from Lean imports and recorded build evidence."""
+from pathlib import Path
+from lean_source import code_only, forbidden
+from build_record import current, matches
+from graphlib import TopologicalSorter, CycleError
+import fcntl
+import os
+import re
+from datetime import datetime, timezone
+
+root = Path(__file__).resolve().parents[1]
+os.chdir(root)
+build = Path('.lake/build/lib/lean')
+Path('.lake').mkdir(exist_ok=True)
+lock = Path('.lake/status.lock').open('a')
+fcntl.flock(lock, fcntl.LOCK_EX)
+
+libs = ['GIModel', 'GITheory', 'GIReduce', 'GIMachine', 'Isomorphism']
+files = {'.'.join(p.with_suffix('').parts): p for lib in libs
+         for p in sorted(Path(lib).rglob('*.lean')) if p.is_file()}
+upstream = {'GraphIso.' + '.'.join(p.relative_to('External/graph-iso-lean/GraphIso').with_suffix('').parts):p
+          for p in sorted(Path('External/graph-iso-lean/GraphIso').rglob('*.lean'))}
+upstream['GraphIso'] = Path('External/graph-iso-lean/GraphIso.lean')
+upstream.update({'.'.join(p.relative_to('External/tau-ceti').with_suffix('').parts):p
+                 for p in sorted(Path('External/tau-ceti/TauCeti').rglob('*.lean'))})
+upstream.update({'.'.join(p.relative_to('External/cfsg').with_suffix('').parts):p
+                 for p in sorted(Path('External/cfsg/CFSG').rglob('*.lean'))})
+files.update(upstream)
+code = {m: code_only(p.read_text()) for m, p in files.items()}
+imports = {m: [s for s in re.findall(r'^(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.]+)', c, re.M)
+               if s.split('.')[0] in libs + ['GraphIso', 'TauCeti', 'CFSG']] for m, c in code.items()}
+
+# A stale dependency invalidates users of that source. A successful guarded
+# compile and a separate declaration audit have deliberately different meanings.
+try:
+    order = list(TopologicalSorter(imports).static_order())
+except CycleError as error:
+    raise SystemExit('Cyclic project imports: ' + ' -> '.join(error.args[1])) from None
+
+# Only the last successful frozen build is counted. The physical presence
+# of a file from an older Lean installation or a draft is not evidence.
+record = current()
+valid = {}
+for m in order:
+    if m not in files:
+        valid[m] = False
+        continue
+    src = files[m]
+    obj = build / Path(m.replace('.', '/') + '.olean')
+    valid[m] = (matches(record, src, obj) and not forbidden.search(code[m])
+                and all(valid[d] for d in imports[m]))
+
+
+def checked(m):
+    return valid.get(m, False)
+
+
+from premises import Premises
+from explorer import fpt_map, quartic_map, prerequisites, render, publish
+
+
+def library_edges(dependencies):
+    """Collapse imports to library names and omit edges implied by longer paths."""
+    names = libs + ['GraphIso', 'TauCeti', 'CFSG']
+    direct = {lib: set() for lib in names}
+    for name, parents in dependencies.items():
+        lib = name.split('.')[0]
+        direct[lib].update(parent.split('.')[0] for parent in parents)
+    for lib in names:
+        direct[lib].discard(lib)
+
+    # File imports can be acyclic even when two libraries import one another.
+    # In that case display all direct cross-library imports.
+    reduced = direct
+    try:
+        ancestors = {}
+        for lib in TopologicalSorter(direct).static_order():
+            ancestors[lib] = direct[lib].union(*(ancestors[p] for p in direct[lib]))
+        reduced = {lib: direct[lib].difference(*(ancestors[p] for p in direct[lib]))
+                   for lib in names}
+    except CycleError:
+        pass
+    return [(parent, lib) for lib in names for parent in sorted(reduced[lib])]
+
+
+premises = Premises(checked)
+nodes = fpt_map(checked, files)
+path = Path('README.md')
+original = path.read_text()
+now = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+first, last = '<!-- progress:fpt -->', '<!-- /progress:fpt -->'
+if (original.count(first) != 1 or original.count(last) != 1
+        or original.index(first) > original.index(last)):
+    raise SystemExit('Missing or ambiguous graph block in README.md')
+
+
+def summary(label, view, route):
+    states = [n['s'] for n in route]
+    edges = sum(len(n['deps']) for n in route)
+    return (f'| [{label}](dependencies.html#{view}) | {len(route)} | {edges} | '
+            f'{states.count("closed")} | {states.count("conditional")} | {states.count("open")} |')
+
+
+quartic = quartic_map(premises)
+body = [
+    first,
+    '```mermaid', 'flowchart BT',
+    *(f'    {parent} --> {lib}' for parent, lib in library_edges(imports)),
+    '    classDef local fill:#eef4ff,stroke:#4765ac,color:#1e3974',
+    '    classDef external fill:#f3f4f6,stroke:#737b89,color:#303846',
+    '    class ' + ','.join(libs) + ' local',
+    '    class GraphIso,TauCeti,CFSG external',
+    '```', '',
+    '| Proof map | Steps | Arrows | 🟢 Checked | 🟡 Conditional | 🩶 Open or stale |',
+    '| --- | ---: | ---: | ---: | ---: | ---: |',
+    summary('M1 · FPT under GI.CFSG', 'proof/Main', nodes),
+    summary('M2 · Joint bound under GI.CFSG', 'quartic/QuarticMain',
+            prerequisites(quartic, 'QuarticMain')),
+    summary('RAM run under GI.CFSG', 'quartic/QuarticRun',
+            prerequisites(quartic, 'QuarticRun')),
+    summary('RAM run from three catalogue inputs', 'quartic/QuarticCatalogueRun',
+            prerequisites(quartic, 'QuarticCatalogueRun')),
+    '',
+    'Each row counts one result and its supporting steps. The rows overlap. '
+    'Gray includes explicit hypotheses and missing or stale build evidence.',
+    '',
+    f'The [imports view](dependencies.html#imports) shows {sum(valid.values()):,} of '
+    f'{len(files):,} source files with current build evidence. It omits the five '
+    f'project library entry points. Last updated {now}.',
+    last,
+]
+text = original.split(first, 1)[0] + '\n'.join(body) + original.split(last, 1)[1]
+if text.count('```mermaid') != 1 or re.search(r'^(?!\|).*?[🟢🟡🩶]', text, re.M):
+    raise ValueError('Keep one dependency graph and put all review states in tables')
+html = render(nodes, premises, files, imports, checked, now)
+if text != original:
+    if path.read_text() != original:
+        raise SystemExit('Concurrent README edit detected. Retry Verification/status.')
+    out = Path('.lake/status.md.tmp')
+    out.write_text(text)
+    out.chmod(path.stat().st_mode & 0o777)
+    out.replace(path)
+publish(html)
+print(f'Updated {len(nodes)} FPT entries, {len(quartic)} quartic steps and {len(files)} source records. {sum(valid.values())} current objects.')

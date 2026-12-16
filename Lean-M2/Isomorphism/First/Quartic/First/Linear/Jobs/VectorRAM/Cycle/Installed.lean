@@ -1,0 +1,26 @@
+import GITheory.FPT.Classification
+import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Cycle.Round
+import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Ordered.Step
+
+/-!
+# The vector script with only the large-index terminal left open
+-/
+
+noncomputable section
+
+namespace GI.Quartic.Model.Reduced.Installed
+
+open GI.RAM GI.Quartic.OrdinaryRAM GI.Quartic.Large.Linear.Jobs
+open GI.Faithful.Ordinary.Frame.Quartic
+open GI.Faithful.Ordinary.Frame.Quartic.Model (plan width budgetGrants)
+open GI.Quartic.Model.Installed (localPlan)
+open GI.Vector.Homogeneous GI.Vector.Homogeneous.Terminal
+
+variable (main : GI.CFSG.Factors)
+
+theorem vector_of_large_terminal (large : VectorRAM.Endgame.Overflow main) :
+    ScriptFor main .vector :=
+  vector_of_program main VectorRAM.Core.program large
+
+end GI.Quartic.Model.Reduced.Installed
+

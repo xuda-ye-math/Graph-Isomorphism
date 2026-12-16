@@ -1,0 +1,321 @@
+import Lean
+import GIModel
+import GITheory
+import GIReduce
+import GIMachine
+import Isomorphism
+
+/-!
+# Validate links between the manuscript and checked declarations
+
+The script checks existence and source provenance. Mathematical agreement
+between a statement and its anchor still requires the indicated audit.
+-/
+
+open Lean
+
+-- A closed definition describes the intermediate factor hypothesis.
+-- The two reductions from classification remain conditional.
+private def quarticRows : List (String × Name × String) :=
+  [("QuarticFactorSpec", `GI.CFSG.Factors, "closed"),
+   ("QuarticFactors", `GI.CFSG.factors, "conditional"),
+   ("QuarticFactorBound", `GI.quartic_of_factors, "conditional"),
+   ("QuarticModelsOnly", `GI.quartic_of_cfsg, "conditional"),
+   ("QuarticNormalize", `GI.UniformQuarticGI.normalized, "closed"),
+   ("QuarticExplicit", `GI.quartic_explicit_of_cfsg, "conditional"),
+   ("QuarticEvaluator", `GI.QuarticEvaluator.pointwise_iff, "closed"),
+   ("QuarticRun", `GI.quartic_run_of_cfsg, "conditional"),
+   ("QuarticMain", `GI.quartic_joint_of_cfsg, "conditional"),
+   ("QuarticCatalogueBound", `GI.quartic_of_catalogue, "conditional"),
+   ("QuarticCatalogue", `GI.quartic_explicit_of_catalogue, "conditional"),
+   ("QuarticCatalogueRun", `GI.quartic_run_of_catalogue, "conditional"),
+   ("QuarticWindow", `GI.polynomial_window_of_uniform_quartic, "closed")]
+
+private def quarticEdges (c : ConstantInfo) : Array Name := Id.run do
+  let mut ds := c.type.getUsedConstants
+  if let some v := c.value? (allowOpaque := true) then ds := ds ++ v.getUsedConstants
+  match c with
+  | .inductInfo i => return ds ++ (i.all ++ i.ctors).toArray
+  | .ctorInfo i => return ds.push i.induct
+  | .recInfo r =>
+    ds := ds ++ r.all.toArray
+    for rule in r.rules do
+      ds := (ds.push rule.ctor) ++ rule.rhs.getUsedConstants
+    return ds
+  | _ => return ds
+
+private def checkQuartic (env : Environment) : Elab.Command.CommandElabM Unit := do
+  for n in [`GI.quartic_main, `GI.quartic_explicit, `GI.quartic_run] do
+    if env.contains n then throwError "Review {n} before changing the conditional M2 target"
+  for n in [`GI.UniformQuarticGI, `GI.CFSG.Factors] do
+    let some (.defnInfo d) := env.find? n | throwError "Missing proposition {n}"
+    unless d.levelParams.isEmpty && d.type == mkSort .zero && d.safety == .safe do
+      throwError "Expected a closed proposition defining {n}"
+  let some (.thmInfo main) := env.find? `GI.quartic_joint_of_cfsg |
+    throwError "Missing M2 theorem"
+  let .forallE _ arg goal .default := main.type | throwError "Missing classification premise"
+  unless arg == mkConst `GI.CFSG && !goal.hasLooseBVars do
+    throwError "M2 requires exactly the local classification statement"
+  -- Remove the same three binders on each side. This compares the clauses
+  -- with the same bound variables for the program and both exponents.
+  let some (.thmInfo equiv) := env.find? `GI.QuarticEvaluator.pointwise_iff |
+    throwError "Missing pointwise evaluator equivalence"
+  let mut joint := goal
+  let mut point := equiv.type
+  for ty in [mkConst `GI.RAM.Program, mkConst `Nat, mkConst `Nat] do
+    let .app (.app (.const `Exists _) a) (.lam _ b x .default) := joint |
+      throwError "Expected the three shared witnesses"
+    let .forallE _ t y .default := point | throwError "Expected the three evaluator arguments"
+    unless a == ty && b == ty && t == ty do throwError "Unexpected witness type"
+    joint := x
+    point := y
+  let .app (.app (.const `And []) left) right := joint | throwError "Expected both M2 clauses"
+  unless point == mkApp2 (mkConst `Iff) left right do throwError "Changed M2 specifications"
+
+  let allowed := [`propext, `Classical.choice, `Quot.sound]
+  let mut pending := #[`GI.QuarticEvaluator.evaluator_iff]
+  for (_, n, _) in quarticRows do
+    if n != `GI.CFSG.Factors then
+      let some (.thmInfo t) := env.find? n | throwError "Missing theorem {n}"
+      unless t.levelParams.isEmpty do throwError "Unexpected universe parameters on {n}"
+    for ax in ← collectAxioms n do
+      unless allowed.contains ax do throwError "Unexpected axiom {ax} in {n}"
+    pending := pending.push n
+  -- Include imported opaque values and recursor rules on both routes.
+  let mut visited : Std.HashSet Name := {}
+  while !pending.isEmpty do
+    let n := pending.back!
+    pending := pending.pop
+    if visited.contains n then continue
+    visited := visited.insert n
+    let some c := env.find? n | throwError "Missing dependency {n}"
+    if c.isUnsafe || c.isPartial then throwError "Unsafe or partial dependency {n}"
+    if let .axiomInfo _ := c then
+      unless allowed.contains n do throwError "Unexpected reachable axiom {n}"
+    if n == `GI.Simple.ExplicitClassification then throwError "Legacy classification premise"
+    for dep in quarticEdges c do
+      if !visited.contains dep then pending := pending.push dep
+  logInfo m!"Checked both conditional M2 routes and {visited.size} reachable declarations."
+
+run_cmd do
+  let env ← getEnv
+  let content ← IO.FS.readFile "Verification/pp.tsv"
+  let mut count := 0
+  for line in (content.splitOn "\n").drop 1 do
+    if line.isEmpty then continue
+    let fields := (line.splitOn "\t").toArray
+    unless fields.size == 10 do throwError "Malformed mapping: {line}"
+    let anchor := fields[1]!
+    let source := fields[2]!
+    let decl := fields[3]!
+    if source.isEmpty && decl.isEmpty then continue
+    unless source.endsWith ".lean" do throwError "Missing Lean source for {anchor}"
+    let mod := ((source.dropEnd 5).toString.replace "/" ".").toName
+    let some idx := env.getModuleIdxFor? decl.toName |
+      throwError "No checked declaration {decl} for {anchor}"
+    let actual := env.header.moduleNames[idx.toNat]!
+    unless mod == actual do throwError "{decl} belongs to {actual}, expected {mod}"
+    for audit in fields[8]!.splitOn "," do
+      unless ← System.FilePath.pathExists s!"Verification/{audit}.lean" do
+        throwError "Missing audit {audit} for {anchor}"
+    count := count + 1
+  unless count > 0 do throwError "Empty declaration inventory"
+  logInfo m!"Checked {count} declaration links and their originating modules."
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let content ← IO.FS.readFile "Verification/premises.tsv"
+  let mut count := 0
+  let mut seen : Std.HashSet String := {}
+  for line in (content.splitOn "\n").drop 1 do
+    if line.isEmpty then continue
+    let fields := (line.splitOn "\t").toArray
+    unless fields.size == 8 do throwError "Malformed premise row: {line}"
+    let key := fields[0]!
+    let state := fields[2]!
+    let mod := fields[4]!.toName
+    let decl := fields[5]!.toName
+    if seen.contains key then throwError "Duplicate premise row {key}"
+    seen := seen.insert key
+    if let some (_, target, status) := quarticRows.find? (fun r => r.1 == key) then
+      unless decl == target && state == status do throwError "Expected {status} {target} for {key}"
+    if state == "open" then
+      unless fields[4]!.isEmpty && fields[5]!.isEmpty do throwError "Open item {key} has evidence"
+      if key == "Main" && env.contains `GI.main then
+        throwError "Review GI.main and update the premise register"
+      if key == "ModelsOnly" && env.contains `GI.main_of_models then
+        throwError "Review GI.main_of_models and update the premise register"
+      continue
+    unless state == "conditional" || state == "closed" do throwError "Bad state for {key}"
+    let some idx := env.getModuleIdxFor? decl |
+      throwError "Missing evidence {decl} for {key}"
+    let actual := env.header.moduleNames[idx.toNat]!
+    unless mod == actual do throwError "{decl} belongs to {actual}, expected {mod}"
+    if key == "ModelsOnly" then
+      let some (.thmInfo t) := env.find? decl | throwError "Expected a theorem"
+      let .forallE _ arg body _ := t.type | throwError "Missing the classification assumption"
+      unless decl == `GI.main_of_models &&
+          arg == mkConst `GI.CFSG &&
+          body == mkConst `GI.UniformGI && state == "conditional" do
+        throwError "The earlier graph implication may assume only GI.CFSG"
+    if key == "Main" then
+      let some (.thmInfo t) := env.find? decl | throwError "Expected main theorem"
+      unless decl == `GI.main && t.type == mkConst `GI.UniformGI && state == "closed" do
+        throwError "The main theorem must have type GI.UniformGI without parameters"
+    if key == "QuarticModelsOnly" then
+      let some (.thmInfo t) := env.find? decl | throwError "Expected a quartic theorem"
+      let .forallE _ arg body .default := t.type |
+        throwError "Expected one explicit classification assumption"
+      unless decl == `GI.quartic_of_cfsg && t.levelParams.isEmpty &&
+          arg == mkConst `GI.CFSG &&
+          body == mkConst `GI.UniformQuarticGI && state == "conditional" do
+        throwError "Only GI.CFSG may precede GI.UniformQuarticGI"
+    if key == "QuarticExplicit" then
+      let some (.thmInfo t) := env.find? decl | throwError "Expected a theorem on exact budgets"
+      let some (.thmInfo norm) := env.find? `GI.UniformQuarticGI.normalized |
+        throwError "Missing normalization theorem"
+      let .forallE _ src conclusion .default := norm.type | throwError "Missing normalization input"
+      let .forallE _ arg body .default := t.type | throwError "Missing classification input"
+      unless decl == `GI.quartic_explicit_of_cfsg && t.levelParams.isEmpty &&
+          src == mkConst `GI.UniformQuarticGI && arg == mkConst `GI.CFSG &&
+          body == conclusion && body.isAppOf `Exists && state == "conditional" do
+        throwError "The normalized result must have exactly the GI.CFSG premise"
+    count := count + 1
+  for (key, _, _) in quarticRows do
+    unless seen.contains key do throwError "Missing premise row {key}"
+  checkQuartic env
+  unless count > 0 do throwError "Empty premise inventory"
+  logInfo m!"Checked evidence for {count} proof obligations."
+
+/- Only the final implication can close the M1 target. A definition with the
+same type, an implication with an extra binder or a proof of a weaker
+problem may not serve as evidence. The hypothesis and conclusion have
+independent literal expansions in CFSGAudit and FPTAudit. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  for n in [`GI.CFSG, `GI.UniformFPTGI] do
+    let some (.defnInfo d) := env.find? n | throwError "Expected an explicit definition {n}"
+    unless d.levelParams.isEmpty && d.type == mkSort .zero do
+      throwError "The public proposition {n} has implicit parameters"
+  let rows ← IO.FS.readFile "Verification/explorer/fpt.tsv"
+  let mut count : Nat := 0
+  let mut seen := false
+  let mut localScope : Array Name := #[]
+  let mut detached : Array Name := #[]
+  let mut otherScope : Array Name := #[]
+  let mut linked : Std.HashSet String := {}
+  linked := linked.insert "Catalog"
+  let mut progress := true
+  let graph := (rows.splitOn "\n").drop 1
+  while progress do
+    progress := false
+    for line in graph do
+      if line.isEmpty then continue
+      let fields := (line.splitOn "\t").toArray
+      unless fields.size == 9 do throwError "Malformed FPT row {line}"
+      if linked.contains fields[0]! then continue
+      if (fields[3]!.splitOn ",").any (fun dep => linked.contains dep) then
+        linked := linked.insert fields[0]!
+        progress := true
+  let allowed := [`propext, `Classical.choice, `Quot.sound]
+  for line in (rows.splitOn "\n").drop 1 do
+    if line.isEmpty then continue
+    let fields := (line.splitOn "\t").toArray
+    unless fields.size == 9 do throwError "Malformed FPT row {line}"
+    let key := fields[0]!
+    let state := fields[4]!
+    if key == "Main" then
+      if seen then throwError "Duplicate M1 target"
+      seen := true
+      if env.contains `GI.fpt_of_cfsg then
+        let some (.thmInfo t) := env.find? `GI.fpt_of_cfsg |
+          throwError "GI.fpt_of_cfsg must be a theorem"
+        let .forallE _ arg body .default := t.type |
+          throwError "Expected one explicit classification hypothesis"
+        unless t.levelParams.isEmpty && arg == mkConst `GI.CFSG &&
+            body == mkConst `GI.UniformFPTGI &&
+            fields[6]!.toName == `GI.fpt_of_cfsg && state == "conditional" do
+          throwError "M1 must have precisely the type GI.CFSG → GI.UniformFPTGI"
+      else
+        unless state == "open" do throwError "M1 has no theorem"
+    if state == "open" then
+      unless fields[5]!.isEmpty && fields[6]!.isEmpty do
+        throwError "Open item {key} has evidence"
+      continue
+    unless state == "closed" || state == "conditional" do throwError "Unknown FPT state {state}"
+    let decl := fields[6]!.toName
+    let some idx := env.getModuleIdxFor? decl | throwError "Unknown FPT declaration {decl}"
+    let actual := env.header.moduleNames[idx.toNat]!
+    unless actual == fields[5]!.toName do throwError "Source mismatch for {decl} in {key}"
+    for ax in ← collectAxioms decl do
+      unless allowed.contains ax do throwError "Unexpected axiom {ax} in {key}"
+    if state == "closed" && !(key == "Catalog" && decl == `GI.CFSG) then
+      localScope := localScope.push decl
+    else if !linked.contains key then
+      detached := detached.push decl
+    else
+      otherScope := otherScope.push decl
+    count := count + 1
+  unless seen do throwError "Missing M1 target"
+  logInfo m!"Checked {count} FPT declaration links and the M1 status."
+
+  -- The premise register also records earlier reductions. The PP mapping
+  -- may point to a partial result. Neither may use the old hypothesis.
+  -- Only a full mathematical check in the PP register claims closure.
+  let previous ← IO.FS.readFile "Verification/premises.tsv"
+  for line in (previous.splitOn "\n").drop 1 do
+    if line.isEmpty then continue
+    let fields := (line.splitOn "\t").toArray
+    let state := fields[2]!
+    if state == "open" then continue
+    let decl := fields[5]!.toName
+    -- This row names the definition of the factor hypothesis. The
+    -- theorems using or supplying it still pass through the scope check.
+    if fields[0]! == "QuarticFactorSpec" && decl == `GI.CFSG.Factors then continue
+    if state == "closed" then
+      localScope := localScope.push decl
+    else
+      otherScope := otherScope.push decl
+  let links ← IO.FS.readFile "Verification/pp.tsv"
+  for line in (links.splitOn "\n").drop 1 do
+    if line.isEmpty then continue
+    let fields := (line.splitOn "\t").toArray
+    if fields[3]!.isEmpty then continue
+    let decl := fields[3]!.toName
+    if fields[4]! == "checked" then
+      localScope := localScope.push decl
+    else
+      otherScope := otherScope.push decl
+
+  -- A record may carry the classification proof even when the theorem
+  -- has no explicit CFSG binder. Traverse the types and bodies of all
+  -- local constants. Start with green results and nodes lacking a path
+  -- from Catalog, then reuse their closure for the remaining evidence.
+  let roots := [`GIModel, `GITheory, `GIReduce, `GIMachine, `Isomorphism]
+  let inputs := [`GI.CFSG, `GI.CFSG.Factors, `GI.Simple.ExceptionalBridge.CatalogSchreier]
+  let mut checked : Std.HashSet Name := {}
+  let mut total : ℕ := 0
+  for (scope, targets) in [("green",localScope), ("detached",detached), ("linked",otherScope)] do
+    for target in targets do
+      let mut pending := #[target]
+      while !pending.isEmpty do
+        let n := pending.back!
+        pending := pending.pop
+        if checked.contains n then continue
+        if n == `GI.Simple.ExplicitClassification then
+          throwError "Legacy classification premise in the dependencies of {target}"
+        if scope == "detached" && inputs.contains n then
+          throwError "Missing dependency path from Catalog to {target}"
+        if scope == "green" && inputs.contains n then
+          throwError "Check the unpaid classification input {n} in the proof of {target}"
+        checked := checked.insert n
+        let some idx := env.getModuleIdxFor? n | continue
+        let mod := env.header.moduleNames[idx.toNat]!
+        unless roots.any (fun r => r.isPrefixOf mod) do continue
+        let some info := env.find? n | throwError "Missing local declaration {n}"
+        total := total + 1
+        for dep in info.getUsedConstantsAsSet do
+          if !checked.contains dep then pending := pending.push dep
+  logInfo m!"Checked the classification scope of {total} local declarations across all three registers."

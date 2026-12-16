@@ -1,0 +1,31 @@
+import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Execute
+
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Round.split
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Round.begin_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.empty_iff
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.next_word
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.initial_word
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.endpoint
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.parse
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Parsed.reindex
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Parsed.next
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.ticket_size
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.tickets_size
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.counters
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.ticket_word
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.tickets_word
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Round.slot_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.begin_queue
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Runs.effective
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.run_rule
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Runs.choose
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Runs.finish
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.ready_waiting
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.ready_returning
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.Runs.scan
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.run_high
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.run_low
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.run_complete
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.trial_hit
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.run_trial
+#print axioms GI.Quartic.TableRAM.Primitive.Abelian.Traversal.executable

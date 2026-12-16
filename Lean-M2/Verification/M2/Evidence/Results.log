@@ -1,0 +1,271 @@
+Conditional Milestone 2
+=======================
+Lean 4.36.0, warnings treated as errors.
+Input manifest SHA-256: b86a1b38b427a8a1a38d68e75f70a88fee694d27a0a698463af3a0bb533ae667
+
+GI_GIB=12 Verification/check --active
+START audit-b 2026-12-16T16:23:58Z
+DONE audit-b 0 2026-12-16T16:30:28Z
+
+=== libraries ===
+ℹ [9723/11455] Replayed GITheory.Group.Height.Outer.Geck.Mixed.Paths
+info: GITheory/Group/Height/Outer/Geck/Mixed/Paths.lean:35:8: Try this:
+  [apply] abel_nf
+Build completed successfully (26123 jobs).
+
+=== CatalogueSmoke ===
+Matched the three application statements and argument lists.
+Verified three conditional applications and their quartic bounds.
+'GI.CatalogueSmoke.quartic_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CatalogueSmoke.quartic_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CatalogueSmoke.quartic_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== AxiomAudit ===
+Audited 87852 theorem declarations across 9004 project modules (including roots).
+
+=== UpstreamAudit ===
+Audited 19198 theorem declarations in 299 imported GraphIso modules.
+'GraphIso.Wielandt.mainSolve_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphIso.TM.main_tm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CFSGAudit ===
+Audited 1891 theorems in 38 Tau Ceti modules.
+def GI.CFSG : Prop :=
+∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T],
+  (∃ p, Nat.Prime p ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n, 5 ≤ n ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin n)))) ∨
+      GI.Simple.ClassicalFamily T ∨
+        GI.Simple.SuzukiFamily T ∨
+          GI.Simple.SmallRee T ∨
+            GI.Simple.LargeRee T ∨
+              GI.Simple.SplitExceptional T ∨ GI.Simple.DiagramExceptional T ∨ ∃ i, Nonempty (T ≃* i.Group)
+inductive TauCeti.SporadicName : Type
+number of parameters: 0
+constructors:
+TauCeti.SporadicName.M11 : TauCeti.SporadicName
+TauCeti.SporadicName.M12 : TauCeti.SporadicName
+TauCeti.SporadicName.M22 : TauCeti.SporadicName
+TauCeti.SporadicName.M23 : TauCeti.SporadicName
+TauCeti.SporadicName.M24 : TauCeti.SporadicName
+TauCeti.SporadicName.J1 : TauCeti.SporadicName
+TauCeti.SporadicName.J2 : TauCeti.SporadicName
+TauCeti.SporadicName.J3 : TauCeti.SporadicName
+TauCeti.SporadicName.J4 : TauCeti.SporadicName
+TauCeti.SporadicName.HS : TauCeti.SporadicName
+TauCeti.SporadicName.McL : TauCeti.SporadicName
+TauCeti.SporadicName.He : TauCeti.SporadicName
+TauCeti.SporadicName.Ru : TauCeti.SporadicName
+TauCeti.SporadicName.Suz : TauCeti.SporadicName
+TauCeti.SporadicName.ONan : TauCeti.SporadicName
+TauCeti.SporadicName.Co1 : TauCeti.SporadicName
+TauCeti.SporadicName.Co2 : TauCeti.SporadicName
+TauCeti.SporadicName.Co3 : TauCeti.SporadicName
+TauCeti.SporadicName.Fi22 : TauCeti.SporadicName
+TauCeti.SporadicName.Fi23 : TauCeti.SporadicName
+TauCeti.SporadicName.Fi24Prime : TauCeti.SporadicName
+TauCeti.SporadicName.HN : TauCeti.SporadicName
+TauCeti.SporadicName.Ly : TauCeti.SporadicName
+TauCeti.SporadicName.Th : TauCeti.SporadicName
+TauCeti.SporadicName.B : TauCeti.SporadicName
+TauCeti.SporadicName.M : TauCeti.SporadicName
+def TauCeti.SporadicName.presentation : TauCeti.SporadicName → TauCeti.GroupPresentation :=
+fun x =>
+  match x with
+  | TauCeti.SporadicName.M11 => TauCeti.Sporadic.m11Presentation
+  | TauCeti.SporadicName.M12 => TauCeti.Sporadic.m12Presentation
+  | TauCeti.SporadicName.M22 => TauCeti.Sporadic.m22Presentation
+  | TauCeti.SporadicName.M23 => TauCeti.Sporadic.m23Presentation
+  | TauCeti.SporadicName.M24 => TauCeti.Sporadic.m24Presentation
+  | TauCeti.SporadicName.J1 => TauCeti.Sporadic.j1Presentation
+  | TauCeti.SporadicName.J2 => TauCeti.Sporadic.j2Presentation
+  | TauCeti.SporadicName.J3 => TauCeti.Sporadic.j3Presentation
+  | TauCeti.SporadicName.J4 => TauCeti.Sporadic.j4Presentation
+  | TauCeti.SporadicName.HS => TauCeti.Sporadic.hsPresentation
+  | TauCeti.SporadicName.McL => TauCeti.Sporadic.mclPresentation
+  | TauCeti.SporadicName.He => TauCeti.Sporadic.hePresentation
+  | TauCeti.SporadicName.Ru => TauCeti.Sporadic.ruPresentation
+  | TauCeti.SporadicName.Suz => TauCeti.Sporadic.suzPresentation
+  | TauCeti.SporadicName.ONan => TauCeti.Sporadic.onanPresentation
+  | TauCeti.SporadicName.Co1 => TauCeti.Sporadic.co1Presentation
+  | TauCeti.SporadicName.Co2 => TauCeti.Sporadic.co2Presentation
+  | TauCeti.SporadicName.Co3 => TauCeti.Sporadic.co3Presentation
+  | TauCeti.SporadicName.Fi22 => TauCeti.Sporadic.fi22Presentation
+  | TauCeti.SporadicName.Fi23 => TauCeti.Sporadic.fi23Presentation
+  | TauCeti.SporadicName.Fi24Prime => TauCeti.Sporadic.fi24PrimePresentation
+  | TauCeti.SporadicName.HN => TauCeti.Sporadic.hnPresentation
+  | TauCeti.SporadicName.Ly => TauCeti.Sporadic.Lyons.presentation
+  | TauCeti.SporadicName.Th => TauCeti.Sporadic.Thompson.presentation
+  | TauCeti.SporadicName.B => TauCeti.Sporadic.BabyMonster.presentation
+  | TauCeti.SporadicName.M => TauCeti.Sporadic.Monster.presentation
+'GI.CFSG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.Catalog.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.Sporadic.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.sizeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.aut_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.aut_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.central_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.central_quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Inventory ===
+Checked 72 declaration links and their originating modules.
+Checked both conditional M2 routes and 164886 reachable declarations.
+Checked evidence for 534 proof obligations.
+Checked 111 FPT declaration links and the M1 status.
+Checked the classification scope of 97511 local declarations across all three registers.
+
+=== BlueprintAudit ===
+Checked three explicit inputs to the blueprint reduction and the local comparisons.
+'GI.CFSG.factors_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== CFSGCostAudit ===
+GI.CFSG.aut {d : ℕ} (h : CFSG) : Simple.ExceptionalAut d (max 17408 ((2 * CFSG.rootExponent) ^ 2))
+GI.CFSG.vector_aut_clog_all {s : Scales} {T : Type} [Group T] [Finite T] [IsSimpleGroup T] [Group.IsPerfect T]
+  (main : CFSG) (hd : EmbedsSym s.d T) (ha : ¬Simple.NaturalAlternating T) :
+  Nat.clog 2 (Nat.card (MulAut T)) ≤ 17408 * s.vectorPad.r ^ 2
+GI.CFSG.Factors.aut {d : ℕ} (h : CFSG.Factors) : Simple.ExceptionalAut d (max 17408 ((2 * CFSG.rootExponent) ^ 2))
+GI.CFSG.Factors.vector_aut_clog_all {s : Scales} {T : Type} [Group T] [Finite T] [IsSimpleGroup T] [Group.IsPerfect T]
+  (main : CFSG.Factors) (hd : EmbedsSym s.d T) (ha : ¬Simple.NaturalAlternating T) :
+  Nat.clog 2 (Nat.card (MulAut T)) ≤ 17408 * s.vectorPad.r ^ 2
+GI.Vector.Source.Atoms.adaptive_uncompressed_clog {d : ℕ} {T L : Type} [Group T] [Finite T] [IsSimpleGroup T]
+  [Group.IsPerfect T] [Group L] (main : CFSG.Factors) (hd : EmbedsSym d T) (ha : ¬Simple.NaturalAlternating T) (m : ℕ)
+  (hL : IsSection (MulAut T) L) :
+  Nat.clog 2 (Nat.card L) ≤ 100000 * (Faithful.Ordinary.Elementary.Completion.Ticket.adaptive d m).r ^ 2
+GI.CFSG.permutation_height {H X : Type} [Group H] [Finite H] [Finite X] (main : CFSG)
+  (hs : IsSection (Equiv.Perm X) H) : Height.height H ≤ 2 ^ 564 * CFSG.Scale.cube * (Nat.log 2 (Nat.card X) + 1)
+GI.CFSG.Factors.permutation_height {H X : Type} [Group H] [Finite H] [Finite X] (main : CFSG.Factors)
+  (hs : IsSection (Equiv.Perm X) H) : Height.height H ≤ 2 ^ 564 * CFSG.Scale.cube * (Nat.log 2 (Nat.card X) + 1)
+GI.Quartic.Model.uniform {base : Faithful.Ordinary.Frame.Raised.Plan} {k m : ℕ} {r : Tables.Rates} (main : CFSG.Factors)
+  (A : Quartic.Model.Active base k) (e : ℕ) (hm : 65 ≤ m) (X : Quartic.Table.PreparedBlock 40 m r)
+  (F : Quartic.Large.FirstBlock m (Quartic.Model.first main A e))
+  (R : Quartic.Large.SecondBlock m (Quartic.Model.second main A e)) : UniformQuarticGI
+GI.Quartic.Model.Reduced.Installed.fpt_of_components (main : CFSG.Factors) (B : OrdinaryRAM.Components)
+  (ok : Ready main ⋯ B) : UniformFPTGI
+GI.Quartic.Model.Reduced.Installed.fpt_of_remaining (main : CFSG.Factors) (B : Routines) (h : Remaining main B) :
+  UniformFPTGI
+GI.Quartic.Model.Reduced.Installed.fpt_of_live (main : CFSG.Factors) (B : Routines)
+  (rows :
+    ∀ (d : ℕ) (hd : 5 ≤ d) (a : OrdinaryRAM.Invocation (installedAt main d hd)) (N : ℕ),
+      a.credit ≤ N →
+        ∀
+          (y :
+            Faithful.Ordinary.Frame.Mixed.Ticket a.R
+              (Faithful.Ordinary.Frame.Quartic.Model.width (Model.Installed.localPlan base 0 0 d) 0)),
+          a.visited y → (a.site y).VisibleComparisons Table.reserve (controller main B) N)
+  (active :
+    ∀ (d : ℕ) (hd : 5 ≤ d) (a : OrdinaryRAM.Invocation (installedAt main d hd)) (N : ℕ),
+      a.credit ≤ N →
+        ∀
+          (y :
+            Faithful.Ordinary.Frame.Mixed.Ticket a.R
+              (Faithful.Ordinary.Frame.Quartic.Model.width (Model.Installed.localPlan base 0 0 d) 0)),
+          a.visited y → (a.site y).VisibleEquations Table.reserve (controller main B) N)
+  (extra :
+    ∀ (d : ℕ) (hd : 5 ≤ d) (a : OrdinaryRAM.Invocation (installedAt main d hd)) (N : ℕ),
+      a.credit ≤ N → Large.Linear.Jobs.Visible.ActiveCases a Table.reserve B.extra (B.coefficient * N ^ B.exponent)) :
+  UniformFPTGI
+GI.Quartic.Model.Reduced.Installed.fpt_of_starts (main : CFSG.Factors) (B : StartRoutines) (h : StartsReady main B) :
+  UniformFPTGI
+GI.Quartic.Model.Reduced.Installed.fpt_of_execution (main : CFSG.Factors)
+  (fixed : RAM.First.Quartic.Inflation.Affine.Terminal.FixedVisible) : UniformFPTGI
+Checked 86250 project-local dependencies of GI.fpt_of_cfsg.
+Checked 1166 project-local dependencies of GI.CFSG.aut.
+Checked 1354 project-local dependencies of GI.CFSG.vector_aut_clog_all.
+Checked 6330 project-local dependencies of GI.CFSG.primitive_alt.
+Checked 6338 project-local dependencies of GI.CFSG.proper_nonalt.
+Checked 6409 project-local dependencies of GI.CFSG.permutation_height.
+Checked 1157 project-local dependencies of GI.CFSG.Factors.aut.
+Checked 1352 project-local dependencies of GI.Vector.Source.Atoms.adaptive_uncompressed_clog.
+Checked 6321 project-local dependencies of GI.CFSG.Factors.primitive_alt.
+Checked 6329 project-local dependencies of GI.CFSG.Factors.proper_nonalt.
+Checked 6400 project-local dependencies of GI.CFSG.Factors.permutation_height.
+Checked 49137 project-local dependencies of GI.Quartic.Model.uniform.
+Checked 66755 project-local dependencies of GI.Quartic.Model.Reduced.Installed.fpt_of_components.
+Checked 68932 project-local dependencies of GI.Quartic.Model.Reduced.Installed.fpt_of_remaining.
+Checked 69136 project-local dependencies of GI.Quartic.Model.Reduced.Installed.fpt_of_live.
+Checked 70176 project-local dependencies of GI.Quartic.Model.Reduced.Installed.fpt_of_starts.
+Checked 70186 project-local dependencies of GI.Quartic.Model.Reduced.Installed.fpt_of_implementations.
+Checked 82197 project-local dependencies of GI.Quartic.Model.Reduced.Installed.fpt_of_execution.
+
+=== QuarticOfCFSGAudit ===
+Checked the explicit CFSG premise and the result of GI.quartic_of_cfsg.
+Checked the explicit CFSG premise and the result of GI.quartic_explicit_of_cfsg.
+Checked the explicit CFSG premise and the result of GI.Verification.QuarticOfCFSG.explicit.
+Checked 86246 project-local dependencies of GI.quartic_explicit_of_cfsg.
+'GI.quartic_explicit_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticOfCFSG.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== QuarticCatalogueAudit ===
+The three catalogue results lead to the normalized bound and to the same evaluator.
+'GI.quartic_explicit_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.quartic_run_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== JointCatalogueAudit ===
+Checked both specifications with one shared triple in GI.quartic_joint_of_cfsg.
+Checked both specifications with one shared triple in GI.Verification.quartic_joint_of_catalogue.
+GI.quartic_joint_of_cfsg (h : GI.CFSG) :
+  ∃ p a b,
+    (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : GI.Bits),
+        GI.DegreeBound G d →
+          GI.DegreeBound H d → GI.GraphEncoding G H input → GI.Answers p G H input (2 ^ (a * d ^ 4) * (n + 2) ^ b)) ∧
+      ∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+        (∀ (i : Fin n), (r i).Nodup ∧ ∀ (j : Fin n), j ∈ r i ↔ G.Adj i j) →
+          (∀ (i : Fin n), (s i).Nodup ∧ ∀ (j : Fin n), j ∈ s i ↔ H.Adj i j) →
+            have w := GI.QuarticEvaluator.wire r s;
+            have d := max (Finset.univ.sup fun i => (r i).length) (Finset.univ.sup fun i => (s i).length);
+            have limit := 2 ^ (a * d ^ 4) * (n + 2) ^ b;
+            ∃ c final,
+              GI.RAM.run limit
+                    { todo := [p], state := { reg := fun i => if i = 0 then w else [], mem := fun x => false } } =
+                  some (c, final) ∧
+                w.length + c + List.length (final.reg 1) ≤ limit ∧
+                  ((final.reg 1 = [false] ∧
+                      ∀ (σ : Equiv.Perm (Fin n)), ¬∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j)) ∨
+                    ∃ σ,
+                      final.reg 1 = true :: GI.QuarticEvaluator.labels (List.ofFn ⇑σ) ∧
+                        ∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j))
+GI.Verification.quartic_joint_of_catalogue
+  (exhaustive : ∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T], CFSG.Blueprint.Catalog T)
+  (sporadic : ∀ (s : TauCeti.SporadicName), Nonempty (CFSG.Blueprint.NativeSporadic.Carrier s ≃* s.Group))
+  (schreier :
+    ∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T],
+      (∃ x y, x * y ≠ y * x) → CFSG.Blueprint.Catalog T → Group.IsSolvable (MulAut T ⧸ GI.Simple.inner T)) :
+  ∃ p a b,
+    (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : GI.Bits),
+        GI.DegreeBound G d →
+          GI.DegreeBound H d → GI.GraphEncoding G H input → GI.Answers p G H input (2 ^ (a * d ^ 4) * (n + 2) ^ b)) ∧
+      ∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+        (∀ (i : Fin n), (r i).Nodup ∧ ∀ (j : Fin n), j ∈ r i ↔ G.Adj i j) →
+          (∀ (i : Fin n), (s i).Nodup ∧ ∀ (j : Fin n), j ∈ s i ↔ H.Adj i j) →
+            have w := GI.QuarticEvaluator.wire r s;
+            have d := max (Finset.univ.sup fun i => (r i).length) (Finset.univ.sup fun i => (s i).length);
+            have limit := 2 ^ (a * d ^ 4) * (n + 2) ^ b;
+            ∃ c final,
+              GI.RAM.run limit
+                    { todo := [p], state := { reg := fun i => if i = 0 then w else [], mem := fun x => false } } =
+                  some (c, final) ∧
+                w.length + c + List.length (final.reg 1) ≤ limit ∧
+                  ((final.reg 1 = [false] ∧
+                      ∀ (σ : Equiv.Perm (Fin n)), ¬∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j)) ∨
+                    ∃ σ,
+                      final.reg 1 = true :: GI.QuarticEvaluator.labels (List.ofFn ⇑σ) ∧
+                        ∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j))
+'GI.quartic_joint_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.quartic_joint_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Suite and checked source restoration ===
+373 top-level PP anchors, 72 mapped to Lean.
+Verified 299 upstream digests and the GraphIso import closure.
+Verified 38 Tau Ceti source digests, license and import closure.
+Checked 11 CFSG modules and 38 data files against b74053fde8c09f763d5537cedc5270ef8a8676b0.
+Build completed successfully (26123 jobs).
+Recorded current build products for 9353 Lean source files.
+Verified three conditional applications and their quartic bounds.
+All 470 selected audits passed.
+Updated 112 FPT entries, 90 quartic steps and 9348 source records. 9348 current objects.
+Verified 9979 source files in Isomorphism-20261216T163026.055477Z-checked.tar.gz
+SHA256SUMS passed for 9982 files.
+CHECKED.sha256 passed for 9964 files.
+Audited 87852 theorem declarations across 9004 project modules (including roots).
+Checked 72 declaration links and their originating modules.
+Restored Isomorphism-20261216T163026.055477Z-checked.tar.gz into a temporary directory and verified it.

@@ -4,9 +4,9 @@
 
 [Project page](https://xuda-ye-math.github.io/Graph-Isomorphism/) · [Chinese site](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) · [English overview](#english) · [Chinese overview](#中文)
 
-[Paper (PDF)](Paper/main.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html)
+[Paper (PDF)](Paper/main.pdf) · [Poster (PDF)](Poster/poster.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html)
 
-[Lean M1](Lean-M1/README.md) · [Main theorem](Lean-M1/Isomorphism/FPT.lean) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M1/dependencies.html#proof/Main) · [Verification](Lean-M1/README.md#verification)
+[Lean M2](Lean-M2/README.md) · [Joint theorem](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M2/dependencies.html#quartic/QuarticMain) · [Verification](Lean-M2/README.md#verification) · [M1 archive](Lean-M1/README.md)
 
 ## English
 
@@ -31,11 +31,16 @@ The [269-page manuscript](Paper/main.pdf) has five parts, sixteen chapters and t
 
 The [proof outline](Pseudo-Proofs/README.md#reading-order) follows dependencies in twelve chapters. Its [offline reader](Pseudo-Proofs/dependencies.html) links 339 mathematical entries and 21 sources to the paper. Open it in a browser with `Paper/` and `Pseudo-Proofs/` side by side. For a shorter route, start at [the graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites.
 
-### Formalization status
+### Lean milestones
 
-**Milestone 1 is complete.** Lean 4 checks `GI.fpt_of_cfsg`, the implication `GI.CFSG → GI.UniformFPTGI`. Under the [classification hypothesis](Lean-M1/GITheory/FPT/Classification.lean), one deterministic program decides isomorphism and returns a witness on positive instances within $f(d)(n+2)^c$, for a positive computable function $f$ and an absolute constant $c$.
+Both milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean-M2/GITheory/FPT/Classification.lean#L20). It states that every finite simple group is isomorphic to a group in the specified list. In both results, a single deterministic program works for every input and returns a vertex bijection on positive instances.
 
-**The paper is not yet fully formalized in Lean.** M1 assumes that every finite simple group belongs to the indicated list. The quantitative bound $2^{O(d)}n^{O(1)}$ remains to be verified in Lean.
+| Milestone | Completed | Verified statement |
+| --- | --- | --- |
+| [M1 · Uniform FPT](Lean-M1/README.md) | [2026-12-15](Lean-M1/Logs/M1-Summary.log) | [`GI.fpt_of_cfsg`](Lean-M1/Isomorphism/FPT.lean#L18) gives $f(d)(n+2)^c$ for a positive computable function $f$ and an absolute constant $c$. |
+| [M2 · Explicit degree dependence](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives $2^{a d^4}(n+2)^b$ with the same program and absolute constants $a,b$ for the graph specification and the bit RAM interpreter. |
+
+**The paper is not yet fully formalized in Lean.** The [M2 verification record](Lean-M2/Verification/M2/README.md) documents the conditional theorem. The classification hypothesis remains an input, and the paper’s stronger $2^{O(d)}n^{O(1)}$ bound remains to be formalized.
 
 Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.edu) (Xuda Ye).
 
@@ -62,10 +67,15 @@ $$
 
 [证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序独立编为十二章。[离线阅读器](Pseudo-Proofs/dependencies.html)将 339 个数学条目和 21 条文献链接到论文中的相应位置。下载仓库后，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，在浏览器中打开阅读器即可。也可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。
 
-### 形式化进展
+### Lean 形式化里程碑
 
-**第一阶段（M1）已完成。** Lean 4 验证了定理 `GI.fpt_of_cfsg`，即 `GI.CFSG → GI.UniformFPTGI`。在[有限单群分类假设](Lean-M1/GITheory/FPT/Classification.lean)下，存在一个统一的确定性程序，在 $f(d)(n+2)^c$ 时间内判定同构，并在同构时给出顶点映射。其中 $f$ 是正值可计算函数，$c$ 是绝对常数。
+两个里程碑均已完成，唯一的显式数学前提是 [`GI.CFSG`](Lean-M2/GITheory/FPT/Classification.lean#L20)，即每个有限单群都同构于指定清单中的某个群。两项定理各自给出一个适用于所有输入的确定性程序，在两图同构时还会输出顶点间的同构映射。
 
-**论文尚未完全通过 Lean 形式化验证。** M1 显式假设每个有限单群都属于给定清单中的某一类。论文的单指数时间界 $2^{O(d)}n^{O(1)}$ 仍有待 Lean 验证。
+| 里程碑 | 完成日期 | 已验证的结论 |
+| --- | --- | --- |
+| [M1 · 统一的 FPT 界](Lean-M1/README.md) | [2026-12-15](Lean-M1/Logs/M1-Summary.log) | [`GI.fpt_of_cfsg`](Lean-M1/Isomorphism/FPT.lean#L18) 给出时间界 $f(d)(n+2)^c$，其中 $f$ 是正值可计算函数，$c$ 是绝对常数。 |
+| [M2 · 显式的度数依赖](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) 给出时间界 $2^{a d^4}(n+2)^b$。图问题的规格与比特 RAM 解释器的实际运行使用同一程序和同一组绝对常数 $a,b$。 |
+
+**论文尚未完全通过 Lean 形式化验证。** [M2 验证记录](Lean-M2/Verification/M2/README.md)给出了条件定理的核验过程。有限单群分类仍是显式前提，论文中更强的单指数界 $2^{O(d)}n^{O(1)}$ 仍有待形式化。
 
 如果您对本项目感兴趣或有修正建议，请联系 Xuda Ye（[ye481@purdue.edu](mailto:ye481@purdue.edu)）。

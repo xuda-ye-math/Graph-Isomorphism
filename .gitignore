@@ -1,5 +1,6 @@
 .*
 !/.gitignore
+*.zip
 
 # LaTeX build files. Keep the manuscript PDF.
 /Paper/*.aux

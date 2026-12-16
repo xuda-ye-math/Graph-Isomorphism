@@ -21,7 +21,7 @@ The 269-page PDF opens with a title page, a [preface](preface.tex) and a table o
 | End matter | [Formal verification and declaration of AI use](verification.tex) · [References](references.bib) | 247–250 |
 | Indexes | [Notation](indexes/notation.tex) · [Algorithms](indexes/algorithms.tex) · [Subjects](indexes/subject.tex) | 251–260 |
 
-The [formal verification note](verification.tex) describes [Lean M1](../Lean-M1/README.md), which establishes uniform FPT conditional on the classification hypothesis. The explicit dependence on the maximum degree remains outside that result.
+The [formal verification note](verification.tex) on p. 247 describes [Lean M2](../Lean-M2/README.md#verification). Assuming the [covering direction of the classification of finite simple groups](../Lean-M2/GITheory/FPT/Classification.lean#L20), [the joint theorem](../Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives one program and absolute constants $a,b$ with total cost at most $2^{a d^4}(n+2)^b$. Formalizing the stronger single-exponential bound of Theorem 1 remains open.
 
 ## Building the paper
 

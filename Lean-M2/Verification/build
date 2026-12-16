@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Build the compact libraries in memory-limited batches, without cleaning Lake's cache."""
+import argparse
+from datetime import datetime, timezone
+from graphlib import TopologicalSorter
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+from lean_source import code_only
+
+os.chdir(Path(__file__).resolve().parents[1])
+ROOTS = ('GIModel', 'GITheory', 'GIReduce', 'GIMachine', 'Isomorphism')
+EXTERNAL = ('GraphIso', 'TauCeti', 'CFSG')
+IMPORT = re.compile(r'^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?([\w.]+)', re.M)
+
+
+def groups(limit):
+    """Cover the entire local import graph. Let Lake decide what is fresh."""
+    deps = {}
+    for name in ROOTS:
+        for path in [Path(name + '.lean'), *sorted(Path(name).rglob('*.lean'))]:
+            key = '.'.join(path.with_suffix('').parts)
+            deps[key] = [x for x in IMPORT.findall(code_only(path.read_text()))
+                         if x.split('.')[0] in ROOTS]
+    order = list(TopologicalSorter(deps).static_order())
+    if missing := set(order).difference(deps):
+        sys.exit('Missing local dependencies: ' + ', '.join(sorted(missing)))
+    # A bit per source keeps transitive dependency sets small. Count each
+    # dependency once, even if it feeds several targets within one batch.
+    bit = {key: 1 << i for i, key in enumerate(order)}
+    closure = {}
+    for key in order:
+        mask = bit[key]
+        for x in deps[key]:
+            mask |= closure[x]
+        closure[key] = mask
+    todo = (1 << len(order)) - 1
+    while todo:
+        room = limit
+        batch = []
+        while todo and room and len(batch) < 24:
+            best = 0
+            for key, mask in closure.items():
+                if not todo & bit[key]:
+                    continue
+                count = (todo & mask).bit_count()
+                if best < count <= room:
+                    best, target = count, key
+                    if best == room:
+                        break
+            if not best:
+                raise ValueError('No ready local target')
+            batch = [m for m in batch if not bit[m] & closure[target]]
+            batch.append(target)
+            todo &= ~closure[target]
+            room -= best
+        yield limit - room, batch
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plan', action='store_true', help='Only print the target groups.')
+    parser.add_argument('--size', type=int, default=760, help='Local sources per group.')
+    parser.add_argument('--threads', type=int, choices=range(1, 5), default=3)
+    args = parser.parse_args()
+    if args.size < 1:
+        parser.error('--size must be positive')
+    batches = [(0, EXTERNAL), *groups(args.size), (0, (*ROOTS, *EXTERNAL))]
+    print(f'{sum(size for size, _ in batches)} project modules in {len(batches) - 2} '
+          'batches, plus external libraries and a final root check.', flush=True)
+    if not args.plan:
+        os.environ.setdefault('GI_GIB', '8')
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+        logs = Path('.lake/verification') / ('build-' + stamp)
+        logs.mkdir(parents=True)
+        print(f'Logs in {logs}', flush=True)
+    for i, (size, targets) in enumerate(batches, 1):
+        print(f'{i:02d} ({size:4d})', *targets, flush=True)
+        if args.plan:
+            continue
+        path = logs / f'{i:02d}.log'
+        command = ['Verification/guard', 'env', f'LEAN_NUM_THREADS={args.threads}',
+                   'lake', '--wfail', 'build', *targets]
+        with path.open('x') as output:
+            print(*command, file=output, flush=True)
+            rc = subprocess.run(command, stdout=output, stderr=subprocess.STDOUT).returncode
+        lines = path.read_text().rstrip().splitlines()
+        if rc or not re.fullmatch(r'Build completed successfully \([1-9]\d* jobs?\)\.', lines[-1]):
+            print(*lines[-15:], sep='\n', file=sys.stderr)
+            sys.exit(f'Build did not finish. Inspect {path} and rerun to resume from the Lake cache.')
+    if not args.plan:
+        print('All library builds succeeded. Run Verification/check --active for the audits.')
+
+
+if __name__ == '__main__':
+    main()

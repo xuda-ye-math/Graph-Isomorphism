@@ -55,6 +55,8 @@ tr.ours td { font-weight:700; color:var(--teal) }
 .fine { margin:14px 0 0 }
 pre { background:var(--wash); border:1px solid var(--edge); border-radius:8px; padding:14px 16px; overflow-x:auto; font:14px/1.55 var(--mono); margin:0 0 18px }
 code { font-family:var(--mono); font-size:.87em; overflow-wrap:anywhere }
+#lean ~ .fine + p { margin-top:18px }
+pre.verify-commands { white-space:pre-wrap; overflow-wrap:anywhere }
 pre .language-lean { font:inherit }
 .language-lean .kw, .language-lean .op { color:#7739a0 }
 .language-lean .kw, .language-lean .name { font-weight:600 }

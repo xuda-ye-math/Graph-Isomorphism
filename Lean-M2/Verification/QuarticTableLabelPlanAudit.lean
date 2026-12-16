@@ -1,0 +1,46 @@
+import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Label.Scheme.Serialize
+import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Label.Scheme.Native
+
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.weaken
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.gens
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.parentColumns
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.shared
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Rows.transport
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Rows.name
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Rows.side
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Rows.self
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.actors
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.names
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.grid
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Known.rectangle
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.small
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.cap
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.points
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.listed
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.single
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.threshold_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.limits
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Rule.build_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Parcel.pointLimit
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Parcel.points_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Parcel.listed_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.WorkItem.single
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.WorkItem.cluster_correct
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.WorkItem.point_correct
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.WorkItem.correct
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.WorkItem.valid
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.PieceData.pointTest
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.PieceData.pointSearch
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.PieceData.refinement
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.PieceData.pointDispatch
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.WorkItem.ready
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Initial.initial_eq
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Initial.roster
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Initial.threshold
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Initial.visible
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Initial.room
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Initial.serialize
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Original.points
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Original.local_plan
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.Original.clusters
+#print axioms GI.Quartic.TableRAM.Primitive.Labelled.Plan.native

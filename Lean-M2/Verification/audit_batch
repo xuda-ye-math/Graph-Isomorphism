@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Check frozen audit files in independent Lean processes inside one guard."""
+
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from pathlib import Path
+import argparse
+import subprocess
+import sys
+import time
+from audit_log import audit_error
+
+parser = argparse.ArgumentParser()
+parser.add_argument('logs', type=Path)
+parser.add_argument('--workers', type=int, default=2, choices=[1, 2])
+args = parser.parse_args()
+manifest = args.logs / 'inputs.sha256'
+reports = args.logs / 'reports.txt'
+checks = args.logs / 'checks.tsv'
+reports.write_text('')
+checks.write_text('')
+audits = {}
+modules = 0
+roots = {'GIModel', 'GITheory', 'GIReduce', 'GIMachine', 'Isomorphism'}
+for line in manifest.read_text().splitlines():
+    key, name = line.split('  ', 1)
+    src = Path(name.removeprefix('Lean/'))
+    if src.suffix != '.lean':
+        continue
+    if Path(src.parts[0]).stem in roots:
+        modules += 1
+    if src.parts[0] == 'Verification':
+        if src.parent != Path('Verification') or not src.is_file() or src in audits:
+            sys.exit('Missing, malformed or repeated audit ' + str(src))
+        audits[src] = key
+if not audits:
+    sys.exit('No audits selected.')
+# The installed FPT and quartic endpoints import nearly the entire project.
+# Give these audits the existing serial budget before starting the two workers.
+large = {'AxiomAudit', 'UpstreamAudit', 'Inventory', 'CFSGCostAudit', 'CFSGTableIdentityAudit',
+         'JointCatalogueAudit', 'QuarticCatalogueAudit', 'QuarticEvaluatorAudit',
+         'QuarticOfCFSGAudit', 'QuarticProjectedLiftsAudit'}
+ordered = sorted(audits)
+
+
+def check(src):
+    start = time.monotonic()
+    heavy = src.stem in large or args.workers == 1
+    # Lean accounts for mapped imports here. The guard separately caps the whole batch.
+    options = ['-j2', '-M', '8600'] if heavy else ['-j1', '-M', '6000']
+    log = args.logs / (src.stem + '.log')
+    source = src.read_bytes()
+    if sha256(source).hexdigest() != audits[src]:
+        raise RuntimeError('Changed input ' + str(src))
+    with log.open('wb') as output:
+        proc = subprocess.run(['lean', *options, '-DwarningAsError=true', str(src)],
+                              stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+    ok = proc.returncode == 0 and sha256(src.read_bytes()).hexdigest() == audits[src]
+    if ok:
+        error = audit_error(src, source.decode(), log.read_text(), modules)
+        if error:
+            print(f'{src}: {error}', file=sys.stderr, flush=True)
+            ok = False
+    print('Checked' if ok else 'FAILED', src, flush=True)
+    return src, ok, time.monotonic() - start
+
+
+results = [check(src) for src in ordered if src.stem in large]
+with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    # Start the slowest independent check while other workers process the queue.
+    queue = [src for src in ordered if src.stem not in large]
+    queue.sort(key=lambda src: src.stem != 'SolvableAudit')
+    results.extend(pool.map(check, queue))
+results.sort()
+checks.write_text(
+    'source\tpassed\tsha256\tseconds\n' +
+    ''.join(f'{src}\t{ok}\t{audits[src]}\t{duration:.2f}\n' for src, ok, duration in results))
+reports.write_text(''.join(f'Checked {src}\n' for src, ok, _ in results if ok))
+failed = [src for src, ok, _ in results if not ok]
+if failed:
+    sys.exit(f'{len(failed)} failures out of {len(audits)} audits. See {args.logs}/checks.tsv.')
+print(f'All {len(audits)} selected audits passed.')

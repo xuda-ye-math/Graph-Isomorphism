@@ -1,0 +1,138 @@
+Incremental build and cache validation on Lean 4.36.0
+=====================================================
+
+All eight libraries were built in stages. The successful all-library
+invocation below reused compiled modules from earlier stages. Compilation.tsv
+records the last successful build message for each module, including jobs
+completed during earlier attempts in which other modules needed repairs.
+The audit suite then requested all targets again with warnings as errors.
+A final pass used Lake's --no-build option. This pass compiled zero modules.
+
+The source inventory and Lake's build records agree on all 9,353 modules.
+Objects.sha256 records the bytes read for this installation, including 349
+server and 349 private parts. A new source build may produce different bytes.
+
+Input manifest SHA-256: b86a1b38b427a8a1a38d68e75f70a88fee694d27a0a698463af3a0bb533ae667
+Object manifest SHA-256: 05745c8a6de395cbc85d786915cb4316546cd062190be45ed95d75e252da38f2
+
+Pinned Git dependencies, clean tracked files
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+
+Library modules
+CFSG 11
+GIMachine 1425
+GIModel 14
+GIReduce 2995
+GITheory 1998
+GraphIso 300
+Isomorphism 2572
+TauCeti 38
+
+=== Successful all-library invocation ===
+lake --wfail build GIModel GITheory GIReduce GIMachine Isomorphism GraphIso TauCeti CFSG Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.GroupTheory.IsPerfect Mathlib.LinearAlgebra.Matrix.FiniteDimensional Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
+START 2026-12-16T16:14:24Z 8G 4
+END 2026-12-16T16:15:54Z 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ℹ [9781/10594] Replayed GITheory.Group.Height.Outer.Geck.Mixed.Paths
+info: GITheory/Group/Height/Outer/Geck/Mixed/Paths.lean:35:8: Try this:
+  [apply] abel_nf
+✔ [25975/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Prefix.Framing (3.3s)
+✔ [25977/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Prefix.Inputs (2.8s)
+✔ [25979/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Prefix.Direct (2.7s)
+✔ [25981/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Label.Interpreter.Ambient (2.6s)
+✔ [25983/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Label.Interpreter.Program (1.6s)
+✔ [25985/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Label.Clusters.Program (2.2s)
+✔ [25987/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Ground (1.9s)
+✔ [25989/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Together (1.8s)
+✔ [25991/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Layout (1.0s)
+✔ [25993/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Inputs (1.8s)
+✔ [25995/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Slice (1.6s)
+✔ [25997/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Ground (3.9s)
+✔ [25999/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Upper (1.8s)
+✔ [26001/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Marks (1.7s)
+✔ [26003/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Slices (1.8s)
+✔ [26005/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Interval (1.6s)
+✔ [26007/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Restriction (1.8s)
+✔ [26009/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Lift (1.6s)
+✔ [26011/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Upper (1.6s)
+✔ [26013/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Triples (1.6s)
+✔ [26015/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Trial (1.8s)
+✔ [26017/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Factors (1.7s)
+✔ [26019/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Grid (1.8s)
+✔ [26021/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Lift (1.6s)
+✔ [26023/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Sweep (2.1s)
+✔ [26025/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Slots (1.6s)
+✔ [26027/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Trial (1.6s)
+✔ [26029/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.GridOps (1.7s)
+✔ [26031/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Recover (1.9s)
+✔ [26033/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Sweep (2.0s)
+✔ [26035/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Parent (1.8s)
+✔ [26037/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Slots (1.8s)
+✔ [26039/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Frame (1.6s)
+✔ [26041/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Recover (1.7s)
+✔ [26043/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Parse (1.6s)
+✔ [26045/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Parent (1.7s)
+✔ [26047/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Frame (1.9s)
+✔ [26049/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Tasks (3.7s)
+✔ [26051/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Parse (1.5s)
+✔ [26053/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Rules (1.6s)
+✔ [26055/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Dispatch (1.7s)
+✔ [26057/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Tasks (3.7s)
+✔ [26059/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Machine (1.7s)
+✔ [26061/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Rules (1.5s)
+✔ [26063/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Execute (1.7s)
+✔ [26065/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Select (1.7s)
+✔ [26067/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Limits (1.5s)
+✔ [26069/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Machine (1.6s)
+✔ [26071/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Clock (1.7s)
+✔ [26073/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Space (1.7s)
+✔ [26075/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Execute (1.6s)
+✔ [26077/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Trace (1.7s)
+✔ [26079/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Limits (1.6s)
+✔ [26081/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Space (1.7s)
+✔ [26083/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Batch (2.2s)
+✔ [26085/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Trace (1.6s)
+✔ [26087/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Series (1.6s)
+✔ [26089/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Traversal.Program (1.6s)
+✔ [26091/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Batch (2.1s)
+✔ [26093/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Padding (1.6s)
+✔ [26095/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Series (1.7s)
+✔ [26097/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Program (1.7s)
+✔ [26099/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Chain (1.6s)
+✔ [26101/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Tariff (1.6s)
+✔ [26103/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Entry (5.9s)
+✔ [26105/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Entry (2.2s)
+✔ [26107/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Padding (2.6s)
+✔ [26109/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Abelian.Installed (5.4s)
+✔ [26111/26123] Built Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Solver (1.4s)
+✔ [26113/26123] Built Isomorphism.Quartic.Model.Reduced.Execution (3.0s)
+✔ [26115/26123] Built Isomorphism.FPT (2.1s)
+✔ [26117/26123] Built Isomorphism.Quartic.OfCFSG (1.7s)
+✔ [26119/26123] Built Isomorphism.Quartic.Catalogue (1.9s)
+✔ [26121/26123] Built Isomorphism (1.8s)
+Build completed successfully (26123 jobs).
+
+=== Suite prerequisite ===
+ℹ [9723/11455] Replayed GITheory.Group.Height.Outer.Geck.Mixed.Paths
+info: GITheory/Group/Height/Outer/Geck/Mixed/Paths.lean:35:8: Try this:
+  [apply] abel_nf
+Build completed successfully (26123 jobs).
+
+=== Cache-only confirmation ===
+lake --no-build --wfail build GIModel GITheory GIReduce GIMachine Isomorphism GraphIso TauCeti CFSG Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.GroupTheory.IsPerfect Mathlib.LinearAlgebra.Matrix.FiniteDimensional Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
+START 2026-12-16T16:33:50Z 2G 2
+END 2026-12-16T16:33:53Z 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ℹ [9950/11154] Replayed GITheory.Group.Height.Outer.Geck.Mixed.Paths
+info: GITheory/Group/Height/Outer/Geck/Mixed/Paths.lean:35:8: Try this:
+  [apply] abel_nf
+All targets up-to-date (26123 jobs).

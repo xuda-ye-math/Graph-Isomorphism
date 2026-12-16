@@ -1,5 +1,5 @@
-% Public interface checked in Lean-M1/Isomorphism/FPT.lean,
-% Lean-M1/GITheory/FPT/Classification.lean and Lean-M1/GIModel/FPT.lean.
+% Lean-M2/Isomorphism/Quartic/OfCFSG.lean, GI.quartic_joint_of_cfsg.
+% Lean-M2/GITheory/FPT/Classification.lean and Lean-M2/Isomorphism/Quartic/Evaluator.lean.
 \ifpartialcopy\else\clearpage\fi
 \phantomsection
 \addcontentsline{toc}{part}{Formal verification}
@@ -7,21 +7,17 @@
   \markboth{Formal verification}{}
   \chapter*{Formal verification}\label{note:verification}
 \fi
-The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M1}{accompanying Lean 4 development} establishes a conditional result about the graph problem. The statement proved there is
+The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M2}{second Lean milestone (M2)} quantifies the dependence on the maximum degree under the classification of finite simple groups. The theorem \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/OfCFSG.lean\#L109}{\texttt{GI.quartic\_joint\_of\_cfsg}} gives one deterministic program and absolute integers $a,b\Ge0$ for which
 \begin{equation*}
-       \texttt{GI.CFSG}\quad\Longrightarrow\quad\texttt{GI.UniformFPTGI}.
+  T(n,d)\Le 2^{a d^4}(n+2)^b.
 \end{equation*}
-The theorem is named \texttt{GI.fpt\_of\_cfsg}. The two propositions specify its scope.
+The program and the two constants are fixed before the graphs, their order $n$, the common degree bound $d$ and the ordering of the adjacency lists are chosen. Only the two graph presentations enter the program.
 
-The hypothesis is the covering direction of the classification of finite simple groups. Every finite simple group must be isomorphic to a group in the list represented in the development. The alternatives are a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six indexed sporadic presentations. The hypothesis permits overlaps. It makes no separate assertion that each presentation defines a finite simple group.
+The sole mathematical hypothesis, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/GITheory/FPT/Classification.lean\#L20}{\texttt{GI.CFSG}}, is the covering direction of the classification. Every finite simple group must be isomorphic to a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six sporadic presentations. The list may have overlaps. The hypothesis makes no separate assertion that every presentation defines a finite simple group.
 
-The conclusion gives a single deterministic program, a positive computable function $f$ and an absolute natural number $c$ such that the program answers every valid encoded graph pair of order $n$ and maximum degree at most $d$ within
-\begin{equation*}
-                             f(d)(n+2)^c
-\end{equation*}
-in the formal cost model. The program sees the graph pair alone. The quantifiers over the program, function and exponent precede those over the graphs, their order, the degree bound and the input word. A positive answer includes a vertex bijection.
+The two clauses of the theorem describe the same computation. The first applies to every valid encoding \eqref{eq:input-word} and every common degree bound. The second runs the interpreter on the two lists and takes $d$ to be the largest row length $\delta$ in \eqref{eq:working-degree}. The bound covers the input length, the cost of execution and the output length as in Definition~\ref{def:bit-model}. On a positive instance the output includes a vertex bijection preserving adjacency in both directions. On a negative instance the program returns a single zero bit.
 
-The theorem assumes the classification hypothesis and leaves the dependence on $d$ unspecified. The estimate \eqref{eq:main-bound}, including the quantitative argument of Part~V, has not been verified in Lean.
+This proves fixed-parameter tractability under the stated hypothesis. The stronger single-exponential estimate \eqref{eq:main-bound} proved in Part~V remains to be formalized.
 
 \ifpartialcopy\else
   \phantomsection

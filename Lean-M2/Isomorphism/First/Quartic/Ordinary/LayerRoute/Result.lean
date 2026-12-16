@@ -1,0 +1,19 @@
+import Isomorphism.First.Quartic.Ordinary.LayerRoute.Run
+import GIMachine.Quartic.Affine.Probe.Result
+import GIMachine.Quartic.Affine.TopOnly.Result
+
+/-!
+# A replay machine for every ordinary affine leaf
+
+The cap comparison, top-kernel test and ordered lift are supplied by
+the verified algorithms on affine packets.
+-/
+
+namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route
+
+open GI.RAM.First.Quartic.Inflation.Affine
+
+theorem replay (k : ℕ) : Replay k :=
+  replay_of Probe.computes TopOnly.tests TopOnly.pulls k
+
+end GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route

@@ -1,0 +1,374 @@
+PP file	anchor	Lean file	declaration	mathematics	construction	bit cost	open obligations	audit	original anchors
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::def::instance	GIModel/Graph.lean	GI.Correct	defined	defined	n/a		FPTAudit	
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::def::words	GIModel/Encoding.lean	GI.GraphEncoding	defined	defined	n/a	Input presentations. Input uses GI.encodeInput. Output uses GI.Codec.answer from GIModel.Vector.	FPTAudit	
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::def::uniform	Isomorphism/Quartic/OfCFSG.lean	GI.quartic_joint_of_cfsg	conditional	conditional	conditional	One program and two exponents cover every common degree bound and the actual maximum row length. The single hypothesis is GI.CFSG.	QuarticOfCFSGAudit,JointCatalogueAudit	
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::def::fpt	GIModel/FPT.lean	GI.uniform_fpt_iff_rows	defined	defined	defined	See GI.fpt_of_cfsg for existence under the explicit classification.	FPTAudit	
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::def::models			open	open	open			
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::as::classification	GITheory/FPT/Classification.lean	GI.CFSG	defined	n/a	n/a	The local covering statement is one sufficient input for the FPT and quartic theorems. Chapter 12 also gives a direct route from the external catalogue.	CFSGAudit	
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::lem::sporadic	GITheory/FPT/Sporadic.lean	GI.CFSG.Sporadic.aut_power	checked	n/a	n/a	For order and degree padding see GI.CFSG.Sporadic.order and GI.CFSG.uniform_fpt_of_padded.	CFSGAudit,CFSGEstimatesAudit	
+../Pseudo-Proofs/1_model/1_target.md	1_model/1_target::lem::accounting			open	open	open			
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::def::machine	GIModel/Program.lean	GI.RAM.RunsIn	defined	defined	defined	The bit charge includes the input and output.	FPTAudit	
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::lem::words	GIModel/Lengths.lean	GI.GraphEncoding.length_le	partial	n/a	partial	Input upper bound. See GraphEncoding.length_ge and output_length_le in the same file. The measured degree equivalence is GI.actualDegree_le_iff in GIModel.Encoding.	FPTAudit	
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::def::dialogue			open	open	open			
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::lem::substitution			open	open	open			
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::def::port			open	open	open			
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::lem::link			open	open	open			
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::def::quartic	GIModel/Quartic.lean	GI.UniformQuarticGI	defined	defined	defined	The bound here allows a leading integer coefficient.	QuarticPublicAudit	
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::lem::padding			open	open	open			
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::lem::normalize	Isomorphism/Quartic/OfCFSG.lean	GI.UniformQuarticGI.normalized	checked	n/a	checked	The normalization works for any witness of the quartic estimate.	QuarticOfCFSGAudit	
+../Pseudo-Proofs/1_model/2_machine.md	1_model/2_machine::lem::tree			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::def::graph_time	GIModel/Quartic.lean	GI.uniform_quartic_iff_rows	defined	n/a	defined	Equivalent formulation on pairs of rows.	QuarticPublicAudit	
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::def::presentation			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::def::intersection	GITheory/Bound/Intersection/Inputs.lean	GI.Faithful.Internal	defined	partial	partial	Input and output encodings checked. Solver open.	AxiomAudit	
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::def::table			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::solution_coset			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::def::composition	GITheory/Group/Composition.lean	GI.CompositionChain.gammaHat_iff	checked	n/a	n/a	Also see gamma_iff.	AxiomAudit	
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::section			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::def::parameters	GITheory/Bound/Pass/LogSize.lean	GI.Bound.CurrentTop.eta	partial	n/a	n/a	This declaration describes the local top size. Compare the padding D and the quartic charge separately.	AxiomAudit	
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::sift			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::maps			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::blocks	GITheory/Group/Blocks/Search.lean	GI.Blocks.search_primitive	checked	partial	open	Kernel computation is in Blocks.Kernel. Bound searches on the machine.	AxiomAudit	
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::cosets	GITheory/Table/Branches.lean	GI.GeneratorCoset.merge_correct	partial	partial	open	Alignments, pullbacks, merges and blocks have local correctness lemmas.	AxiomAudit	
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::product			open	open	open			
+../Pseudo-Proofs/2_groups/1_presentations.md	2_groups/1_presentations::lem::agreement			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::normal_images	GITheory/Group/Simple/NormalImages.lean	GI.Simple.normal_images	checked	n/a	n/a	The coordinate consequence is Simple.factors_coordinate.	AxiomAudit	
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::diagonals			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::transitive_product	GITheory/Group/Simple/Transitive.lean	GI.Simple.transitive_product	checked	n/a	n/a	The transitive product estimate. Compare the hypotheses on the action.	AxiomAudit	
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::outer			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::outer_size			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::automorphisms			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::rem::model_power	GITheory/FPT/Estimates.lean	GI.CFSG.aut_power	conditional	n/a	n/a	This estimate assumes the stated classification and excludes the natural alternating case. Use conjugation on letters for that case.	CFSGAudit	
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::primitive			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::thm::short_points			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::def::catalog			open	open	open			
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::lem::embedded	GITheory/Group/Primitive/Quartic/Simple.lean	GI.Quartic.simple_automorphisms	checked	n/a	n/a	Uses the small faithful embedding. The audit also checks the section version.	QuarticPrimitiveAudit	
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::thm::primitive	GITheory/Group/Primitive/Quartic/Order.lean	GI.Quartic.primitive_image_order	checked	n/a	n/a	The primitive image bound uses the local section hypothesis.	QuarticPrimitiveAudit	
+../Pseudo-Proofs/2_groups/2_sections.md	2_groups/2_sections::cor::request			open	open	open	The numerical request is checked in Verification/QuarticPrimitiveAudit.lean. No separate library declaration is listed.	QuarticPrimitiveAudit	
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::def::sizes			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::lem::letters			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::lem::basic			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::def::scales			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::lem::monomials			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::lem::width			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::prop::batch			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::lem::absorb			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::def::faithful			open	open	open			
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::lem::diagonal	GIReduce/Bound/Quartic/Window/Charge.lean	GI.Quartic.Window.solve_correct	checked	checked	n/a	Restoration of the complete intersection on the original domain. See task_class for the group restriction.	QuarticLuksAudit	
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::prop::luks	GIReduce/Bound/Quartic/Luks/Class.lean	GI.Quartic.Luks.solve_of_gammaHat	checked	checked	partial	The local trace charge uses the fixed Schreier–Sims backend. The bit simulation is separate.	QuarticLuksAudit	
+../Pseudo-Proofs/2_groups/3_services.md	2_groups/3_services::thm::window	GIReduce/Bound/Quartic/Window/Price.lean	GI.Quartic.Window.small_priced	checked	checked	partial	Restored question with a fixed simulation exponent. Also see direct_priced, paid and solve_correct. The outer RAM simulation is accounted for separately.	QuarticLuksAudit,QuarticScaleAudit	
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::def::volume			open	open	open			
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::lem::volume			open	open	open			
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::lem::roots			open	open	open			
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::lem::compact			open	open	open			
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::prop::families			open	open	open			
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::prop::models	GITheory/FPT/Volume.lean	GI.CFSG.small_volume	conditional	n/a	n/a	Volume part under GI.CFSG. Compare GI.CFSG.aut and GI.CFSG.outer_order for the other bounds.	CFSGEstimatesAudit	
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::lem::vector	GITheory/FPT/Vector.lean	GI.CFSG.vector_aut_clog_all	conditional	n/a	n/a	The model route uses GI.CFSG.	CFSGCostAudit	
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::def::mass			open	open	open			
+../Pseudo-Proofs/2_groups/4_mass.md	2_groups/4_mass::lem::size			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::def::field_data			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::lem::field_factors			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::lem::field_extension			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::lem::norm_preimage			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::lem::radical			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::lem::nonunit			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::prop::module_factors			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::lem::module_isomorphism			open	open	open			
+../Pseudo-Proofs/3_algebra/1_fields.md	3_algebra/1_fields::thm::field_cost			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::def::solvable_data			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::lem::scalar_preimage			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::thm::solvable_cost	GIMachine/First/Quartic/Projection/Inflation/Solvable/Solver.lean	GI.RAM.First.Quartic.Inflation.Solvable.solver	partial	partial	partial	Verified full answer cosets and polynomial bit cost for the specified solvable Job interface. The general subspace and field input conversions in this PP theorem need separate arguments.	QuarticInflationSolvableAudit	
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::def::frame			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::lem::scalar			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::prop::select			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::thm::solver			open	open	open			
+../Pseudo-Proofs/3_algebra/2_solvable.md	3_algebra/2_solvable::cor::subspace			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::def::labels			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::lem::labels			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::lem::split			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::lem::terminal	GIReduce/Table/Label/TerminalPrice.lean	GI.Tables.Label.Point.solve_within	partial	partial	open	Abstract request and work prices. Supply the terminal group services and bit simulation.	AxiomAudit	
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::thm::sparse			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::def::natural			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::lem::natural			open	open	open			
+../Pseudo-Proofs/4_tables/1_labels.md	4_tables/1_labels::cor::orbit			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::def::requests			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::small			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::layers			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::labels			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::marks			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::def::columns	GIReduce/Table/Quartic/Width.lean	GI.Tables.Fixed.Radical.State.width_uniform	partial	partial	n/a	The radical-state implementation bounds the number of columns and separates the trivial-base case. Relate the whole recorded table to its bit representation.	QuarticTableAudit	
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::joint			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::prop::radical			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::thm::tables	GIReduce/Table/Quartic/Service.lean	GI.Tables.Fixed.Quartic.tables_correct	partial	partial	partial	The listed reduction computes the exact match coset on a numbered base with correct replies. Its uniform abstract bounds and the direct and split packet adapters are checked separately. Supply the full physical traversal and relate each variant to the relevant base and price.	QuarticTableAudit,QuarticTablePortsAudit,QuarticTableSplitAudit,QuarticTableFoldAudit,QuarticTableOrbitAudit	
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::cutoff			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::lem::simultaneous			open	open	open			
+../Pseudo-Proofs/4_tables/2_wreath.md	4_tables/2_wreath::thm::listed			open	open	open			
+../Pseudo-Proofs/5_positions/1_support.md	5_positions/1_support::def::slots			open	open	open			
+../Pseudo-Proofs/5_positions/1_support.md	5_positions/1_support::def::forest	GITheory/Position/Build/Forest.lean	GI.Position.LocalAction.Plan.forest	defined	partial	open	Block decompositions give the charged forest. Remaining work includes effective choices.	ResidualAudit	
+../Pseudo-Proofs/5_positions/1_support.md	5_positions/1_support::lem::mark			open	open	open			
+../Pseudo-Proofs/5_positions/1_support.md	5_positions/1_support::lem::charge			open	open	open			
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::def::tests			open	open	open			
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::lem::slot_points			open	open	open			
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::lem::orbits			open	open	open			
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::def::lifts	GITheory/Position/Algebra/Linear.lean	GI.Position.UnitSection.span_linear	defined	partial	open	The subalgebra and the additive and linear spans coincide. Verify conjugation and computational bounds.	AxiomAudit	
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::lem::units			open	open	open			
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::lem::unit_test			open	open	open			
+../Pseudo-Proofs/5_positions/2_lifts.md	5_positions/2_lifts::thm::separate			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::def::projective			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::def::mixed			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::def::batch			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::lem::products			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::def::entry			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::lem::compatible			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::lem::entry_coset			open	open	open			
+../Pseudo-Proofs/5_positions/3_batches.md	5_positions/3_batches::lem::protected			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::def::tasks			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::lem::equalizer			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::def::bounds			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::lem::seed			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::lem::price			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::lem::finish			open	open	open			
+../Pseudo-Proofs/5_positions/4_ordinary.md	5_positions/4_ordinary::thm::local			open	open	open			
+../Pseudo-Proofs/6_auxiliary/1_forest.md	6_auxiliary/1_forest::def::series			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/1_forest.md	6_auxiliary/1_forest::lem::narrow			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/1_forest.md	6_auxiliary/1_forest::lem::locate			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/1_forest.md	6_auxiliary/1_forest::def::normal			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/1_forest.md	6_auxiliary/1_forest::thm::forest			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/1_forest.md	6_auxiliary/1_forest::cor::short			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::lem::tables			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::lem::words			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::def::pair			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::lem::specified			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::lem::lift			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::lem::transport			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/2_tables.md	6_auxiliary/2_tables::lem::refresh			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/3_representations.md	6_auxiliary/3_representations::def::coloring			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/3_representations.md	6_auxiliary/3_representations::lem::bottom			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/3_representations.md	6_auxiliary/3_representations::thm::universal			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/3_representations.md	6_auxiliary/3_representations::cor::labels			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/4_characters.md	6_auxiliary/4_characters::lem::decomposition			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/4_characters.md	6_auxiliary/4_characters::def::character			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/4_characters.md	6_auxiliary/4_characters::lem::alternating			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/4_characters.md	6_auxiliary/4_characters::thm::small			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/4_characters.md	6_auxiliary/4_characters::cor::inverse			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/5_encoding.md	6_auxiliary/5_encoding::lem::prefix			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/5_encoding.md	6_auxiliary/5_encoding::def::motion			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/5_encoding.md	6_auxiliary/5_encoding::lem::paths			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/5_encoding.md	6_auxiliary/5_encoding::lem::linear			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/5_encoding.md	6_auxiliary/5_encoding::thm::encode			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::def::split			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::lem::project			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::def::history			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::lem::kernels			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::lem::cut			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::thm::projection			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/6_projections.md	6_auxiliary/6_projections::lem::abelian			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/7_descent.md	6_auxiliary/7_descent::thm::descent			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/7_descent.md	6_auxiliary/7_descent::lem::signs			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/7_descent.md	6_auxiliary/7_descent::def::systems			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/7_descent.md	6_auxiliary/7_descent::lem::inner			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/7_descent.md	6_auxiliary/7_descent::thm::rectangle			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/8_prescriptions.md	6_auxiliary/8_prescriptions::lem::escape			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/8_prescriptions.md	6_auxiliary/8_prescriptions::def::anchor			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/8_prescriptions.md	6_auxiliary/8_prescriptions::thm::anchor			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/8_prescriptions.md	6_auxiliary/8_prescriptions::cor::operators			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/9_centers.md	6_auxiliary/9_centers::def::centers			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/9_centers.md	6_auxiliary/9_centers::lem::local			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/9_centers.md	6_auxiliary/9_centers::thm::moving			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::def::edge			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::lem::edge			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::def::options			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::lem::shorten			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::lem::scalar			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::lem::pair			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/10_paths.md	6_auxiliary/10_paths::thm::paths			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/11_batches.md	6_auxiliary/11_batches::def::cosets			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/11_batches.md	6_auxiliary/11_batches::def::arrows			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/11_batches.md	6_auxiliary/11_batches::lem::cover			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/11_batches.md	6_auxiliary/11_batches::lem::convert			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/11_batches.md	6_auxiliary/11_batches::lem::batch			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/12_subfields.md	6_auxiliary/12_subfields::lem::form			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/12_subfields.md	6_auxiliary/12_subfields::lem::ratios			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/12_subfields.md	6_auxiliary/12_subfields::lem::common			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/12_subfields.md	6_auxiliary/12_subfields::thm::subfields			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/13_synchronization.md	6_auxiliary/13_synchronization::def::budget			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/13_synchronization.md	6_auxiliary/13_synchronization::lem::tree			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/13_synchronization.md	6_auxiliary/13_synchronization::lem::large			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/13_synchronization.md	6_auxiliary/13_synchronization::lem::pencils			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/13_synchronization.md	6_auxiliary/13_synchronization::lem::radical			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/13_synchronization.md	6_auxiliary/13_synchronization::thm::sync			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::def::component			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::def::requests			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::lem::individual			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::lem::endpoints			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::lem::proper			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::lem::full			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::lem::return			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/14_components.md	6_auxiliary/14_components::thm::component			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::def::layer			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::lem::align			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::lem::quotient			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::def::current			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::lem::ideal			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::lem::realize			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/15_layers.md	6_auxiliary/15_layers::thm::layer			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/16_restriction.md	6_auxiliary/16_restriction::lem::residue			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/16_restriction.md	6_auxiliary/16_restriction::thm::restrict			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/17_recursion.md	6_auxiliary/17_recursion::def::contract			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/17_recursion.md	6_auxiliary/17_recursion::lem::exact			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/17_recursion.md	6_auxiliary/17_recursion::lem::count			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/17_recursion.md	6_auxiliary/17_recursion::thm::recursion			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/18_algorithm.md	6_auxiliary/18_algorithm::thm::vectors			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/18_algorithm.md	6_auxiliary/18_algorithm::lem::span			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/18_algorithm.md	6_auxiliary/18_algorithm::thm::auxiliary			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/6_auxiliary/18_algorithm.md	6_auxiliary/18_algorithm::cor::ordinary			open	open	open	Shared auxiliary argument. The main quartic dependency chain does not require this chapter.		
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::def::transport_data			open	open	open			
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::def::chief_algebras			open	open	open			
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::lem::chief_split			open	open	open			
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::cor::split_cost	GIReduce/Vector/Affine/Quartic/Capacity.lean	GI.Vector.Affine.Frame.Chief.Descent.cells	partial	partial	partial	The total number of ordered tests over all restricted leaves is at most the eighth power of the original weight. Complete the bit operations implementing each restriction.	QuarticChiefAudit	
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::lem::tensor_factors			open	open	open			
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::lem::projective_section			open	open	open			
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::prop::simple_slots			open	open	open			
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::lem::isotropic_plane	GIReduce/Bound/Ordinary/TopPrincipal/Isotropic/Intrinsic.lean	GI.Vector.Coordinates.Isotropic.isotropic_plane_native	partial	open	open	Existence of the native lines. The ordered construction is indexed separately in the M1 explorer.	IsotropicNativeAudit	
+../Pseudo-Proofs/7_vectors/1_slots.md	7_vectors/1_slots::lem::common_field	GIReduce/Bound/Ordinary/TopPrincipal/Isotropic/NativeSlot.lean	GI.Vector.Affine.Frame.Chief.intrinsic_lines	partial	partial	open	Each active abelian slot and each inactive slot has its lines over the same native field. The working extension in the installed quartic chart can be kept. Native ordered projectors still require a machine implementation.	IsotropicNativeAudit,QuarticVectorAudit	
+../Pseudo-Proofs/7_vectors/2_alternating.md	7_vectors/2_alternating::def::names			open	open	open			
+../Pseudo-Proofs/7_vectors/2_alternating.md	7_vectors/2_alternating::lem::letters			open	open	open			
+../Pseudo-Proofs/7_vectors/2_alternating.md	7_vectors/2_alternating::cor::product			open	open	open			
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::def::leaf	GIReduce/Bound/Ordinary/TopPrincipal/Quartic/Scheme.lean	GI.Vector.Coordinates.Join.Quartic.ordered	partial	partial	n/a	The full fourth powers of moving slots and the fixed lines are realized in a direct sum, with polynomially many ordered tests.	QuarticVectorAudit	
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::lem::labels			open	open	open			
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::lem::formal			open	open	open			
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::lem::fourth			open	open	open			
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::def::domain			open	open	open			
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::lem::kernel	GIReduce/Position/Batches/Evaluation/Endomorphism.lean	GI.Position.Batches.Evaluation.end_separates	partial	partial	open	Equality of kernels implies equality of spans on the full endomorphism algebra, including the zero vector. The larger tensor algebra and its restriction map are separate.	QuarticEvaluationAudit	
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::prop::test	GIReduce/Position/Batches/Evaluation/Equivalence.lean	GI.Position.Batches.Evaluation.mixed_preimage	partial	partial	open	Exact transporter preimage under equivariance, scalar compatibility and separation. The full endomorphism case verifies those inputs. No complexity estimate for producing the matrices is claimed.	QuarticEvaluationAudit	
+../Pseudo-Proofs/7_vectors/3_coordinates.md	7_vectors/3_coordinates::cor::restriction	GIReduce/Bound/Ordinary/TopPrincipal/Formal/Evaluation.lean	GI.Vector.Affine.Frame.Coordinate.Chart.Action.Formal.evaluationPreimage	partial	partial	open	Under the formal projective factorization the preimage agrees with the original line test. Both local entry variants preserve the request bound. Computing the action from the ordered generators remains open.	QuarticEvaluationAudit	
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::def::rows			open	open	open			
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::lem::basis	GIMachine/Quartic/Affine/Scalars/Basis.lean	GI.RAM.First.Quartic.Inflation.Affine.Data.nativeBasis	partial	partial	partial	Related installed step (NativeBasis). Compute the commutant over the prime field. Multiplication by its basis elements turns a suffix rank test into ordinary elimination and determines the ordered basis over the native field. Compare the exact local hypotheses and costs separately.	QuarticNativeBasisAudit	
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::lem::lift	GIMachine/Quartic/Affine/Scalars/Lifts.lean	GI.RAM.First.Quartic.Inflation.Affine.Data.liftEntry	partial	partial	partial	Related installed step (NativeLifts). Select a representative in transversal order, solve its intertwining equations and take the first row of the kernel basis. Return a requested entry of this lift in the native field basis. Compare the exact local hypotheses and costs separately.	QuarticNativeScalarsAudit	
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::prop::labels	Isomorphism/First/Quartic/Ordinary/Elementary/External/Terminal/Order/Installed.lean	GI.RAM.First.Quartic.Inflation.Affine.Terminal.labels_visible	partial	partial	partial	Related installed step (LineGenerators). Compute every generator permutation in the actual installed chart, with the inverse convention and the prescribed order. The point includes the classification used to define the table. No execution input is needed. Compare the exact local hypotheses and costs separately.	QuarticInstalledLabelsAudit	
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::def::budget			open	open	open			
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::lem::image			open	open	open	Alternative mathematical route. The installed implementation follows its own label and restriction estimates.		
+../Pseudo-Proofs/7_vectors/4_sources.md	7_vectors/4_sources::lem::coupled			open	open	open	Alternative mathematical route. The installed implementation follows its own label and restriction estimates.		
+../Pseudo-Proofs/7_vectors/5_entries.md	7_vectors/5_entries::def::stabilizer			open	open	open			
+../Pseudo-Proofs/7_vectors/5_entries.md	7_vectors/5_entries::lem::roster	Isomorphism/First/Quartic/Ordinary/Elementary/External/Terminal/Order/Presentation/Run.lean	GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.evalRoster	partial	partial	partial	Related installed step (FixedRoster). From the displayed stabilizer enumerate its orbits, actual images and local quotient lists. Encode the ambient and actual permutation groups with identical positions and anchors. Compare the exact local hypotheses and costs separately.	QuarticExternalFixedReplyAudit	
+../Pseudo-Proofs/7_vectors/5_entries.md	7_vectors/5_entries::lem::independent	Isomorphism/First/Quartic/Ordinary/Elementary/External/Terminal/Order/Bridge.lean	GI.RAM.First.Quartic.Inflation.Affine.Terminal.Point.agrees_fourth	partial	partial	partial	Related installed step (FixedCompatibility). The nonzero solution selected by elimination induces the specified action after projection, up to a single nonzero scalar for each generator. This suffices for the line test. Compare the exact local hypotheses and costs separately.	QuarticExternalLineReplyAudit	
+../Pseudo-Proofs/7_vectors/5_entries.md	7_vectors/5_entries::prop::line			open	open	open			
+../Pseudo-Proofs/7_vectors/5_entries.md	7_vectors/5_entries::thm::fixed	Isomorphism/First/Quartic/Ordinary/Elementary/External/Terminal/Order/Fixed.lean	GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.fixedWord	partial	partial	partial	Related installed step (FixedPullback). From the prime-field input and the position lists, compute the coset, lift it back, restore the scalar and compress it. The resulting reply agrees with the installed table as a word. Compare the exact local hypotheses and costs separately.	QuarticExternalTerminalAudit	
+../Pseudo-Proofs/7_vectors/5_entries.md	7_vectors/5_entries::cor::span			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::def::affine_action			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::simple_quotients			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::translation_kernel			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::commuting_restriction			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::unique_minimal			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::local_affine			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::def::input			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::cut			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::lem::nonprincipal			open	open	open			
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::prop::principal			open	open	open	Alternative mathematical route. The installed implementation follows its own label and restriction estimates.		
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::thm::affine	Isomorphism/First/Quartic/Projection/Inflation/Affine/Concrete.lean	GI.RAM.QuarticProjection.Inflation.Affine.concrete_quartic	conditional	partial	partial	The physical affine routine uses the existing ordered leaf under GI.CFSG. The alternative projective enumeration in this outline has no direct checked implementation.	QuarticAffineConcreteAudit	7_vectors/6_affine::thm::vector
+../Pseudo-Proofs/7_vectors/6_affine.md	7_vectors/6_affine::cor::relative			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::def::price			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::lem::mass			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::def::level			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::lem::detection			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::prop::residual			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::thm::cut			open	open	open			
+../Pseudo-Proofs/8_height/1_prices.md	8_height/1_prices::lem::extension			open	open	open			
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::lem::outer			open	open	open			
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::rem::model_height	GITheory/FPT/Height.lean	GI.CFSG.outer_estimates	conditional	n/a	n/a	Uniform outer estimates under GI.CFSG.	CFSGEstimatesAudit	
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::lem::slack			open	open	open			
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::lem::coarse			open	open	open			
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::prop::proper	GITheory/FPT/Primitive.lean	GI.CFSG.proper_nonalt	partial	n/a	n/a	Under GI.CFSG the nonalternating type II case has a strict drop for the installed price. Compare the type I case separately.	CFSGPrimitiveAudit	8_height/2_linear::lem::proper_nonalt
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::prop::primitive	GITheory/FPT/Primitive.lean	GI.CFSG.primitive_alt	partial	n/a	n/a	Under GI.CFSG the primitive case has a gap of three for the installed price. The transitive extension requires a separate argument.	CFSGPrimitiveAudit	8_height/2_linear::lem::primitive_alt
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::lem::obstruction			open	open	open			
+../Pseudo-Proofs/8_height/2_linear.md	8_height/2_linear::thm::sections	GITheory/FPT/Section.lean	GI.CFSG.permutation_height	conditional	n/a	n/a	Height of a permutation section under GI.CFSG.	CFSGHeightAudit	
+../Pseudo-Proofs/8_height/3_closure.md	8_height/3_closure::lem::simple			open	open	open			
+../Pseudo-Proofs/8_height/3_closure.md	8_height/3_closure::lem::detect			open	open	open			
+../Pseudo-Proofs/8_height/3_closure.md	8_height/3_closure::thm::compute			open	open	open			
+../Pseudo-Proofs/8_height/3_closure.md	8_height/3_closure::cor::bands			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::def::local			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::def::ordinary			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::def::available			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::lem::pair			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::lem::top			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::def::rows			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::lem::partial			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::lem::propagate			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::thm::diagonal			open	open	open			
+../Pseudo-Proofs/9_structure/1_matching.md	9_structure/1_matching::lem::minimal			open	open	open			
+../Pseudo-Proofs/9_structure/2_layers.md	9_structure/2_layers::def::frame			open	open	open			
+../Pseudo-Proofs/9_structure/2_layers.md	9_structure/2_layers::lem::initial			open	open	open			
+../Pseudo-Proofs/9_structure/2_layers.md	9_structure/2_layers::def::parts			open	open	open			
+../Pseudo-Proofs/9_structure/2_layers.md	9_structure/2_layers::lem::paired			open	open	open			
+../Pseudo-Proofs/9_structure/2_layers.md	9_structure/2_layers::prop::schedule			open	open	open			
+../Pseudo-Proofs/9_structure/3_alignment.md	9_structure/3_alignment::def::data			open	open	open			
+../Pseudo-Proofs/9_structure/3_alignment.md	9_structure/3_alignment::lem::ledger			open	open	open			
+../Pseudo-Proofs/9_structure/3_alignment.md	9_structure/3_alignment::lem::linked			open	open	open			
+../Pseudo-Proofs/9_structure/3_alignment.md	9_structure/3_alignment::prop::early	Isomorphism/First/Quartic/Aligned/Joined/Physical.lean	GI.Quartic.Joined.physical_solver	conditional	partial	partial	Local realization of the alignment stage with the test and price interfaces. The installed controller discharges its own version of those inputs.	QuarticJoinedRAMAudit	9_structure/3_alignment::prop::align
+../Pseudo-Proofs/9_structure/4_common.md	9_structure/4_common::lem::marked			open	open	open			
+../Pseudo-Proofs/9_structure/4_common.md	9_structure/4_common::lem::common			open	open	open			
+../Pseudo-Proofs/9_structure/4_common.md	9_structure/4_common::thm::rows			open	open	open			
+../Pseudo-Proofs/10_abelian/1_equations.md	10_abelian/1_equations::def::parts			open	open	open			
+../Pseudo-Proofs/10_abelian/1_equations.md	10_abelian/1_equations::def::preliminary			open	open	open			
+../Pseudo-Proofs/10_abelian/1_equations.md	10_abelian/1_equations::lem::copies			open	open	open			
+../Pseudo-Proofs/10_abelian/1_equations.md	10_abelian/1_equations::def::layer			open	open	open			
+../Pseudo-Proofs/10_abelian/1_equations.md	10_abelian/1_equations::prop::equation			open	open	open			
+../Pseudo-Proofs/10_abelian/2_homogeneous.md	10_abelian/2_homogeneous::def::leaf			open	open	open			
+../Pseudo-Proofs/10_abelian/2_homogeneous.md	10_abelian/2_homogeneous::lem::classify			open	open	open			
+../Pseudo-Proofs/10_abelian/2_homogeneous.md	10_abelian/2_homogeneous::lem::sources			open	open	open			
+../Pseudo-Proofs/10_abelian/2_homogeneous.md	10_abelian/2_homogeneous::prop::principal			open	open	open			
+../Pseudo-Proofs/10_abelian/2_homogeneous.md	10_abelian/2_homogeneous::prop::perfect			open	open	open			
+../Pseudo-Proofs/10_abelian/2_homogeneous.md	10_abelian/2_homogeneous::thm::active			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::def::chart			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::def::test	GITheory/Abelian/Heavy/Accept.lean	GI.Abelian.Heavy.Accept	partial	n/a	n/a	Integer mass and normal separation. The contribution of each chief factor is compared separately.	QuarticOrderedMarksAudit	
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::lem::normalizer			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::prop::invariant			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::lem::crossing	GITheory/Abelian/Heavy/Lift.lean	GI.Abelian.Heavy.Layer.complete	partial	partial	open	The soundness and completeness lemmas use a perfect central lift on the cover. Compare the algorithmic centralizer test separately.	QuarticOrderedMarksAudit	
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::cor::kernel	GIReduce/Abelian/Heavy/Central/Correct.lean	GI.Abelian.Heavy.Compute.Central.Board.centralizer_eq	partial	partial	open	The kernel of the marked action equals the preimage of the centralizer. Compare the chosen chief section and its generator tests separately.	QuarticOrderedMarksAudit	
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::thm::marks	GIReduce/Abelian/Preliminary/Quartic/Match/Visible/Slots.lean	GI.Abelian.Preliminary.Cover.Chart.Valid.motion_marks	partial	partial	open	The slot action gives the row destination and conjugation gives the image of each mark. The precise width and RAM cost are separate.	QuarticOrderedMarksAudit	
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::prop::pairs			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::thm::charts			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::def::vector			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::lem::core			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::prop::terminal			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::prop::split			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::lem::domains			open	open	open			
+../Pseudo-Proofs/10_abelian/3_preliminary.md	10_abelian/3_preliminary::thm::jobs			open	open	open			
+../Pseudo-Proofs/11_bounds/1_tasks.md	11_bounds/1_tasks::def::scale			open	open	open			
+../Pseudo-Proofs/11_bounds/1_tasks.md	11_bounds/1_tasks::lem::path			open	open	open			
+../Pseudo-Proofs/11_bounds/1_tasks.md	11_bounds/1_tasks::lem::count			open	open	open			
+../Pseudo-Proofs/11_bounds/1_tasks.md	11_bounds/1_tasks::lem::covers			open	open	open			
+../Pseudo-Proofs/11_bounds/1_tasks.md	11_bounds/1_tasks::lem::transitions			open	open	open			
+../Pseudo-Proofs/11_bounds/1_tasks.md	11_bounds/1_tasks::lem::index			open	open	open			
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::def::pass			open	open	open			
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::lem::data			open	open	open			
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::lem::rates			open	open	open			
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::prop::pass	GIReduce/Bound/Ordinary/Enlarge/Quartic/Installed.lean	GI.Faithful.Ordinary.Frame.Quartic.Model.ordinary_priced	conditional	partial	partial	Installed abstract solver under GI.CFSG. The direct derivation in this outline uses a different sequence of intermediate estimates.	QuarticInstalledAudit	
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::lem::halves			open	open	open			
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::lem::power			open	open	open			
+../Pseudo-Proofs/11_bounds/2_reduction.md	11_bounds/2_reduction::thm::projection			open	open	open			
+../Pseudo-Proofs/11_bounds/3_small.md	11_bounds/3_small::lem::cut			open	open	open			
+../Pseudo-Proofs/11_bounds/3_small.md	11_bounds/3_small::lem::diagonal			open	open	open			
+../Pseudo-Proofs/11_bounds/4_intersection.md	11_bounds/4_intersection::prop::children			open	open	open			
+../Pseudo-Proofs/11_bounds/4_intersection.md	11_bounds/4_intersection::lem::fallback			open	open	open			
+../Pseudo-Proofs/11_bounds/4_intersection.md	11_bounds/4_intersection::thm::faithful			open	open	open			
+../Pseudo-Proofs/11_bounds/4_intersection.md	11_bounds/4_intersection::cor::quotient			open	open	open			
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::def::packet	Isomorphism/Quartic/Graph/Payload.lean	GI.Quartic.PayloadImplementation	defined	defined	n/a	The interface for supplying graph service replies.	QuarticGraphAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::prop::assembly	Isomorphism/Quartic/OfCFSG.lean	GI.Quartic.Model.Reduced.Installed.installed_window	conditional	conditional	conditional	One installed program and both windows under GI.CFSG.Factors. Both classification routes imply these factor estimates.	QuarticOfCFSGAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::sum	Isomorphism/Quartic/Graph/Simulation.lean	GI.QuarticBudget.overhead	partial	n/a	partial	Absorption of polynomial simulation overhead in the quartic budget.	QuarticGraphAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::service			open	open	open			
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::def::frontier			open	open	open			
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::extension			open	open	open			
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::thm::flags			open	open	open			
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::components	Isomorphism/Controller/TraceBound.lean	GI.Graph.Controller.ofRooted_trace	partial	partial	partial	The graph controller trace theorem takes a rooted solver and its cost bounds.	RootedControllerAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::thm::quartic	Isomorphism/Quartic/OfCFSG.lean	GI.quartic_of_cfsg	conditional	conditional	conditional	One program with a leading constant under GI.CFSG.	QuarticOfCFSGAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::thm::main	Isomorphism/Quartic/OfCFSG.lean	GI.quartic_joint_of_cfsg	conditional	conditional	conditional	One program and two exponents cover every common degree bound and the actual maximum row length. The single hypothesis is GI.CFSG.	QuarticOfCFSGAudit,JointCatalogueAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::cor::uniform	Isomorphism/Quartic/OfCFSG.lean	GI.quartic_factor	checked	n/a	n/a	The factor alone is primitive recursive and positive. Program existence still uses GI.CFSG. GI.fpt_of_cfsg gives the weaker FPT conclusion.	QuarticOfCFSGAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::cor::window	Isomorphism/Quartic/Window.lean	GI.polynomial_window_of_uniform_quartic	checked	n/a	checked	This implication takes a quartic estimate as input.	QuarticPublicAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::def::catalogue	GITheory/FPT/Blueprint.lean	GI.CFSG.factors_of_catalogue	defined	n/a	n/a	The three inputs are explicitly quantified in the transfer theorem.	BlueprintAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::quotient	GITheory/FPT/Central.lean	GI.CFSG.central_quotient	checked	n/a	n/a	The central quotient lemma itself needs no classification.	CFSGHeightAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::classical	GITheory/Group/Classification/Bridge/Classical/Native.lean	GI.Simple.ClassicalBridge.of_classicalRep	checked	n/a	n/a	The local comparison takes a classical witness for a perfect simple group.	BlueprintAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::suzuki	GITheory/Group/Classification/Bridge/Suzuki.lean	GI.Simple.SuzukiBridge.coverage	checked	n/a	n/a		BlueprintAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::lem::fixed	GITheory/Group/Classification/Bridge/Exceptional/Transport.lean	GI.Simple.ExceptionalBridge.fixedDerivedCenterCongr	checked	n/a	n/a	The quotient is taken after passing to the derived subgroup.	BlueprintAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::def::comparison	GITheory/FPT/Factors.lean	GI.CFSG.Factors	defined	n/a	n/a	The extra exceptional branch needs a bounded root and the outer allowance for the same group.	BlueprintAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::prop::transfer	Isomorphism/Quartic/Catalogue.lean	GI.quartic_explicit_of_catalogue	conditional	conditional	conditional	The three group arguments remain explicit. The reduction proves the factor alternative without an isomorphism to the other Ree models.	BlueprintAudit,QuarticCatalogueAudit,JointCatalogueAudit	
+../Pseudo-Proofs/12_graph/1_main.md	12_graph/1_main::rem::check	Isomorphism/Quartic/Catalogue.lean	GI.quartic_run_of_catalogue	conditional	conditional	conditional	The catalogue route uses three explicit hypotheses. The local route has a separate proof from GI.CFSG. The joint audit compares the two output types.	QuarticCatalogueAudit,JointCatalogueAudit	

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Graph Isomorphism at Bounded Maximum Degree is FPT</title>
-<meta name="description" content="A deterministic graph isomorphism algorithm with a single-exponential dependence on maximum degree. Read the paper, explore its proof and check the scope of Lean M1.">
+<meta name="description" content="A deterministic graph isomorphism algorithm with a single-exponential dependence on maximum degree. Read the paper and verify the conditional bound in Lean 4 at milestone M2.">
 <meta name="keywords" content="graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Proof dependencies for graph isomorphism at bounded maximum degree">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Graph Isomorphism at Bounded Maximum Degree is FPT">
-<meta property="og:description" content="A deterministic graph isomorphism algorithm with a single-exponential dependence on maximum degree. Read the paper, explore its proof and check the scope of Lean M1.">
+<meta property="og:description" content="A deterministic graph isomorphism algorithm with a single-exponential dependence on maximum degree. Read the paper and verify the conditional bound in Lean 4 at milestone M2.">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
 <script type="application/ld+json">
@@ -33,7 +33,7 @@
            {"@type":"Person","name":"Deming Chu","affiliation":"Purdue University"},
            {"@type":"Person","name":"Guang Lin","affiliation":"Purdue University"}],
  "datePublished":"2026-12-14",
- "dateModified":"2026-12-15",
+ "dateModified":"2026-12-16",
  "inLanguage":"en",
  "encoding":{"@type":"MediaObject","contentUrl":"https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf","encodingFormat":"application/pdf"},
  "url":"https://xuda-ye-math.github.io/Graph-Isomorphism/",
@@ -60,7 +60,7 @@ window.MathJax = {
 
 <header>
   <div class="top">
-    <span>Preprint · Revised 15 December 2026</span>
+    <span>Preprint · Revised 16 December 2026</span>
     <a href="index-zh.html" lang="zh-CN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a>
   </div>
   <div class="intro">
@@ -77,7 +77,7 @@ window.MathJax = {
   <nav class="links" aria-label="Project resources">
     <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 269 pages</small></a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof outline</a>
-    <a href="Lean-M1/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M1 proof</a>
+    <a href="Lean-M2/dependencies.html#quartic/QuarticMain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M2 proof</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
 </header>
@@ -91,8 +91,8 @@ window.MathJax = {
 </section>
 
 <section class="status">
-  <h2 class="label">Lean 4 · Only M1 is complete <a href="#lean">Verification details ↓</a></h2>
-  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies the uniform FPT bound $f(d)\,(n+2)^c$. <strong>The paper’s stronger $2^{O(d)}\,n^{O(1)}$ bound remains unverified in Lean.</strong></p>
+  <h2 class="label">Lean 4 · M2 complete <a href="#lean">Verify M2 ↓</a></h2>
+  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies the bound $2^{a d^4}(n+2)^b$ for absolute constants $a,b$. <strong>The paper’s stronger bound $2^{O(d)}\,n^{O(1)}$ remains to be formalized.</strong></p>
 </section>
 
 <h2 id="guide">A guide to the proof</h2>
@@ -149,60 +149,45 @@ window.MathJax = {
     <img src="assets/proof-graph.webp" width="936" height="622" alt="Dependency graph of the proof outline" loading="lazy">
     <div><strong>Interactive proof outline</strong><span>54 files with 339 mathematical entries and 21 references. Arrows point from each prerequisite to the result that uses it.</span></div>
   </a>
-  <a class="card" href="Lean-M1/dependencies.html#proof/Main">
-    <img src="assets/lean-graph.webp" width="936" height="622" alt="Dependency graph of the Lean M1 proof" loading="lazy">
-    <div><strong>Lean M1 proof</strong><span>110 steps from CFSG to uniform FPT. Each step links to its declaration.</span></div>
+  <a class="card" href="Lean-M2/dependencies.html#quartic/QuarticMain">
+    <img src="assets/lean-graph.webp" width="936" height="622" alt="Dependency graph of the Lean M2 proof" loading="lazy">
+    <div><strong>Lean M2 proof</strong><span>Trace the 13 steps of the joint theorem, including the classification hypothesis and the bit RAM bound.</span></div>
   </a>
 </div>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="#cite">BibTeX</a></p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="Poster/poster.pdf">Poster (PDF)</a> · <a href="#cite">BibTeX</a></p>
 
-<h2 id="lean">What Lean verifies at M1</h2>
-<p>Lean 4 checks the implication <code>GI.CFSG → GI.UniformFPTGI</code>. The classification of finite simple groups is an explicit hypothesis. Proving it in Lean or removing the need for it remains open in this formalization.</p>
-<pre><code class="language-lean"><span class="kw">theorem</span> <span class="name">GI.fpt_of_cfsg</span> (cfsg : <span class="type">GI.CFSG</span>) :
-    <span class="type">GI.UniformFPTGI</span></code></pre>
-<details>
-<summary>Definition of GI.UniformFPTGI</summary>
-<pre><code class="language-lean"><span class="kw">def</span> <span class="name">UniformFPTGI</span> : <span class="type">Prop</span> <span class="op">:=</span>
-  <span class="op">∃</span> (p : <span class="type">RAM.Program</span>) (f : <span class="type">ℕ</span> <span class="op">→</span> <span class="type">ℕ</span>) (c : <span class="type">ℕ</span>),
-    <span class="pred">Computable</span> f <span class="op">∧</span> (<span class="op">∀</span> d, <span class="num">0</span> &lt; f d) <span class="op">∧</span>
-    <span class="op">∀</span> (n d : <span class="type">ℕ</span>) (G H : <span class="type">SimpleGraph</span> (<span class="type">Fin</span> n))
-      (input : <span class="type">Bits</span>),
-      <span class="pred">DegreeBound</span> G d <span class="op">→</span> <span class="pred">DegreeBound</span> H d <span class="op">→</span>
-      <span class="pred">GraphEncoding</span> G H input <span class="op">→</span>
-      <span class="pred">Answers</span> p G H input (f d * (n + <span class="num">2</span>) ^ c)</code></pre>
-</details>
-<p>A single deterministic program works for all $n$ and $d$. It reads only the two encoded graphs, decides isomorphism and returns a witness on positive instances. The bound $f(d)\,(n+2)^c$ covers input, computation and output on a bit RAM, including the cost of every address bit. Here $c$ is an absolute constant. M1 proves that $f$ is computable. It does not establish $f(d)=2^{O(d)}$.</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/Isomorphism/FPT.lean">Main theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/GITheory/FPT/Classification.lean">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M1/README.md#verification">M1 verification guide</a></p>
-
-<h2>Verify M1</h2>
-<p>From <code>Lean-M1/</code> with Lean 4.37.0, run the following commands.</p>
-<pre>lake exe cache get
+<h2 id="lean">Verify Lean M2</h2>
+<p>The only mathematical hypothesis of <code>GI.quartic_joint_of_cfsg</code> is <code>GI.CFSG</code>. It says that every finite simple group is isomorphic to a group on the specified list. The theorem uses one program and the same constants $a,b$ for both the graph specification and the bit RAM interpreter.</p>
+<p>The program reads only the two adjacency lists and returns an isomorphism whenever one exists. For any common degree bound $d$, the total cost of input, execution and output is at most $2^{a d^4}(n+2)^b$. The interpreter statement takes $d$ to be the longest row length across both lists.</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/GITheory/FPT/Classification.lean#L20">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/Evaluator.lean">Bit RAM</a></p>
+<p>With Elan installed, run these commands from the repository root. The project pins Lean 4.36.0. The second command fetches the Mathlib cache for a fresh checkout.</p>
+<pre class="verify-commands">cd Lean-M2
+lake exe cache get
 LEAN_NUM_THREADS=2 lake --wfail build \
-  GIModel GITheory GIReduce GIMachine \
-  Isomorphism GraphIso TauCeti
-
-lake env lean --stdin &lt;&lt;'LEAN'
-<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.FPT</span>
-<span class="kw">#check</span> <span class="name">GI.fpt_of_cfsg</span>
-<span class="kw">#print</span> <span class="type">GI.CFSG</span>
-<span class="kw">#print</span> <span class="type">GI.UniformFPTGI</span>
-<span class="kw">#print axioms</span> <span class="name">GI.fpt_of_cfsg</span></code>
+  Isomorphism.Quartic.OfCFSG
+lake env lean -j2 -DwarningAsError=true \
+  --stdin &lt;&lt;'LEAN'
+<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.Quartic.OfCFSG</span>
+<span class="kw">#check</span> <span class="name">GI.quartic_joint_of_cfsg</span>
+<span class="kw">#print</span> <span class="name">GI.CFSG</span>
+<span class="kw">#print axioms</span> <span class="name">GI.quartic_joint_of_cfsg</span></code>
 LEAN</pre>
-<p>The last block prints the type <code>GI.CFSG → GI.UniformFPTGI</code>, both definitions and the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. <code>Verification/check</code> reruns the full audit suite.</p>
+<p>Look for <code>(h : GI.CFSG)</code> in the type printed by <code>#check</code>. The next command expands that hypothesis. The final command lists <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Ordinary theorem arguments do not appear in the axiom list.</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Verification/M2/Evidence/Statements.log">Expected output</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/README.md#verification">Build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Verification/M2/README.md">Audits and kernel replay</a></p>
 
 <h2 id="cite">Cite</h2>
 <pre>@misc{YeChuLin2026,
   author = {Ye, Xuda and Chu, Deming and Lin, Guang},
   title  = {Graph Isomorphism at Bounded Maximum Degree is {FPT}},
   year   = {2026},
-  note   = {Preprint, revised 15 December 2026},
+  note   = {Preprint, revised 16 December 2026},
   url    = {https://xuda-ye-math.github.io/Graph-Isomorphism/}
 }</pre>
 <p>Questions and corrections go to Xuda Ye, <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>.</p>
 
 </main>
 
-<footer>Xuda Ye, Deming Chu and Guang Lin · Purdue University · Updated 15 December 2026</footer>
+<footer>Xuda Ye, Deming Chu and Guang Lin · Purdue University · Updated 16 December 2026</footer>
 
 </body>
 </html>

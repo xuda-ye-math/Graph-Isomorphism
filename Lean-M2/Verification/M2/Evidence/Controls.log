@@ -1,0 +1,16 @@
+ACCEPT GI.quartic_joint_of_cfsg
+REJECT (type mismatch) extra premise
+REJECT (type mismatch) abstract power
+REJECT (type mismatch) interpreter power
+REJECT (type mismatch) second degree ignored
+REJECT (type mismatch) wrong program
+REJECT (type mismatch) wrong input register
+REJECT (type mismatch) short fuel
+REJECT (type mismatch) unpriced input
+REJECT (type mismatch) unpriced transitions
+REJECT (type mismatch) unpriced output
+REJECT (type mismatch) wrong output register
+REJECT (type mismatch) negative polarity
+REJECT (type mismatch) wrong positive target
+REJECT (type mismatch) swapped answer bits
+Positive control passed. All 14 incompatible specifications were rejected.
