@@ -40,7 +40,7 @@ The 361-page PDF opens with the title page and abstract, a [preface](main.pdf#pa
 
 ## Formal verification
 
-The [verification note](verification.tex) on p. 333 describes [Lean M2](../Lean-M2/README.md#verification). Assuming the [covering direction of the classification of finite simple groups](../Lean-M2/GITheory/FPT/Classification.lean#L20), [the joint theorem](../Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives one deterministic program with bit cost at most $2^{a d^4}(n+2)^b$ for absolute constants $a,b$. It returns a decision and a witness on positive instances. The three sharper bounds and the recovery of both automorphism groups remain outside this formalization.
+The [verification note](main.pdf#page=344) on p. 333 describes [Lean M3](../Lean-M3/README.md#verification). Assuming the [covering direction of the classification of finite simple groups](../Lean-M3/GITheory/FPT/Classification.lean#L20), [the joint theorem](../Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) gives one deterministic program with bit cost at most $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ for absolute constants $a,b$ and binary logarithms. This matches [Theorem 12.11](main.pdf#page=203) for deciding isomorphism and returning one isomorphism when it exists. The two sharper bounds and the construction of generating sets for both full automorphism groups remain outside this formalization.
 
 ## Building the paper
 
