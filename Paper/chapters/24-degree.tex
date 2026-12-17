@@ -304,17 +304,29 @@ Use Lemma~\ref{lem:rational-refinement} to construct the projection family at a 
 
 Now apply Theorem~\ref{thm:ordinary-transfer}. In terms of the original prime dimension $u$, both the number of tables and the number of rows per table are polynomial in $u+2$. The longer lists in \eqref{eq:actual-cover} enter only the work at one leaf. The record length of a table stays polynomial in $\mathfrak q_d N$, as required.
 \end{proof}
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::cor::explicit
+\begin{corollary}\label{cor:explicit-transport}
+Let $L\Le S_v$ and $D\trianglelefteq L$ be given by generators, with quotient map $\pi:L\to G=L/D$. Suppose $t\Ge5$ and $G\in\widehat\Gamma_t$, so every composition factor of $G$ embeds in $S_t$. For internal coset intersection in $G$, or for compatible-table matching and string transport in any explicit action of $G$ on a finite set $\Lambda$, the deterministic bit cost is
+\begin{equation*}
+             2^{O(\log^2(t+2))}N^{O(1)},\qquad N=\max\{16,t,v,|\Lambda|,B\}.
+\end{equation*}
+Here $B$ is the total input length in bits, including the generators, their images on $\Lambda$ and the given cosets, table or strings. Take $\Lambda=\varnothing$ for intersection. A nonempty answer $Kz$ is given by a lift of $z$ and at most $(v+1)^2$ generators of $\pi^{-1}(K)$. For strings $K$ is the full source stabilizer.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:all-quotients} with Theorem~\ref{thm:sharp-ordinary} and $\nu=2$ from Proposition~\ref{prop:string-exponents}. Proposition~\ref{prop:structural-source} and \eqref{eq:direct-source} supply the sources. For strings $a,b$, use Lemma~\ref{lem:presentations-sift} to form $T_{ij}=\{g\in G:i^g=j\}$ in polynomial time when $a(i)=b(j)$, leaving all other entries empty. Equality of colors gives the rectangle law. If $a^z=b$, then $hz$ solves the table exactly when $a^h=a$. Apply Lemma~\ref{lem:realization} once to the whole calculation.
+\end{proof}
 \fi
 
 \ifoutline\else\Needspace{31\baselineskip}\fi
 \section{The main theorem}\label{sec:main-proof}
 \ifoutline\else
-We have reached the point at which each of the three local calculations has supplied exactly the same kind of answer. The change in the last row of Table~\ref{tab:stages} also calls for a stronger string bound. It is used on the short domains that remain after the reductions to smaller groups.
+A permutation of the old vertices can fix every new flag. Corollary~\ref{cor:explicit-transport} gives us the stabilizer on the old vertices and the flags together, so we can still read off every extension to the next layer.
 
 % PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main
 \phantomsection\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Read the pair of graph words \eqref{eq:input-word} and take $D=\max(5,\delta)$ for the larger of their measured maximum degrees $\delta$. Use Theorem~\ref{thm:sharp-ordinary} with $d=D$. In each structural reduction the required permutation source is supplied by Proposition~\ref{prop:structural-source}. In the small-order calculation we have the separate two-copy source in \eqref{eq:direct-source}. Thus both uses of ordinary transport fall within the hypotheses of that theorem.
+Read the pair of graph words \eqref{eq:input-word} and take $D=\max(5,\delta)$ for the larger of their measured maximum degrees $\delta$. Use the ordinary algorithm of Theorem~\ref{thm:sharp-ordinary} with $d=D$, as in Corollary~\ref{cor:explicit-transport}.
 
 Choose $\nu=2$ in Proposition~\ref{prop:string-exponents}, using the string transporter of \citet[version~2, Proposition~7.2]{HJ26}. The resulting short-domain tests of Lemma~\ref{lem:small-domain} fit the last pair in \eqref{eq:three-exponents}. The child count in \eqref{eq:faithful-recurrence} is polynomial, as is the total visit count by Proposition~\ref{prop:degree-tree}. At each visit we charge these tests to the local work. Theorem~\ref{thm:transfer} now gives the whole word \eqref{eq:graph-output}, since \eqref{eq:transfer-time} becomes
 \begin{equation*}

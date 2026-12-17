@@ -34,7 +34,7 @@ The [361-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three a
 
 The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=55) specifies the inputs and outputs used in the paper.
 
-The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in twelve chapters. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites. The [offline reader](Pseudo-Proofs/dependencies.html) links 487 mathematical entries and 35 references to the paper. To use it locally, keep `Paper/` and `Pseudo-Proofs/` side by side.
+The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in twelve chapters. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites. The [offline reader](Pseudo-Proofs/dependencies.html) links 488 mathematical entries and 35 references to the paper. To use it locally, keep `Paper/` and `Pseudo-Proofs/` side by side.
 
 ### Lean milestones
 
@@ -78,7 +78,7 @@ $$
 
 最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=55)列出调用该算法时所需的输入与输出。
 
-[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序编为十二章，共 76 个编号文件。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。[离线阅读器](Pseudo-Proofs/dependencies.html)将 487 个数学条目和 35 条文献链接到论文中的相应位置。在本地使用时，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列即可。
+[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序编为十二章，共 76 个编号文件。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。[离线阅读器](Pseudo-Proofs/dependencies.html)将 488 个数学条目和 35 条文献链接到论文中的相应位置。在本地使用时，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列即可。
 
 ### Lean 形式化里程碑
 

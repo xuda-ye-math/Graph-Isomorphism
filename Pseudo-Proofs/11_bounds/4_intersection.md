@@ -179,3 +179,32 @@ For a quotient $G$ use [trivial](#11_bounds/4_intersection::lem::trivial) with $
 For a table apply [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) once. Each request lifts to the full short group by [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath). The base belongs to $\widehat\Gamma_d$. The top $W$ is also in this class by [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), so [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section) applies to the extension. When the number $q$ of blocks exceeds $d$, this uses the actual image supplied by the table construction.
 
 A bound $q\le(d+2)^{O(1)}$ alone would not suffice for the full symmetric group. Use the intersection algorithm just proved. The request count is polynomial in $d$ and the row count. The record lengths are polynomial in $\mathfrak q_d,N$. Thus [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates) gives the same time bound, with a compressed subgroup and one representative in every nonempty answer. $\blacksquare$
+
+---
+
+## Transport in explicit actions
+
+<a id="11_bounds/4_intersection::cor::explicit"></a>`cor::explicit` << [2_groups/1_presentations::def::presentation](../2_groups/1_presentations.md#2_groups/1_presentations::def::presentation), [2_groups/1_presentations::def::composition](../2_groups/1_presentations.md#2_groups/1_presentations::def::composition), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection), [2_groups/1_presentations::def::table](../2_groups/1_presentations.md#2_groups/1_presentations::def::table), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
+
+**Corollary (Transport in explicit actions).**
+Let $t\ge5$ and let $\pi:L\to G=L/D$ present a group $G\in\widehat\Gamma_t$. In $G$ one can compute internal coset intersections and, in any explicitly given finite action of $G$, solve compatible tables and transport strings of fixed colors. With $N$ as in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes) for $d=t$, including the entire input, the deterministic bit cost is
+$$
+                       2^{O(\log^2(t+2))}N^{O(1)}.
+$$
+The implied constants and the polynomial exponent are absolute. The answer is empty or a right coset $Kz$ in $G$, returned by a lift of $z$ and compressed generators of $\pi^{-1}(K)$. For strings $K$ is the full source stabilizer. No composition restriction is imposed on $D$.
+
+**Proof.**
+
+Use [mixed](../7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed) in [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary) with $\mathsf F(t)=r_t^2$. The permutation sources required by [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) are supplied by [origin](2_reduction.md#11_bounds/2_reduction::prop::origin) in the structural reduction and by the two-copy section of [small](3_small.md#11_bounds/3_small::thm::small) in the small-order calculation. Use [square_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings) for the short domains. Thus [quotient](#11_bounds/4_intersection::cor::quotient) applies with $\nu=2$ and gives the assertion for intersections and tables.
+
+Let $a,b$ be strings on $\Lambda$. For each $i\in\Lambda$ use [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift) to compute $G_i$ and representatives $z_{ij}$ with $i^{z_{ij}}=j$ throughout the orbit of $i$. For reachable $j$ with $a_i=b_j$ keep the full entry $G_i z_{ij}$, leaving every other entry empty.
+
+This is the string case of [table](../2_groups/1_presentations.md#2_groups/1_presentations::def::table). A match is exactly an element $g$ with $a_i=b_{i^g}$ for every $i$. The table has polynomial length in $N$. For $\Lambda=\varnothing$ return the whole group.
+
+By [solution_coset](../2_groups/1_presentations.md#2_groups/1_presentations::lem::solution_coset) a nonempty table answer $S$ has $K=Sz^{-1}$ for any $z\in S$. For strings and $h\in G$,
+$$
+          h\in K\quad\Longleftrightarrow\quad hz\in S
+            \quad\Longleftrightarrow\quad
+              a_i=b_{(i^h)^z}=a_{i^h}\quad\text{for all } i\in\Lambda.
+$$
+Thus $K$ is the source stabilizer and contains the action kernel. General table entries can distinguish elements inducing the same row permutation, so we keep the entries in $G$ throughout. In every case [maps](../2_groups/1_presentations.md#2_groups/1_presentations::lem::maps) retains the full preimage on the cover. Applying [realization](../1_model/2_machine.md#1_model/2_machine::lem::realization) once to the completed calculation preserves the bound. $\blacksquare$
