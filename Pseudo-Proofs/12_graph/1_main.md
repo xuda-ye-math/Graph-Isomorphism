@@ -195,13 +195,13 @@ Use [span](../6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span) t
 **Theorem (Graph isomorphism at bounded maximum degree).**
 There is a single deterministic program with absolute integer constants $C>0$ and $a,b\ge0$ such that on every pair of finite simple undirected graphs of order $n$ and maximum degree at most $d$ the program decides isomorphism, gives an isomorphism when one exists and returns generators for both full automorphism groups on either outcome within
 $$
-                  T(n,d)\le C\,2^{a\lceil\log_2(d+2)\rceil^2}(n+2)^b
+                  T(n,d)\le C\,2^{a\lceil\log(d+2)\rceil^2}(n+2)^b
                       \qquad(n,d\ge0).
 $$
 Equivalently, there are absolute positive integers $a',b'$ such that for all $n\ge2$ and $d\ge1$ the same program satisfies
 $$
-                  T(n,d)\le d^{a'\lceil\log_2 d\rceil}n^{b'}
-                         =d^{O(\log_2 d)}n^{O(1)} .
+                  T(n,d)\le d^{a'\lceil\log d\rceil}n^{b'}
+                         =d^{O(\log d)}n^{O(1)} .
 $$
 The program reads no degree promise. The graphs may be disconnected and need not be regular.
 
@@ -217,9 +217,9 @@ The charged bound becomes $2^{O(r_D^2)}(n+2)^{O(1)}$. Use [padding](../1_model/1
 **Corollary (Polynomial range).**
 For every fixed $c>0$ the algorithm runs in polynomial time on the class
 $$
-                       \log_2(d+2)\le c(\log_2(n+2))^{1/2}.
+                       \log(d+2)\le c(\log(n+2))^{1/2}.
 $$
-At $d=n-1$ with $n\ge2$ the bound is $2^{O(\log_2^2(n+2))}$.
+At $d=n-1$ with $n\ge2$ the bound is $2^{O(\log^2(n+2))}$.
 
 **Proof.**
 In the stated range $\lceil\log(d+2)\rceil^2\le(c+1)^2\log(n+2)$. Insert this in [main](#12_graph/1_main::thm::main). For the unrestricted degree bound $\log(d+2)=\log(n+1)$, giving the second estimate. The latter substitution alone does not yield a polynomial bound for general graphs.

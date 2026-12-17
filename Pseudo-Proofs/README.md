@@ -5,11 +5,11 @@
 Given two simple undirected graphs $G,H$ of order $n$, how much remains to be learned after finding one isomorphism? Every other match is obtained by composing it with an automorphism. The [main theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives a deterministic algorithm that returns **generators of both full automorphism groups**, even when the two graphs are not isomorphic. It also gives the decision bit and, on success, one isomorphism. For maximum degree at most $d$ its worst-case bit cost is
 
 $$
-             T(n,d)\le C\,2^{a\lceil\log_2(d+2)\rceil^2}(n+2)^b
+             T(n,d)\le C\,2^{a\lceil\log(d+2)\rceil^2}(n+2)^b
                    \qquad (n,d\ge0).
 $$
 
-For $n\ge2$ and $d\ge1$ the equivalent bound is $d^{O(\log_2 d)}n^{O(1)}$. The constants are absolute. The program measures the degree from the adjacency lists and accepts disconnected graphs. The [polynomial range](12_graph/1_main.md#12_graph/1_main::cor::window) includes $\log_2(d+2)=O(\sqrt{\log_2(n+2)})$.
+For $n\ge2$ and $d\ge1$ the equivalent bound is $d^{O(\log d)}n^{O(1)}$. The constants are absolute. The program measures the degree from the adjacency lists and accepts disconnected graphs. The [polynomial range](12_graph/1_main.md#12_graph/1_main::cor::window) includes $\log(d+2)=O(\sqrt{\log(n+2)})$.
 
 [Interactive proof](dependencies.html) · [Reading order](#reading-order) · [File overview](#file-overview) · [Dependencies](#dependencies) · [Sources](references.md)
 
@@ -23,7 +23,7 @@ All three algorithms return the same [output word](1_model/1_target.md#1_model/1
 | --- | --- | --- |
 | Enumerate the allowed permutations of one batch. Return all successful choices as a single coset. | $2^{O(d\log(d+2))}(n+2)^{O(1)}$ | [Batch enumeration](12_graph/1_main.md#12_graph/1_main::thm::first) |
 | Compare the same spans up to a unit of a commuting algebra. | $2^{O(d)}(n+2)^{O(1)}$ | [Subspace transport](12_graph/1_main.md#12_graph/1_main::thm::linear) |
-| Separate the cross-characteristic coordinates and change the matrix groups acting on the others. | $2^{O((\log_2(d+2))^2)}(n+2)^{O(1)}$ | [Theorem 1](12_graph/1_main.md#12_graph/1_main::thm::main) |
+| Separate the cross-characteristic coordinates and change the matrix groups acting on the others. | $2^{O((\log(d+2))^2)}(n+2)^{O(1)}$ | [Theorem 1](12_graph/1_main.md#12_graph/1_main::thm::main) |
 
 ## Recovering all the maps
 

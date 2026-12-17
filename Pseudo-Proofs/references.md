@@ -71,7 +71,7 @@ H. A. Helfgott, [Graph isomorphisms in quasi-polynomial time](https://arxiv.org/
 
 <a id="references::ref::GPVR"></a>`ref::GPVR`
 
-S. P. Glasby, C. E. Praeger, K. Rosa and G. Verret, [Bounding the composition length of primitive permutation groups and completely reducible linear groups](https://arxiv.org/pdf/1712.05520v2#page=2), version 2. Thm. 1.3 bounds the composition length of a primitive group of degree $b\ge2$ by $(8\log_2 b-4)/3$.
+S. P. Glasby, C. E. Praeger, K. Rosa and G. Verret, [Bounding the composition length of primitive permutation groups and completely reducible linear groups](https://arxiv.org/pdf/1712.05520v2#page=2), version 2. Thm. 1.3 bounds the composition length of a primitive group of degree $b\ge2$ by $(8\log b-4)/3$.
 
 ---
 
