@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Graph Isomorphism at Bounded Maximum Degree is FPT</title>
-<meta name="description" content="A deterministic graph isomorphism algorithm with a single-exponential dependence on maximum degree. Read the paper and verify the conditional bound in Lean 4 at milestone M2.">
-<meta name="keywords" content="graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting">
+<meta name="description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on maximum degree. It also computes generators of both automorphism groups.">
+<meta name="keywords" content="graph isomorphism, maximum degree, fixed-parameter tractability, quasipolynomial time, automorphism groups, permutation groups, Lean">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Proof dependencies for graph isomorphism at bounded maximum degree">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Graph Isomorphism at Bounded Maximum Degree is FPT">
-<meta property="og:description" content="A deterministic graph isomorphism algorithm with a single-exponential dependence on maximum degree. Read the paper and verify the conditional bound in Lean 4 at milestone M2.">
+<meta property="og:description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on maximum degree. It also computes generators of both automorphism groups.">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
 <script type="application/ld+json">
@@ -35,12 +35,13 @@
  "datePublished":"2026-12-14",
  "dateModified":"2026-12-16",
  "inLanguage":"en",
+ "description":"A deterministic graph isomorphism algorithm with quasipolynomial dependence on maximum degree. It also computes generators of both automorphism groups.",
  "encoding":{"@type":"MediaObject","contentUrl":"https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf","encodingFormat":"application/pdf"},
  "url":"https://xuda-ye-math.github.io/Graph-Isomorphism/",
  "sameAs":"https://github.com/xuda-ye-math/Graph-Isomorphism",
- "keywords":"graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting"}
+ "keywords":"graph isomorphism, maximum degree, fixed-parameter tractability, quasipolynomial time, automorphism groups, permutation groups, Lean"}
 </script>
-<link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/page.css?v=361">
 <script>
 window.MathJax = {
   tex: {
@@ -69,13 +70,14 @@ window.MathJax = {
       <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a>, Deming Chu, Guang Lin</p>
       <p class="affil">Purdue University</p>
     </div>
-    <a class="example" href="Paper/main.pdf#page=12">
+    <a class="example" href="Paper/main.pdf#page=14">
       <img src="assets/isomorphism.svg" width="292" height="140" alt="Two drawings of the Petersen graph. Gold marks a vertex, its image and the three edges incident to each.">
       <span>Petersen graph · Figure 1.2 ↗</span>
     </a>
   </div>
   <nav class="links" aria-label="Project resources">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 269 pages</small></a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 361 pages</small></a>
+    <a class="poster" href="Poster/poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M8 6h8M8 10h3v4H8zM14 10h2m-2 4h2M8 18h8"/></svg>Poster <small>PDF · A0</small></a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof outline</a>
     <a href="Lean-M2/dependencies.html#quartic/QuarticMain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M2 proof</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
@@ -84,81 +86,93 @@ window.MathJax = {
 
 <main>
 <section class="thm" aria-labelledby="statement">
-  <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=11">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=242">Proof · p. 233</a></span></h2>
-  <p>Let $G$ and $H$ be simple undirected graphs, each with $n \ge 1$ vertices and maximum degree at most $d$. Our deterministic algorithm decides whether they are isomorphic and, if so, returns an isomorphism. Its worst-case cost in bit operations satisfies</p>
-  <p class="eq">\[T(n,d) \le 2^{O(d)}\,n^{O(1)}.\]</p>
-  <p>The exponent of $n$ is independent of $d$. The algorithm reads only the two graphs, works for disconnected inputs and runs in polynomial time even when $d=O(\log n)$.</p>
+  <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=13">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=328">Proof · p. 317</a></span></h2>
+  <p>Given two simple undirected graphs on $n$ vertices each, with maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns generators of <strong>both automorphism groups</strong>. If the graphs are isomorphic, it also returns one isomorphism. For $n\ge 2$ and $d\ge 1$, the worst-case bit cost satisfies</p>
+  <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
+  <p>The exponent of $n$ is independent of $d$. For every fixed $C>0$, the algorithm runs in <a href="Paper/main.pdf#page=15">polynomial time</a> whenever $d\le 2^{C\sqrt{\log_2 n}}$. It also works for disconnected graphs.</p>
 </section>
 
-<section class="status">
-  <h2 class="label">Lean 4 · M2 complete <a href="#lean">Verify M2 ↓</a></h2>
-  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies the bound $2^{a d^4}(n+2)^b$ for absolute constants $a,b$. <strong>The paper’s stronger bound $2^{O(d)}\,n^{O(1)}$ remains to be formalized.</strong></p>
+<section class="status" aria-labelledby="formal">
+  <h2 class="label" id="formal">Lean 4 · M2 complete <a href="#lean">Verify M2 ↓</a></h2>
+  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies a bound of $2^{a d^4}(n+2)^b$ bit operations for deciding isomorphism and finding a match when one exists. The constants $a,b$ are absolute. <strong>The sharper time bound and the recovery of both automorphism groups remain to be formalized.</strong></p>
 </section>
 
 <h2 id="guide">A guide to the proof</h2>
-<p>For the FPT result, read through Part IV. The algorithm there compares two subspaces by enumerating local permutations. Part V replaces this factorial search and leaves the graph algorithm unchanged.</p>
-<nav class="reading" aria-label="The five parts of the paper">
-  <a href="Paper/main.pdf#page=10">
+<p>How much does one isomorphism tell us? Composing it with the symmetries of the first graph gives every match. In <a href="Paper/main.pdf#page=14">two drawings of the Petersen graph</a>, the image of a chosen vertex has ten possibilities. Each allows twelve matches. The <a href="Paper/main.pdf#page=329">387-bit answer</a> describes all 120 with one map and two generators on each side.</p>
+<nav class="reading" aria-label="The six parts of the paper">
+  <a href="Paper/main.pdf#page=12">
     <span class="part">Part I<small>Ch. 1–3</small></span>
-    <span><strong>The graph problem</strong>Match connected components one layer at a time. Recording which edges meet at a new vertex reduces the entire comparison to at most $n^2$ string stabilizations.</span>
-    <span class="pages">pp. 1–31</span>
+    <span><strong>The graph problem</strong>Match neighborhoods one layer at a time. At most $4n^2$ string stabilizations suffice to compare the components and recover both groups, even when the graphs differ.</span>
+    <span class="pages">pp. 1–33</span>
   </a>
-  <a href="Paper/main.pdf#page=41">
+  <a href="Paper/main.pdf#page=45">
     <span class="part">Part II<small>Ch. 4–6</small></span>
-    <span><strong>Groups, algebras and tables</strong>A coset keeps all possible matches. A table tests which choices one group element can realize.</span>
-    <span class="pages">pp. 32–87</span>
+    <span><strong>Groups, algebras and tables</strong>A coset records every surviving match. A table tests whether one group element can realize the choices in all rows at once.</span>
+    <span class="pages">pp. 34–100</span>
   </a>
-  <a href="Paper/main.pdf#page=97">
+  <a href="Paper/main.pdf#page=112">
     <span class="part">Part III<small>Ch. 7–10</small></span>
     <span><strong>The structure of an intersection</strong>Identify choices shared by nonabelian factors and express the remaining discrepancies as affine equations. A height for finite groups measures progress.</span>
-    <span class="pages">pp. 88–154</span>
+    <span class="pages">pp. 101–173</span>
   </a>
-  <a href="Paper/main.pdf#page=164">
+  <a href="Paper/main.pdf#page=185">
     <span class="part">Part IV<small>Ch. 11–12</small></span>
-    <span><strong>A uniform polynomial exponent</strong>In a faithful action on $s$ points, two reductions leave at most $s^{3/4}$ points in each recursive call. Counting calls separately from local work gives FPT.</span>
-    <span class="pages">pp. 155–171</span>
+    <span><strong>A uniform polynomial exponent</strong>Starting from a faithful action on $s$ points, two reductions leave at most $s^{3/4}$ points in each recursive call. Counting calls separately from local work gives FPT.</span>
+    <span class="pages">pp. 174–192</span>
   </a>
-  <a href="Paper/main.pdf#page=181">
+  <a href="Paper/main.pdf#page=204">
     <span class="part">Part V<small>Ch. 13–16</small></span>
-    <span><strong>Single-exponential transport</strong>Restrict the permutation group on the same $t$ letters and solve for a common correction in a commuting algebra. The local problem now takes $2^{O(t)}N^{O(1)}$ bit operations for input length $N$, with $t=O(d)$ in the graph algorithm.</span>
-    <span class="pages">pp. 172–234</span>
+    <span><strong>Single-exponential transport</strong>Compare subspaces up to one common change of coordinates. Restricting the permutation group avoids a factorial search.</span>
+    <span class="pages">pp. 193–254</span>
+  </a>
+  <a href="Paper/main.pdf#page=266">
+    <span class="part">Part VI<small>Ch. 17–24</small></span>
+    <span><strong>Quasipolynomial dependence on the degree</strong>Refine the coordinates and reduce the matrix groups acting on them. Recover the scalar conditions and return to the original graphs.</span>
+    <span class="pages">pp. 255–319</span>
   </a>
 </nav>
-<p class="landmarks"><a href="Paper/main.pdf#page=179">Theorem 3 · p. 170</a> transfers the local time bound to graphs. The elementary algorithm gives <a href="Paper/main.pdf#page=180">Corollary 4 · p. 171</a> with a factor $2^{O(d\log(d+2))}$. The improvement in <a href="Paper/main.pdf#page=240">Proposition 16.10 · p. 231</a> brings this factor down to $2^{O(d)}$.</p>
-<p class="fine supplement"><a href="Paper/main.pdf#page=2">Preface</a> · <a href="Paper/main.pdf#page=4">Contents</a> · <a href="Paper/main.pdf#page=244">Appendices A–C</a> · <a href="Paper/main.pdf#page=256">Formal verification and AI use</a> · <a href="Paper/main.pdf#page=257">References</a></p>
-<p class="fine supplement">Indexes · <a href="Paper/main.pdf#page=260">Notation</a> · <a href="Paper/main.pdf#page=263">Algorithms</a> · <a href="Paper/main.pdf#page=267">Subjects</a></p>
+<p class="fine supplement"><a href="Paper/main.pdf#page=2">Preface</a> · <a href="Paper/main.pdf#page=4">Contents</a> · <a href="Paper/main.pdf#page=331">Appendices A–C</a> · <a href="Paper/main.pdf#page=344">Formal verification and AI use</a> · <a href="Paper/main.pdf#page=345">References</a></p>
+<p class="fine supplement">Indexes · <a href="Paper/main.pdf#page=348">Notation</a> · <a href="Paper/main.pdf#page=353">Algorithms</a> · <a href="Paper/main.pdf#page=359">Subjects</a></p>
+
+<h2 id="stages">Three bounds, one output</h2>
+<p>Part IV already proves fixed-parameter tractability. <a href="Paper/main.pdf#page=202">Theorem 12.10</a> lets us improve the cost of a local comparison without changing the graph algorithm. The three rows of <a href="Paper/main.pdf#page=14">Table 1.1</a> give the following degree factors, each multiplied by a fixed polynomial in $n$.</p>
+<nav class="stages" aria-label="Proofs of the three degree bounds">
+  <a href="Paper/main.pdf#page=203"><strong>Enumerate a batch</strong><span>$2^{O(d\log(d+2))}$</span><small>Theorem 12.11 · p. 192</small></a>
+  <a href="Paper/main.pdf#page=265"><strong>Compare subspaces</strong><span>$2^{O(d)}$</span><small>Theorem 16.14 · p. 254</small></a>
+  <a href="Paper/main.pdf#page=328"><strong>Refine coordinates</strong><span>$d^{O(\log d)}$</span><small>Theorem 1 · p. 317</small></a>
+</nav>
 
 <h2 id="compare">How the bound compares</h2>
-<p>At $d=\lceil\log_2 n\rceil$, the factor $2^{O(d)}$ is polynomial in $n$. A bound of the form $n^{O(\log d)}$ still allows the exponent to grow with $\log\log n$. The table follows <a href="Paper/main.pdf#page=13">Table 1.1</a> for $n,d\ge 2$.</p>
-
+<p>Take $d=\lceil(\log_2 n)^2\rceil$. Our degree factor is then $n^{o(1)}$, so the total time is polynomial in $n$. A bound of $n^{O(\log d)}$ still permits an exponent growing with $\log\log n$. The table gives the bounded-degree rows of <a href="Paper/main.pdf#page=16">Table 1.2</a> for $n,d\ge 2$.</p>
 <table class="bounds" aria-labelledby="compare">
-  <tr><th scope="col">Source</th><th scope="col">Time</th></tr>
+  <thead><tr><th scope="col">Source</th><th scope="col">Time</th></tr></thead>
+  <tbody>
   <tr><td>Luks, 1982</td><td class="b">$n^{O(d)}$</td></tr>
   <tr><td>Babai, Kantor and Luks · Babai and Luks, 1983</td><td class="b">$n^{O(d/\log d)}$</td></tr>
   <tr><td>Grohe, Neuen and Schweitzer, 2023</td><td class="b">$n^{O((\log d)^c)}$</td></tr>
-  <tr><td>Hajiaghayi and JafariRaviz, 2026 preprint (v2)</td><td class="b">$n^{O(\log d)}$</td></tr>
-  <tr class="ours"><td><a href="Paper/main.pdf#page=11">Theorem 1</a></td><td class="b">$2^{O(d)}\,n^{O(1)}$</td></tr>
+  <tr><td><a href="https://arxiv.org/abs/2611.01399v2">Hajiaghayi and JafariRaviz, 2026 preprint (v2)</a></td><td class="b">$n^{O(\log d)}$</td></tr>
+  <tr class="ours"><td><a href="Paper/main.pdf#page=13">Theorem 1</a></td><td class="b">$d^{O(\log d)}\,n^{O(1)}$</td></tr>
+  </tbody>
 </table>
-
-<p class="fine">The 2026 preprint is included for comparison only. For dense graphs, Babai’s general quasipolynomial bound can be smaller. See <a href="Paper/main.pdf#page=12">§§1.3–1.4</a> for the range of each estimate.</p>
+<p class="fine">On small domains, the last step uses the <a href="https://arxiv.org/pdf/2611.01399v2#page=24">string isomorphism algorithm in Proposition 7.2</a> of the preprint. The graph bound from that preprint appears here for comparison. See <a href="Paper/main.pdf#page=55">Proposition 4.15</a> for the string algorithm we use and <a href="Paper/main.pdf#page=329">§24.8</a> for the remaining gap to polynomial time on unrestricted graphs.</p>
 
 <h2 id="explore">Explore the proofs</h2>
-<p>The <a href="Pseudo-Proofs/dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain">outline</a> follows dependencies in twelve chapters. The paper starts from the graph problem and develops the argument in sixteen chapters. Select a statement in the graph to find its printed page or read its prerequisites.</p>
+<p>The <a href="Pseudo-Proofs/dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain">proof outline</a> follows dependencies in twelve chapters. The paper develops the argument in 24 chapters. Select any entry in the graph to read its prerequisites or open the corresponding page in the paper.</p>
 <div class="cards">
   <a class="card" href="Pseudo-Proofs/dependencies.html">
     <img src="assets/proof-graph.webp" width="936" height="622" alt="Dependency graph of the proof outline" loading="lazy">
-    <div><strong>Interactive proof outline</strong><span>54 files with 339 mathematical entries and 21 references. Arrows point from each prerequisite to the result that uses it.</span></div>
+    <div><strong>Interactive proof outline</strong><span>76 numbered files contain 487 mathematical entries. The bibliography has 35 references. Arrows point from each prerequisite to the result that uses it.</span></div>
   </a>
   <a class="card" href="Lean-M2/dependencies.html#quartic/QuarticMain">
     <img src="assets/lean-graph.webp" width="936" height="622" alt="Dependency graph of the Lean M2 proof" loading="lazy">
     <div><strong>Lean M2 proof</strong><span>Trace the 13 steps of the joint theorem, including the classification hypothesis and the bit RAM bound.</span></div>
   </a>
 </div>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="Poster/poster.pdf">Poster (PDF)</a> · <a href="#cite">BibTeX</a></p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Poster/poster.tex">Poster source</a> · <a href="#cite">BibTeX</a></p>
 
 <h2 id="lean">Verify Lean M2</h2>
 <p>The only mathematical hypothesis of <code>GI.quartic_joint_of_cfsg</code> is <code>GI.CFSG</code>. It says that every finite simple group is isomorphic to a group on the specified list. The theorem uses one program and the same constants $a,b$ for both the graph specification and the bit RAM interpreter.</p>
-<p>The program reads only the two adjacency lists and returns an isomorphism whenever one exists. For any common degree bound $d$, the total cost of input, execution and output is at most $2^{a d^4}(n+2)^b$. The interpreter statement takes $d$ to be the longest row length across both lists.</p>
+<p>The program reads only the two adjacency lists. It returns an isomorphism on positive instances and a single zero bit on negative instances. For any common degree bound $d$, the total cost of input, execution and output is at most $2^{a d^4}(n+2)^b$. The interpreter statement takes $d$ to be the longest row length across both lists.</p>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/GITheory/FPT/Classification.lean#L20">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/Evaluator.lean">Bit RAM</a></p>
 <p>With Elan installed, run these commands from the repository root. The project pins Lean 4.36.0. The second command fetches the Mathlib cache for a fresh checkout.</p>
 <pre class="verify-commands">cd Lean-M2

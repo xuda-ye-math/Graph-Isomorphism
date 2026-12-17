@@ -1,0 +1,393 @@
+\chapter{From local coordinates to graph isomorphism}\label{ch:degree}
+\ifoutline\else
+At one coordinate we must move a line under a group that can permute tensor factors. Two obstacles remain. Theorem~\ref{thm:named} asks us to name the positions on which we use it, and the matrices there must be given in the characteristic of the vector space. We now have enough freedom to meet both conditions. A large position can pay for its own name. A small position can be left free to move, even over a different field.
+
+We first make this distinction for an arbitrary action on positions. We then use Chapter~\ref{ch:rational-coordinates} to put our vector problem into that form. At a fixed label the new factors are lines. We can omit them when comparing projective images, provided we restore their scalars when comparing vectors. The last calculation returns to the graphs and to the freedom left after one isomorphism has been found.
+\fi
+
+\section{Which positions need names?}\label{sec:heavy-positions}
+\ifoutline\else
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::linear_mixed
+\begin{definition}\label{def:scalar-input}
+A \emph{scalar comparison} is a mixed problem as in Definition~\ref{def:mixed-transport} with $C=F\,1_V$, where $p=\operatorname{char}F$. Take the $k$ positions of Definition~\ref{def:linear-positions}. For movement and weight treat an individual letter as a trivial local group on a one-dimensional binary space. Fix integers
+\begin{equation}\label{eq:scalar-parameters}
+ \begin{aligned}
+       u&\Ge\max(5,k),\qquad \lambda_u=\lceil\log(u+2)\rceil,\\
+       \mathfrak r&\Ge\max\bigl(\{3,\lambda_u\}\cup\{w_i:i\in\cI\}\bigr).
+ \end{aligned}
+\end{equation}
+\phantomsection\label{def:heavy}Call a position \emph{heavy} if $w_i\Ge\lambda_u$ and \emph{light} otherwise. Denote the heavy set by $\cH$. Require $\operatorname{char}E_i=p$ for $i\in\cH$. We ask for the full transporter from $Fx$ to $Fy$ in the actual group $H$.
+\end{definition}
+
+We keep the explicit data of \eqref{eq:mixed-group}, including the ambient projective action and the commutation on disjoint local supports. In particular $N$ counts all the local group lists and regular domains and the data for the named comparisons in Theorem~\ref{thm:named}. The integer $u$ lets us decide whether a position will be heavy even before we know the exact number of positions. We use the same $u$ on all complements.
+
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::def::light
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::thm::light_transport
+\begin{lemma}\label{lem:light-only}
+For a mixed problem with $D_0\Le u$ positions and $a_i\Le\lambda_u^2$ in \eqref{eq:position-weight}, we can compute the full transporter in $2^{O(\omega+u)}N^{O(1)}$ bit operations. In particular, on any remaining light positions the cost is $2^{O(W+u)}N^{O(1)}$, also for a nonscalar commuting algebra. There are no external requests.
+\end{lemma}
+\begin{proof}
+The position image embeds in $S_u$, hence lies in $\Gamma_u$. Definition~\ref{def:position-weight} applies with $d=u$ since $r_u=\lambda_u$. Use Proposition~\ref{prop:sharp-span} for $L(t)=t$ in \eqref{eq:local-choice} and apply \eqref{eq:mixed-time}. On light positions \eqref{eq:linear-order} gives
+\begin{equation*}
+       a_i\Le w_i^2\Le\lambda_u^2,\qquad
+       h(a_i)\Le 1+2\log w_i=O(w_i).
+\end{equation*}
+These inequalities include the individual letters. Summing gives the second bound.
+\end{proof}
+
+Put all heavy positions, if any, in one batch. We then compare the spans of the translates under the complementary group. The relations among the heavy positions can wait until we have this span. At first we seek every map between the two spans in the full batch group $M_B$ of Definition~\ref{def:batches}.
+
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::heavy_span
+\begin{lemma}\label{lem:heavy-spans}
+Suppose the heavy positions are fixed individually and have been given separate types. For a nonempty batch $B$ containing $\cH$ and at most $12\mathfrak r$ light positions, the full span coset in \eqref{eq:align-span} can be computed in $2^{O(W+u+\mathfrak r^2)}N^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+Scalars preserve all subspaces. The heavy groups form an independent product in $M_B$. Enumerate the light part, including the permitted permutations on the cut letter sets. By \eqref{eq:linear-order} its log order is at most
+\begin{equation}\label{eq:light-padding}
+    \sum_{i\in B\setminus\cH}\ell_i+12\mathfrak r\log\max(2,k)
+       =O(\mathfrak r\lambda_u^2)=O(\mathfrak r^2+u).
+\end{equation}
+The last estimate uses $2\mathfrak r\lambda_u^2\Le\mathfrak r^2+\lambda_u^4$ and $\lambda_u^4=O(u)$.
+
+Move the target span back by each of these permutations with its local arrows. Apply Corollary~\ref{cor:named-subspace} to the two spans under the full heavy product, using a trivial solvable factor. All these local fields have characteristic $p$. The parameters in \eqref{eq:iteration-input} are at most $W,\mathfrak r$, respectively. Thus \eqref{eq:named-time} and \eqref{eq:light-padding} give the claimed bound. Append the light representative in each successful branch and merge by Lemma~\ref{lem:presentations-cosets}. This is the full span coset before imposing any of the relations in $H$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/heavy-batch}
+  \caption{The numbers are the weights of ten positions. The four shaded positions are heavy. Underlining selects these four and two light positions for the span comparison. The other four positions form the complement.}
+  \label{fig:heavy-batch}
+\end{figure}
+\fi
+
+\section{Rows on a batch with moving positions}\label{sec:moving-rows}
+\ifoutline\else
+A permutation interchanging two summands moves entire spaces. Inside a fixed summand the difference from the identity may have rank one, as in Figure~\ref{fig:shear-frame}. It pays to distinguish these two events when specifying the rows of a table. To stop a local map on a moving summand we may record the image of a point of the regular domain. On a fixed summand it may suffice to record the images of one vector and one linear form.
+
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::marks
+\begin{definition}\label{def:moving-marks}
+For a nonempty batch $B$ take the source span $U_B$ of \eqref{eq:batch-spans} and $P_B,s,A_B$ of \eqref{eq:batch-algebra}. Here $A_B=F\,1_{U_B}$. A \emph{marked row} $\xi$ consists of three successive lists in $B$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Choose distinct positions $I$ in order, with $\sum_{i\in I}n_i\Le8\mathfrak r$. At each record one point of the regular fiber, or the letter itself.
+\item Outside $I$ record at most $4\mathfrak r$ vectors or linear forms, each with its position and the choice of space or dual. Positions in this list may repeat. A zero still records its position.
+\item Append an empty test, a list of at most $1+\lfloor\log|B|\rfloor$ plain position names, or one regular point with its position.
+\end{enumerate}
+Use every allowed length and value. The \emph{row stabilizer} $L_\xi\Le P_B$ fixes each recorded position and each value. Regular points move by the regular arrows, vectors by the local matrices and linear forms by their duals.
+\end{definition}
+
+Use these stabilizers in place of the tests in \eqref{eq:batch-intersection}, retaining \eqref{eq:relaxed-entry} for the outer table. Types preserve the costs, the variances and the exclusion in the second list. A map of spans from one batch to another, induced by an allowed group element, consequently identifies the row stabilizers by conjugation. It identifies the row algebras as well, by the lift law \eqref{eq:lift-law}. Thus the composition and inverse argument of Lemma~\ref{lem:relaxation} applies. In particular every exact line transport passes the relaxed tests.
+
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::rows
+\begin{lemma}\label{lem:marked-rows}
+Given the span coset for one branch of a batch pair, its relaxed entry can be computed with $2^{O(\mathfrak r^2)}$ complementary mixed comparisons and $2^{O(k+\mathfrak r^2)}N^{O(1)}$ other bit operations.
+\end{lemma}
+\begin{proof}
+The bit length of the first list is at most a constant times
+\begin{equation*}
+      |I|\lambda_u+\sum_{i\in I}\lceil\ell_i\rceil
+        \Le |I|(\lambda_u+1)+\mathfrak r\sum_{i\in I} n_i
+        =O(\mathfrak r^2),
+\end{equation*}
+by \eqref{eq:linear-order} and \eqref{eq:scalar-parameters}. Each vector or form costs $O(\lambda_u+\mathfrak r)$ bits including the position. The last test costs $O(\lambda_u^2+\mathfrak r^2)$ bits. Thus the numbers of rows, prefixes and ordered pairs of either kind are all $2^{O(\mathfrak r^2)}$. We can compute all the orbits, transporters and stabilizers by applying the generators to the marks. The auxiliary vector domains alone take at most $2^{O(\mathfrak r)}N^{O(1)}$ bits.
+
+Fix a branch $H_B^\circ h_0$ of \eqref{eq:batch-sign}. Reject an empty span coset. Otherwise write the coset as $P_Bg_0$ and put $U=U_B$, $z=y\rho(h_0)^{-1}\rho(g_0)^{-1}$. We can take $c_0=1$ in \eqref{eq:align-span}. For the moment use the independent product $P_B\times Y_B$. As in \eqref{eq:inner-row}, the entry for a row pair $\xi,\eta$ requires
+\begin{equation}\label{eq:marked-entry}
+         \xi^g=\eta,\qquad (xD_{L_\xi})s(g)\rho(v)=zD_{L_\eta},
+                    \qquad (g,v)\in P_B\times Y_B .
+\end{equation}
+For fixed $\eta$ enumerate the left cosets $g_1L_\eta$ in $P_B$. There are at most as many cosets as rows, and each determines the source $\xi=\eta^{g_1^{-1}}$. For the entire coset the comparison on the complement is
+\begin{equation}\label{eq:marked-call}
+               xs(g_1)\rho(v)f=z,\qquad v\in Y_B,\quad
+                                    f\in D_{L_\eta}^\times .
+\end{equation}
+Indeed $s(g_1 l)\in s(g_1)D_{L_\eta}^\times$ for $l\in L_\eta$, and this algebra commutes with the complementary lifts. Construct it by closing $A_B$ and the lifts of stabilizer generators under linear combinations and products, using \eqref{eq:lift-law}. By \eqref{eq:cyclic-units}, one mixed call on $U$ with the ambient complement $\widehat Y_B$ gives all possible $v$. Pair the result with $g_1L_\eta=L_\xi g_1$ and store the entry. These are all the calls. The entries in \eqref{eq:marked-entry} satisfy the rectangle law by composition on the row labels and the cyclic spaces, exactly as in Lemma~\ref{lem:inner-batch}.
+
+The table could have many more rows than positions. We describe how to impose all its tests without an exponential dependence on the number of rows. Separate by the lengths of the lists, the choice in the third list and the ordered choices of space or dual. Each such pattern is invariant. Within a pattern store for each pair of prefixes the coset carrying the first prefix to the second and satisfying \eqref{eq:marked-entry} for every complete row extending the first. Compute from longer prefixes to shorter ones. Complete prefixes have their stored entries.
+
+At an internal pair first require the indicated transport of prefixes. This sends the permissible next positions bijectively onto the corresponding target positions. The remaining dimension allowance, the used names of the first list and all exclusions are preserved. We may allow a prefix with no completion, on which there is no further test. For a proposed image $j$ of a single next position $i$, try each allowed local arrow $i\to j$ by prescribing the image of a regular point. It determines the images of \emph{every} possible next value at $i$. For this one arrow intersect the stored answers for all those extensions, then merge the successful pieces over the arrows. There are at most $|G_i|$ choices and at most $|G_i|+2^{w_i+1}+1$ values to scan for any choice. At a letter the group is trivial.
+
+Halve the set of allowed source positions and try all subsets of the required size as images of the first half. Intersect the answers on the two halves and merge over the images. More explicitly, a state with subsets $D,D'$ requires the prefix transport, the image $D\mapsto D'$ and the extension conditions at every position of $D$. These conditions are closed under the product of a match, an inverse match and a match. Indeed the first carries all values above $D$ bijectively to those above $D'$, the inverse returns them to those above $D$, and the last carries them forward again. The rectangle law applies at the completed rows. Hence every nonempty union we merge is a coset. There are $2^{O(k)}$ subset pairs per prefix pair, and each uses at most $2^{O(k+\mathfrak r^2)}$ operations up to polynomial factors. Subset images are found by orbit search. Intersections, including those over patterns, use Lemma~\ref{lem:position-intersection} on the original regular and letter domains. All prefixes are computed once.
+
+For a surviving $(g,v)$ the complementary translates of $xs(g)\rho(v)$ span $U$. The units supplied by \eqref{eq:marked-entry} all commute with the complementary matrices and give the same value $z$ on this vector, so they agree on $U$ by \eqref{eq:common-coefficient}. Every target row occurs. Thus both the common matrix and its inverse lie in every target row algebra. Conversely a unit in their intersection which solves the aligned equation serves for all rows. If $Q$ is the independent answer, restore the branch as
+\begin{equation*}
+                      \bigl((Qg_0)\cap H_B^\circ\bigr)h_0,
+\end{equation*}
+by \eqref{eq:restore-inner}. This imposes all the original relations and completes the cost calculation.
+\end{proof}
+\fi
+
+\section{Recovering the line transporter}\label{sec:scalar-transport}
+\ifoutline\else
+The test on a single row allows a correction on the whole span. To remove the correction we will find, for each eligible subgroup, one row whose stabilizer commutes with it. The last few marks of Definition~\ref{def:moving-marks} will allow us to apply the separation argument of Chapter~\ref{ch:tables}.
+
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::detect
+\begin{lemma}\label{lem:covering-batch}
+Let $Sz$ be a nonempty simultaneous answer for the relaxed entries using the marked rows. If an eligible $Y\Le S$ in Definition~\ref{def:induced-movement} is supported in a batch $B$ of this table, then $Y$ stabilizes $Fx$.
+\end{lemma}
+\begin{proof}
+Every $a\in S$ satisfies the relaxed source-to-source conditions, since $a=(az)z^{-1}$. Each element of $Y$ acts trivially off $B$ and preserves each cut letter set. Its sign on the batch part is trivial since the sign gives a character of the perfect group $Y$. Thus $Y\Le M_B$, even for a cut with a discarded short complement. The span condition gives $Y\Le P_B$. By the argument of \eqref{eq:cyclic-fix}, for each $a\in Y$ there is $f\in D_{*,B}^\times$ with
+\begin{equation*}
+                          x s(a) f=x .
+\end{equation*}
+Indeed $s(a)$ normalizes the intersection, and a scalar can be included in $f$. Both factors commute with the ambient complement, whose translates of $x$ span $U_B$. Hence $s(a)=f^{-1}$ on $U_B$. In particular all $s(Y)$ belong to every row algebra.
+
+Choose $I=\cM(Y)$ in the first list and mark a regular point at each such position. In the second list, at each other position record bases of $[V_i,Y]$ and of the annihilator of $V_i^Y$. These are permitted by the two bounds in \eqref{eq:two-movements} and the definition \eqref{eq:movement}. Use the empty last test and let $L$ be the stabilizer of this row in $P_B$. It is trivial on the moved positions. At each remaining position where $Y$ acts nontrivially, $L$ fixes the name. For $a\in Y$, $l\in L$ the primal and dual marks give
+\begin{equation*}
+      V_i(a_i-1)\subseteq V_i^{\langle l_i\rangle},\qquad
+      V_i(l_i-1)\subseteq V_i^Y .
+\end{equation*}
+Both products of the differences vanish as in Lemma~\ref{lem:frame-separation}. The unmarked positions can move among themselves, but $Y$ is trivial there. Consequently $[Y,L]=1$.
+
+Let $\cL$ consist of the subgroups obtained by varying the last test with these first two lists fixed. This includes $L$. Suppose a subgroup of $L$ maps onto a nonabelian simple group. If the map kills the kernel on positions, apply \eqref{eq:short-points} in the position image. At most $1+\lfloor\log |B|\rfloor$ plain names make the image proper. Otherwise use the second case in the proof of Lemma~\ref{lem:slot-points}. Fixing a single regular point forces the local arrow to be trivial at the required position. These are precisely the alternatives needed for $\cL$ in Lemma~\ref{lem:perfect-orbit}. Apply Proposition~\ref{prop:algebra-separation} with $\Pi=P_B$ and perfect group $Y$. By \eqref{eq:algebra-separation} all $s(Y)$ lie in $A_B^\times$. Here these are scalars on $U_B$, which contains $x$.
+\end{proof}
+
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::thm::scalar
+\begin{theorem}\label{thm:scalar}
+The full line transporter of Definition~\ref{def:scalar-input} can be computed deterministically without external requests at a bit cost of
+\begin{equation}\label{eq:scalar-time}
+                         2^{O(W+u+\mathfrak r^2)}N^{O(1)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Handle zero vectors or an empty position set directly. Find the orbit under $H$ of an ordered list of the heavy names. Its log size is at most $|\cH|\lambda_u\Le W$. In each right coset of the pointwise stabilizer move the target line back by the representative. Restrict the ambient group by giving each heavy position its own type. Its local group is unchanged. For the rest of this branch use the pointwise stabilizer as the actual group. If there is no heavy position use Lemma~\ref{lem:light-only} directly.
+
+Otherwise use the invariant family of batches
+\begin{equation}\label{eq:heavy-batches}
+           B=\cH\cup I,\qquad I\subseteq\cI\setminus\cH,\quad
+                                          |I|\Le12\mathfrak r .
+\end{equation}
+Include $I=\varnothing$. Figure~\ref{fig:heavy-batch} illustrates a choice with $|I|=2$. For every ordered pair in the same orbit take all the branches of Lemma~\ref{lem:batch-products}, retaining the signs and freezing the short complements as there. By \eqref{eq:batch-sign} at most $2^{2k}48^k$ branches occur over all pairs. Apply Lemmas~\ref{lem:heavy-spans} and~\ref{lem:marked-rows}. Every complementary call in \eqref{eq:marked-call} has only light positions. It uses the restricted matrices on a subspace of the original module and a basis of a commuting algebra on this subspace. Lemma~\ref{lem:light-only} applies with the original $u$, and on the empty complement only a unit test is required. Compress the generators on the original domains. The input lengths of these calls are bounded by a fixed polynomial in $N$.
+
+The outer entries satisfy the rectangle law and include all exact answers. Solve the resulting subset table by Lemma~\ref{lem:subset-rows}, with Lemma~\ref{lem:position-intersection} for the intersections. Write any nonempty result as $Sz$. Every eligible perfect subgroup of $S$ is supported on at most $12\mathfrak r$ positions by Lemma~\ref{lem:moving-join}. Its support lies in one of \eqref{eq:heavy-batches}, so Lemma~\ref{lem:covering-batch} makes the normal join $K$ of all these subgroups stabilize $Fx$.
+
+By Proposition~\ref{prop:linear-index} construct $K$ and the solvable subgroup $J_0$ of \eqref{eq:linear-solvable}. For each branch $KJ_0rz$ compare under $J_0$ the two lines
+\begin{equation*}
+                     Fx\quad\text{and}\quad(Fy)\rho(rz)^{-1}.
+\end{equation*}
+Use \eqref{eq:subspace-encoding} and \eqref{eq:linear-encoding} to obtain a genuine linear action for Proposition~\ref{prop:solvable-transport}. For an answer $Dw$ in $J_0$ return $KDwrz$ in the branch. This is exact since $K$ fixes the source line and is normal in $S$. Merge the successes, append the heavy-name representatives on the right and merge again. The union is the full line transporter.
+
+Only one layer of \eqref{eq:heavy-batches} occurs. The index in \eqref{eq:linear-solvable} is at most $2^{O(W)}$, and $k\Le W$. Multiplying the counts of names, branches and row calls by their respective costs gives \eqref{eq:scalar-time}.
+\end{proof}
+\fi
+
+\section{A cover of the coordinate action}\label{sec:coordinate-cover}
+\ifoutline\else
+The scalar comparison has two measures of size. Its exponent in \eqref{eq:scalar-time} is linear in the sum of the weights and quadratic in the largest width we need. Accordingly we will use two facts about an original simple slot. The value $\log\mu(T_v)$ of any one slot is at most $\log d$. On summing these values we have the stronger estimate \eqref{eq:active-weight} from the permutation source.
+
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::profile
+At a homogeneous leaf of dimension $m$ use the refined coordinates of Lemma~\ref{lem:rational-refinement}. For a label $\alpha$, let $P_\alpha$ be the formal group of Definition~\ref{def:formal-group} with the slots projected onto lines omitted as described after Proposition~\ref{prop:mixed-coordinate}. Let $A_\alpha$ be the actual image of $H_\alpha$ in $P_\alpha$. Recall the sum
+\begin{equation}\label{eq:original-price}
+                \Sigma=\sum_{v\in\cV}\log\mu(T_v).
+\end{equation}
+It counts every simple slot in the original set $\cV$ of \eqref{eq:simple-slots}, with multiplicity, even when we have since projected its fourth power onto lines. Take
+\begin{equation}\label{eq:scalar-cutoff}
+ u_\star=\max\bigl(64,129\lceil\log(m+2)\rceil\bigr),\qquad
+                   \lambda_\star=\lceil\log(u_\star+2)\rceil .
+\end{equation}
+The value $129$ allows for both the letters in \eqref{eq:retained-letters} and the slots that we represent by one position each.
+
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::reduce
+\begin{proposition}\label{prop:coordinate-cover}
+At $\alpha$ one can construct $P_\alpha^1\Le P_\alpha$ and a surjection $\theta:\widehat G\to P_\alpha^1$ giving a scalar comparison with ambient group $\widehat G$ and actual group $\widetilde A_\alpha$, where
+\begin{equation}\label{eq:actual-cover}
+       A_\alpha^1=A_\alpha\cap P_\alpha^1,\qquad
+                     \widetilde A_\alpha=\theta^{-1}(A_\alpha^1).
+\end{equation}
+For $u=u_\star$ and the least admissible $\mathfrak r$ in \eqref{eq:scalar-parameters} we have
+\begin{align}
+ k&\Le129\log m\Le u_\star,\qquad
+       \mathfrak r=O\bigl(r_d+\log(2+\log(m+2))\bigr),\label{eq:cover-width}\\
+ \log[A_\alpha:A_\alpha^1]+W&=O(\log m+\Sigma).\label{eq:cover-total}
+\end{align}
+Each local list, generator map, compressed subgroup and individual coset representative has size $(\mathfrak q_d N)^{O(1)}$. The construction, including the right cosets of $A_\alpha^1$ in $A_\alpha$, takes $2^{O(\log m+\Sigma)}(\mathfrak q_d N)^{O(1)}$ bit operations without external requests.
+\end{proposition}
+\begin{proof}
+We describe the restriction on the independent formal group first. In a compressed alternating slot recall $s_v=|R_v|$ from Definition~\ref{def:formal-group}. Fix individually those compressed slots for which $s_v+2\Ge\lambda_\star$. This condition is constant on a type. If there are $l>0$ such slots then $l\Le|\cV|\Le\log m$ by \eqref{eq:chief-tensor}, and $l(\lambda_\star-2)\Le128\log m$ by \eqref{eq:retained-letters}. The cost of fixing their names therefore satisfies
+\begin{equation*}
+        \log(l!)\Le l\log l\Le l\lambda_\star
+                         \Le128\log m+2l=O(\log m).
+\end{equation*}
+For $l=0$ this costs nothing. At each fixed slot retain the independent alternating groups on atoms of size at least five and fix all remaining letters and sign points. By Lemma~\ref{lem:formal-extension} the index per slot is at most $2(4!)^{15}$, accounting for the complementary sign and all small atoms as well as the parities. Use the retained letters as positions of weight one.
+
+At the other compressed slots keep the entire formal group and the permutations within each type. Use permutation matrices over $\F_2$ on $s_v+2$ points, including a pair for the sign, fixed if the sign is absent. This is faithful also for $s_v=0$. Each position has weight $s_v+2<\lambda_\star$ and is light, even when the coefficient field has odd characteristic. The weights here sum to $O(\log m)$ by \eqref{eq:retained-letters}. Each group has log order at most $1+\log(s_v!)=O(\lambda_\star^2)=O(\log(m+2))$, so we can list it.
+
+We are left with whole uncompressed slots. Retain all permutations within each type. In the first case of Lemma~\ref{lem:rational-refinement} restrict its local $J$ to the identity, at log index
+\begin{equation*}
+                    \log |J|\Le2\log|T_v|=O(\log\mu(T_v)),
+\end{equation*}
+by \eqref{eq:automorphism-order}. Use a trivial group on a binary line of weight one. Its position still records the permutation of an entire tensor factor. In the other case restrict $J$ to the inner group, at index at most $3\log\mu(T_v)$ by \eqref{eq:compact-action}. Use the classical cover $\widetilde T_v\Le\GL_s(Q)$ in the coefficient characteristic $p$, with the same identification at each copy. By \eqref{eq:classical-efficiency} the list has length at most $|T_v|^{64}$ and
+\begin{equation}\label{eq:one-classical-weight}
+           w_v=s\lceil\log Q\rceil=O(\log\mu(T_v))=O(r_d).
+\end{equation}
+Only positions of this last kind can be heavy. The matrices in $\GL_s(Q)$ describe the local group. The space $W_\alpha$ on which we compare the two vectors retains its original coefficient field.
+
+This defines $P_\alpha^1$. Where the type permutations are retained, replacing the local group $J$ by $J_0$ costs exactly $[J:J_0]$ per slot in the ambient index, by cancellation of the common permutation factor. Consequently
+\begin{equation*}
+             [A_\alpha:A_\alpha^1]\Le[P_\alpha:P_\alpha^1]
+                                \Le2^{O(\log m+\Sigma)}.
+\end{equation*}
+We can test membership in $P_\alpha^1$ by the slot permutations, atom actions, signs and local subgroups. Search the right cosets in $A_\alpha$ itself. Two representatives $g,g'$ give the same coset just when $g(g')^{-1}\in P_\alpha^1$. For a dictionary key use the lexicographically least permutation in $P_\alpha^1g$, computed by minimizing successive point images as in the proof of Proposition~\ref{prop:small-change}. Two such keys agree exactly for the equal cosets just described. Schreier generators give the subgroup in \eqref{eq:actual-cover} inside the actual image. In particular we have paid for at most the ambient index while retaining all the relations imposed by the input.
+
+Form $\widehat G$ from the alternating groups and the local wreath products just specified. The local covers agree on copies of a type, so together with the same permutations they give a surjection $\theta$. Lift generators of $A_\alpha^1$ and include generators of the whole kernel, independently at every position. This generates the full inverse image since two lifts of a word differ by a kernel element. Pull the formal projective action back along $\theta$. Disjoint local moves have commuting lifts on disjoint tensor factors. For different retained atoms within one slot the scalar commutators vanish by perfection as in Lemma~\ref{lem:batch-products}.
+
+There are at most $\log m$ local positions and at most $128\log m$ letters. The bounds on weights, in particular \eqref{eq:one-classical-weight}, give \eqref{eq:cover-width} and \eqref{eq:cover-total}. At $m=1$ the list is empty. By \eqref{eq:simple-order} and Proposition~\ref{prop:linear-model} every individual construction and every coset step uses polynomial work in $\mathfrak q_d N$. We can pass to regular domains for all listed groups within this bound. This proves the time and size assertions.
+\end{proof}
+
+% PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::def::linear_weight
+% PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::lem::weights
+\begin{corollary}\label{cor:source-price}
+Suppose the original leaf has a permutation source on $a$ points. With the choices in Proposition~\ref{prop:coordinate-cover},
+\begin{align}
+   \log[A_\alpha:A_\alpha^1]+W+u_\star
+                &=O(\log(a+2)+\log(m+2)),\label{eq:source-total}\\
+   \log[A_\alpha:A_\alpha^1]+W+u_\star+\mathfrak r^2
+                &=O(r_d^2+\log N),\label{eq:source-price}
+\end{align}
+where the second line assumes $m,a\Le(\mathfrak q_d N)^{O(1)}$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:original-price} the quantity $\Sigma$ is the first sum in \eqref{eq:active-weight}. Thus $\Sigma=O(\log(a+2))$. Apply \eqref{eq:cover-total} and \eqref{eq:scalar-cutoff} to get \eqref{eq:source-total}. On squaring \eqref{eq:cover-width} use $\log^2(2+\log(m+2))=O(\log(m+2))$ by Lemma~\ref{lem:presentations-absorb}. Now $\log\mathfrak q_d=r_d^2$ gives \eqref{eq:source-price}. The argument used the source before taking the fourth power. No new permutation source is required for a coordinate.
+\end{proof}
+\fi
+
+\section{From lines to exact coordinates}\label{sec:exact-coordinates}
+\ifoutline\else
+Fix a homogeneous leaf of dimension $m$ reached in ordinary transport. For a moment keep just one of the refined coordinates in \eqref{eq:fourth-coordinates}. Its label is $\alpha$, and the stabilizer $H_\alpha$ acts linearly on $W_\alpha$. The action on the lines of this space factors through the formal image $A_\alpha$ by Lemma~\ref{lem:formal-extension} and the omission of line factors in Section~\ref{sec:coordinate-cover}. Even an element in the kernel of the map to $A_\alpha$ can affect a nonzero vector.
+
+For example, work on a line over $\F_5$ and let a generator act by the scalar $2$. Every power of this generator fixes the line, but just one residue class of powers takes $1$ to $2$. Passing to the projective image and selecting an arbitrary lift of the identity would have thrown away the very freedom needed to realize this map. We will take full preimages until we are back in a linear action.
+
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::coordinate
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed
+\begin{proposition}\label{prop:exact-coordinate}
+For a homogeneous leaf in Definition~\ref{def:ordinary-kernel} with the projections of Lemma~\ref{lem:rational-refinement}, every entry \eqref{eq:coordinate-entry} can be computed as the empty set or one right coset in $H$. No external requests are needed. The deterministic bit cost per entry is
+\begin{equation}\label{eq:exact-coordinate}
+                         2^{O(r_d^2)}N^{O(1)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By orbit search choose $h$ with $\alpha^h=\gamma$ or return the empty set. In $W_\alpha$ set
+\begin{equation*}
+          z=x^{\otimes4}\pi_\alpha,\qquad
+          z'=(y^{\otimes4}\pi_\gamma)D_{\alpha,h}^{-1}.
+\end{equation*}
+By \eqref{eq:genuine-transitions} we seek the elements of $H_\alpha$ taking $z$ to $z'$, followed on the right by $h$. If both vectors vanish return $H_\alpha h$, and if just one vanishes reject. Henceforth they are nonzero.
+
+Write $\varphi:H_\alpha\to A_\alpha$ for the surjection. Use Proposition~\ref{prop:coordinate-cover} and the groups in \eqref{eq:actual-cover}. For each right coset $A_\alpha^1 t$ in $A_\alpha$ ask which elements of $\widetilde A_\alpha$ take the line through $z$ to the line through $z'$ moved back by $t^{-1}$. Any lift of the projective matrix of $t^{-1}$ gives the same target line. Theorem~\ref{thm:scalar} applies on the whole covering group with actual subgroup $\widetilde A_\alpha$. It allows all the relations between positions inherited from $H_\alpha$.
+
+The answer on the cover contains the full fiber of each successful element of $A_\alpha^1$, since the kernel of $\theta$ acts by scalars. Project a nonempty answer by $\theta$ and restore $t$ on the right. The union over $t$ is precisely the line transporter in $A_\alpha$. If nonempty, it is one coset. Generate its subgroup from the subgroups of the pieces and the differences of their representatives from a fixed successful representative, as in Lemma~\ref{lem:presentations-cosets}.
+
+Pull the result back under $\varphi$, including $\ker\varphi$. For a nonempty $Lu$ in $H_\alpha$, use the actual matrices to write
+\begin{equation}\label{eq:first-scalar}
+          z'D_{\alpha,u}^{-1}=\lambda z,\qquad
+          zD_{\alpha,l}=\chi(l)z\quad(l\in L).
+\end{equation}
+Since $L$ fixes $\alpha$, the second identity of \eqref{eq:genuine-transitions} makes $\chi$ a character. The condition on $lu$ is exactly $\chi(l)=\lambda$. Apply Lemma~\ref{lem:line-vector} and restore $h$. This first scalar calculation gives equality in one coordinate, including the specified vector on its line.
+
+It remains to bound the cost of the return through these two groups. The permutation source survives the descent to the leaf by Definition~\ref{def:permutation-source} and the inheritance argument there. It has $a\Le(\mathfrak q_d N)^{O(1)}$ points by Definition~\ref{def:ordinary-kernel}. The dimension $m$ is bounded by the original prime-field dimension, and the coefficient field data are polynomial in $N$. The input of a scalar comparison, including all lists and the pulled-back action, has length $(\mathfrak q_d N)^{O(1)}$. By \eqref{eq:scalar-time} the comparisons cost at most
+\begin{equation*}
+       [A_\alpha:A_\alpha^1]\,
+             2^{O(W+u_\star+\mathfrak r^2)}(\mathfrak q_d N)^{O(1)}.
+\end{equation*}
+For the construction of the cosets we also pay $2^{O(\log m+\Sigma)}$ times a polynomial in $\mathfrak q_d N$. Equations \eqref{eq:active-weight} and \eqref{eq:source-price} give \eqref{eq:exact-coordinate} for all this work. Projection, merging, pullback and the scalar test cost polynomial time in the lists constructed. Only a compressed answer on the original cover leaves the entry.
+\end{proof}
+
+\subsection*{One element for all the coordinates}
+
+Suppose two coordinates require different correcting scalars. If we kept only line transporters and tried to adjust one common scalar at the end, we could not tell whether some element made both corrections. In \eqref{eq:first-scalar} each entry has already imposed its own equation on the group element. It remains to require that all the entries chosen by a matching use that same element.
+
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary
+\begin{theorem}\label{thm:sharp-ordinary}
+Ordinary transport in Definition~\ref{def:ordinary-kernel} satisfies \eqref{eq:ordinary-budget} for $(\mathsf F(d),\nu)=(r_d^2,2)$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:rational-refinement} to construct the projection family at a homogeneous leaf. It has $(m+2)^{O(1)}$ labels, so the same bound applies to the number of ordered pairs. Proposition~\ref{prop:exact-coordinate} solves each pair within \eqref{eq:exact-coordinate} without making further requests. Hence Proposition~\ref{prop:homogeneous-leaf} gives one compatible table on the actual group. Matching the whole table gives equality of the fourth powers. The contraction \eqref{eq:fourth-contraction} brings us back to the original line and the second scalar test imposes equality on the original vectors. For instance, the scalar $2$ in the example over $\F_5$ would disappear on taking fourth powers. The second test sees it. In characteristic two the only fourth root of one is one.
+
+Now apply Theorem~\ref{thm:ordinary-transfer}. In terms of the original prime dimension $u$, both the number of tables and the number of rows per table are polynomial in $u+2$. The longer lists in \eqref{eq:actual-cover} enter only the work at one leaf. The record length of a table stays polynomial in $\mathfrak q_d N$, as required.
+\end{proof}
+\fi
+
+\ifoutline\else\Needspace{31\baselineskip}\fi
+\section{The main theorem}\label{sec:main-proof}
+\ifoutline\else
+We have reached the point at which each of the three local calculations has supplied exactly the same kind of answer. The change in the last row of Table~\ref{tab:stages} also calls for a stronger string bound. It is used on the short domains that remain after the reductions to smaller groups.
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main
+\phantomsection\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Read the pair of graph words \eqref{eq:input-word} and take $D=\max(5,\delta)$ for the larger of their measured maximum degrees $\delta$. Use Theorem~\ref{thm:sharp-ordinary} with $d=D$. In each structural reduction the required permutation source is supplied by Proposition~\ref{prop:structural-source}. In the small-order calculation we have the separate two-copy source in \eqref{eq:direct-source}. Thus both uses of ordinary transport fall within the hypotheses of that theorem.
+
+Choose $\nu=2$ in Proposition~\ref{prop:string-exponents}, using the string transporter of \citet[version~2, Proposition~7.2]{HJ26}. The resulting short-domain tests of Lemma~\ref{lem:small-domain} fit the last pair in \eqref{eq:three-exponents}. The child count in \eqref{eq:faithful-recurrence} is polynomial, as is the total visit count by Proposition~\ref{prop:degree-tree}. At each visit we charge these tests to the local work. Theorem~\ref{thm:transfer} now gives the whole word \eqref{eq:graph-output}, since \eqref{eq:transfer-time} becomes
+\begin{equation*}
+            2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)}
+                  =2^{O(r_D^2)}(n+2)^{O(1)} .
+\end{equation*}
+In particular the pointwise stabilizer in Lemma~\ref{lem:root-trial} and the permutations of equal components in Lemma~\ref{lem:equal-copies} give generators on each side even when a multiplicity differs. A positive answer also supplies the map obtained by joining the selected component maps.
+
+For every promised $d\Ge\delta$, \eqref{eq:padding-square} gives \eqref{eq:main-bound} after increasing the absolute constants. The program used only the two graph words. For $d\Ge2$ we have $\lceil\log(d+2)\rceil=O(\log d)$ and $2^{\log d}=d$, which gives the equivalent form in the statement. For $n\Ge2$ we can absorb fixed factors and the shift in $n+2$ into the exponent of $n$. This includes $d=1$ with degree factor one. At degree zero every vertex is isolated and the full groups are symmetric. Orders zero and one have the empty and the unique one-element bijection, respectively.
+\end{proof}
+\fi
+
+\section{All the matches between two drawings}\label{sec:all-petersen}
+\ifoutline\else
+\phantomsection\label{ex:petersen-output}In Figure~\ref{fig:common-neighbor}, one exchange described the remaining choice after the first match. How much freedom was there in the two drawings of Figure~\ref{fig:petersen}? We can read the whole group from the drawing on the left if we give each vertex two names at once.
+
+Use the five letters of $\Z/5\Z$ and identify the ten vertices with the ten unordered pairs by
+\begin{equation}\label{eq:petersen-pairs}
+               u_i=\{2i,2i+1\},\qquad v_i=\{2i+2,2i+4\}.
+\end{equation}
+The $u_i$ give the consecutive pairs and the $v_i$ the others. Adjacency is disjointness. Indeed the pairs disjoint from $u_0=\{0,1\}$ are $u_1,u_4,v_0$ and the pairs disjoint from $v_0=\{2,4\}$ are $u_0,v_2,v_3$. Adding two to both letters increments the vertex subscript by one in \eqref{eq:petersen-pairs}, proving the assertion everywhere.
+
+For each letter take the star of all four pairs containing it. These stars are exactly the independent sets of size four. To see this, two distinct members of a pairwise intersecting family can be written $\{a,b\},\{a,c\}$. If another member omits $a$ it must be $\{b,c\}$. A pair meeting all three must itself be one of the three, so a family of size four must have a common letter. Any automorphism therefore permutes the five stars. The intersection of two distinct stars is the single vertex consisting of their two letters. This recovers the action on vertices, and every permutation of the letters preserves disjointness.
+
+It follows that the first group is $S_5$ acting on pairs. The root $u_0$ has ten images and its stabilizer has order $2!\,3!=12$, accounting for all $120$ automorphisms in \eqref{eq:root-cosets}. The two letter permutations $(0\,1)$ and $(0\,1\,2\,3\,4)$ induce generators $a,b$ on the vertices, since conjugating the transposition by powers of the cycle supplies the adjacent transpositions. One isomorphism followed back by the inverse of any other gives one of the $120$ permutations just described. Thus \eqref{eq:all-graph-maps} gives exactly $120$ matches of the two drawings.
+
+\Needspace{23\baselineskip}
+\subsection*{Reading a complete reply}
+
+Order the source vertices as in \eqref{eq:petersen}. The first trial pairs $u_0$ with vertex $1$ in the other drawing and succeeds. Indeed, follow $\sigma$ in \eqref{eq:petersen} by rotating the nine-cycle back three places and fixing $10$. The rotation permutes the three chords and preserves the neighbors of $10$. Write $\tau$ for this composite. For the output word use labels $0$ through $9$ in the source order and subtract one from the numbers on the target drawing. In image notation a possible choice of the map and the two lists is
+\begin{equation}\label{eq:petersen-output}
+ \begin{aligned}
+        \tau&=(0,8,7,2,1,9,4,6,3,5),\\
+           a&=(0,1,6,9,4,5,2,8,7,3),&
+           b&=(3,4,0,1,2,8,9,5,6,7),\\
+  \tau^{-1}a\tau&=(0,1,5,6,7,2,3,4,8,9),&
+  \tau^{-1}b\tau&=(2,7,8,4,5,6,9,0,1,3).
+ \end{aligned}
+\end{equation}
+The lists are the second and third rows, respectively. In particular the source label $5$ goes to $9$, the center of the second drawing. Every permutation in \eqref{eq:petersen-output} uses $11+\sum_{i=0}^9(i+2)=76$ bits by \eqref{eq:unary}. With two lists of length two the bit length of the word \eqref{eq:graph-output} is
+\begin{equation*}
+                        1+76+2(3+2\cdot76)=387.
+\end{equation*}
+The rooted trials can supply a different map or more generators. What is fixed is the set of matches described by the reply. For the two graphs in Figure~\ref{fig:copies}, the corresponding word starts with zero. It omits the map and still describes the groups of orders $288$ and $384$.
+\fi
+
+\section{How far is graph isomorphism from polynomial time?}\label{sec:further-questions}
+\ifoutline\else
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::cor::window
+Put $X=\log(n+2)$. To get polynomial time from Table~\ref{tab:stages} we can spend $O(X)$ in the exponent. In Theorems~\ref{thm:first-fpt} and~\ref{thm:linear} this permits $d=O(X/\log(X+2))$ and $d=O(X)$, respectively. With Theorem~\ref{thm:main}, Corollary~\ref{cor:window} permits
+\begin{equation*}
+                            d+2\Le 2^{c\sqrt X},
+\end{equation*}
+for any fixed $c>0$. This range eventually contains every fixed power of $X$. It still falls short of $n^\eps$ for each fixed $\eps>0$. For $d=n-1$ and $n\Ge2$ the time bound becomes $2^{O(X^2)}$.
+
+Compare the upper bounds in \eqref{eq:comparison-scales} for the measured degree $\delta$, with $L=\log(\delta+2)$. The gain over \citet[Theorem~1.1]{HJ26} is clearest when $L$ tends to infinity and $L=o(X)$. Then $(L^2+X)/(LX)=L/X+1/L$ tends to zero. For bounded degree both estimates are polynomial, and for $L$ of order $X$ both exponents are quadratic in $X$.
+
+\subsection*{From decisions to all maps}
+
+A polynomial in $d+2$ and $n+2$ would suffice for general graphs since $\delta\Le n-1$ for $n\Ge1$. Conversely a polynomial decision algorithm for uncolored graphs would suffice for our entire output. We need a way to prescribe a few vertex images.
+
+For $n\Ge1$ give each prescribed pair its own color, shared across the two drawings. Give all unpaired vertices one further color. Number colors from zero and attach $n+1+i$ leaves to each vertex of color $i$. The old vertices now have degree at least two, and their numbers of leaf neighbors recover the colors. Every color-preserving match extends by pairing leaves. The new graphs have $O((n+2)^2)$ vertices.
+
+After a positive decision, try the unused targets of one unpaired vertex in order. Test each pair together with those already accepted and keep the first that admits an extension. Some target succeeds since the accepted pairs extend to a match. At most $n^2$ decisions complete any feasible partial match.
+
+On two copies of either input graph, fix an ordering of its vertices. At stage $i$ prescribe that the first $i-1$ vertices are fixed. Test each possible image of vertex $i$ and construct one automorphism for each successful image by the preceding search. Within the pointwise stabilizer of the first $i-1$ vertices these representatives cover the cosets of the next stabilizer, by the same calculation as in \eqref{eq:root-cosets}. The last stabilizer is trivial. Thus the union of the lists generates the full group, with at most $n^2$ representatives for each graph. This works also on a negative pair. The empty pair can be handled directly.
+
+\Needspace{22\baselineskip}
+\subsection*{Where the square remains}
+
+In the example opening Chapter~\ref{ch:simple-factors}, the group on $r$ named rows has log order at least $r^2(r-1)/2$. We learned to compare its subspaces within \eqref{eq:named-time}, at a price exponential in $r^2$. Even one local group can require a list of that length. One $\GL_r(2)$ contains $2^{r(r-1)/2}$ upper unitriangular matrices. Just listing that group as in Proposition~\ref{prop:coordinate-cover} can cost the full square. Specifying $r$ vectors of $r$ bits each in Definition~\ref{def:moving-marks} likewise allows $2^{r^2}$ choices.
+
+There is a separate use of the square in \eqref{eq:binary-cost}. For a short action on a number of points polynomial in $d+2$, the string estimate gives $2^{O(\log^2(d+2))}$. A saving in a matrix calculation alone would leave this allowance unchanged. To obtain a polynomial by this route one would have to control both the size of the local descriptions and the cost of the comparisons made with them, including the short permutation actions. These observations impose no lower bound on other algorithms.
+
+In the first drawing the pair $\{a,b\}$ had to stay together because its two edges met again at a vertex we could not yet see. The records in the proof serve the same purpose on a larger scale. They preserve the choices that a later comparison might still distinguish. How little information about those choices will suffice for a polynomial algorithm remains open.
+\fi

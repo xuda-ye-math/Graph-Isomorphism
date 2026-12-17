@@ -2,15 +2,21 @@
    line/.style={gi arrow,shorten >=1pt,shorten <=1pt},
    stage/.style={inner sep=2pt, align=center},
    side/.style={font=\footnotesize,align=center,inner sep=2pt,text=Accent}]
-  \node[stage,font=\bfseries] (graph) at (0,4.4) {A vertex bijection or a negative answer};
+  \node[stage,font=\bfseries] (graph) at (0,4.4) {Both automorphism groups and a bijection when one exists};
   \node[stage] (str) at (0,3.23) {Full stabilizers on the original permutation domains};
   \node[stage] (int) at (0,2.07) {Matching tables and intersecting cosets};
-  \node[stage] (sub) at (0,.90) {Transport of a subspace with one common change of coordinates};
+  \node[stage] (sub) at (0,.90) {Carry one vector to another, keeping all solutions};
   \draw[line] (str)--node[side,right=3pt]{Chapter 3} (graph);
   \draw[line] (int)--node[side,right=3pt]{Chapters 4--6 and 12} (str);
   \draw[line] (sub)--node[side,right=3pt]{Chapters 7--12} (int);
-  \node[stage] (left) at (-3.35,-.34) {Enumerating permutations\\$2^{O(t\log(t+2))}$};
-  \node[stage] (right) at (3.35,-.34) {Restricting the permitted maps\\$2^{O(t)}$};
-  \draw[line] (left.north)--node[side,left=1pt]{Chapter 6} ([xshift=-2.6cm]sub.south);
-  \draw[line] (right.north)--node[side,right=1pt]{Chapters 13--16} ([xshift=2.6cm]sub.south);
+  \node[stage] (left) at (-4.65,-.8) {Enumerate the\\permutations\\[3pt]$2^{O(d\log(d+2))}$};
+  \node[stage] (mid) at (0,-.8) {Restrict the\\permutation group\\[3pt]$2^{O(d)}$};
+  \node[stage] (right) at (4.65,-.8) {Refine the coordinates\\and change groups\\[3pt]$2^{O(\log^2(d+2))}$};
+  \draw[line] (left.north)--([xshift=-2.55cm]sub.south);
+  \draw[line] (mid.north)--(sub.south);
+  \draw[line] (right.north)--([xshift=2.55cm]sub.south);
+  \node[side] at (-4.65,-1.85) {Parts II--IV};
+  \node[side] at (0,-1.85) {Part V};
+  \node[side] at (4.65,-1.85) {Part VI};
+
 \end{tikzpicture}

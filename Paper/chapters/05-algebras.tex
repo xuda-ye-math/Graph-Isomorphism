@@ -1,6 +1,6 @@
 \chapter{Finite fields, algebras and modules}\label{ch:algebras}
 \ifoutline\else
-When a layer of the group is elementary abelian, the available changes of a partial match form a vector space. The permutations still allowed act on it by matrices. We need to compare several such actions in one choice of coordinates and to recover the changes that disappear on passing to a quotient. This chapter develops the finite field and algebra computations that make these two operations effective.
+When a layer of the group is elementary abelian, the available changes of a partial match form a vector space. The permutations still allowed act on it by matrices. We need to compare several such actions in one choice of coordinates and to recover the changes that disappear on passing to a quotient. This chapter develops the finite field and algebra computations that make these two operations effective. The same fields give us a second way to present a simple group. In its matrix presentation the stabilizers of successive vectors will divide a large orbit into much smaller pieces.
 \fi
 
 \section{Explicit fields}\label{sec:explicit-fields}
@@ -41,11 +41,11 @@ In deterministic time $U^{O(1)}$ one can separate the primitive idempotents of a
 \end{lemma}
 
 \begin{proof}
-The empty product has no primitive idempotents. In a product of $s\Ge1$ fields of characteristic $p$ the fixed space of the $p$-power map is $\F_p^s$. Compute it by prime-field linear equations. If its dimension is one the product has a single factor. Otherwise take a fixed element $a$ outside the prime-field span of $1$. The elements
+The empty product has no primitive idempotents. In a product of $s\Ge1$ fields of characteristic $p$ the fixed space of the $p$-power map is $\F_p^s$. Compute it by prime-field linear equations. If its dimension is one the product has a single factor. Otherwise take a fixed element $a$ outside the prime-field span of $1$. The indicators of the coordinates where $a$ has value $c$ are
 \begin{equation}\label{eq:split-idempotents}
-                   1-(a-c1)^{p-1}\qquad(c\in\F_p)
+                   1-(a-c1)^{p-1}\qquad(c\in\F_p).
 \end{equation}
-are the indicators of the coordinates where $a$ has value $c$. The nonzero ones split the algebra into at least two pieces. Multiply the algebra basis by each such idempotent to obtain the corresponding ideal, and continue there with that idempotent as identity. The number of final pieces is at most the starting dimension.
+The nonzero ones split the algebra into at least two pieces. Multiply the algebra basis by each such idempotent to obtain the corresponding ideal, and continue there with that idempotent as identity. The number of final pieces is at most the starting dimension.
 
 For polynomial factorization first remove the leading coefficient. A constant needs no further work. For a monic $f$ of degree $n>0$ work in $A=F[X]/(f)$. It may contain nilpotents, so we cannot simply assume a product of fields. For a prime-field basis of $A$ form successively
 \begin{equation}\label{eq:trace-test}
@@ -96,6 +96,81 @@ To write that component as $h^j$, raise it to $r^{b-1}$ and compare with the $r$
 \end{proof}
 \fi
 
+\section{Classical groups on short vectors}\label{sec:classical-covers}
+\ifoutline\else
+% PP Pseudo-Proofs/3_algebra/3_models.md#3_algebra/3_models::def::classical
+Let $T$ be a nonabelian simple group and let $\mu(T)$ be the minimum index in \eqref{eq:min-index}. In Chapter~\ref{ch:graph-reduction} the graph degree bounded the number of flags with a specified first endpoint. A simple factor on these flags has $\mu(T)\Le d$. To keep the number of choices polynomial in $d+2$ we can spend $O(\log\mu(T))$ bits on one choice. For example, a point of the projective space of $\F_q^h$ is determined by a nonzero vector up to a scalar. To use that vector as a position, we need a lower bound on the degree of \emph{every} faithful permutation action of the simple group. We obtain one from the characters of a single row.
+
+\begin{definition}\label{def:large-classical}
+For a \emph{large classical model} consider the classical groups in Table~\ref{tab:cfsg} with natural dimension $h\Ge16$ and field parameter $q$. Let $Q=q^2$ in the unitary case and $Q=q$ otherwise. Before taking scalar classes let $\widetilde T$ be the special linear group, the special unitary group, the symplectic group or the derived group of the full isometry group of a nonsingular quadratic form, respectively. The symplectic case requires even dimension. In odd orthogonal dimension we use $q$ odd. Both signs occur in even dimension. These realizations and the forms defining them are described in \citet[Chapters~2 and~3]{Wilson09} and \citet[Definitions~0.2.7 and~0.2.8]{Harrigan21}. We take $T$ to be the image of $\widetilde T$ modulo scalars as in Table~\ref{tab:cfsg}.
+\end{definition}
+
+% PP Pseudo-Proofs/3_algebra/3_models.md#3_algebra/3_models::lem::hyperbolic
+\begin{lemma}\label{lem:classical-row}
+For these groups the map $\widetilde T\to T$ has scalar kernel and
+\begin{equation}\label{eq:classical-efficiency}
+                h^2\log Q\Le64\log|T|,\qquad h\log Q=O(\log\mu(T)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the linear case use the whole $j=h$ dimensional space. In all other cases take $j$ hyperbolic pairs. We have $j=h/2$ in the symplectic and split even orthogonal cases, $j=\lfloor h/2\rfloor$ in the unitary and odd orthogonal cases, and $j=h/2-1$ in the nonsplit even orthogonal case. In particular $j\Ge(h-2)/2$. In the paired coordinates $(x,y)$ the symplectic, Hermitian and quadratic forms are respectively
+\begin{equation*}
+ x(y')^{\mathsf T}-y(x')^{\mathsf T},\qquad
+ x((y')^q)^{\mathsf T}+y((x')^q)^{\mathsf T},\qquad xy^{\mathsf T}.
+\end{equation*}
+Any remainder is a nonsingular line or an anisotropic plane. On the plane use the norm from $\F_{q^2}$ to $\F_q$.
+
+In the linear case let $A\in\SL_j(q)$ act naturally. In the paired cases let it act by $A$ on the first space and by $(A^{-1})^{\mathsf T}$ on the second, fixing the remaining part. This preserves the forms, since the entries in the Hermitian case lie in the fixed field. The determinant is one. In the unitary case the natural matrices of $\SL_j(q)$ are extended to the larger field. For the quadratic forms the image lies in the derived group by perfection of $\SL_j(q)$. The elementary additions $E_{uv}(a)$ generate by elimination. On two rows we have
+\begin{equation*}
+ E_{12}(a)E_{21}(-a^{-1})E_{12}(a)
+     =\begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix}\qquad(a\ne0).
+\end{equation*}
+This gives signed interchanges and, by taking products, reciprocal scalings. Each addition is a commutator of additions through a third row.
+
+Only the identity in the upper unitriangular subgroup acts as a scalar. The definition of the projective group gives the kernel assertion and
+\begin{equation*}
+                |T|\Ge q^{j(j-1)/2}.
+\end{equation*}
+Since $j-1\Ge h/4$ and $Q\Le q^2$, this proves the first inequality.
+
+Now retain only the entries above the diagonal in the first row. Their group $U$ is the additive group of $\F_q^{j-1}$. The copy of $\SL_{j-1}(q)$ in the last $j-1$ rows normalizes it. For any fixed nontrivial additive character $\chi$ of $\F_q$, the characters of $U$ are
+\begin{equation*}
+                   x\longmapsto\chi(xz),\qquad z\in\F_q^{j-1},
+\end{equation*}
+with $z$ a column. Distinct columns give distinct characters because every nonzero linear functional is onto, and the number of columns is $|U|$. The normalizing group acts transitively on the nonzero columns. Extend one column to a basis and adjust the determinant on a second column.
+
+Restrict a faithful complex permutation representation of degree $\mu(T)$ to $U$. Its matrices are simultaneously diagonalizable, and at least one nontrivial character occurs because $U$ acts faithfully. The normalizer carries its eigenspace to one for every nontrivial character. Thus
+\begin{equation}\label{eq:row-index}
+                           \mu(T)\Ge q^{j-1}-1 .
+\end{equation}
+Together with $j-1\Ge h/4$ this gives the second estimate of \eqref{eq:classical-efficiency}.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/3_models.md#3_algebra/3_models::lem::families
+% PP Pseudo-Proofs/3_algebra/3_models.md#3_algebra/3_models::prop::models
+\begin{proposition}\label{prop:linear-model}
+Given a multiplication table of a nonabelian simple group $T$ other than $A_j$ for $j\Ge7$, we can make one of the following choices in time polynomial in $|T|$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Use the bound $\log|T|=O(\log\mu(T))$.
+\item Give a listed group $\widetilde T\Le\GL_h(Q)$ satisfying \eqref{eq:classical-efficiency}, with an explicit surjection onto $T$ and scalar kernel.
+\end{enumerate}
+The constant in the first choice is absolute.
+\end{proposition}
+\begin{proof}
+Write $t=|T|$. Try the four classical families of Lemma~\ref{lem:classical-row} for the parameters satisfying $h\Ge16$ and $Q^{h^2}\Le t^{64}$. It suffices to try $h\Le64\lceil\log(t+1)\rceil$ and prime powers $q\Le t^{64}$. All these tests can be made with integers. Construct the fields by Lemma~\ref{lem:field-extension}. In particular the characteristic charged by value is at most $t^{64}$.
+
+There are at most $t^{64}$ matrices per candidate. Test invertibility and the required determinant and form conditions. For the orthogonal groups test the quadratic values on the basis vectors as well as the polar form on pairs. This determines the quadratic form also in characteristic two. Form the derived group of the isometry group by generating from its commutators. We now have the full multiplication tables and can divide out the scalar matrices. A generating pair of $T$ exists by Lemma~\ref{lem:outer}. Find one by trying pairs, and try every pair of images in a candidate quotient of order $t$. Propagate along the two generators and their inverses, rejecting inconsistent or nonbijective assignments. Check every surviving bijection on the two multiplication tables. Every isomorphism occurs in this search. A success supplies the second choice, including a list of the lifts of each element.
+
+If there is no success, \eqref{eq:classical-efficiency} excludes all the large classical cases. For a simple group of Lie type of rank $s$, let $e$ be the least degree of a nontrivial irreducible complex representation. By \citet[Proposition~2.3]{GPS20},
+\begin{equation}\label{eq:rank-index}
+                           |T|<e^{8s^2}\Le\mu(T)^{8s^2}.
+\end{equation}
+Indeed the action on the cosets of a subgroup of index $\mu(T)$ gives a nontrivial complex permutation representation. Complete reducibility gives a nontrivial constituent. In even characteristic the odd-dimensional orthogonal series is accounted for by the symplectic series. The remaining classical ranks are bounded by fifteen, and the exceptional types have rank at most eight. The Tits group, the sporadic groups, $A_5,A_6$ and the finitely many exceptional small parameters are covered by increasing the constant, since $\mu(T)\Ge2$. This proves the first choice.
+\end{proof}
+
+Here we paid for matrix enumeration with a multiplication table. Proposition~\ref{prop:effective-letters} supplies that table in the cases where we shall use the search. Observe the two different expenses in \eqref{eq:classical-efficiency}. Listing matrices may cost a polynomial in $|T|$, but a single vector has at most $Q^h=\mu(T)^{O(1)}$ possible images. In the next chapter we shall arrange to branch on objects of the second size. We first develop the algebra needed for actions supplied only by generators.
+\fi
+
 \section{Modules and endomorphisms}\label{sec:modules-and-endomorphisms}
 \ifoutline\else
 Return to the two-dimensional space of \eqref{eq:first-shear}. The set of shear matrices is a group, and adding the diagonal matrices and taking linear combinations gives the algebra
@@ -120,11 +195,11 @@ An \emph{algebra} is an associative finite-dimensional $F$-algebra $A$ with iden
 
 Use row vectors and multiply their maps in order of application, including in endomorphism algebras. Left modules can be read as right modules over the opposite algebra, whose multiplication is reversed. This preserves submodules and module maps. A matrix action of a group gives a module over the span of the matrices. Indeed the span is closed under multiplication by the group law, and invariance under the group is equivalent to invariance under the span. For more general lists of matrices, adjoin the identity and close their span under right multiplication by the generators. At stability this space contains all words, and a strict enlargement raises its dimension by at least one. On an $n$-dimensional space we obtain the \emph{action algebra} in at most $n^2$ enlargements without enumerating a matrix group.
 
-A \emph{composition series} of $V$ is a filtration by submodules with nonzero simple successive quotients. For the natural module of \eqref{eq:triangular} the series
+A \emph{composition series} of $V$ is a filtration by submodules with nonzero simple successive quotients. For the natural module of \eqref{eq:triangular} we obtain the series
 \begin{equation}\label{eq:triangular-series}
-                0<F(0,1)<F^2
+                0<F(0,1)<F^2.
 \end{equation}
-has actions by $b$ and $a$ on the two links, in that order. It does not split. Any complementary line would have to be spanned by $(1,x)$ for some $x$, but $u_1$ takes this vector to $(1,x+1)$ off the line. In fact every invariant line is $F(0,1)$, so this module is indecomposable. The two diagonal characters alone describe the split module as well. A comparison of modules must be able to distinguish them.
+The two links carry the actions of $b$ and $a$, in that order. The series does not split. Any complementary line would have to be spanned by $(1,x)$ for some $x$, but $u_1$ takes this vector to $(1,x+1)$ off the line. In fact every invariant line is $F(0,1)$, so this module is indecomposable. The two diagonal characters alone describe the split module as well. A comparison of modules must be able to distinguish them.
 
 For right modules $V,W$ a \emph{module map} is an $F$-linear map $u$ with $(va)u=(vu)a$ for all $a\in A$. We store an algebra by structure constants or by matrices generating it, and a module by the matrices of the specified generators. With the same generator labels on both sides, the equations for a map are
 \begin{equation}\label{eq:intertwiners}
@@ -165,12 +240,12 @@ Bases $e_i$ of $X$ and $f_j$ of $W$ give the basis $e_i\otimes f_j$ of the tenso
 \end{equation}
 The pure tensors span, so the formula determines the map. Applying it to matrix units on the two factors gives every matrix unit on the product basis. In particular $\End_F(X)\otimes_F\End_F(W)$ identifies with $\End_F(X\otimes_F W)$. In the coordinates of a single isotypic component over a splitting field, one factor will carry the action on a simple module and the other will index its copies.
 
-There is a useful way to recognize these coordinates. Let $\Mat_a(F)$ act on the right of a space $V$ with matrix units $e_{ij}$. Put $W=Ve_{11}$. The map
+There is a useful way to recognize these coordinates. Let $\Mat_a(F)$ act on the right of a space $V$ with matrix units $e_{ij}$. Put $W=Ve_{11}$. For the standard rows $e_j$ of $F^a$ consider the map
 \begin{equation}\label{eq:matrix-tensor}
        F^a\otimes_F W\longrightarrow V,\qquad
-                         e_j\otimes w\longmapsto w e_{1j}
+                         e_j\otimes w\longmapsto w e_{1j}.
 \end{equation}
-uses the standard rows $e_j$ of $F^a$. It is a bijection since $V$ is the direct sum of $Ve_{jj}$ and $e_{j1}$ gives the inverse on the $j$th piece. The identity $e_{1j}e_{kl}=[j=k]e_{1l}$ gives the action on the first factor in the convention of \eqref{eq:tensor-action}. A map commuting with all $e_{ij}$ must preserve $W$ and is determined by its restriction there. Conversely every endomorphism of $W$ acts on the second factor and commutes with the first. This is the precise sense in which one set of coordinates can be changed without disturbing the other.
+It is a bijection since $V$ is the direct sum of $Ve_{jj}$ and $e_{j1}$ gives the inverse on the $j$th piece. The identity $e_{1j}e_{kl}=[j=k]e_{1l}$ gives the action on the first factor in the convention of \eqref{eq:tensor-action}. A map commuting with all $e_{ij}$ must preserve $W$ and is determined by its restriction there. Conversely every endomorphism of $W$ acts on the second factor and commutes with the first. This is the precise sense in which one set of coordinates can be changed without disturbing the other.
 
 For a finite extension $D/F$ the \emph{extension of scalars} $V_D=V\otimes_F D$ uses the same basis of $V$ with coefficients now in $D$. Extend each action matrix by the field embedding. On forgetting the extra scalars, a basis of $D$ over $F$ gives $[D:F]$ copies of the old module under the original action. Equations \eqref{eq:intertwiners} have coefficients in $F$, so elimination gives
 \begin{equation}\label{eq:hom-extension}
@@ -201,7 +276,7 @@ For any nonzero vector $v$ in a simple right module $S$, the map $A\to S$ given 
 \begin{lemma}\label{lem:semisimple}
 For $A\ne0$ and $J=J(A)$ one has $J^{\dim_F A}=0$. Every nilpotent ideal lies in $J$, and the quotient is a product of full matrix algebras
 \begin{equation}\label{eq:wedderburn}
-                         A/J\simeq\prod_i\Mat_{a_i}(E_i)
+                         A/J\simeq\prod_i\Mat_{a_i}(E_i),
 \end{equation}
 over finite extensions $E_i/F$. A module is semisimple exactly when $J$ annihilates it. An element of $A$ is a unit exactly when its residue in $A/J$ is a unit.
 \end{lemma}
@@ -281,7 +356,7 @@ We may now use $y^{-1}$. By \eqref{eq:twisted-spaces} multiplication adds indice
                g^m=\Bigl(\prod_{b=0}^{m-1}\sigma^{bi}(z)\Bigr)y^m
                     =N_{L/D}(z)y^m=1.
 \end{equation}
-The units $1,g,\ldots,g^{m-1}$ lie in distinct summands of \eqref{eq:twisted-spaces}. Their sum is therefore nonzero, even in characteristic dividing $m$. It annihilates $1-g$, which is nonzero by the same directness. Return $1-g$. All operations use spaces of dimension at most $\dim_{\F_p}B$, the field procedures of Section~\ref{sec:explicit-fields} and powers with polynomial bit length.
+The units $1,g,\ldots,g^{m-1}$ lie in distinct summands of \eqref{eq:twisted-spaces}. Their sum is therefore nonzero, even in characteristic dividing $m$. It annihilates $1-g$, which is nonzero by the same directness. Return $1-g$. Each $B_{ji}$ for $0\Le j<m$ contains the left $L$-line $Lg^j$, so $mh\Le\dim_{\F_p}B$. This also accounts for polynomial quotients of degree at most $m$ over $L$ in the norm calculation. We use the field procedures of Section~\ref{sec:explicit-fields} and powers with polynomial bit length.
 \end{proof}
 
 \subsection*{Constructing the decompositions}
@@ -294,15 +369,15 @@ In deterministic time $U^{O(1)}$ one can construct the quotient map and matrix c
 \begin{proof}
 Compute the radical by Lemma~\ref{lem:radical} and the quotient by completing a basis. The center of the quotient is obtained from commutation equations. It is a product of fields by \eqref{eq:wedderburn}. Split the center by Lemma~\ref{lem:field-factors}, and multiply by its primitive idempotents to get the individual simple blocks.
 
-Consider one such block $B$, with center $E$. Its identity is the corresponding central idempotent. We know that $B\simeq\Mat_a(E)$ for some $a$. If $B$ is a field we already have the coordinates. Otherwise take a nonzero nonunit $x$ by Lemma~\ref{lem:nonunit}. Solve
+Consider one such block $B$, with center $E$. Its identity is the corresponding central idempotent. We know that $B\simeq\Mat_a(E)$ for some $a$. If $B$ is a field we already have the coordinates. Otherwise take a nonzero nonunit $x$ by Lemma~\ref{lem:nonunit}. Find $y\in B$ by solving the linear equation
 \begin{equation}\label{eq:inner-inverse}
-                               xyx=x
+                               xyx=x.
 \end{equation}
-linearly for $y\in B$. On the abstract matrix space choose an inverse to $x$ from its image to a complement of its kernel and extend the map to the entire space. Then $f=xy$ is an idempotent, nonzero since $fx=x$, and proper since a right inverse of $x$ would make it a unit. The two algebras
+On the abstract matrix space choose an inverse to $x$ from its image to a complement of its kernel and extend the map to the entire space. Then $f=xy$ is an idempotent, nonzero since $fx=x$, and proper since a right inverse of $x$ would make it a unit. Consider the two algebras
 \begin{equation*}
-                        fBf,\qquad (1-f)B(1-f)
+                        fBf,\qquad (1-f)B(1-f).
 \end{equation*}
-are called corners. In the abstract matrix coordinates they are full matrix algebras on complementary spaces. Their matrix sizes are positive and add to $a$. Recurse on each, using its own identity. At the leaves we obtain mutually orthogonal primitive idempotents summing to the block identity. Only the idempotents are recovered by this splitting. The original block also has maps between their images.
+These are called corners. In the abstract matrix coordinates they are full matrix algebras on complementary spaces. Their matrix sizes are positive and add to $a$. Recurse on each, using its own identity. At the leaves we obtain mutually orthogonal primitive idempotents summing to the block identity. Only the idempotents are recovered by this splitting. The original block also has maps between their images.
 
 For one leaf idempotent $f$ obtained by iterating \eqref{eq:inner-inverse}, take the right ideal $fB$. In the abstract coordinates $f$ has rank one, so $fB$ is the natural row module, as one sees by changing $f$ into the first diagonal matrix unit. Find an $E$-basis of $fB$ and write right multiplication by the original basis of $B$ in this basis. This gives a homomorphism onto $\Mat_a(E)$ with trivial kernel, since all matrices act on the natural module. The inverse change of coordinates is linear. Thus we have recovered even the maps between the different images. The zero algebra has no blocks and needs no splitting.
 
@@ -320,11 +395,21 @@ Only powers of one element occur, so the power law applies, and $f$ has the requ
 All spaces of operators on a module of dimension $n$ have dimension at most $n^2$ over $F$. The block splitting has at most $2a-1$ nodes in a block of matrix size $a$, and splitting a composition-series problem divides the module dimension additively. There are at most $2n-1$ such nodes for $n>0$. Corners and quotients use the current algebra basis and never increase its dimension. In \eqref{eq:idempotent-lift} take the first adequate power. This proves the stated cost including the construction of all basis changes.
 \end{proof}
 
-Two further consequences will be useful when the given operators normalize an algebra. An automorphism of a product of matrix algebras permutes the primitive central idempotents, since their definition uses only addition and multiplication and the identity. On a single block $\Mat_a(F)$ every $F$-algebra automorphism is effected by conjugation. Indeed the images $f_{ij}$ of the matrix units obey the same multiplication rules. Choose $0\ne w$ in the row image of $f_{11}$. The rows $w f_{1j}$ form a basis, since multiplying a proposed dependence by $f_{j1}$ isolates its $j$th coefficient. In this basis the $f_{ij}$ act as the original matrix units. Together with \eqref{eq:matrix-tensor} this shows that an invertible map normalizing $\End_F(X)\otimes1$ on $X\otimes_F W$ has the form
+% PP Pseudo-Proofs/3_algebra/1_fields.md#3_algebra/1_fields::prop::module_factors
+\begin{corollary}\label{cor:matrix-list}
+Given a finite list of endomorphisms of a nonzero $F$-space, we can find a minimal nonzero common invariant subspace deterministically in $U^{O(1)}$ bit operations. The size convention is that of Definition~\ref{def:field-data}, including the list itself.
+\end{corollary}
+\begin{proof}
+Form the unital action algebra by closing a span under the listed maps, as after Definition~\ref{def:modules}. Its invariant subspaces are exactly the common invariant subspaces of the list. Apply Proposition~\ref{prop:module-factors} and take the first nonzero term in the composition series. Its simplicity gives minimality under inclusion. Even an empty list is allowed, in which case any line works.
+\end{proof}
+
+There is a useful distinction between this calculation and those on permutation quotients. A list of invertible matrices can generate a very large group. To find the subspace we need neither its order nor a faithful permutation action of small degree. The same construction works with singular matrices. Later we shall apply it to maps obtained by restricting operators and imposing linear conditions, situations in which the matrices themselves are readily available.
+
+Two further consequences will be useful when the given operators normalize an algebra. An automorphism of a product of matrix algebras permutes the primitive central idempotents, since their definition uses only addition and multiplication and the identity. On a single block $\Mat_a(F)$ every $F$-algebra automorphism is effected by conjugation. Indeed the images $f_{ij}$ of the matrix units obey the same multiplication rules. Choose $0\ne w$ in the row image of $f_{11}$. The rows $w f_{1j}$ form a basis, since multiplying a proposed dependence by $f_{j1}$ isolates its $j$th coefficient. In this basis the $f_{ij}$ act as the original matrix units. Together with \eqref{eq:matrix-tensor} this shows that for $X,W$ nonzero an invertible map normalizing $\End_F(X)\otimes1$ on $X\otimes_F W$ has the form
 \begin{equation}\label{eq:normalizer-tensor}
-                     a\otimes b,\qquad a\in\GL(X),\quad b\in\GL(W)
+                     a\otimes b,\qquad a\in\GL(X),\quad b\in\GL(W).
 \end{equation}
-for nonzero factors. After cancelling the conjugating map on $X$, what remains commutes with all matrix units and acts on $W$ alone. The first map is unique up to scalar because the center of a full matrix algebra consists of the scalars. The inverse scalar then belongs on the second map.
+After cancelling the conjugating map on $X$, what remains commutes with all matrix units and acts on $W$ alone. The first map is unique up to scalar because the center of a full matrix algebra consists of the scalars. The inverse scalar then belongs on the second map.
 \fi
 
 \section{Module isomorphism}\label{sec:module-isomorphism}
@@ -345,11 +430,11 @@ Unequal dimensions rule out isomorphism. Two zero modules admit just one. On $V\
      B=\End_A(V\oplus W),\qquad
      e=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad f=1-e .
 \end{equation}
-The two projections belong to $B$. An isomorphism from $V$ to $W$ and its inverse give the off-diagonal blocks of a unit of $B$ interchanging the two summands. Conversely a unit $u\in B$ satisfying
+The two projections belong to $B$. An isomorphism from $V$ to $W$ and its inverse give the off-diagonal blocks of a unit of $B$ interchanging the two summands. Conversely, suppose a unit $u\in B$ satisfies
 \begin{equation}\label{eq:exchange}
-                                  eu=uf
+                                  eu=uf.
 \end{equation}
-maps the row image of $e$ onto that of $f$. Indeed $eu=uf$ gives containment and $fu=ue$ gives the corresponding containment on the complement. Invertibility gives both equalities of images.
+Then $u$ maps the row image of $e$ onto that of $f$. Indeed $eu=uf$ gives containment and $fu=ue$ gives the corresponding containment on the complement. Invertibility gives both equalities of images.
 
 Use Proposition~\ref{prop:module-factors} to write $B/J(B)$ in matrix coordinates and denote residues by bars. In block $i$ a necessary condition is
 \begin{equation}\label{eq:rank-test}
@@ -381,7 +466,7 @@ With $p$ charged by value, the field, algebra and module algorithms of Sections~
 \end{proposition}
 
 \begin{proof}
-To collect the bounds, the prime-field dimensions of the action and commuting algebras on $n$ coordinates over $\F_{p^e}$ are at most $en^2$. Multiplication tables for these algebras are obtained by expressing products on bases by linear equations. A supplied multiplication table is used directly. Coordinates in an ideal, quotient, corner or center are again obtained by elimination. For field extensions the intermediate dimensions are bounded by Lemma~\ref{lem:field-extension}, and for \eqref{eq:twisted-norm} every field is already in the algebra being tested. Lemmas~\ref{lem:field-factors} and~\ref{lem:norm-preimage} use prime-field searches and searches bounded by extension degrees. The large field orders occur only through their binary lengths.
+To collect the bounds, the prime-field dimensions of the action and commuting algebras on $n$ coordinates over $\F_{p^e}$ are at most $en^2$. Multiplication tables for these algebras are obtained by expressing products on bases by linear equations. A supplied multiplication table is used directly. Coordinates in an ideal, quotient, corner or center are again obtained by elimination. For field extensions the intermediate dimensions are bounded by Lemma~\ref{lem:field-extension}, and for \eqref{eq:twisted-norm} every field is already in the algebra being tested. Lemmas~\ref{lem:field-factors} and~\ref{lem:norm-preimage} use prime-field searches and searches bounded by extension degrees. In these field and module routines large field orders enter only through their binary lengths. The separate model search in Proposition~\ref{prop:linear-model} enumerates matrices at a cost polynomial in the size of the supplied group table.
 
 At each node of the decompositions the determinant procedure \eqref{eq:radical-filtration} has a polynomial number of stages at the current dimension, with polynomial cost per determinant. The splits in Proposition~\ref{prop:module-factors} have polynomially many nodes and only use submodules, quotients or corners of the indicated dimensions. The comparison forms one commuting algebra on the sum of the two input spaces and then uses one such decomposition. This gives a polynomial in $U$ throughout and includes writing all returned matrices.
 \end{proof}
@@ -399,7 +484,7 @@ Let $G\Le S_s$ be given by generators. A \emph{linear action} on $V$ is specifie
 \begin{equation}\label{eq:affine-action}
              v^g=vD_g+f(g),\qquad f(gh)=f(g)D_h+f(h).
 \end{equation}
-The second identity is the \emph{cocycle law}. The \emph{vector transporter} takes $x$ to $y$ under the given action. The \emph{subspace transporter} for a linear action takes a given subspace onto a second one. In both problems we require the full set of group elements, represented by the empty answer or by a right coset in $G$.
+The second identity is the \emph{cocycle law}. In the affine case the input specifies $f(g)$ as well as $D_g$ for each generator. The \emph{vector transporter} takes $x$ to $y$ under the given action. The \emph{subspace transporter} for a linear action takes a given subspace onto a second one. In both problems we require the full set of group elements, represented by the empty answer or by a right coset in $G$.
 \end{definition}
 
 For data on a quotient we let the cover act through that quotient. The size $U$ includes $s$, the generator data, the field data of Definition~\ref{def:field-data} and the prescribed vectors or bases. The image of $G$ may act with a large kernel on any one object. The answer must retain the freedom in that kernel.
@@ -414,13 +499,13 @@ In the additive case impose one coordinate at a time. If the candidates form $Lz
 
 For a multiplicative homomorphism $\chi$, start with $|G|$, which we can compute and factor by trial division through $s$, since it divides $s!$. For each generator image start with this bound on its order and divide out a prime whenever the power with the smaller exponent is still one. The resulting orders have least common multiple $t=|\chi(G)|$ by cyclicity. For each prime power $r^a$ exactly dividing $t$, choose a generator image attaining this $r$-part. Raise the generator to the factor of its image order coprime to $r$. The resulting image has order $r^a$. Multiply these chosen group elements, one per prime, to get $u$ with $\chi(u)$ of order $t$.
 
-A target $z\in F^\times$ lies in the image exactly when $z^t=1$. Compute its exponent and the exponents $j_g$ of all generator images relative to $\chi(u)$. For an exact prime power $r^a$ in $t$, raise the target and the base to $t/r^a$ and apply the digit calculation of Lemma~\ref{lem:norm-preimage}. It gives the exponent modulo $r^a$, with at most $r\Le s$ trials per digit. Combine the residues by the Chinese remainder theorem. No factorization of $|F^\times|$ has been used.
+A target $z\in F^\times$ lies in the image exactly when $z^t=1$. Compute its exponent and those $j_g$ of the generator images to base $\chi(u)$. For each exact prime power $r^a$ in $t$, raise the base and the element being tested to $t/r^a$. The digit calculation in the proof of Lemma~\ref{lem:norm-preimage} gives the exponent modulo $r^a$ in at most $r\Le s$ trials per digit. Combine residues by the Chinese remainder theorem. This avoids factoring $|F^\times|$.
 
 The kernel is the normal closure in $G$ of
 \begin{equation}\label{eq:scalar-kernel}
                        u^t,\qquad gu^{-j_g}\quad(g\text{ a generator}).
 \end{equation}
-These elements are killed, and in the quotient by their normal closure all generators are powers of one element of order at most $t$. The quotient already maps onto a group of order $t$, proving equality. Use Lemma~\ref{lem:presentations-maps} for the closure and the power of $u$ specified by the target as representative. For $t=1$ use $u=1$ and all exponents zero. All powering uses integers of bit length polynomial in $U$.
+These elements lie in the kernel. Modulo their normal closure the group is cyclic of order at most $t$ and maps onto $\chi(G)$, proving equality. Use Lemma~\ref{lem:presentations-maps} for the closure and the indicated power of $u$ as representative. At $t=1$ use $u=1$ and zero exponents. Every exponent has bit length polynomial in $U$.
 \end{proof}
 
 % PP Pseudo-Proofs/3_algebra/2_solvable.md#3_algebra/2_solvable::lem::line
@@ -436,7 +521,7 @@ Since both $kr$ and $r$ carry the first line to the second, $k$ preserves $Fx$ f
 The action law makes $\chi$ a homomorphism. The equality $xD_{kr}=y$ holds exactly for $\chi(k)=\lambda$. Use Lemma~\ref{lem:scalar-preimage} in $L$ and restore $r$. The kernel computed from \eqref{eq:scalar-kernel} consists of the elements of $L$ fixing $x$. If the action descends through a denominator, its elements in $L$ have multiplier one.
 \end{proof}
 
-This argument applies even to a proper subcoset of the line transporter. If either vector is zero, the whole candidate coset works when both vanish, and otherwise the answer is empty. More significantly, the homomorphism in \eqref{eq:line-scalar} uses actual matrices satisfying the action law. A choice of matrices determined only up to scalars will still act on subspaces, but the displayed multipliers need not multiply correctly.
+The same test applies to any subcoset of the line transporter. Two zero vectors admit the whole coset and a single zero gives no solution. The homomorphism in \eqref{eq:line-scalar} requires the matrix action law. Matrices determined up to scalars still act on subspaces, but their multipliers need not compose.
 
 % PP Pseudo-Proofs/3_algebra/2_solvable.md#3_algebra/2_solvable::thm::solvable_cost
 \begin{proposition}\label{prop:solvable-transport}
@@ -444,9 +529,9 @@ For an explicitly given solvable permutation group $G\Le S_s$, linear subspace t
 \end{proposition}
 
 \begin{proof}
-First consider a linear action. Pass to the prime field, using a basis $a_1,\ldots,a_e$ of $F$ over $\F_p$. Replace every matrix by its matrix on the expanded basis and each subspace basis $w_1,\ldots,w_j$ by the $ej$ vectors $a_iw_k$. The underlying subspace as a set of vectors is unchanged. The same applies to the image of that subspace under every generator. Thus an equality of these prime-field spaces is exactly the original equality. A vector comparison just uses expanded coordinates.
+For a linear action choose a basis $a_1,\ldots,a_e$ of $F$ over $\F_p$. Write each matrix in the expanded basis and replace a subspace basis $w_1,\ldots,w_j$ by the $ej$ vectors $a_iw_k$. The subspace and its translates are unchanged as sets. Thus the transporter is unchanged. For vector comparison just expand the coordinates.
 
-We invoke \citet[Proposition~3.17, Problems~20 and~22]{LM11}. For a permutation group in a \emph{fixed} class $\Gamma_c$, supplied with a linear representation over the prime field, these algorithms compute the vector and subspace transporters in time polynomial in the permutation degree, the linear dimension and the prime. In particular they return all solutions, so a positive result gives a representative and generators of the source stabilizer. Here the actual permutation group is solvable and lies in $\Gamma_2$ by Definition~\ref{def:presentations-composition}, regardless of which primes divide its order. We use the deterministic bound with prime $p$ charged by value, and dimension $e\dim_F V$. The class parameter is always two. Compression by Lemma~\ref{lem:presentations-sift} preserves the polynomial cost.
+We invoke \citet[Proposition~3.17, Problems~20 and~22]{LM11}. For a permutation group in a \emph{fixed} class $\Gamma_c$ acting linearly over the prime field, these algorithms compute the entire vector or subspace transporter in time polynomial in the permutation degree, linear dimension and prime. A positive answer gives a representative and generators of the source stabilizer. Our permutation group is solvable, hence lies in $\Gamma_2$ by Definition~\ref{def:presentations-composition} whatever primes divide its order. We thus use $c=2$, dimension $e\dim_F V$ and prime $p$ charged by value. Compression by Lemma~\ref{lem:presentations-sift} preserves the polynomial cost.
 
 For the affine case adjoin one coordinate and use the linear maps
 \begin{equation}\label{eq:affine-linear}
@@ -455,5 +540,5 @@ For the affine case adjoin one coordinate and use the linear maps
 Equation \eqref{eq:affine-action} proves the action law on the enlarged space. Comparing $(x,1)$ with $(y,1)$ gives precisely the affine vector transporter, including its entire stabilizer on the source.
 \end{proof}
 
-The extra coordinate in \eqref{eq:affine-linear} changes only the vector space. The solvability hypothesis in Proposition~\ref{prop:solvable-transport} concerns the permutation group supplied to that procedure. Knowing that its matrix image is solvable would not establish the hypothesis on a given cover, as Figure~\ref{fig:quotient} illustrates. We shall use the proposition after constructing an explicit solvable subgroup in an action where this requirement can be checked. At that point many position constraints will already have been imposed. The question of how to retain all those constraints, while allowing different local calculations for different positions, leads back to compatible tables.
+The extra coordinate in \eqref{eq:affine-linear} changes only the vector space. Proposition~\ref{prop:solvable-transport} requires the permutation group itself to be solvable. A solvable matrix image gives no such guarantee on a cover, as Figure~\ref{fig:quotient} illustrates. By the time we construct the solvable subgroup, many positions will already be constrained. How do we retain those constraints while comparing different positions by different methods? We return to compatible tables.
 \fi

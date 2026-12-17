@@ -1,19 +1,19 @@
 \chapter{Radical lifting and the single-exponential bound}\label{ch:radical-lifting}
 \ifoutline\else
-Agreement on the simple matrix blocks can leave part of a change of coordinates undetermined. We recover that part one radical layer at a time. This completes the restriction procedure and gives an exact subspace algorithm with single-exponential cost in the number of letters. We then return to the two places where the graph algorithm needs that comparison and follow its answer back to a bijection of vertices.
+Agreement on the simple matrix blocks can leave part of a change of coordinates undetermined. We recover that part one radical layer at a time. This completes the restriction procedure and gives an exact subspace algorithm with single-exponential cost in the number of letters. We then return to the span of a batch. Substituting the new cost at this one point removes the logarithm multiplying the degree in Theorem~\ref{thm:first-fpt}.
 \fi
 
 \section{One radical layer}\label{sec:one-radical-layer}
 \ifoutline\else
 Consider again the algebra of upper triangular matrices in \eqref{eq:triangular}, and write $E=E_{12}$. The two links of \eqref{eq:triangular-series} see the diagonal entries. They cannot distinguish $1$ and $1+cE$, although these units give different images of $(1,0)$ when $c\ne0$. Figure~\ref{fig:triangular} left a dashed arrow between the two images. We have now reached the point of deciding which such arrows are available.
 
-There is another feature of this example worth noticing. For any $t\in F$ the assignment
+There is another feature of this example worth noticing. For any $t\in F$ we can embed the diagonal algebra by the assignment
 \begin{equation}\label{eq:diagonal-copies}
    (a,b)\longmapsto
     (1-tE)\begin{pmatrix}a&0\\0&b\end{pmatrix}(1+tE)
-           =\begin{pmatrix}a&t(a-b)\\0&b\end{pmatrix}
+           =\begin{pmatrix}a&t(a-b)\\0&b\end{pmatrix}.
 \end{equation}
-embeds the diagonal algebra with the same reduction modulo $F E$. The embeddings for $t=0$ and $t=1$ agree after reduction and can differ on the very entry we want to compare. We will keep two embeddings of a common residue algebra throughout a lifting calculation. Only the residue of the final equation will identify the two unknown units.
+All these embeddings agree modulo $F E$, yet the choices $t=0$ and $t=1$ can differ on the very entry we want to compare. We will keep two embeddings of a common residue algebra throughout a lifting calculation. Only the residue of the final equation will identify the two unknown units.
 
 % PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::def::layer
 \begin{definition}\label{def:radical-layer}
@@ -81,11 +81,11 @@ For $g$ with images $p,q$ set
                 [z]T_g=[q z p],\qquad
                 \pi([z]T_g)=\bar p^{-1}\pi([z])\bar p .
 \end{equation}
-Modulo $I$ the first map is conjugation by $p$, which preserves the intersection since $p\equiv q^{-1}$ there. On $A_N\cap J_*$ we can replace $q$ by $p^{-1}$ using annihilation by $I$, and on $B_N\cap J_*$ replace $p$ by $q^{-1}$. Thus both summands of $K_i$ are preserved. Inverse lifts give equality. The pair law gives a right action, and the identity
+Modulo $I$ the first map is conjugation by $p$, which preserves the intersection since $p\equiv q^{-1}$ there. On $A_N\cap J_*$ we can replace $q$ by $p^{-1}$ using annihilation by $I$, and on $B_N\cap J_*$ replace $p$ by $q^{-1}$. Thus both summands of $K_i$ are preserved. Inverse lifts give equality. The pair law gives a right action. We also have
 \begin{equation*}
-                   q b z a p=(q b q^{-1})(q z p)(p^{-1}a p)
+                   q b z a p=(q b q^{-1})(q z p)(p^{-1}a p).
 \end{equation*}
-shows that the same conjugation by $\bar p$ acts on both coefficients. For a kernel lift this gives the asserted action by its common residue in the two embeddings.
+This shows that the same conjugation by $\bar p$ acts on both coefficients. For a kernel lift this gives the asserted action by its common residue in the two embeddings.
 
 \subsection*{Recovering the correction}
 
@@ -95,7 +95,7 @@ The elements $1,u$ lie in $N_i$ since $u\equiv1\bmod J^i$. Suppose $xT_g=y$. In 
 \end{equation}
 Indeed put $\delta=qp-1$ and $\eta=a_0-b_0$, both in $I$. Then
 \begin{equation*}
-                 qp(1+a_0)=1+\delta+a_0=(1+b_0)(1+\delta+\eta)
+                 qp(1+a_0)=1+\delta+a_0=(1+b_0)(1+\delta+\eta),
 \end{equation*}
 by $I J_*=J_* I=0$. This proves \eqref{eq:layer-correct} without assuming that either $a_0$ or $b_0$ separately lies in $I$. Conversely a kernel lift of first residue one acts trivially on $U_i$. Thus a solution after such a correction satisfies $xT_g=y$ already. The same argument holds for source comparisons.
 \end{proof}
@@ -109,11 +109,11 @@ This definition deliberately retains all kernel lifts of first residue one. Cons
 
 % PP Pseudo-Proofs/6_auxiliary/15_layers.md#6_auxiliary/15_layers::lem::ideal
 \begin{lemma}\label{lem:ideal-cut}
-If $N_0=\rad C_0\ne0$, then the left ideal $D=W N_0$ of $W$ is not two-sided. The algebra
+If $N_0=\rad C_0\ne0$, then the left ideal $D=W N_0$ of $W$ is not two-sided. Consider the algebra
 \begin{equation}\label{eq:ideal-cut}
-                     L=\{z\in M:D\bar z\subseteq D\}
+                     L=\{z\in M:D\bar z\subseteq D\}.
 \end{equation}
-is proper and unital. Every unit of $M$ whose residue normalizes $C_0$ belongs to $L^\times$.
+It is proper and unital. Every unit of $M$ whose residue normalizes $C_0$ belongs to $L^\times$.
 \end{lemma}
 \begin{proof}
 If $D$ were two-sided it would be a sum of full factors in the semisimple algebra $W$. Let $e$ be its central identity. Then $eN_0=N_0$ since $N_0\subseteq D$. The left ideal $D N_0$ would contain $N_0$, hence $W N_0=D$. Conversely $D N_0\subseteq D$ by $N_0\subseteq D$ and the left ideal property. Iterating $D N_0=D$ contradicts nilpotence since $D\ne0$. Thus some right multiplication fails to preserve $D$. This proves properness in \eqref{eq:ideal-cut}. Every normalizing residue $t$ satisfies $D t=W t(t^{-1}N_0 t)=W N_0$ by invariance of the radical, and the same holds for its inverse.
@@ -162,7 +162,7 @@ For a kernel lift of first residue $c$, the second formula of \eqref{eq:layer-re
 
 By injectivity and \eqref{eq:layer-matrices} the matrix comparison \eqref{eq:layer-system} says $(b^{-1}x a)T_g=y$. Applying $\pi$ gives
 \begin{equation*}
-                          \bar p^{-1}b^{-1}a\bar p=1
+                          \bar p^{-1}b^{-1}a\bar p=1,
 \end{equation*}
 since $\pi(x)=\pi(y)=1$. Thus $a=b$. By Lemma~\ref{lem:layer-alignment} a common $a$ is realized by a kernel lift through $\cR$, which belongs to $\Gamma_0$ by Definition~\ref{def:current-subgroup}. The correction of first residue one in Lemma~\ref{lem:two-embeddings} completes the congruence inside that subgroup. Conversely an actual solution there is a kernel lift followed by the chosen lift over $h$, so it gives the same matrix on both sides of \eqref{eq:layer-system}. This works also with target $x$.
 
@@ -189,12 +189,12 @@ For the supplied generator lifts and target representative remove the stored lif
 \end{equation}
 Its class is $yT_{g_*^{-1}}$. Each preceding source solution belongs to \eqref{eq:layer-refine} and every target solution belongs to $\Gamma_1 g_*$. Multiplying the latter on the right by $g_*^{-1}$ gives image product $q_*^{-1}qp p_*^{-1}$ and thus the new target in \eqref{eq:layer-update}. Appending $g_*$ recovers the old solution. We have restored Definition~\ref{def:current-subgroup} with $C_1$ in place of $C_0$, retaining all first-residue-one corrections. Iterate. The strict algebra decrease works even if the unit groups coincide.
 
-Store the product of the identity-label changes, in the order taking current solutions back to the original coordinates. If its images are $v,w$, then the original images are $pv,wq$ by \eqref{eq:layer-action}. The cut obtained from \eqref{eq:ideal-cut} consequently has exactly the form
+Store the product of the identity-label changes, in the order taking current solutions back to the original coordinates. If its images are $v,w$, then the original images are $pv,wq$ by \eqref{eq:layer-action}. The cut obtained from \eqref{eq:ideal-cut} consequently has the form required by Lemma~\ref{lem:history-cut}, namely
 \begin{equation}\label{eq:layer-cut}
                     p_{\rm old}\in L^\times v,\qquad
-                    q_{\rm old}\in w L^\times
+                    q_{\rm old}\in w L^\times.
 \end{equation}
-needed by Lemma~\ref{lem:history-cut}. On full success the specified tests permit realignment for the next layer in the original history. There are at most $\dim C$ strict subgroup updates in a layer, with actual matrices and freshly computed bases.
+On full success the specified tests permit realignment for the next layer in the original history. There are at most $\dim C$ strict decreases of the coefficient algebra in a layer, with actual matrices and freshly computed bases.
 \end{proof}
 \fi
 
@@ -261,12 +261,12 @@ The preceding construction began with a restriction and could end with another r
 
 % PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::thm::vectors
 \begin{theorem}\label{thm:two-units}
-Let $H\Le S_s$ act projectively on an explicit finite-dimensional space over a finite field $F$, with generator lifts commuting with two elementwise commuting unital algebras $A,B$. For any $x,y$ the entire set
+Let $H\Le S_s$ act projectively on an explicit finite-dimensional space over a finite field $F$, with generator lifts commuting with two elementwise commuting unital algebras $A,B$. For $x,y$ consider
 \begin{equation*}
                \{h\in H:x\rho(h)ab=y
-                       \text{ for some }a\in A^\times,\ b\in B^\times\}
+                       \text{ for some }a\in A^\times,\ b\in B^\times\}.
 \end{equation*}
-can be computed as the empty set or a right coset in deterministic bit time $2^{O(s)}N^{O(1)}$, with the characteristic included by value. For a specified successful label with a chosen lift the correcting units are recoverable in polynomial time.
+We can compute this entire set as the empty set or a right coset in deterministic bit time $2^{O(s)}N^{O(1)}$, with the characteristic included by value. For a specified successful label with a chosen lift the correcting units are recoverable in polynomial time.
 \end{theorem}
 \begin{proof}
 Check the alternatives of Section~\ref{sec:necessary-restrictions-and-exact-answers} for Proposition~\ref{prop:normalized-restriction}. Family \textup{(a)} uses the same normalized group in strictly smaller dimension and ends the present restriction. A failed orbit of size $t\Ge2$ in \textup{(b)} gives at most $t^2$ translated comparisons. Each has answer empty or a coset by the comparison laws. On every normalized translate the conversion of Proposition~\ref{prop:fixed-rectangle} or~\ref{prop:path-comparison} gives dimension at most $m/\sqrt t$ over $F$. Put $b=t$. Then
@@ -281,11 +281,11 @@ In \textup{(d)} the degree is at most $3s/4$, including the terminating side req
 
 % PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span
 \begin{proposition}\label{prop:sharp-span}
-One deterministic algorithm solves the single-subspace problem of Definition~\ref{def:subspace-task} on $t$ letters with no external requests, in
+One deterministic algorithm solves the single-subspace problem of Definition~\ref{def:subspace-task} on $t$ letters with no external requests at a bit cost of
 \begin{equation}\label{eq:sharp-span}
-                              2^{O(t)}N^{O(1)}
+                              2^{O(t)}N^{O(1)}.
 \end{equation}
-bit operations. It returns the entire coset when nonempty and a correcting unit for its representative.
+It returns the entire coset when nonempty and a correcting unit for its representative.
 \end{proposition}
 \begin{proof}
 Reject unequal ranks. At rank zero return the whole group with identity correction, including the case of ambient dimension zero. At common rank $r>0$ return to the two row bases $X,Y$ of \eqref{eq:two-bases}. Equality of the transported row spaces is equivalent to
@@ -304,12 +304,12 @@ The graph algorithm will need one subspace on each side. A stronger conclusion c
 
 % PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::thm::auxiliary
 \begin{theorem}\label{thm:common-unit}
-Let $H$ be a section of a permutation group on $s$ letters, acting projectively on an explicit finite-dimensional $F$-space $V$. Let $C\Le\End_F(V)$ be a unital algebra commuting with the lifts. For ordered lists of subspaces $U_i,U'_i$ we can compute
+Let $H$ be a section of a permutation group on $s$ letters, acting projectively on an explicit finite-dimensional $F$-space $V$. Let $C\Le\End_F(V)$ be a unital algebra commuting with the lifts. For ordered lists of subspaces $U_i,U'_i$ consider the set
 \begin{equation}\label{eq:list-unit}
                \{h\in H:\text{some }c\in C^\times
-                       \text{ satisfies }U_i\rho(h)c=U'_i\text{ for every }i\}
+                       \text{ satisfies }U_i\rho(h)c=U'_i\text{ for every }i\}.
 \end{equation}
-as the empty set or a right coset in deterministic bit time $2^{O(s)}N^{O(1)}$. A positive answer gives a common correcting unit for the representative. The polynomial exponent is independent of $s$, the ranks, the field degrees and the algebra. The characteristic is included by value.
+We can compute this set as the empty set or a right coset in deterministic bit time $2^{O(s)}N^{O(1)}$. A positive answer gives a common correcting unit for the representative. The polynomial exponent is independent of $s$, the ranks, the field degrees and the algebra. The characteristic is included by value.
 \end{theorem}
 \begin{proof}
 Work on the permutation cover. Reject mismatched lengths or unequal corresponding dimensions. Empty lists impose no condition and admit the identity correction. For $k>0$ entries take $k$ copies of $V$ and use the diagonal images of the lifts and of $C$. For a fixed label and correction,
@@ -333,51 +333,41 @@ Take the scalar algebra in Theorem~\ref{thm:common-unit}. Its units fix every su
 \end{proof}
 \fi
 
-\section{The main theorem}\label{sec:main-proof}
+\section{The second degree bound}\label{sec:linear-proof}
 \ifoutline\else
-We can now read Figure~\ref{fig:argument} from the bottom up. There are two places where the local calculation is needed. In one the subspace records all possible contributions from a complement, in the other it is a line recording a single point. Figure~\ref{fig:one-reply} displays the choice we have at either place. What reaches the next calculation is one answer, including the group of all successful differences.
+A permutation that carries one span onto another may move every vector in a chosen basis. The freedom to change that basis was the reason for introducing a second algebra in \eqref{eq:two-bases}. We can now forget the change of basis again. At the place where the graph calculation paused, the only information required is which permutations work and how to correct one of them.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/one-reply}
-  \caption{Two uses of the same question and two ways of answering it. In a nonempty reply $K$ is given by generators and $c_0$ works for $h_0$. The paths through the middle are alternatives. The number of labels tried on either path never enters the size of the reply.}
+  \caption{Two ways to compare the same spans. For a nonempty answer $K$ is given by generators and $c_0$ works for $h_0$. The number of permutations considered on the way to this answer does not enter the next request.}
   \label{fig:one-reply}
-\end{figure}\FloatBarrier
+\end{figure}
 
-% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::service
-% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main
-\phantomsection\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:main}]
-In \eqref{eq:batch-spans} we compare the span of the entire ambient complement after translating the target by a coset representative. The remaining group $M^\circ$ acts faithfully on the batch. Thus $t=|B|=O(d)$ by \eqref{eq:batch-width}, even for a large span dimension. Proposition~\ref{prop:sharp-span} returns the coset and the one correcting unit required in Definition~\ref{def:subspace-task}. Substitution in \eqref{eq:batch-span-cost} gives $2^{O(d)}N^{O(1)}$ including the enumeration of local arrays.
-
-In the alternating case of \eqref{eq:point-as-line}, Proposition~\ref{prop:effective-letters} supplies the faithful action on $t=k\Le d$ letters. Use the scalar algebra in Proposition~\ref{prop:sharp-span}. Each line meets the slice of last coordinate one at exactly one point, so the test preserves the prescribed vector. In both uses the characteristic is charged as in Chapter~\ref{ch:algebras}. The bound \eqref{eq:sharp-span} introduces no further requests into the intersection calculation.
-
-This verifies the second choice $L(t)=t$ of \eqref{eq:local-choice}. Lemma~\ref{lem:flag-service} now generates each full flag stabilizer in $2^{O(D)}(n+2)^{O(1)}$ bit operations with $D$ as in \eqref{eq:working-degree}. By Theorem~\ref{thm:transfer}, \eqref{eq:transfer-time} gives
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::prop::entries
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::linear
+\begin{theorem}\label{thm:linear}
+There is a deterministic algorithm deciding isomorphism of two graphs on $n$ vertices with maximum degree at most $d$, giving generators of both automorphism groups in all cases and an isomorphism on success. Its bit cost is
 \begin{equation*}
-                            T(n,d)\Le C\,2^{ad}(n+2)^b .
+                    2^{O(d)}(n+2)^{O(1)}.
 \end{equation*}
-The program and the integers $C>0$, $a,b\Ge0$ are fixed before the input. The measured degree comes from the graph presentations. The transfer includes restoration of the vertex labels and writing the output, also for the empty pair. This proves \eqref{eq:main-bound}.
+\end{theorem}
+\phantomsection\label{proof:linear}\begin{proof}
+Return to the two spans in \eqref{eq:batch-spans}. For each right coset of $M^\circ$ in $M_B$ translate the target back by its representative. The remaining group $M^\circ$ acts faithfully on $B$. The correcting algebra can still be nonscalar. Proposition~\ref{prop:sharp-span} applies with $t=|B|$ and gives the second rate in \eqref{eq:two-local-rates}. As shown in Figure~\ref{fig:one-reply}, the reply is exactly the one supplied by enumeration, with a possibly different representative.
+
+Let $D$ be the working degree in Theorem~\ref{thm:transfer}. A coordinate calculation in dimension $m$ can use a larger local degree $u$ from \eqref{eq:slot-cutoff}, with $D$ in place of $d$. The batch has $O(u)$ letters by \eqref{eq:batch-width}. With $L(t)=t$ the entire cost in \eqref{eq:batch-span-cost} is $2^{O(u)}N^{O(1)}$, including the coset search. By \eqref{eq:local-inflation} the excess over $D$ costs at most a polynomial in $m+2$. Thus Proposition~\ref{prop:ordinary} gives $\mathsf F(D)=D$, with no requests to the graph algorithm.
+
+As in Theorem~\ref{thm:first-fpt} the string exponent $\nu=3$ suffices, since $r_D^3=O(D)$ for $D\Ge5$. Only the local calculation in \eqref{eq:coordinate-entry} changed. The table and row counts in \eqref{eq:ordinary-budget} are unchanged, so \eqref{eq:transfer-time} gives
+\begin{equation*}
+                2^{O(r_D^2+D)}(n+2)^{O(1)}
+                      =2^{O(d)}(n+2)^{O(1)} .
+\end{equation*}
+Here $D\Le\max(5,d)$ and the polynomial factor absorbs the bounded initial range. All the cosets are still returned in full. Thus the computation of \eqref{eq:root-cosets} and the assembly of both generating sets in Proposition~\ref{prop:flags} go through without change.
 \end{proof}
 
-% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::cor::window
-In particular Corollary~\ref{cor:window} now gives polynomial time throughout $d\Le c\log(n+2)$ for every fixed $c>0$. The graph procedure is the one in Chapter~\ref{ch:graph-reduction}. At the last radius, an exchanging generator restricts to a map of the original component. Restrict one for each matched pair and join the lists in the original order.
+\subsection*{What the span forgets}
 
-\phantomsection\label{ex:petersen-output}Return to the two drawings in Figure~\ref{fig:petersen}. The first trial pairs $u_0$ with $1$, whereas \eqref{eq:petersen} sends $u_0$ to $4$. Rotate the outer nine-cycle of the target back three places, fixing $10$. This permutes the three chords and preserves the set of neighbors of $10$. Composing with this rotation gives the list of images
-\begin{equation*}
-                            (1,9,8,3,2,10,5,7,4,6)
-\end{equation*}
-in the drawing's labels. This map and its inverse together exchange the roots, so an exchange survives to the last radius. The generator found there may give a different bijection. If it gives this one, the output word in the notation of \eqref{eq:unary} and \eqref{eq:input-word} is
-\begin{equation*}
-                         1\,L\bigl((0,8,7,2,1,9,4,6,3,5)\bigr).
-\end{equation*}
-The sixth entry still sends the marked vertex to the center. Its three neighbors go to $1,7,4$ in the drawing. The other six entries let us check the rest of \eqref{eq:adjacency} directly.
-\Needspace{21\baselineskip}
-\fi
+Suppose a position records an invertible matrix on a space of dimension $h$ over $\F_q$. A full matrix takes about $h^2\log q$ bits. The image of one given vector takes only $h\log q$ bits. The span calculation has eliminated the factorial search over positions, but \eqref{eq:batch-span-cost} still pays for local choices as if they were to be specified in full. Even the choice of one permutation on a large set of letters could be too expensive at the next scale.
 
-\section{Further questions}\label{sec:further-questions}
-\ifoutline\else
-How much of the exponential dependence on the degree is necessary? The bound in Theorem~\ref{thm:main} leaves open the possibility of $2^{o(d)}(n+2)^{O(1)}$ time. Already the span of a batch illustrates a difficulty. The number of letters in \eqref{eq:batch-width} can be proportional to $d$, and the cosets for the local maps in \eqref{eq:batch-span-cost} are tried separately. A faster subspace algorithm alone would still leave that enumeration. A second place to look is the cost of recognizing the allowed identifications of repeated simple factors in Chapter~\ref{ch:nonabelian-layers}.
-
-There is also the exponent on $n$. The recurrence \eqref{eq:faithful-recurrence} permits a fixed polynomial amount of work at each reduction, including the construction of whole tables of comparisons. The proof uses very little about how many different entries those tables have on a graph input. Which parts of a table can be recovered from a few entries by symmetry, while still returning the full source subgroup? An answer here could improve the polynomial exponent even with the same bound on the parameter.
-
-Finally, a verification of the single-exponential estimate would have to account for computations which leave the final witness unchanged. The two paths in Figure~\ref{fig:one-reply} have exactly that feature. A check of the returned bijection tells us that the graphs agree. To check the time estimate we also have to count unsuccessful comparisons, retain the history of changes of the permutation group, and justify the dimension charged when a computation passes to an extension field.
+There is more information available when this subspace question first arises. The two spans come from two vectors. Their coordinates arose from representations of simple groups, and those groups arose together in one permutation action. We shall return to the vectors while these facts are still available. We shall retain the passage from a subspace to the two actions on a matrix in \eqref{eq:two-bases}, the test at a prescribed label in Lemma~\ref{lem:specified-two}, and the recovery of an inner matrix up to scalar in Lemma~\ref{lem:inner-matrix}. The difficulty is now to choose how to describe the group of labels. Our first task will be to measure the cost of prescribing the images of a few vectors at many positions simultaneously.
 \fi

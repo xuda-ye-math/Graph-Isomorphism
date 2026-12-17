@@ -1,0 +1,250 @@
+\chapter{Small simple sections}\label{ch:small-sections}
+\ifoutline\else
+At the end of a frame tree we can be left with the original list of positions. The new information is a restriction on the perfect subgroups still allowed to act. If the group on the passive positions is solvable, this restriction applies to every nontrivial perfect subgroup. The movement estimates of Chapter~\ref{ch:movement} then bound the total order of the simple groups we need to keep. Our first task is to turn that estimate into a new list of matrices.
+
+A direct sum of several copies of one natural module illustrates what a change of list can accomplish. All the copies may carry the same matrix, and then a single position suffices. In a general action there may be no visible copies of this kind. We shall look for simultaneous simple quotients and replace their preimages by groups that still remember the maps to the old comparison. We will first do this a bounded number of times.
+\fi
+
+\section{Which simple coordinates to retain}\label{sec:retained-coordinates}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::def::change
+Let $J$ be a residual label group as in Definition~\ref{def:movement-gap}. Take every listed position active, leaving just the solvable permutation group $P$ passive. The matrix actions in \eqref{eq:active-width} have central kernels and $Q_i$ is a power of the characteristic $p$ of the cyclic comparison. For this change of group put
+\begin{equation}\label{eq:residual-sizes}
+\begin{aligned}
+   w_i&=n_i\lceil\log Q_i\rceil,&
+   W&=\sum_i w_i,\\
+   U&=\sum_i n_i^2\log Q_i,&
+   \lambda&=\log(\mathfrak r_0+2).
+\end{aligned}
+\end{equation}
+Here $U\Le\mathfrak r_0 W$. Every perfect subgroup projects trivially to $P$. The common matrix kernel in $J$ is solvable, since it embeds in $P$ times a product of centers.
+
+% PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::lem::socle
+\begin{lemma}\label{lem:retained-socle}
+Write $R=\rad(J)$ for the solvable radical, let $\soc(J/R)=\prod_{j=1}^k T_j$ be decomposed into simple coordinates, and let $L$ be its preimage. Then
+\begin{align}
+      k&\Le C W\lambda/t,& \sum_j\log|T_j|&\Le C U/t,\label{eq:retained-orders}\\
+      \sum_j\log\mu(T_j)&\Le C W,&
+             \log\mu(T_j)&\Le\mathfrak r_0,\label{eq:retained-index}\\
+      \log[J:L]&\Le C W\lambda^2/t .&&\label{eq:retained-top}
+\end{align}
+One can retain nonalternating coordinates with $\mu(T_j)>(\mathfrak r_0+2)^{16}$ and a large classical model for each, with total log order $O(W(1+\lambda^3/t))$ for the discarded coordinates.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{prop:joint-movement} to $L\to\prod_j T_j$. The same perfect subgroups work in all the matrix actions. Each has nontrivial image, so its movement exceeds $4t$. Summing \eqref{eq:plain-movement} and \eqref{eq:joint-movement} gives
+\begin{equation*}
+        4tk\Le28\sum_i n_i\log n_i,\qquad
+        4t\sum_j\log|T_j|\Le C_1 U .
+\end{equation*}
+This proves \eqref{eq:retained-orders}.
+
+Take an $L$-composition series at each position over its given field. For a factor $X$ let $J_X$ be the set of coordinates on which the action kernel in $L$ projects trivially. The kernel image in the socle is a normal subproduct. Each $j$ belongs to some $J_X$. Otherwise every kernel would map onto $T_j$, and so would their intersection by Lemma~\ref{lem:perfect-image}. Yet the common kernel acts by unitriangular matrices along the series and has solvable kernel on all the matrices.
+
+The image on $X$ maps onto $\prod_{j\in J_X} T_j$ simultaneously. Thus, for $k_X=|J_X|>0$ and $X$ at position $i$, \eqref{eq:field-rank} gives
+\begin{equation*}
+        \sum_{j\in J_X}\log\mu(T_j)
+            \Le C_2 k_X2^{-k_X/14}(\dim X)\log Q_i .
+\end{equation*}
+The factor preceding the dimension is bounded. Add over the composition series. For an individual $j$ take a detecting $X$ and use the action on its vectors in \eqref{eq:simple-section-index}. This gives $\log\mu(T_j)\Le n_i\log Q_i$ and completes \eqref{eq:retained-index}.
+
+For the top group use the proof of Lemma~\ref{lem:upper-action} with a solvable common matrix kernel. On each whole position the kernel in $L$ is normal in $J$. At least one such kernel projects trivially on any given $T_j$ and therefore on its entire $J$-orbit. Thus the sum of the log orders in one orbit is at most $\mathfrak r_0^2$. Permuting the factors costs at most $2k\log\mathfrak r_0$ in log order. The kernel on their indices modulo the socle embeds in the product of the outer automorphism groups. By \eqref{eq:compact-action} each has order at most $3\log\mu(T_j)\Le3\mathfrak r_0$. This bounds the full index in \eqref{eq:retained-top}, including the solvable part.
+
+The alternating coordinates require a finer count than that of $k$. For $T_j=A_{a_j}$ a detecting position and Lemma~\ref{lem:alternating-lift} give $a_j\Le63\mathfrak r_0$. In the proof of Proposition~\ref{prop:joint-movement} retain \emph{all} the lifts $Y_{jl}$ of the disjoint five-letter groups in these coordinates. Each lift is perfect with nontrivial image, so its movement exceeds $4t$. On each simple factor of dimension $f$ in that proof at most $7\log f$ blocks are active across all coordinates. The same proof of \eqref{eq:plain-movement}, now summing over these blocks, gives
+\begin{equation*}
+                 4t\sum_{j:T_j=A_{a_j}}\lfloor a_j/5\rfloor
+                                 \Le28\sum_i n_i\log n_i .
+\end{equation*}
+Since $a_j\Le9\lfloor a_j/5\rfloor$, the alternating coordinates have total log order $O(W\lambda^2/t)$.
+
+For every other simple group \eqref{eq:simple-order} gives $\log|T|=O(\log^2\mu(T))$. The coordinates at or below the index cutoff cost $O(k\lambda^2)$. Apply Proposition~\ref{prop:linear-model} to the others. If it certifies $\log|T|=O(\log\mu(T))$, discard this coordinate as well. Those discarded in the last step cost $O(W)$ by \eqref{eq:retained-index}. For all these tests the individual groups have order at most $2^{\mathfrak r_0^2}$ by the orbit argument. On a table one tests alternating types by identifying generating pairs, and finds a subgroup of least index by the four-generator search in Lemma~\ref{lem:compact-action}. This gives the stated selection.
+\end{proof}
+\fi
+
+\section{The solvable kernel of a perfect group}\label{sec:residual-kernel}
+\ifoutline\else
+The retained coordinates are quotients. The labels of the comparison live in their preimages, which may have large solvable kernels. To use the new matrices we need to know how much of such a kernel can fail to commute with a perfect lift.
+
+% PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::lem::central
+\begin{lemma}\label{lem:large-index-central}
+Suppose $F$ is perfect, $N\trianglelefteq F$ is solvable and $F/N=T$ is nonabelian simple. On an absolutely simple module of dimension $a$ with $\mu(T)>a^2$, the subgroup $N$ acts by scalars.
+\end{lemma}
+\begin{proof}
+Every nontrivial image of $F$ has $T$ as a quotient. Indeed a proper normal kernel mapping onto $T$ would leave a solvable perfect quotient. Thus every permutation action of $F$ on at most $a^2$ points is trivial by \eqref{eq:simple-section-index}. Extend scalars to an algebraic closure and write $B$ for the matrix image, $R_1$ for the image of $N$. Unless $B=1$ we have $B/R_1\simeq T$. An abelian normal subgroup of $B$ acts semisimply by the translate argument of Lemma~\ref{lem:primitive-linear}. Its isotypic summands number at most $a$ and cannot be permuted nontrivially. By irreducibility there is just one and the subgroup acts by scalars.
+
+The scalar subgroup $Z$ of $B$ lies in $R_1$ by centerlessness of $T$. If $R_1>Z$, choose a minimal nontrivial normal subgroup $U_1/Z$ of $B/Z$ in $R_1/Z$. It is elementary abelian and $Z(U_1)=Z$, since the center is an abelian normal subgroup of $B$. The commutator pairing and the independent representatives in the proof of \eqref{eq:primitive-dimensions} give $|U_1/Z|\Le a^2$. Hence $B$ acts trivially on $U_1/Z$. Commutation with each $u\in U_1$ is now a homomorphism $B\to Z$, trivial by perfection. This makes $U_1$ central, contradicting $Z(U_1)=Z$.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::lem::cross
+\begin{lemma}\label{lem:cross-model}
+Let $T$ have a large classical model of natural dimension $h$ over a field of size $Q$. If $T$ has a faithful linear representation in dimension $a$ in a different characteristic, then $h\log Q=O(\log(a+2))$.
+\end{lemma}
+\begin{proof}
+Use the first-row subgroup of Lemma~\ref{lem:classical-row}. In the new characteristic its order is invertible, so its matrices are simultaneously diagonalizable over an algebraic closure. A nontrivial additive character of $\F_q$ is obtained from a nonzero prime-field functional and a root of unity of order $\operatorname{char}\F_q$. The normalizer acts transitively on all nonzero characters of the row subgroup exactly as in \eqref{eq:row-index}. Faithfulness forces one, hence all, to occur. Thus $q^{j-1}-1\Le a$ with $j-1\Ge h/4$ and $Q\Le q^2$.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::lem::commuting
+\begin{lemma}\label{lem:residual-components}
+For each retained coordinate let $F_j$ be the terminal derived group of its pure preimage in $L$. It is perfect, maps onto $T_j$ and satisfies
+\begin{equation}\label{eq:commuting-radical}
+                            [F_j,R]\trianglelefteq L,\qquad
+                            [F_j,R]\text{ is a }p\text{-group}.
+\end{equation}
+The group $T_j$ has a faithful ordinary linear representation in characteristic $p$ of dimension at most $\mathfrak r_0^2$.
+\end{lemma}
+\begin{proof}
+The pure preimage is normal in $L$ and maps onto a perfect group. Hence $F_j$ is normal in $L$ and still maps onto $T_j$. On each simple layer of an active matrix space for $L$ extend to an algebraic closure. This gives a semisimple module by the Frobenius argument of Proposition~\ref{prop:irreducible-rank}. Restricting to the normal subgroup $F_j$ again gives a semisimple module. On each of its simple constituents $F_j\cap R$ acts by scalars by Lemma~\ref{lem:large-index-central}, since $\mu(T_j)>\mathfrak r_0^2$.
+
+For $r\in R$ the commutators with $F_j$ belong to $F_j\cap R$. In this restriction their images centralize the image of $F_j$. Commutation with $r$ therefore gives a homomorphism on $F_j$ with abelian image in the block scalars and is trivial. This uses that $r$ normalizes $F_j$ and requires no individual summand to be preserved by $r$.
+
+Put $D_j=[F_j,R]$. It projects trivially to $P$. Its matrix images are unitriangular along the original $L$-series, hence $p$-groups. The common matrix kernel in $D_j$ lies in $Z(J)$ by centrality of the slot kernels. It and a Sylow $p$-subgroup $D'_j$ fill $D_j$, so $D'_j$ is unique and normal in $L$. Modulo $D'_j$ the commutators with each $r\in R$ are central and vanish by perfection of $F_j$. Thus $D_j=D'_j$, proving \eqref{eq:commuting-radical}.
+
+Some simple constituent used above has nontrivial $F_j$-image. Otherwise every matrix image of $F_j$ would be solvable, forcing the perfect group $F_j$ to be trivial since the common kernel is solvable. The nontrivial image is perfect with scalar kernel over $T_j$. Its center is exactly that kernel. Conjugation on the linear span of its matrices gives the faithful representation of $T_j$, of dimension at most $\mathfrak r_0^2$. Only the existence of this representation is needed.
+\end{proof}
+\fi
+
+\section{A product mapping onto the quotient}\label{sec:small-product}
+\ifoutline\else
+The perfect central covers in the old group and in the matrix model may differ. We keep both. A pair of elements, one in each cover, is allowed precisely when their images in the simple group agree.
+
+% PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::thm::product_change
+\begin{proposition}\label{prop:small-change}
+Under the assumptions of \eqref{eq:residual-sizes}, one can construct $B\Le J$, a normal $p$-subgroup $D$ of $B$ and a surjection
+\begin{equation}\label{eq:small-change}
+        \alpha:R\times\prod_j G'_j\longrightarrow B/D,\qquad
+           \log[J:B]=O\bigl(W(1+\lambda^3/t)\bigr).
+\end{equation}
+Here $R$ is solvable on the current domains. Each listed $G'_j$ maps onto a nonalternating simple section $T_j$ of $J$ with central kernel, and acts with central kernel by matrices of dimension $h_j$ over a field of size $Q'_j$ in characteristic $p$. With $w'_j=h_j\lceil\log Q'_j\rceil$ we have
+\begin{align}
+  \log|T_j|\Le h_j^2\log Q'_j&\Le64\log|T_j|,&
+              w'_j&=O(\log\mu(T_j)),\label{eq:small-matrix}\\
+                 \log|G'_j|&=O(\log|T_j|),&
+       \log\max_{g\in G'_j}|g|&=O(w'_j),\label{eq:small-orders}\\
+        W'=\sum_j w'_j&=O(W),&
+        U'=\sum_j h_j^2\log Q'_j&=O(U/t).\label{eq:small-contraction}
+\end{align}
+A common width and log position bound $\mathfrak r'_0=O(\mathfrak r_0)$ suffices. Construction before enumerating cosets costs $2^{O(\mathfrak r_0^2)}N^{O(1)}$ bit operations. In each right coset of $B$ a cyclic comparison of prime dimension $m$ reduces to cyclic comparisons on subgroups of the new product of total prime dimension at most $m$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:retained-socle}. For a retained model in characteristic different from $p$, Lemmas~\ref{lem:residual-components} and~\ref{lem:cross-model} give $h\log Q=O(\lambda)$. Thus $\log|T|\Le h^2\log Q=O(\lambda^2)$. Discard all such coordinates at a further cost in log order of $O(k\lambda^2)=O(W\lambda^3/t)$ by \eqref{eq:retained-orders}. Let $B$ be the preimage in $L$ of the remaining subproduct. The discarded orders and \eqref{eq:retained-top} prove the index estimate in \eqref{eq:small-change}.
+
+For the remaining coordinates take
+\begin{equation*}
+                   D=\prod_j[F_j,R],\qquad Q_j^*=F_jD/D .
+\end{equation*}
+The subgroup $D\Le R$ is a normal $p$-subgroup of $L$ by \eqref{eq:commuting-radical}. In $B/D$ the group $Q_j^*$ commutes with $R/D$. Its kernel over $T_j$ is therefore central, and by centerlessness of $T_j$ it equals $Z(Q_j^*)$. Distinct $Q_j^*$ commute. Indeed they are normal and their commutators belong to their intersection, contained in $R/D$ and central in each. Commuting with a fixed element of one of the groups now gives an abelian-valued homomorphism on the other, trivial by perfection. Together with $R/D$ these groups generate $B/D$ since they cover $B/R$.
+
+Let $\widetilde T_j\Le\GL_{h_j}(Q'_j)$ be the model from Proposition~\ref{prop:linear-model}. Form the fiber product
+\begin{equation}\label{eq:paired-model}
+               G'_j=Q_j^*\times_{T_j}\widetilde T_j
+              =\{(a,b):a\text{ and }b\text{ have equal image in }T_j\}.
+\end{equation}
+Both projections are onto with central kernels. The second gives the matrix action at position $j$. For $\alpha$ multiply the first projections in $B/D$ with the image of $R$. These images commute across factors even if they share central elements. They generate $B/D$, so this homomorphism is onto.
+
+The center of a perfect central cover of $T_j$ has order at most that of its Schur multiplier. By \citet[end of Section~2]{NS06} this is bounded by $48$ outside the linear and unitary series, and by the rank plus one in those series apart from finitely many exceptions. Thus $|Z(Q_j^*)|=O(h_j+1)$. In particular
+\begin{equation}\label{eq:paired-order}
+         |G'_j|=|Z(Q_j^*)|\,|\widetilde T_j|,\qquad
+         |g|\Le |Z(Q_j^*)|(Q'_j)^{h_j}\quad(g\in G'_j).
+\end{equation}
+For the element bound project to the second coordinate. The powers of one matrix lie in the unital algebra it generates, of dimension at most $h_j$ by Cayley--Hamilton. A power in the kernel then has order at most its size. We obtain \eqref{eq:small-matrix} and \eqref{eq:small-orders} by \eqref{eq:classical-efficiency}. Sum using \eqref{eq:retained-orders} and \eqref{eq:retained-index} to get \eqref{eq:small-contraction}. Each new width is $O(\mathfrak r_0)$, and the number of positions is at most $k=O(W\lambda/t)$ with $W\Le s\mathfrak r_0$. Thus the logarithm of the new count plus two is also $O(\mathfrak r_0)$. An empty list is allowed.
+
+It remains to specify the module action in the new product. In a right coset $Bb$ move the target back by $b^{-1}$. The given action restricts to $B$. To see the relation between the two groups, consider
+\begin{equation}\label{eq:change-graph}
+       \{(a,g)\in B\times(R\times\prod_jG'_j):aD=\alpha(g)\}.
+\end{equation}
+Both projections are onto. The action pulls back through the first projection and the kernel of the second is $D\times1$. Equivalently, apply Proposition~\ref{prop:kernel-dimension} directly to $B\to B/D$ with $M=1$. For each resulting comparison in the image use the full preimage of its group under $\alpha$, inflating its action. By \eqref{eq:kernel-charge} the total prime dimension is at most $m$. Project the answers, restore the old kernels, append $b$ and merge over the successful cosets. This construction used only the action on the subgroup supplied in \eqref{eq:named-product}.
+
+For effectiveness, compute the radical, the socle coordinates and their projections by Proposition~\ref{prop:quotient-algorithms}. Each simple group can be listed within the order bound in Lemma~\ref{lem:retained-socle}. Use its table for the model search. Derived series and normal closures of generator commutators give $F_j$ and $D$. Each $Q_j^*$ can itself be listed since its order is $|Z(Q_j^*)|\,|T_j|$. Use pairs of individual lists for \eqref{eq:paired-model}. Compute preimages by lifting generators and including the kernels by Lemma~\ref{lem:presentations-maps}. The passive group $R$ retains the old faithful domain. All these operations cost a fixed polynomial in the explicit data and $2^{\mathfrak r_0^2}$. Traverse the right cosets of $B$ by generator steps. For a key, minimize the successive point images in the coset, using an orbit and restricting to a point stabilizer at each step. This gives the lexicographically least representative by Lemma~\ref{lem:presentations-sift}. A dictionary on these keys keeps the work per coset polynomial in the same quantities.
+\end{proof}
+\fi
+
+\section{Eight changes for small sections}\label{sec:small-terminal}
+\ifoutline\else
+One application of \eqref{eq:small-contraction} reduces the sum of squared dimensions weighted by the field logarithms by a factor of order $t$. Yet the batch enumeration in \eqref{eq:frame-work} contains $te$. How large a value of $t$ can we afford? If the individual groups are small in the following sense, we can choose a positive power of $\mathfrak r$.
+
+% PP Pseudo-Proofs/5_positions/14_passive.md#5_positions/14_passive::def::small
+\begin{definition}\label{def:small-sections}
+Fix an integer $\mathfrak r\Ge3$ and set
+\begin{equation}\label{eq:small-threshold}
+                            B_\star=\lceil\mathfrak r^{7/4}\rceil .
+\end{equation}
+Call a group \emph{small} here if every nonabelian simple section has log order at most $B_\star$. A \emph{small-section comparison} has one solvable permutation group and a list of named faithful matrix groups $G_i\Le\GL_{n_i}(Q_i)$ in characteristic $p$, each small. Allow an arbitrary subgroup as in Definition~\ref{def:named-comparison}. Assume
+\begin{equation}\label{eq:small-input}
+    w_i\Le\mathfrak r,\quad \sum_i w_i\Le W,\quad
+    \lceil\log(s+2)\rceil\Le\mathfrak r,\quad
+    \log|G_i|\Le C\mathfrak r^{7/8}w_i ,
+\end{equation}
+with $w_i$ as in \eqref{eq:residual-sizes} and $C$ fixed.
+\end{definition}
+
+% PP Pseudo-Proofs/5_positions/14_passive.md#5_positions/14_passive::lem::sections
+\begin{lemma}\label{lem:small-closure}
+Smallness is equivalent to the same order bound on the nonabelian composition factors. It passes to subgroups, sections, products and extensions. A cyclic comparison with only a solvable permutation group is polynomial in the data, including for a projective action.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:local-five}, a simple section of an extension is a section of the kernel or the quotient. Iterate down a composition series and use that taking sections cannot increase order. Conversely every composition factor is itself a section. This proves the closure assertions.
+
+For the algorithm encode a subspace $X\Le V$ by
+\begin{equation*}
+                     \{f\in\End_F(V):Vf\subseteq X\}.
+\end{equation*}
+The sum of the images recovers $X$. Conjugation $f\mapsto\rho(g)^{-1}f\rho(g)$ is a genuine action, since scalars cancel, and transports this encoding to that of $X\rho(g)$. Compare the encodings of $xC$ and $yC$ by Proposition~\ref{prop:solvable-transport} on the faithful permutation domain. Recover a unit by Lemma~\ref{lem:named-operations}.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/14_passive.md#5_positions/14_passive::lem::parameters
+\begin{lemma}\label{lem:small-parameters}
+In a small-section comparison use all listed positions as active and $t=\lceil\mathfrak r^{1/8}\rceil$. After at most eight changes as in Proposition~\ref{prop:small-change} the groups remain small, the total width is $O(W)$ and one can take $\mathfrak r_0=O(\mathfrak r)$ in each tree. The parameters of \eqref{eq:frame-cutoff} satisfy
+\begin{align}
+          A&=O(\mathfrak r^{7/8}W),&
+          e&=O(\mathfrak r^{15/8}),&
+          v&=O(\mathfrak r^{9/8}),\label{eq:small-tree}\\
+          te&=O(\mathfrak r^2),&
+          \sqrt{Av}&=O(\mathfrak r\sqrt W),&
+          v+Av/M_0&=O(\mathfrak r^2+W).\label{eq:small-work}
+\end{align}
+The log index at any one change is $O(W)$.
+\end{lemma}
+\begin{proof}
+At entry \eqref{eq:small-input} gives the claimed $A,e$ since $w_i\Ge1$. The log order of any single element is at most $w_i$ by the matrix-power argument of \eqref{eq:paired-order}. Retaining a subset of the positions only decreases the sums.
+
+At each change the bounds on total and individual widths and on the logarithm of the count increase at most by absolute factors, which we may iterate eight times. We can keep $\mathfrak r_0\Ge\mathfrak r$. The new matrix kernels are central, as allowed by Definition~\ref{def:named-batch}. By \eqref{eq:small-matrix} and \eqref{eq:small-orders} the hypotheses of \eqref{eq:active-width} hold. Each new group is central over a nonalternating simple section $T$ of the preceding group. By Lemma~\ref{lem:small-closure} it remains small. For its model of dimension $h$ over a field of size $Q$,
+\begin{equation*}
+         \log|T|\Le\sqrt{B_\star}\sqrt{\log|T|}
+                  \Le\sqrt{B_\star}\,h\sqrt{\log Q}
+                  \Le\sqrt{B_\star}\,h\lceil\log Q\rceil .
+\end{equation*}
+Thus the log order of the position is again bounded by a constant times $\mathfrak r^{7/8}$ times its width. In fact after a change we even have $e=O(\mathfrak r^{7/4})$. The maximum element order still has logarithm bounded by a constant times the width.
+
+This proves \eqref{eq:small-tree}. Using $\sqrt{Av}\Le M_0\Le1+2e+\sqrt{Av}$ gives \eqref{eq:small-work} and
+\begin{equation}\label{eq:small-all}
+            M_0+4te+v+Av/M_0=O(\mathfrak r^2+\mathfrak r\sqrt W)
+                             =O(\mathfrak r^2+W).
+\end{equation}
+In particular the initial exponent $15/8$ for $e$ leaves exactly $1/8$ for $t$. The index bound follows from \eqref{eq:small-change}, since $\log^3(\mathfrak r+2)/\mathfrak r^{1/8}$ is bounded.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/14_passive.md#5_positions/14_passive::thm::passive
+\begin{proposition}\label{prop:small-terminal}
+A small-section comparison can be solved, with its full coset and correcting unit on success, in $2^{O(W+\mathfrak r^2)}N^{O(1)}$ deterministic bit operations.
+\end{proposition}
+\begin{proof}
+In a tree with incoming prime dimension $m>0$ take $c_i=2b_i$ and $c_0=0$ in \eqref{eq:frame-weight}. By Lemma~\ref{lem:small-parameters} the sum of the $b_i$ is $O(W)$. Every positive node has weight at least one. Thus \eqref{eq:frame-sum} bounds their number by
+\begin{equation*}
+                     m^2\,2^{O(W+v+Av/M_0)}
+                         \Le m^2\,2^{O(W+\mathfrak r^2)} .
+\end{equation*}
+The batch enumeration with mass as large as $M_0+4te$ fits \eqref{eq:small-all}. At a terminal node try the at most $2^{M_0}$ active values, solve on the solvable kernel by Lemma~\ref{lem:small-closure} and restore all representatives. This covers also an empty active list.
+
+At a residual node only the solvable permutation group is passive. The movement gap therefore applies to every nontrivial perfect subgroup. Use Proposition~\ref{prop:small-change} to start the next tree. The first change takes the supplied action solely on its actual subgroup. At each of the next seven changes the whole new product of \eqref{eq:small-change} is available as an ambient group. The new label groups are the full preimages under $\alpha$ of the subgroups produced by the kernel reduction. Only these preimages need to carry the action. This distinction lets us make the very same construction throughout.
+
+Let $U_j$ be the sum in \eqref{eq:residual-sizes} on entering after $j$ changes. Passing to a complement cannot increase it. Along any sequence continued this far, \eqref{eq:small-contraction} gives
+\begin{equation}\label{eq:eight-changes}
+            U_8\Le(C_1/t)^8 U_0
+                 \Le C_1^8\mathfrak r W/t^8=O(W).
+\end{equation}
+After the eighth change enumerate the entire remaining active image. Its log order is $O(U_8)$ by \eqref{eq:small-orders} and \eqref{eq:small-matrix}. Finish on the solvable kernel as before.
+
+There is at most one residual invocation per node. A change uses at most $2^{O(W)}$ translates with at most $m$ positive comparisons per translate by the sum bound in Proposition~\ref{prop:small-change}. Within a tree each child has prime dimension at most its parent's. Rebuild each comparison on its own complementary domains with current matrices in a prime-field basis and compressed generators. Thus the lengths are bounded by a fixed polynomial in the incoming dimensions, fields and permutation data independently of the depth. A change uses at most $2^{O(\mathfrak r^2)}$ times a fixed polynomial in the current data, including the domain for the new solvable group. There are at most eight changes, so composing these fixed powers leaves an absolute polynomial exponent. Combining the local and tree bounds proves the assertion. We return through \eqref{eq:change-graph} at each change and recover the unit on the original module.
+\end{proof}
+
+For a general position of width $\mathfrak r$ the log order can be of order $\mathfrak r^2$. Then the product $te$ in \eqref{eq:small-all} may already be too large. We shall keep $t$ fixed on these larger positions. The estimate after eight changes in \eqref{eq:eight-changes} then loses its force. We need more changes of group, and we can no longer allow the total width to grow by a constant factor at every change.
+\fi

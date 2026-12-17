@@ -11,9 +11,9 @@ We collect the external results used in the proof, with the restrictions at the 
 
 % PP Pseudo-Proofs/references.md#references::ref::Luks
 % PP Pseudo-Proofs/references.md#references::ref::FHL
-The method of growing neighborhoods comes from \citet[Sections 2.1 and 3.1]{Luks82}. Lemma~\ref{lem:flag-extension} proves the extension criterion for our incidence flags. Proposition~\ref{prop:flags} gives the number of string problems and accounts for the permutations invisible on the current layer. These arguments require the restriction on composition factors for the groups arising from the graph. They use no running-time estimate for a bounded-degree isomorphism test.
+The method of growing neighborhoods comes from \citet[Sections 2.1 and 3.1]{Luks82}. Lemma~\ref{lem:flag-extension} proves the extension criterion for our incidence flags. Proposition~\ref{prop:flags} gives the number of string problems and accounts for the permutations invisible on the current layer. The restriction on composition factors applies to the groups used in the rooted layers. The final automorphism group can permute arbitrarily many equal components. They use no running-time estimate for a bounded-degree isomorphism test.
 
-The stabilizer-chain algorithms of \citet{FHL80} give polynomial-time membership and order calculations on a permutation domain. Theorems 1 and 2 of the technical report \citep{FHLreport} also explain the short straight-line programs. In Lemma~\ref{lem:presentations-sift} the construction records the generator operations and gives relations. We can act on a second domain or choose a lift without expanding the program into a word.
+The stabilizer-chain algorithms of \citet{FHL80} give polynomial-time membership and order calculations on a permutation domain. Theorem~1 of their technical report \citep{FHLreport} constructs coset representatives along a point stabilizer chain. Theorem~2 uses this construction to obtain short straight-line programs. In Lemma~\ref{lem:presentations-sift} the construction records the generator operations and gives relations. We can act on a second domain or choose a lift without expanding the program into a word.
 
 \subsection*{Changing the presentation}
 
@@ -50,15 +50,9 @@ Knowing that a section is isomorphic to $A_j$ still leaves the problem of puttin
 % PP Pseudo-Proofs/references.md#references::ref::LM
 For $L\Le S_v$ and a homomorphism from $L$ to a finite general linear group specified on the generators, Lemma~3.16 of \citet{LM11} solves Problem~16, the kernel problem. Over $\F_{p^e}$, after reading the input and compressing the generators, the time is polynomial in $v$, the dimension, $\log p$ and $e$. There is no restriction on the group class. To use it on a representation of $L/K$, compose with the quotient map. The kernel returned on $L$ contains $K$.
 
-Problems 20 and 22 of the same paper ask for the whole transporter of a vector or a subspace. Proposition~3.17 there gives a polynomial algorithm for a permutation group in a \emph{fixed} class $\Gamma_c$. Over the prime field the polynomial can involve the prime by value. We use the theorem as follows.
-\begin{equation*}
- \begin{array}{c@{\qquad}l}
- \text{permutation group}&R_0\text{ of Lemma~\ref{lem:common-solvable}},\\
- \text{class parameter}&c=2,\\
- \text{linear action}&\text{conjugation in \eqref{eq:linear-encoding}, restricted to the prime field}.
- \end{array}
-\end{equation*}
-The group $R_0$ is solvable. It meets the class condition in every degree. For a field of size $p^e$ the restriction of scalars multiplies the dimension by $e$, and $p$ is included by value in Definition~\ref{def:field-data}. Proposition~\ref{prop:solvable-transport} gives the reduction, and Proposition~\ref{prop:exact-batches} uses the returned cosets. The permutation groups still present in the rest of the calculation can have unbounded nonabelian factors.
+Problems 20 and 22 ask for the full transporter of a vector or subspace. Proposition~3.17 gives a polynomial algorithm on permutation groups in a \emph{fixed} class $\Gamma_c$. Over the prime field the polynomial can involve the prime by value. In Proposition~\ref{prop:solvable-transport} we take $c=2$ since the supplied group is solvable. This restricts the group acting on the permutation domain, even when the matrices have a kernel. For a field of size $p^e$ the restriction of scalars multiplies the dimension by $e$, and $p$ is included by value in Definition~\ref{def:field-data}.
+
+In Proposition~\ref{prop:exact-batches} we apply the result to $R_0$ of Lemma~\ref{lem:common-solvable}. In Theorem~\ref{thm:scalar} the corresponding group is $J_0$ of Proposition~\ref{prop:linear-index}. Both act by genuine conjugation on \eqref{eq:subspace-encoding}. Lemma~\ref{lem:small-closure} uses the same construction after reaching a solvable group. In Lemma~\ref{lem:named-operations} the vector is the characteristic vector of a diagonal and the group is a subgroup of the square of the solvable permutation factor. In each case we take the preimage of the answer only after the solvable calculation.
 
 \subsection*{The size of a string problem}\label{sec:external-strings}
 
@@ -66,7 +60,12 @@ The group $R_0$ is solvable. It meets the class condition in every degree. For a
 % PP Pseudo-Proofs/references.md#references::ref::Helfgott
 For strings on $m$ positions and any subgroup of $S_m$ given by generators, Theorem~1.1.1 of \citet{BabaiMS} gives a deterministic quasipolynomial decision algorithm. We use the statement in revision 2.5. The conference account is \citet{Babai16}. To apply the result we first compute the image on the positions, compress its generators and replace all colors by their indices in one list. Only this compressed problem enters the quasipolynomial bound. Lemma~\ref{lem:string-recovery} gives a witness and generators by further decisions and restores the full preimage, including the kernel. Reading the cover and lifting the answer are covered by the polynomial term in \eqref{eq:binary-cost}.
 
-The cubic logarithm in the comparison of bounds in Chapter~\ref{ch:introduction} uses the analysis of \citet[Appendix~A.2]{HBD17}. For the algorithm in this paper, \eqref{eq:short-absorption} applies to every fixed power of the logarithm, even on the square of a short domain. It bounds the work of a call. The number of requests passed on to other groups has the separate estimate in \eqref{eq:work-requests}.
+For the first two rows of Table~\ref{tab:stages} we use the recurrence analysis of \citet[Appendix~A.2]{HBD17}. This supplies the cubic logarithm in \eqref{eq:string-exponents}. It applies to strings for an arbitrary given permutation group. A bound for unrestricted graph isomorphism alone would not give the diagonal tests of Lemma~\ref{lem:small-domain}.
+
+% PP Pseudo-Proofs/references.md#references::ref::HJ
+For the last row we use \citet[version~2, Proposition~7.2]{HJ26}. Given generators on $m$ positions, the algorithm solves string isomorphism in time $2^{O(\log^2(m+2))}$ times a polynomial in the input length. On success it gives an isomorphism and generators of the color stabilizer. This is the $\nu=2$ case of Proposition~\ref{prop:string-exponents}. The bounded-degree graph algorithm in Theorem~1.1 of the same preprint enters only the comparison in \eqref{eq:comparison-scales}.
+
+In both applications we first compress on the position domain. For the diagonal tests the faithful domain being squared is short in the sense of Definition~\ref{def:cost-scales}. Thus \eqref{eq:short-absorption} gives a logarithmic cost $O(r_d^\nu+\log N)$. The number of requests in \eqref{eq:work-requests} is bounded separately. A higher fixed string exponent would still suffice for the first two degree bounds, since every fixed power of $r_d$ is $O(d)$ for $d\Ge5$. The last substitution uses the square.
 
 % PP Pseudo-Proofs/references.md#references::ref::SW
 The use of sets of labelings in Chapter~\ref{ch:tables} draws on \citet{SW19}. Lemma~\ref{lem:label-transport} and Proposition~\ref{prop:sparse-labels} compare the labelings used here without canonization.
@@ -82,8 +81,30 @@ Proposition~\ref{prop:cfsg} uses the classification in the form of Table~\ref{ta
 % PP Pseudo-Proofs/references.md#references::ref::GK
 The corollary on p.~745 of \citet{GK00} gives, for a finite almost simple group, a pair containing a prescribed nonidentity element and generating at least the socle. For a nonabelian simple group $T$ this gives a generating pair for $T$. This is an existence statement. For instance, in the small-order case of Proposition~\ref{prop:effective-letters} we find the pair by enumeration. In Lemma~\ref{lem:outer} the same existence statement bounds the number of automorphisms by counting possible images of the two generators.
 
+% PP Pseudo-Proofs/references.md#references::ref::BLS
+% PP Pseudo-Proofs/references.md#references::ref::BEJ
+\subsection*{A small domain for all automorphisms}
+
+Two theorems enter the construction of $Y(T)$ in Lemma~\ref{lem:compact-action}. Let $T$ be nonabelian simple. A proper subgroup of index $\mu(T)$ is maximal, and Theorem~1 of \citet{BLS13} gives four generators as an upper bound for every such maximal subgroup. This is why a search over ordered quadruples suffices. We carry it out only when we have the multiplication table. The estimate is polynomial in the size of that table.
+
+Theorem~A(4) of \citet{BEJ22} gives $|\Out(T)|\Le3\log\mu(T)$, with the binary logarithm and no exceptional family for this assertion. We use only this part of the theorem. In particular we do not require the conjugacy class of a subgroup of least index to be invariant under all automorphisms. Passing to its full automorphism orbit in \eqref{eq:compact-action} pays for all the conjugacy classes encountered. For $A_j$ with $j\Ge7$ we already have the natural action. The case $A_6$ is included in the table search.
+
+% PP Pseudo-Proofs/references.md#references::ref::Harrigan
+% PP Pseudo-Proofs/references.md#references::ref::GPS
+\subsection*{A small vector for a simple factor}
+
+In Lemma~\ref{lem:classical-row} the classical groups are taken in their defining characteristics, with the indicated forms and scalar quotients \citep[Chapters~2 and~3]{Wilson09}. For the form conventions see also \citet[Lemma~0.1.13 and Definitions~0.2.7--0.2.8]{Harrigan21}. The dimension cutoff $h\Ge16$ is internal to the construction. The lower bound \eqref{eq:row-index} on the index follows from the characters of the row subgroup. In the unitary case the field used for the vector has order $q^2$. In the orthogonal case in characteristic two we test the quadratic form itself. Preserving its polar form alone would give a different list of matrices.
+
+If the search of Proposition~\ref{prop:linear-model} has not supplied the covering group, the remaining groups of Lie type have bounded rank. For a finite simple group of Lie type of rank $s$ and least nontrivial irreducible complex representation degree $e$, Proposition~2.3 of \citet{GPS20} gives $|T|<e^{8s^2}$. The coset action gives $e\Le\mu(T)$, as used in \eqref{eq:rank-index}. We apply the same bound at rank two to $\PSL_3(q)$ in the proof of \eqref{eq:block-index}. This estimate concerns complex representations. We use it to bound the cost of listing a group. It imposes no characteristic restriction on the module in which we compare two vectors. The finite exceptions and the sporadic groups in Proposition~\ref{prop:linear-model} contribute an absolute constant.
+
+% PP Pseudo-Proofs/references.md#references::ref::AB
+\subsection*{Large irreducible subgroups}
+
+In Lemma~\ref{lem:chain-large} an irreducible subgroup with proper projective image is enlarged to the inverse image of a maximal subgroup of the simple quotient. For such a maximal subgroup $M<T$, the lists of \citet{AB14} are needed only for $|M|^3\Ge|T|$ and natural dimension at least $32$. Lemma~4.2 and Corollary~4.3 there give the estimates underlying \eqref{eq:classical-orders}. Section~4.2 and Propositions~4.7, 4.17, 4.22 and~4.23 describe the geometric possibilities, and Corollary~4.31 rules out the other almost simple cases in the dimensions we use. We retain the change from a symplectic to an orthogonal group in even characteristic in \eqref{eq:change-form}. We use the lists to bound an index. Lemma~\ref{lem:chain-space} and Theorem~\ref{thm:coset-chain} construct the chain in the supplied action.
+
 % PP Pseudo-Proofs/references.md#references::ref::GMP
 % PP Pseudo-Proofs/references.md#references::ref::GPVR
+
 \subsection*{Sizes of sections and normalizers}
 
 For a primitive permutation group of degree $b\Ge2$, Theorem~1.3 of \citet{GPRV18} bounds the composition length by $(8\log b-4)/3$. Corollary~6.7 of \citet{GMP17}, with any prime dividing $b$, bounds the product of the orders of the abelian composition factors by $b^4$, as calculated in the proof of Lemma~\ref{lem:primitive-bounds}. Both estimates concern the primitive action. The induction using \eqref{eq:block-account} explains the different bound for a general permutation group.
@@ -106,7 +127,13 @@ For alternating groups of degree at least five and finite simple groups of Lie t
 For the parameters covered by \citet[Table~1b]{Grizzard17}, one can compare the orders of exceptional groups of Lie type with their least permutation degrees. This comparison excludes the small cases listed separately there. The bound \eqref{eq:simple-order} used for the price of a nonalternating simple group follows in this paper from a primitive action of least degree. It requires no individual order polynomials.
 
 % PP Pseudo-Proofs/references.md#references::ref::HLM
-For a primitive permutation group of degree $b$ missing $A_b$, \citet[Corollary~1.3]{HLM18} give a base of size at most $\max\{\sqrt b,25\}$. This provides a comparison for the base used in Chapter~\ref{ch:projective-actions}. There we construct a base by fixing moved points successively. The weaker estimate \eqref{eq:color-base}, together with a binary code for the colors, suffices for the construction.
+For a primitive permutation group of degree $b$ missing $A_b$, \citet[Corollary~1.3]{HLM18} give a base of size at most $\max\{\sqrt b,25\}$. This gives a comparison for the base used in Chapter~\ref{ch:projective-actions}. There we construct a base by fixing moved points successively. The weaker estimate \eqref{eq:color-base}, together with a binary code for the colors, suffices for the construction.
+
+% PP Pseudo-Proofs/references.md#references::ref::BS
+% PP Pseudo-Proofs/references.md#references::ref::DHM
+The bounds needed for Lemma~\ref{lem:fourteen} concern a simple quotient. First, \citet[Theorem~2.5]{BS13} give four distinguished colors for a primitive permutation group other than the full alternating or symmetric group in its natural action. The color stabilizer is trivial. This yields the two subsets in Lemma~\ref{lem:two-subsets} by writing each color with two bits. The natural alternating and symmetric groups are handled directly.
+
+For the primitive linear case the field reduction in the proof of Theorem~5.4 of \citet{HLM18} gives an absolutely irreducible linear part over a maximal field of semilinearity. We apply their Proposition~5.9 when the linear part $J^\circ$ has no strong base of size at most fourteen. Its tensor factors and its assertion on the generalized Fitting subgroup give the simple actions used in the proof of \eqref{eq:line-stabilizer}. For the natural module conventions see \citet[Section~3.3 and the discussion before Theorem~3.17]{DHM16}. The resulting tuple in Lemma~\ref{lem:fourteen} is required only to make the image in one simple quotient proper.
 \fi
 
 \ifoutline\else\Needspace{17\baselineskip}\fi
@@ -116,9 +143,29 @@ The field facts in Section~\ref{sec:explicit-fields} are the standard structure 
 
 These structural statements do not by themselves give time bounds for constructing the decompositions. In Chapter~\ref{ch:algebras} the field basis, multiplication data and characteristic enter the cost. Lemmas~\ref{lem:field-factors} and~\ref{lem:field-extension} make the field operations effective. Proposition~\ref{prop:algebra-cost} summarizes the algebra and module algorithms. The cost of traversing the prime field alone cannot justify a traversal of a field of size $p^e$.
 
+In the constructions of \eqref{eq:chief-tensor} and \eqref{eq:simple-slots}, the input to the simple-submodule search consists of matrices over the current field. Corollary~\ref{cor:matrix-list} works directly with these matrices by forming their action algebra. The matrices may be singular. No permutation presentation is needed.
+
 % PP Pseudo-Proofs/references.md#references::ref::GNW
 % PP Pseudo-Proofs/references.md#references::ref::GKKL
-Two representation-theoretic constructions in Chapter~\ref{ch:vector-transport} have useful precedents. The isotropic space in a tensor power recalls the complex Clifford group calculation of \citet[Section~4.1]{GNW21}. Lemma~\ref{lem:isotropic-lines} proves the needed statement over finite fields. The restrictions on a nonprincipal cocycle are related to the direct-product formula and the faithful irreducible case of \citet[Lemmas~3.10 and~5.2]{GKKL07}. Lemma~\ref{lem:nonprincipal-minimal} and Proposition~\ref{prop:affine-components} work in degree one, with the module and its restrictions given explicitly.
+Two arguments in Chapter~\ref{ch:vector-transport} have useful precedents. The isotropic space in a tensor power recalls the complex Clifford group calculation of \citet[Section~4.1]{GNW21}. Lemma~\ref{lem:isotropic-lines} proves the needed statement over finite fields. For restrictions of a nonprincipal cocycle, compare the direct-product formula and the faithful irreducible case of \citet[Lemmas~3.10 and~5.2]{GKKL07}. Lemma~\ref{lem:nonprincipal-minimal} and Proposition~\ref{prop:affine-components} work in cohomological degree one, with the module and its restrictions given explicitly.
+
+% PP Pseudo-Proofs/references.md#references::ref::NS
+% PP Pseudo-Proofs/references.md#references::ref::Collins
+\subsection*{The groups in a change of representation}
+
+Two estimates are used at different stages of a group change. In \eqref{eq:paired-model} the group $Q_j^*$ is a perfect central cover of the classical simple group $T_j$. It is a quotient of the universal cover. No perfection assumption on the fiber product $G'_j$ is needed. By \citet[end of Section~2]{NS06} the Schur multiplier has order at most $48$ outside the linear and unitary series, and at most the rank plus one in those series apart from finitely many exceptions. In \eqref{eq:paired-order} this bounds the center by a constant times the natural dimension plus one. The construction uses the given cover and the listed classical model.
+
+In Lemma~\ref{lem:small-image-order} we use \citet[Theorem~A]{Collins07} over the algebraic closure in characteristic $p$ in dimension $b\Ge71$. The normal $p$-core is trivial by complete reducibility. The product of an abelian normal subgroup and the components of Lie type in characteristic $p$ has index at most $(b+2)!$. Below dimension $71$ the estimate for the full matrix group suffices. This use of the theorem bounds an order and requires no algorithm to find the components over the algebraic closure.
+
+% PP Pseudo-Proofs/references.md#references::ref::Nguyen
+% PP Pseudo-Proofs/references.md#references::ref::GLT
+\subsection*{Covers and tensor powers}
+
+The proofs of Lemmas~2.4, 3.2, 4.1 and~5.1 of \citet{Nguyen11} identify the Schur covers used in Lemma~\ref{lem:rational-lifts}. We use the special linear, special unitary and symplectic identifications only in natural dimension at least sixteen. The projective actions of the orthogonal groups are treated directly by Lemma~\ref{lem:orthogonal-lift}.
+
+For the parabolic restrictions in Section~\ref{sec:classical-restriction} compare the arguments of \citet[proofs of Theorems~3.5 and~3.6]{GLT19}. We need the embedding in \eqref{eq:rational-embedding} in a specified direction, even when the module characteristic divides the group order. Lemmas~\ref{lem:permutation-power} and~\ref{lem:induced-embedding} give the module maps. Duality gives the surjection \eqref{eq:dual-surjection}, and the rational fixed spaces are found over the input field.
+
+\subsection*{An alternative estimate for alternating groups}
 
 % PP Pseudo-Proofs/references.md#references::ref::KMT
 % PP Pseudo-Proofs/references.md#references::ref::Law

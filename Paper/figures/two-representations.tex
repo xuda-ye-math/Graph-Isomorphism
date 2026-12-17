@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+    item/.style={align=center,inner sep=4pt},
+    box/.style={item,draw=Accent!70,rounded corners=2pt,fill=Accent!6},
+    tag/.style={font=\footnotesize,text=Accent,align=center,fill=white,inner sep=2pt}]
+  \node[item] (source) at (0,3.32) {A component with simple quotient $T_j$};
+  \node[box,minimum width=4cm] (pair) at (0,2.24)
+       {$G'_j=J_j\times_{T_j}\widetilde T_j$};
+  \node[box,minimum width=5.2cm] (old) at (-3.72,.42)
+       {One inherited summand\\[2pt]$J_j\Le\GL_{a'_j}(q'_j)$};
+  \node[box,minimum width=5.2cm] (natural) at (3.72,.42)
+       {Natural classical module\\[2pt]$\widetilde T_j\Le\GL_{n'_j}(Q'_j)$};
+  \draw[gi arrow] (source.south)--(pair.north);
+  \draw[gi arrow] (pair.west)-|node[tag,pos=.3,above] {$\psi'_j$}(old.north);
+  \draw[gi arrow] (pair.east)-|node[tag,pos=.3,above] {$\eta'_j$}(natural.north);
+  \node[item] (width) at (-3.72,-1.04)
+       {$a'_j\lceil\log q'_j\rceil$\\[1pt]\footnotesize Count disjoint dimensions};
+  \node[item] (weight) at (3.72,-1.04)
+       {$(n'_j)^2\log Q'_j$\\[1pt]\footnotesize Apply the movement bound};
+  \draw[gi arrow] (old.south)--(width.north);
+  \draw[gi arrow] (natural.south)--(weight.north);
+\end{tikzpicture}

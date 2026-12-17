@@ -1,6 +1,6 @@
 \chapter{Vector transport from permutation actions}\label{ch:vector-transport}
 \ifoutline\else
-In comparing two families of permutations we often know that their images meet in a quotient. Does a given match there lift to one in the original group? On an elementary abelian layer the question becomes an equation with a translation term. We reduce this equation to linear comparisons, following the permutation action closely enough to bound the number of letters in each local subspace problem.
+In comparing two families of permutations we often know that their images meet in a quotient. Does a given match there lift to one in the original group? On an elementary abelian layer the question becomes an equation with a translation term. We reduce this equation to linear comparisons, following the permutation action closely enough to bound the number of letters in each local subspace problem. We shall isolate one task, linear transport on a simple module, whose cost we can reduce without changing the rest of the argument.
 \fi
 
 \section{Affine equations}\label{sec:affine-equations}
@@ -18,7 +18,7 @@ We use $N$ for the explicit size, including the characteristic $p$ by value, and
 \end{equation}
 Assume a deterministic algorithm taking $2^{O(L(t))}N^{O(1)}$ bit operations on $t$ letters, with the output specified there and with no short requests of its own. Proposition~\ref{prop:elementary-span} makes the first choice available already. An invocation on $O(d)$ letters costs $2^{O(L(d))}N^{O(1)}$. We shall arrange that changing the choice affects only the work in \eqref{eq:work-requests}. In particular, a list of possible images inside this invocation must be combined into a coset before we undertake further transport.
 
-% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::def::affine_action
+% PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::def::affine_action
 Write $\bar g$ for the linear part of the action. With the convention of \eqref{eq:affine-action}, a change of origin from zero to $x$ replaces $f$ by $g\mapsto x\bar g+f(g)-x$. Thus it suffices to solve
 \begin{equation}\label{eq:affine-target}
              f(g)=w,\qquad f(gh)=f(g)\bar h+f(h),
@@ -35,7 +35,7 @@ The \emph{class} of a cocycle is its residue in the space of cocycles modulo the
 
 The existence of a fixed point for the affine action is equivalent to principality. Indeed, the point is $-v$, and linear equations on the generators find such a $v$ whenever one exists. The problem then asks for all linear maps in the given action taking $v$ to $v+w$. A second simplification applies even when there is no fixed point. It is most effective after we have reduced the dimension by the following invariant-subspace argument, as in \citet{LM11}.
 
-% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::simple_quotients
+% PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::lem::simple_quotients
 \Needspace{6\baselineskip}
 \begin{lemma}\label{lem:affine-descent}
 An affine problem reduces to a succession of equations \eqref{eq:affine-target} on simple modules over the prime field. Their dimensions sum to at most the original dimension over that field. The acting groups form a descending chain of subgroups, allowing equality.
@@ -49,7 +49,7 @@ Restrict scalars to $\F_p$. In dimension zero the answer is immediate. Otherwise
 Both sides of the last equality lie in $W$. We therefore solve a single equation on $W$ with group $S$ and multiply its answer by $h$ on the right. Recompute a simple quotient for this smaller group, since the old factors may have split upon restriction. The dimension paid at each stage is exactly the dimension removed from the space still to be treated.
 \end{proof}
 
-% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::translation_kernel
+% PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::lem::translation_kernel
 \begin{lemma}\label{lem:translation-kernel}
 Let $V$ be simple over $\F_p$ and let $J\trianglelefteq H$ act trivially on $V$ under the linear part. Either $f(J)=0$ and the affine action descends to $H/J$, or $f(J)=V$ and the full answer can be computed in polynomial time by additive corrections.
 \end{lemma}
@@ -105,7 +105,7 @@ Compute this set recursively. Entries come from actual transport on pairs consis
 \end{proof}
 
 % PP Pseudo-Proofs/7_vectors/1_slots.md#7_vectors/1_slots::cor::split_cost
-If we split again, we choose the series for the current stabilizer. The number of nodes from an initial space of dimension $m$ is at most $2m^3$, since the sum of the cubes of the child dimensions is at most $z^2(m/z)^3\Le m^3/2$. Moreover, at a split the degree of the current field over $\F_p$ increases by a factor at most $z$ while the dimension falls by exactly $z$. Their product never increases. The cost of each combining table is given by \eqref{eq:short-table-cost}. It remains to supply the answers at the homogeneous leaves.
+If we split again, we choose the series for the current stabilizer. The number of nodes from an initial space of dimension $m$ is at most $2m^3$, since the sum of the cubes of the child dimensions is at most $z^2(m/z)^3\Le m^3/2$. Moreover, at a split the degree of the current field over $\F_p$ increases by a factor at most $z$ while the dimension falls by exactly $z$. Their product never increases. There is just one combining table on the $z$ summands at this node. Its $z^2$ comparisons have already been counted among the child nodes. We postpone the cost of solving this table until we know how many rows occur at a leaf. It remains to supply the answers at the homogeneous leaves.
 
 % PP Pseudo-Proofs/7_vectors/1_slots.md#7_vectors/1_slots::lem::tensor_factors
 \begin{lemma}\label{lem:chief-tensor}
@@ -121,7 +121,7 @@ where $d_i=\dim_E X_i$. There are projective actions $[P_i(g)]$ on the $X_i$ wit
 Here brackets denote a map up to multiplication by a nonzero scalar.
 \end{lemma}
 \begin{proof}
-Each $A_i$ is a full matrix algebra over $E$ by semisimplicity and its center. Choose a simple $A_i$-submodule $Y_i$ in $V$, starting with a line $Y_0$ and ending with $Y_c=V$. The restriction of $Y_i$ to $A_{i-1}$ consists of copies of its natural module $Y_{i-1}$. Put
+Each $A_i$ is a full matrix algebra over $E$ by semisimplicity and its center. Apply Corollary~\ref{cor:matrix-list} to a basis of $A_i$ acting on $V$ to find a simple submodule $Y_i$. We start with a line $Y_0$ and end with $Y_c=V$. The restriction of $Y_i$ to $A_{i-1}$ consists of copies of its natural module $Y_{i-1}$. Put
 \begin{equation*}
         X_i=\Hom_{A_{i-1}}(Y_{i-1},Y_i),\qquad
         Y_{i-1}\otimes_E X_i\longrightarrow Y_i,\quad y\otimes f\longmapsto f(y).
@@ -164,9 +164,9 @@ The group $H$ permutes the positions of this product transitively. After fixed i
 \begin{proof}
 Lifts of distinct simple factors commute as matrices. Indeed, for a fixed lift from one factor the scalar commutators on another form a character, necessarily trivial by perfectness. Write $B_{ij}$ for the span of lifts of $T_j$. These commuting unital algebras generate $B_i$ by Lemma~\ref{lem:projective-chief}. The radical of one, multiplied by the other algebras and spanned, gives a nilpotent ideal of $B_i$. It is zero and contains the original radical. The center of each $B_{ij}$ is scalar, since it commutes with all the generating algebras. Thus each is a full matrix algebra over $E$. Their tensor product is simple and maps onto $B_i$ by multiplication, so is isomorphic to $B_i$. Its natural module gives \eqref{eq:simple-slots}. Faithfulness in the projective group excludes dimension one, and $|T|$ lifts suffice to span a matrix algebra. Multiplication of dimensions in \eqref{eq:chief-tensor} bounds the number of positions.
 
-For the construction, decompose $M_i$ itself into simple factors by Proposition~\ref{prop:quotient-algorithms}. Compute the action algebra of the preimage of $T_j$ in $N_i$. For a representative $x$ of a class in $T_j$, the span from $N_{i-1}x$ is $A_{i-1}a_x b_x=A_{i-1}b_x$. Consequently the algebra of the preimage is $A_{i-1}\otimes B_{ij}$, and centralizing $A_{i-1}$ in it gives $B_{ij}$. Closure on generators computes this span without listing the classes in $T_j$. Realize the matrix algebras and identify the two simple $B_i$-modules by Proposition~\ref{prop:algebra-cost}.
+For the construction, decompose $M_i$ itself into simple factors by Proposition~\ref{prop:quotient-algorithms}. Compute the action algebra of the preimage of $T_j$ in $N_i$. For a representative $x$ of a class in $T_j$, the span from $N_{i-1}x$ is $A_{i-1}a_x b_x=A_{i-1}b_x$. Consequently the algebra of the preimage is $A_{i-1}\otimes B_{ij}$, and centralizing $A_{i-1}$ in it gives $B_{ij}$. Closure on generators computes this span without listing the classes in $T_j$. For $X_{ij}$ take a minimal nonzero common invariant subspace of the basis matrices of $B_{ij}$ on $X_i$ by Corollary~\ref{cor:matrix-list}. These matrices need not be invertible. The resulting tensor product and $X_i$ are simple $B_i$-modules. Find an isomorphism by Proposition~\ref{prop:algebra-cost}.
 
-An orbit product of factors is normal in $H/N_{i-1}$, so there is only one orbit. Choose transporters from the first position to all others and use their conjugations to identify the matrix algebras. On the natural spaces this determines maps up to scalars. With these identifications any transition comes from the stabilizer of the first position. An element acting trivially on $T_1$ acts projectively trivially there by the same character argument as in Lemma~\ref{lem:projective-chief}. The transition group is therefore an image of a subgroup of $\Aut(T)$ and has order at most $|T|^2\Le2^{2\eta_d}$ by \eqref{eq:automorphism-order} and \eqref{eq:factor-parameters}. Its generators are obtained by intertwining. When its list is needed, close them under multiplication up to scalar. Conjugation on the generating matrix algebras verifies the resulting tensor permutation up to a single scalar.
+An orbit product of factors is normal in $H/N_{i-1}$, so there is only one orbit. Choose transporters from the first position to all others and use their conjugations to identify the matrix algebras. On the natural spaces this determines maps up to scalars. With these identifications any transition comes from the stabilizer of the first position. An element acting trivially on $T_1$ acts projectively trivially there by the same character argument as in Lemma~\ref{lem:projective-chief}. The transition group is therefore an image of a subgroup of $\Aut(T)$ and has order at most $|T|^2\Le2^{2\eta_d}$ by \eqref{eq:automorphism-order} and \eqref{eq:factor-parameters}. Its generators are obtained by intertwining. When its order permits listing, close them under multiplication up to scalar. On a large alternating group use the generator description and its natural letters. Conjugation on the generating matrix algebras verifies the resulting tensor permutation up to a single scalar.
 \end{proof}
 
 Call the individual positions in \eqref{eq:simple-slots} \emph{slots}. The elementary abelian layers call for a different treatment. Their projective lifts need not commute, even on a group of order four. Over a field of odd characteristic the diagonal matrix with entries $1,-1$ and the matrix interchanging the two coordinates anticommute. Their classes commute. The following construction cancels all scalar commutators at once. The use of an isotropic space in a tensor power is related to the construction of \citet{GNW21}.
@@ -280,6 +280,7 @@ A single elementary abelian section of a permutation group can have a very large
 % PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::def::minimum
 Recall from \eqref{eq:min-index} that $\mu(T)$ denotes the least index of a proper subgroup of a nonabelian simple group $T$. It is the least size of a faithful permutation domain for $T$. All products over simple groups in this section count repetitions.
 
+% PP Pseudo-Proofs/2_groups/5_compact.md#2_groups/5_compact::lem::orbit_product
 % PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::lem::transitive
 \begin{lemma}\label{lem:transitive-product}
 For transitive $R\Le S_a$ and a surjection $\psi:R\to\prod_iT_i$ with nonabelian simple factors,
@@ -402,12 +403,26 @@ The estimate has been obtained by following the same permutation points through 
 \ifoutline\else
 We need tables for two reasons. A vector coordinate label can move, and within the coordinate a group can still permute many letters. We first describe the coordinates. For the transport at one coordinate we shall use a table on batches of positions and, inside one batch, a second table on the small supports of Chapter~\ref{ch:tables}. Only after both have been resolved will we submit the entry on the original group.
 
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::def::oracle
+\begin{definition}\label{def:ordinary-kernel}
+In \emph{ordinary transport} the acting group $H$ is a section of $G\in\widehat\Gamma_d$. The input is a genuine simple $\F_p H$-module $V$ given by generator matrices and two vectors $x,y\in V$. Assume a permutation source as in Definition~\ref{def:permutation-source} on $a\Le(\mathfrak{q}_d N)^{O(1)}$ points. Return all $g\in H$ with $x\rho(g)=y$ as an empty answer or a compressed right coset on the original cover.
+
+Write $u=\dim_{\F_p}V$. An implementation for a pair $(\mathsf F(d),\nu)$ of \eqref{eq:three-exponents} may ask for matches of compatible tables in sections of $G$. In the order of local work, number of tables and maximum length of one table, the required bounds are
+\begin{equation}\label{eq:ordinary-budget}
+       \bigl(2^{O(\mathsf F(d))}N^{O(1)},\quad
+            (u+2)^{O(1)},\quad(\mathfrak q_d N)^{O(1)}\bigr).
+\end{equation}
+In addition, each table has at most $(u+2)^{O(1)}$ rows. All constants are uniform for the chosen implementation and the fixed polynomial source bound.
+\end{definition}
+
+The source asserts how the module arose. We use it in the proof of the cost estimate and do not require its reconstruction from the matrices. In particular the restriction on composition factors concerns $G$. The cover presenting $G$ can have other factors in its kernel. Its full description counts towards $N$.
+
 \subsection*{The coordinates of a fourth power}
 
 % PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::leaf
 Let $V$ be a homogeneous leaf of dimension $m$, with linear action $\rho$ of $H$. Use the common field of Section~\ref{sec:chief-factors-and-tensor-coordinates}, still writing $V$ for the extended space. At a slot of dimension $h$ and type $T$ take the image $J$ of its stabilizer in $\Aut(T)$, identifying slots within a chief layer by the transporters of Proposition~\ref{prop:simple-slots}. Thus $\Inn(T)\Le J\Le\Aut(T)$, since the simple coordinate itself gives the inner automorphisms. The slot has an absolutely simple projective action of $T$ because the lifts span its full matrix algebra. Its projective stabilizer action factors through $J$.
 
-When $\log m\Le d^5$ we \emph{compress} every slot of type $A_j$ with $j\Ge7$ by Lemma~\ref{lem:alternating-coordinates}, using the natural letters of \eqref{eq:letters}. Here $A_j\Le J\Le S_j$ by Lemma~\ref{lem:outer}. When $\log m>d^5$ we leave all slots uncompressed. The distinction reflects the cost of simply listing one local group when the available polynomial in $m$ is already large.
+At every slot of type $A_j$ with $j\Ge7$ apply Lemma~\ref{lem:alternating-coordinates}, using the natural letters of \eqref{eq:letters}. Here $A_j\Le J\Le S_j$ by Lemma~\ref{lem:outer}. Call these slots \emph{compressed}. We apply the same rule in every dimension. A cutoff introduced below will determine how to handle the letters that remain.
 
 % PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::labels
 \begin{lemma}\label{lem:fourth-coordinates}
@@ -428,60 +443,88 @@ Group together the four copies of each factor of \eqref{eq:chief-tensor}. Projec
 Tensor the individual injections into direct sums and distribute over those sums. A left inverse as a linear map exists for each injection, and their tensor product proves injectivity of \eqref{eq:fourth-coordinates}. Each component map is surjective by tensoring surjections, so has target dimension at most $m^4$. In adapted bases the kernel is the sum of all tensor subspaces having one factor in the corresponding kernel. It follows that $\rho(g)^{\otimes4}$ transports the kernels with their labels. Use any linear section of $\pi_\alpha$, then $\rho(g)^{\otimes4}$ and then $\pi_{\alpha^g}$ to compute $D_{\alpha,g}$. The kernel condition makes the answer independent of the section. Applying the first identity in \eqref{eq:genuine-transitions} twice and using surjectivity gives the second. In particular the scalar comes from the given linear action, even though the individual factorizations were projective.
 \end{proof}
 
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::projections
+The identity at an uncompressed slot may leave a large space on which we still have to solve a problem. In the last part we shall sometimes exchange this one space for several one-dimensional ones. Their number will be small compared with a fixed power of the dimension. We record here just what we need to know about that change.
+
+\begin{definition}\label{def:permitted-projections}
+A \emph{family of coordinate projections} at a homogeneous leaf may be the family of Lemma~\ref{lem:fourth-coordinates}. On whole types of uncompressed slots we also allow the identity on the fourth power of the slot to be replaced by surjections onto lines. Use one surjection per distinct kernel. At each such slot the kernels must intersect in zero, and all slot arrows, including those between copies, must carry the kernels onto the corresponding family. Keep all the other local maps and take all products of the local labels.
+
+The family must have at most $(m+2)^{O(1)}$ labels, including any whose output on the input vector is zero. We require the projections, linear sections and generator actions on the labels in $(\mathfrak q_d N)^{O(1)}$ bit operations.
+\end{definition}
+
+Multiplying a lift by a scalar does not change which kernel it carries to which. The labels therefore have a group action. Each local map into the sum of its outputs is injective by the kernel condition. Tensoring left inverses as in \eqref{eq:fourth-coordinates} proves joint injectivity of the product family. Each individual projection remains onto. Thus the same argument with a section gives \eqref{eq:genuine-transitions} for this family, with the scalar fixed by the original linear action. For the moment we work with the first family. The count of rows at the end of the chapter will use only Definition~\ref{def:permitted-projections}.
+
 \subsection*{The group at one coordinate}
 
 % PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::atoms
 \begin{definition}\label{def:formal-group}
-Fix $\alpha$. In a compressed slot let $R=B_1\cup B_2\cup B_3\cup B_4$ and $w=|R|$. The nonzero membership patterns in the four sets partition $R$ into at most fifteen \emph{atoms}. Take the image of the quadruple stabilizer in $J$ on $R$ together with its sign on the complement, omitting the sign for a complement of size at most one. This is the \emph{formal group} of the slot. For other slots use $J$.
+Fix $\alpha$. In a compressed slot $v$ let $R_v=B_1\cup B_2\cup B_3\cup B_4$ and $s_v=|R_v|$. The nonzero membership patterns in the four sets partition $R_v$ into at most fifteen \emph{atoms}. Take the image of the quadruple stabilizer in $J$ on $R_v$ together with its sign on the complement, omitting the sign for a complement of size at most one. This is the \emph{formal group} of the slot. For other slots use $J$.
 
 Group the slots by chief layer and, in the compressed case, by the $J$-orbit of their ordered quadruple. For each type allow its formal groups independently and the full symmetric group permuting the slots of that type. Denote the product of the resulting wreath products by $P_\alpha$.
 \end{definition}
 
-A compressed slot uses $R$ and at most two sign points. For a listed $J$ use a regular domain. Give an otherwise empty slot one dummy point to detect permutations of equal slots.
+A compressed slot uses $R_v$ and at most two sign points. For a listed $J$ use a regular domain. Give an otherwise empty slot one dummy point to detect permutations of equal slots.
 
 % PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::formal
 \begin{lemma}\label{lem:formal-extension}
-The actual stabilizer $H_\alpha$ has a computable homomorphism into $P_\alpha$. Its projective action on $W_\alpha$ is the restriction along this map of a computable projective action of $P_\alpha$. Disjoint slot moves have commuting lifts. A compressed formal group contains the independent alternating groups of all the atoms and has order at most $2w!$.
+The actual stabilizer $H_\alpha$ has a computable homomorphism into $P_\alpha$. Its projective action on $W_\alpha$ is the restriction along this map of a computable projective action of $P_\alpha$. Disjoint slot moves have commuting lifts. A compressed formal group contains the independent alternating groups of all the atoms and has order at most $2(s_v!)$.
 \end{lemma}
 \begin{proof}
-The kernel on the formal data in a compressed slot is the alternating group on the complement of $R$. It belongs to the complementary alternating group for each $B_i$ and hence acts projectively trivially on each quotient by Lemma~\ref{lem:alternating-coordinates}. This proves descent. Every even permutation of one atom belongs to $J$ and preserves all four sets. There are at most $w!$ permutations of $R$ and at most two signs.
+The kernel on the formal data in a compressed slot is the alternating group on the complement of $R_v$. It belongs to the complementary alternating group for each $B_i$ and hence acts projectively trivially on each quotient by Lemma~\ref{lem:alternating-coordinates}. This proves descent. Every even permutation of one atom belongs to $J$ and preserves all four sets. There are at most $s_v!$ permutations of $R_v$ and at most two signs.
 
-Search each orbit of quadruples, storing transporters to an orbit representative and generators of its stabilizer. The search has at most $h^{128}$ labels, and uses $J$ itself so that any parity constraint is respected. The transporters identify the four quotient spaces projectively. A transition between two slots of the same type, composed with these identifications at both ends, now comes from the stabilizer of the representative. The permutations on $R$ and the signs compose by their group laws. For an uncompressed slot use the identifications of Proposition~\ref{prop:simple-slots}.
+Search each orbit of quadruples, storing transporters to an orbit representative and generators of its stabilizer. The search has at most $h^{128}$ labels, and uses $J$ itself so that any parity constraint is respected. The transporters identify the four quotient spaces projectively. A transition between two slots of the same type, composed with these identifications at both ends, now comes from the stabilizer of the representative. The permutations on $R_v$ and the signs compose by their group laws. For an uncompressed slot use the identifications of Proposition~\ref{prop:simple-slots}.
 
 These maps and the slot permutations define the homomorphism. Conversely use all such local projective maps and the tensor permutations to define the ambient action. Altering a lift changes their tensor product only by a scalar, and the elementary abelian line coordinates contribute only scalars to a stabilizer. Disjoint moves can be realized on disjoint tensor factors and so commute for all choices of lifts. The intertwining maps and the sections used in \eqref{eq:genuine-transitions} compute the generator matrices.
 \end{proof}
 
-% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::reduce
-\begin{proposition}\label{prop:mixed-coordinate}
-Suppose $\log m\Le d^5$. The actual image $A_\alpha$ of $H_\alpha$ in $P_\alpha$ has a subgroup $A_\alpha^0$ of index at most $m^{838}$ admitting the mixed action of Definition~\ref{def:mixed-transport} with
-\begin{equation}\label{eq:mixed-coordinate}
-           D\Le129\log m\Le d^{10},\qquad
-           \ell_v\Le10^5\log^2(d+2)
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::profile
+How many slots can we afford to fix individually? If there are $l$ of them, the crude cost $l!$ asks for about $\log l$ bits per slot. There are at most $\log m$ slots. Thus a slot which retained more than $\log\log m$ letters has already supplied most of the information needed to name it. We also include $d$ in the cutoff so that listing the smaller groups has a uniform bound. Put
+\begin{equation}\label{eq:slot-cutoff}
+     \rho_*=\lceil\log(d+2+\lceil\log m\rceil)\rceil,\qquad
+     u=\max\bigl(d,\lceil\sqrt{\lceil\log m\rceil}\rceil\bigr).
 \end{equation}
-and position image in $\Gamma_d$. The construction takes $\mathfrak{q}_d^{O(1)}N^{O(1)}$ bit operations without short requests.
+The integer $u$ is a local degree bound in the next proposition, independent of the sizes of the subsets used in \eqref{eq:alternating-letters}. In particular $\rho_*\Le2r_u$ since $d+2+\lceil\log m\rceil\Le(u+2)^2$.
+
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::initial
+\Needspace{7\baselineskip}
+\begin{proposition}\label{prop:mixed-coordinate}
+Write $A_\alpha$ for the actual image of $H_\alpha$ in $P_\alpha$. We can construct a subgroup $P_\alpha^0\Le P_\alpha$ such that $A_\alpha^0=A_\alpha\cap P_\alpha^0$ has index at most $m^{198}$ in $A_\alpha$. The action of $P_\alpha^0$ is an ambient mixed action as in Definition~\ref{def:mixed-transport}, with
+\begin{equation}\label{eq:mixed-coordinate}
+       D\Le129\log m\Le u^{10},\qquad \ell_i\Le10^5r_u^2 .
+\end{equation}
+The position image of $A_\alpha^0$ lies in $\Gamma_d$. The construction, including a transversal in the actual image, takes $(\mathfrak q_d N)^{O(1)}$ bit operations without short requests.
 \end{proposition}
 \begin{proof}
-Call a compressed slot large if $2^w>d+2$. All other slots are small. By \eqref{eq:alternating-letters},
+In compressed slot $v$ write $h_v$ for the original dimension and $u_v$ for each subset size. By \eqref{eq:alternating-letters},
 \begin{equation}\label{eq:retained-letters}
-                      w\Le4u\Le128\log h,\qquad
-                      \sum w\Le128\log m .
+              s_v\Le4u_v\Le128\log h_v,\qquad
+              \sum_{v\ \mathrm{compressed}}s_v\Le128\log m .
 \end{equation}
-The number $l$ of large slots satisfies $l\Le128\log m/\log(d+2)$ and $l\Le\log m\Le d^5$. Take the kernel on these slots. Its index is at most $l!\Le m^{768}$, since for $l>0$ we have $\log l\Le6\log(d+2)$.
+Call the union in this slot long when $s_v>\rho_*$. The long slots form a union of types. Fix them individually. Their number $l$ satisfies $l\rho_*\Le128\log m$ and $l\Le\log m$. Thus for $l>0$ we have $\log(l!)\Le l\log l\Le l\rho_*\Le128\log m$. If there are no such slots the index is one.
 
-In each fixed large slot keep the alternating groups on the atoms of size at least five and require the identity elsewhere. Their product is normal in the formal group. Each atom contributes at most $4!$ to the index, allowing parity on a retained atom and the whole permutation on a smaller one. With the complementary sign the index is at most $2(4!)^{15}<2^{70}$. Take the kernels of these quotient maps on the actual group. The additional index is at most $2^{70l}\Le m^{70}$, giving $m^{838}$ in all. We compute kernels and transversals by generator searches on the indicated images, retaining the constraints between different slots.
+At each fixed slot keep the alternating groups on atoms of size at least five and require identity elsewhere, including on the sign points. Their product is available by Lemma~\ref{lem:formal-extension}. Each atom costs at most two for parity or at most $4!$ for its full permutation. Allowing also for the complementary sign, the index per slot is at most $2(4!)^{15}<2^{70}$. This defines $P_\alpha^0$, keeping the other slots unchanged. Its index is at most $l!\,2^{70l}\Le m^{198}$, which bounds the index in the actual image as well. Membership requires only inspection of the slot permutation, the atom actions and the signs. Search the right cosets in $A_\alpha$ by this test, and keep Schreier generators of $A_\alpha^0$. This retains all relations between slots.
 
-Use the retained atoms as letter sets and the small slots as local positions in \eqref{eq:mixed-group}. An uncompressed slot in this range has log order at most $2\log|T|\Le1024\log^2(d+2)$ by \eqref{eq:simple-order}. A small compressed slot contributes at most $1+\log(w!)$ with $w\Le\log(d+2)$. List just these small groups on regular domains, and lift three-cycles in the retained atoms to quadruple stabilizers. The ambient group acts projectively by Lemma~\ref{lem:formal-extension}. The position group is an image of a subgroup of $H_\alpha$, so the section condition follows from Lemma~\ref{lem:presentations-section}. There are at most $\log m$ small slots, giving \eqref{eq:mixed-coordinate} by \eqref{eq:retained-letters}, also with no positions when $m=1$. The searches, the small group lists and the identifications of Proposition~\ref{prop:effective-letters} have the asserted cost.
+Use the retained atoms as letter sets. For each uncompressed slot or short union take one local position and allow all slot permutations within a type. In an uncompressed slot $\log|J|\Le2\log|T|\Le1024r_d^2$ by \eqref{eq:automorphism-order} and \eqref{eq:simple-order}. At a short union the log order is at most $1+\log(s_v!)\Le1+\rho_*^2$. These estimates give the width bound. The retained letters together with at most $\log m$ local positions give the first inequality in \eqref{eq:mixed-coordinate}. For the second use $\log m\Le u^2$ and $u\Ge5$. With $m=1$ there are no positions. The position image is a section of $H$ and hence belongs to $\Gamma_d$.
+
+Lift three-cycles on the retained atoms to the quadruple stabilizers. List the local groups on their regular domains. Their lists have the stated size since
+\begin{equation}\label{eq:cutoff-square}
+    \rho_*^2=O\bigl(r_d^2+\log^2(2+\log m)\bigr)
+                 =O\bigl(r_d^2+\log(m+2)\bigr).
+\end{equation}
+Use Lemma~\ref{lem:presentations-absorb} for the last equality. Together with the orbit searches and identifications in Lemma~\ref{lem:formal-extension} these operations meet the stated bound.
 \end{proof}
 
-% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::coordinate
-For an ordered pair $\alpha,\beta$ first take an actual label transporter, rejecting the pair if none exists. Move the target coordinate back using the inverse of its genuine transition. Two zero coordinates impose no further condition, whereas just one zero precludes a solution. For nonzero vectors in $W_\alpha$ compare their lines, using the scalar algebra in \eqref{eq:mixed-transport}. For each coset of $A_\alpha^0$ in $A_\alpha$ move the target line back by its representative and restore the representative after the calculation. Merge the pieces by the coset property and pull the answer back to $H_\alpha$. In the range $\log m>d^5$ there is just one branch, using $A_\alpha$ with all slots local. Their groups can then be listed in time polynomial in $m$ since their orders are at most $2^{2\eta_d}$ and $\eta_d=O(d\log(d+2))$.
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::prop::entries
+For an ordered pair $\alpha,\gamma$ first find an actual label transporter $h$ with $\alpha^h=\gamma$. If none exists the entry is empty. Move the target coordinate back by $D_{\alpha,h}^{-1}$. Two zero coordinates impose no further condition, while just one zero precludes a solution. For nonzero vectors in $W_\alpha$ compare their lines with the scalar algebra in \eqref{eq:mixed-transport}. For each right coset of $A_\alpha^0$ in $A_\alpha$ move the target line back by its representative and restore the representative after the calculation. Combine the successful pieces and pull back the full answer to $H_\alpha$, including the kernel of the map to $A_\alpha$.
 
-The line answer still permits a wrong scalar. Use Lemma~\ref{lem:line-vector} on the actual stabilizer with the genuine matrices of \eqref{eq:genuine-transitions}, then restore the label transporter on the right. This solves the coordinate entry exactly once we can carry out mixed transport. All of these reductions use only images, preimages and coset operations. In particular no short request is required for a single entry.
+A line comparison can still leave a wrong scalar. Use Lemma~\ref{lem:line-vector} on the resulting coset in the actual stabilizer with the genuine matrices of \eqref{eq:genuine-transitions}. Restore $h$ on the right. This solves the coordinate entry exactly once we can perform mixed transport. The coefficient field may have large order, so \eqref{eq:cutoff-square} permits listing the local groups without giving permission to list all field elements.
+
+When we use the additional projections of Definition~\ref{def:permitted-projections}, omit the slots projected onto lines from the product $P_\alpha$ only. Their labels remain in $\alpha$ and the full arrows remain in \eqref{eq:genuine-transitions}. In a basis of each line, a slot arrow has a nonzero scalar $c_{v,g}$. The tensor of those arrows, followed by the permutation of their factors, contributes the product of the $c_{v,g}$, with no sign. It disappears projectively but must be restored in the genuine comparison. The actual stabilizer may still correlate these slots with every other slot.
 
 \subsection*{The price of the positions}
 
-% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::def::oracle
-% PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::def::weight
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::def::widths
+
 \begin{definition}\label{def:position-weight}
 In mixed transport on $D_0\Le d^{10}$ positions with image in $\Gamma_d$ and $\ell_v\Le10^5r_d^2$, set
 \begin{equation}\label{eq:position-weight}
@@ -499,26 +542,18 @@ The explicit size for this mixed problem includes the regular domains of the lis
 
 A letter costs one. A local position with group order $q$ costs $\Theta(\log(2+\log q))$, which is comparable to the length of the binary expansion of the number of bits specifying a group element. All widths are computed by integer comparisons, and the classes are preserved even by the full group \eqref{eq:mixed-group}. In \eqref{eq:position-weight} we use the function $h$ only to count bits. To see why this is the right scale, suppose we have $d$ positions of equal width $a$ with $a$ dividing $d$. A total width of $d$ allows us to choose $b=d/a$ positions. Even if every such set occurs, dividing the logarithm of the number of choices by the size of the set gives $b^{-1}\log\binom db\Le\log(\mathrm e a)$. Can we still pay for the choice out of the weights of the selected positions when the domain is much larger than $d$?
 
-% PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::lem::weights
+% PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::def::weight
+% PP Pseudo-Proofs/7_vectors/4_sources.md#7_vectors/4_sources::lem::width_sum
 \begin{lemma}\label{lem:coordinate-weight}
-For the instances in Proposition~\ref{prop:mixed-coordinate} one has the following two estimates.
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item With a permutation source on $a$ points, $\omega=O(\log(a+2)+\log m)$.
-\item If $m\Le(d+2+\log N)^k$ for fixed $k$, then $\omega=O_k(d+\log N)$ without a source assumption.
-\end{enumerate}
+In Proposition~\ref{prop:mixed-coordinate}, given a permutation source on $a$ points, $\omega=O(\log(a+2)+\log m)$.
 \end{lemma}
 \begin{proof}
-Each small group is an image of a subgroup of $\Aut(T_v)$. Sum its weight over the original small slots using \eqref{eq:active-weight}. The other positions are letters, at most $128\log m$ by \eqref{eq:retained-letters}. This proves the first bound. For the second use \eqref{eq:mixed-coordinate} and the maximum width to obtain
-\begin{equation*}
- \omega=O\bigl(\log m\,\log(r_d+2)\bigr)
-       =O_k\bigl((r_d+\log(1+\log N))\log(r_d+2)\bigr)=O_k(d+\log N).
-\end{equation*}
-As in \eqref{eq:short-absorption}, bound the product by the sum of squares. For $m=1$ the weight is zero.
+Each local group is an image of a subgroup of the automorphism group of the original slot, even for a short union. Thus the binary lengths of the widths sum to $O(\log(a+2))$ on the local positions by the second bound of \eqref{eq:active-weight}. Each other position is a letter and there are at most $128\log m$ of them by \eqref{eq:retained-letters}. This also covers the zero weight at $m=1$.
 \end{proof}
 
 The choice of a batch will have to serve two purposes. Its elements must be few enough for the span calculation, yet numerous enough to pay for the possible images of the batch when we go on to the complement. A set of $b$ arbitrary points in an action of degree $D_0$ may have $\binom{D_0}{b}$ images. We need a choice whose cost depends principally on $d$ and $b$, with a further charge that can be paid only once along the path.
 
-% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::lem::choose
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::lem::choose
 \begin{lemma}\label{lem:batch-choice}
 Let $R\in\Gamma_d$ act on $D_0\Ge1$ positions. There is a fixed hierarchy of blocks and a function $\Phi$ on subgroups of the position image, monotone under inclusion, with $1\Le\Phi(K)\Le2^{6D_0}$. For a $K$-invariant set $E$ and $1\Le b\Le\min(d,|E|)$ one can choose $F\subseteq E$, $b\Le|F|\Le2b$, such that
 \begin{equation}\label{eq:batch-choice}
@@ -545,9 +580,18 @@ Now take a translate $F'\subseteq B$ and use the corresponding translated node $
 
 We return to the notation of \eqref{eq:batch-groups}--\eqref{eq:relaxed-entry}. In Lemma~\ref{lem:test-coset} we were free to scan the elements of $P_B$ when combining the tests. On a set of letters that scan could introduce a factorial. The replacement is a table whose rows carry the tests themselves. One must keep the labels of the tests, even when two labels happen to specify the same subgroup.
 
-% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::lem::supports
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::def::row_cost
+We make the count for an arbitrary mixed problem with $D$ current positions and integer support threshold $t\Ge1$. Include all regular domains in $N$. Set $\ell_{\max}=\max_i\lceil\ell_i\rceil$, with the empty maximum zero, and put
+\begin{equation}\label{eq:inner-row-price}
+   \lambda_D=\lceil\log(D+2)\rceil,\qquad
+   \mathsf J(D,t,\ell_{\max})=(t+1)(\lambda_D+\ell_{\max})+\lambda_D^4 .
+\end{equation}
+For the moment $t$ need not bound the local log orders. The letter $\mathsf J$ counts the cost in the exponent of indexing the tests.
+
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::lem::supports
 \begin{lemma}\label{lem:inner-batch}
-Use Definition~\ref{def:position-weight} and let $D$ be the current number of positions. In a branch $H_B^\circ h_0$ suppose the whole coset of solutions to the span condition \eqref{eq:align-span} is given in $M_B$. The relaxed entry in this branch can be computed with at most $2^{O(r_d^4)}$ smaller mixed calls and $2^{O(D+d)}N^{O(1)}$ further bit operations. The space dimension does not increase, and no external intersection is used.
+In a branch $H_B^\circ h_0$ suppose the whole coset of solutions to the span condition \eqref{eq:align-span} is given in $M_B$. With $\mathsf J$ as in \eqref{eq:inner-row-price}, the relaxed entry in this branch can be computed with at most $2^{O(\mathsf J)}$ smaller mixed calls and $2^{O(D+\mathsf J)}N^{O(1)}$ further bit operations. The space dimension does not increase, and no external intersection is used.
+
 \end{lemma}
 \begin{proof}
 Reject an empty span answer. Otherwise write it as $P_Bg_0$, take a correcting unit $c_0$ for $g_0$ by Proposition~\ref{prop:unit-test} and put
@@ -567,12 +611,14 @@ Fix a target row $q'$ and put $L'=L_{q'}$. Enumerate the \emph{left} cosets $g_1
                   (q')^{(g_1l)^{-1}}=(q')^{l^{-1}g_1^{-1}}=(q')^{g_1^{-1}}
                            \qquad(l\in L').
 \end{equation*}
-This is where the side of the coset matters. By \eqref{eq:cyclic-units} and \eqref{eq:one-test-coset}, all $v$ for this coset come from one call of \eqref{eq:test-call} on $Y_B$ with source $xs(g_1)$, target $z$ and algebra $D_{L'}$. The space is $U$ with the restricted action of the full $\widehat Y_B$. Pair the answer with $g_1L'$ and merge the contributions to the same entry by Lemma~\ref{lem:presentations-cosets}.
+This is where the side of the coset matters. By \eqref{eq:cyclic-units} and \eqref{eq:one-test-coset}, all $v$ for this coset come from one call of \eqref{eq:test-call} on $Y_B$ with source $xs(g_1)$, target $z$ and algebra $D_{L'}$. The space is $U$ with the restricted action of the full $\widehat Y_B$. Since $q^{g_1}=q'$ we have $g_1L'=L_qg_1$. Pair the answer with this right coset and merge the contributions to the same entry by Lemma~\ref{lem:presentations-cosets}.
 
-For the enumeration use the marked points in the regular fibers for $I\cup U_0$ and ordinary position marks for $J$. Invert representatives of a right transversal if necessary. There are at most $t+1$ marks of the first kind with at most $D2^t$ images each and at most $\kappa(|B|)$ of the second with at most $D$ images each. The same counts bound the choices of the triples, using ordered lists with padding. By \eqref{eq:fixed-test-size}, $t=O(r_d^2)$, and by Proposition~\ref{prop:cubic-point}, $\kappa(|B|)=O(r_d^3)$. The total number of calls is at most
+For the enumeration use the marked points in the regular fibers for $I\cup U_0$ and ordinary position marks for $J$. Invert representatives of a right transversal if necessary. There are at most $t+1$ marks of the first kind with at most $D2^{\ell_{\max}}$ images each and at most $\kappa(|B|)$ of the second with at most $D$ images each. The same counts bound the choices of the triples, using ordered lists with padding. By Proposition~\ref{prop:cubic-point}, $\kappa(|B|)=O(\lambda_D^3)$. The total number of calls is at most
 \begin{equation}\label{eq:inner-jobs}
-          2^{O((t+1)(t+\log(D+1))+\kappa(|B|)\log(D+1))}=2^{O(r_d^4)} .
+          2^{O((t+1)(\lambda_D+\ell_{\max})+\kappa(|B|)\lambda_D)}
+                   =2^{O(\mathsf J)} .
 \end{equation}
+
 Schreier generators of $L'$ obtained in this search suffice to construct $D_{L'}$. Close a basis of $A_B$ and lifts of the generators and their inverses under products and linear combinations. Each strict increase raises dimension, so at most $1+(\dim U)^2$ rounds of adjoining pairwise products suffice. The result is contained in $D_{L'}$ because the latter is an algebra. Conversely every generator word lifts to $s(l)a$ with $a\in A_B^\times$ by \eqref{eq:lift-law}. Multiplying by $a^{-1}$ recovers $s(l)$ and hence the entire sum of \eqref{eq:batch-intersection}.
 
 Use Lemma~\ref{lem:subset-rows} on the triples. For a surviving pair set $w=x s(g)\rho(v)$. By \eqref{eq:inner-row} each target row supplies a unit $f_{q'}\in D_{L_{q'}}^\times$ carrying $w$ to $z$. All these units commute with the full complementary action. Thus
@@ -585,7 +631,7 @@ Let $Q$ denote the resulting independent answer, with the two coordinates identi
 \begin{equation}\label{eq:restore-inner}
                               \bigl((Qg_0)\cap H_B^\circ\bigr)h_0 .
 \end{equation}
-Here $g_0$ commutes with $Y_B$. The intersection is taken in $M_B\times Y_B$ after removing the common right factor $h_0$, and imposes precisely the original relation between the coordinates. Use Lemma~\ref{lem:position-intersection} for this intersection and for those in the table on $P_B\times Y_B$. They have at most $D$ positions and regular domains of total size at most $D2^t$. Combining the subset table cost with \eqref{eq:inner-jobs} and $r_d^4=O(d)$ proves the additional work bound.
+Here $g_0$ commutes with $Y_B$. The intersection is taken in $M_B\times Y_B$ after removing the common right factor $h_0$, and imposes precisely the original relation between the coordinates. Use Lemma~\ref{lem:position-intersection} for this intersection and for those in the table on $P_B\times Y_B$. They have at most $D$ positions, using regular domains already included in $N$. The triples are subsets of three disjoint copies of the position set. Thus the subset table costs $2^{O(D)}$ times a polynomial in the data and the lengths of the lists bounded by \eqref{eq:inner-jobs}. This proves the additional work bound.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -599,7 +645,7 @@ Figure~\ref{fig:batch-detail} shows where the two levels meet. The outer entry f
 
 \subsection*{Counting the calls on complements}
 
-% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed
+% PP Pseudo-Proofs/6_auxiliary/19_light.md#6_auxiliary/19_light::prop::mixed
 \begin{proposition}\label{prop:mixed-time}
 Under Definition~\ref{def:position-weight} and the hypothesis of \eqref{eq:local-choice}, exact mixed transport takes at most
 \begin{equation}\label{eq:mixed-time}
@@ -613,7 +659,7 @@ With no positions compare the two cyclic spaces directly. Otherwise construct th
 
 Take a nonempty class $E$ of width $a$ among the current positions and set $b=\max(1,\lfloor d/a\rfloor)$. Take $F=E$ for $|E|<b$, and otherwise apply Lemma~\ref{lem:batch-choice}. Form all batches
 \begin{equation}\label{eq:chosen-batches}
-                   B=F^k\cup I,\qquad k\in K,\qquad 1\Le|I|\Le t
+                   B=F^k\cup I,\qquad k\in K,\qquad 1\Le|I|\Le t,
 \end{equation}
 with $I$ in the current domain. This family is invariant and covers every required small subset. In particular
 \begin{equation}\label{eq:batch-width}
@@ -633,7 +679,7 @@ This counts left cosets. For a right transversal use coset search with $g,g'$ in
 \end{equation}
 Restore the representatives. The union is the single span transporter by \eqref{eq:unit-orbit}. Compress it by Lemma~\ref{lem:presentations-cosets} and apply Lemma~\ref{lem:inner-batch} once. In particular, neither the number of cosets tried here nor the number of permutations tried inside a subspace solver multiplies the number of recursive calls.
 
-To count those calls, there are at most $|F^K|(D_0+1)^t$ batches, by padding the list for $I$ in \eqref{eq:chosen-batches}. Charge ordered pairs of batches, the at most $48^{|B|}$ branches per pair from \eqref{eq:batch-sign}, and the jobs in \eqref{eq:inner-jobs}. Write $n_K$ for the total number of children at this node. For \emph{each} child group $J$ this gives
+By \eqref{eq:fixed-test-size} we have $t=O(r_d^2)$, $\ell_{\max}\Le t$ and $\lambda_D=O(r_d)$ at every node. Hence $\mathsf J=O(r_d^4)$ in \eqref{eq:inner-row-price}. To count the calls, there are at most $|F^K|(D_0+1)^t$ batches, by padding the list for $I$ in \eqref{eq:chosen-batches}. Charge ordered pairs of batches, the at most $48^{|B|}$ branches per pair from \eqref{eq:batch-sign}, and the jobs in \eqref{eq:inner-jobs}. Write $n_K$ for the total number of children at this node. For \emph{each} child group $J$ this gives
 \begin{equation}\label{eq:batch-telescope}
                    n_K\Phi(J)^2\Le
                     2^{O(|F|h(a)+r_d^4)}\Phi(K)^2 .
@@ -652,33 +698,72 @@ At a full choice, $|F|\Ge b\Ge d/(2a)$ and $a\Le10^5r_d^2$. Hence $r_d^4=O(|F|)$
 \end{equation}
 as $D_0\Le\omega$. Lemma~\ref{lem:tree} with equal shares and depth at most $D_0$ proves the visit bound.
 
-For correctness, induct on the remaining positions. The smaller calls solve \eqref{eq:test-call}. The common matrix in \eqref{eq:common-coefficient} makes the inner table exact. Lemma~\ref{lem:inner-batch} then assembles the relaxed entries and restores the relation in \eqref{eq:restore-inner}. Merge the branches. Use Proposition~\ref{prop:exact-batches} on the outer table, whose support requirement holds by \eqref{eq:fixed-test-size} and \eqref{eq:chosen-batches}. All its intersections are internal by Lemma~\ref{lem:position-intersection}. Generate distinct batches and transporters by orbit search. There are at most $2^{2D_0}$ ordered pairs, so \eqref{eq:batch-span-cost} gives a per-node cost, including restoration, of $2^{O(D_0+L(d))}N^{O(1)}$.
+For correctness, induct on the remaining positions. The smaller calls solve \eqref{eq:test-call}. The common matrix in \eqref{eq:common-coefficient} makes the inner table exact. Lemma~\ref{lem:inner-batch} then assembles the relaxed entries and restores the relation in \eqref{eq:restore-inner}. Merge the branches. Use Proposition~\ref{prop:exact-batches} on the outer table, whose support requirement holds by \eqref{eq:fixed-test-size} and \eqref{eq:chosen-batches}. Here $\Lambda_t=D$ in \eqref{eq:weighted-index}, and all intersections are internal by Lemma~\ref{lem:position-intersection}. Generate distinct batches and transporters by orbit search. There are at most $2^{2D_0}$ ordered pairs, so \eqref{eq:batch-span-cost} gives a per-node cost, including restoration, of $2^{O(D_0+L(d))}N^{O(1)}$.
 
 In the child retain the hierarchy, compressed generators on the original points and on the remaining fibers, the restricted ambient lifts, a basis of the coefficient algebra and the two vectors. All matrices act on subspaces of the original space over the original field. The regular domains only shrink and bases are reduced after every operation. The record length is therefore polynomial in the initial explicit size with an absolute exponent, independently of depth. Multiplying the local work by the visit bound from \eqref{eq:batch-path} proves \eqref{eq:mixed-time}.
 \end{proof}
 
 \subsection*{Back to vectors}
 
+At a leaf we have spent most of our time deciding what can happen at one label. We now have to impose all those answers on one element of $H$. It is useful to separate this step from the calculation inside the entries, since the latter will change again.
+
 % PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::prop::leaf
 \begin{proposition}\label{prop:homogeneous-leaf}
-Let $\Omega$ bound the weights of the mixed problems of Proposition~\ref{prop:mixed-coordinate} at this leaf, taking zero if there are none. Linear vector transport at the leaf uses one compatible table on the acting group, of size polynomial in $N$. Outside that table solver it uses $2^{O(\Omega+L(d))}N^{O(1)}$ bit operations and no external requests.
+At a homogeneous leaf as in Definition~\ref{def:ordinary-kernel} take a family of Definition~\ref{def:permitted-projections}. Suppose that for every pair of labels $\alpha,\gamma$ we can compute, in $2^{O(\mathsf F(d))}N^{O(1)}$ operations without external requests, the exact set of $g\in H$ satisfying
+\begin{equation}\label{eq:coordinate-entry}
+       \alpha^g=\gamma,\qquad
+       (x^{\otimes4}\pi_\alpha)D_{\alpha,g}=y^{\otimes4}\pi_\gamma.
+\end{equation}
+The leaf needs at most one compatible table in $H$, with $(m+2)^{O(1)}$ rows and $(\mathfrak q_d N)^{O(1)}$ bits. The local work has the same time bound.
 \end{proposition}
 \begin{proof}
-For nonzero $x,y$ form the coordinates of $x^{\otimes4},y^{\otimes4}$. In the smaller dimension range use \eqref{eq:mixed-time} at each coordinate branch. The mixed input size is $\mathfrak{q}_d^{O(1)}N^{O(1)}$, and the index bound in Proposition~\ref{prop:mixed-coordinate} is polynomial in $m$. In the range $\log m>d^5$ there are at most $\log m$ local positions and the position image is a section of $H$. Each log order is at most $2\eta_d$. Apply Proposition~\ref{prop:local-transport} with $\ell=2\eta_d$. Since $\eta_d^3=O(d^5)=O(\log m)$, \eqref{eq:local-cost} is polynomial in $N$. The additional field degree for the elementary lines is at most $m$.
+Treat zero vectors directly, returning the whole group if both vanish and the empty answer if only one vanishes. For nonzero vectors put the answer of \eqref{eq:coordinate-entry} at $\alpha,\gamma$. Following one of these arrows, the inverse of another at the same target and a third at the new source gives the required composite arrow by \eqref{eq:genuine-transitions}. Thus the entries satisfy \eqref{eq:table-law}. There are polynomially many pairs in $m+2$. Store only compressed generators and a representative for each nonempty entry. A vector match passes every test. Conversely matching all the labels with one element gives equality of the fourth powers by joint injectivity in \eqref{eq:fourth-coordinates}.
 
-After the coordinate scalar correction, \eqref{eq:genuine-transitions} gives a compatible table of at most $m^{264}$ entries. Each is compressed on the original cover. Matching all coordinates is equivalent by \eqref{eq:fourth-coordinates} to equality of the fourth powers. Every vector solution survives. Conversely, for $v^{\otimes4}=y^{\otimes4}$ choose a linear functional $\lambda$ with $\lambda(v)\ne0$ and contract the last three factors. This gives
-\begin{equation*}
-                           \lambda(v)^3v=\lambda(y)^3y ,
-\end{equation*}
-so $v$ and $y$ span the same line, also in characteristic two. Proportionality descends to the original field by comparing a nonzero coordinate. Use Lemma~\ref{lem:line-vector} on the surviving coset in the original linear action. It removes any remaining fourth root of unity. When a vector is zero, the comparison is immediate.
+Write $v=x\rho(g)$ for a surviving image. Since $v^{\otimes4}=y^{\otimes4}$, a linear functional $\lambda$ nonzero on $v$ gives, by contraction in the last three places,
+\begin{equation}\label{eq:fourth-contraction}
+                           \lambda(v)^3v=\lambda(y)^3y .
+\end{equation}
+It follows that $\lambda(y)\ne0$ and the vectors are proportional. The scalar lies in the original field by comparison of a nonzero coordinate there. The scalar has fourth power one. In characteristic two this forces it to be one, since $X^4-1=(X-1)^4$. In every characteristic Lemma~\ref{lem:line-vector} applied to the surviving coset in the original action imposes scalar one. This second scalar test costs polynomial time and involves no further request.
 \end{proof}
+
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary
+\begin{theorem}\label{thm:ordinary-transfer}
+Suppose one uniform deterministic algorithm constructs a family as in Definition~\ref{def:permitted-projections} and solves \eqref{eq:coordinate-entry} as in Proposition~\ref{prop:homogeneous-leaf} at every homogeneous leaf. Then ordinary transport meets \eqref{eq:ordinary-budget} with the same local exponent.
+\end{theorem}
+\begin{proof}
+Pass to the endomorphism field by Proposition~\ref{prop:module-factors} and iterate Lemma~\ref{lem:chief-split}. At each split use the stabilizer of a summand and translate the target back from the desired summand. At a homogeneous leaf apply Proposition~\ref{prop:homogeneous-leaf}. Each step before the construction of the fourth power preserves the original source by Definition~\ref{def:permutation-source}. The spaces in the fourth power need no such hypothesis.
+
+By the dimension calculation following \eqref{eq:central-pieces} there are at most $2u^3$ nodes. A split gives a single table on $z\Le u$ rows. Its $z^2$ comparisons are the child problems. A leaf gives at most one table with $(m+2)^{O(1)}$ rows and $m\Le u$. In particular no enumeration inside an entry multiplies the number of tables. Store generators on the starting cover and compute fresh matrices on each current basis. Before entering a leaf the field degree times the dimension is at most $u$. The common field and the fourth power are constructed only within the leaf. Thus the records are bounded by $(\mathfrak q_d N)^{O(1)}$ after each compression, and the sum of the local times gives \eqref{eq:ordinary-budget}.
+\end{proof}
+
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::cor::requests
+\begin{corollary}\label{cor:ordinary-requests}
+Ordinary transport meeting \eqref{eq:ordinary-budget} needs at most $(d+u+2)^{O(1)}$ short wreath requests over $G$ with the same bounds on local work and length per request.
+\end{corollary}
+\begin{proof}
+Substitute Proposition~\ref{prop:short-tables} once for each table. Both the number of tables and their row counts are polynomial in $u+2$. Thus \eqref{eq:short-table-cost} gives the stated count. Use \eqref{eq:wreath-quotient} for sections. By the substitution estimate following \eqref{eq:short-absorption}, preparing the records costs $(\mathfrak q_d N)^{O(1)}$ altogether.
+\end{proof}
+
+% PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::prop::entries
+\begin{proposition}\label{prop:ordinary}
+Either choice in \eqref{eq:local-choice} gives an implementation of ordinary transport with $\mathsf F(d)=L(d)$.
+\end{proposition}
+\begin{proof}
+Use the projections of Lemma~\ref{lem:fourth-coordinates}. In the following estimate $u$ denotes the local cutoff of \eqref{eq:slot-cutoff}. At one coordinate we can apply Proposition~\ref{prop:mixed-time} with $u$ in place of $d$. Indeed the position image belongs to $\Gamma_d\subseteq\Gamma_u$, and \eqref{eq:mixed-coordinate} verifies both size hypotheses. Each input has size $(\mathfrak q_d N)^{O(1)}$. The additional degree required for the elementary lines is at most $m$. Lemma~\ref{lem:coordinate-weight} gives $\omega=O(r_d^2+\log N)$ by the source hypothesis. For both choices of $L$,
+\begin{equation}\label{eq:local-inflation}
+ L(u)=O\bigl(L(d)+\log(m+2)\bigr),\qquad
+            \omega+L(u)=O\bigl(L(d)+\log N\bigr).
+\end{equation}
+Indeed if $u>d$, then $L(u)=O(u^2)=O(1+\log m)$. The $m^{198}$ branches of Proposition~\ref{prop:mixed-coordinate} are a polynomial factor. Apply \eqref{eq:mixed-time} and the line correction after \eqref{eq:cutoff-square}. Thus each entry is complete before any table is submitted. Theorem~\ref{thm:ordinary-transfer} applies.
+\end{proof}
+
 \fi
 
 \section{Returning to the affine action}\label{sec:returning-to-the-affine-action}
 \ifoutline\else
 Suppose now that \eqref{eq:principal} has no solution and the linear kernel has been removed by Lemma~\ref{lem:translation-kernel}. There is no choice of origin that makes the equation linear. This failure gives information about the linear group itself. A nonzero cocycle class must be visible on every nontrivial normal subgroup of a faithful simple action. On the other hand, two commuting subgroups can prevent the class from being visible on either. We give the short argument in terms of fixed vectors.
 
-% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::commuting_restriction
+% PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::lem::commuting_restriction
 \begin{lemma}\label{lem:cocycle-tests}
 Let $f$ be a cocycle of $L$ on $V$ and put $V^A=\{v:v\bar a=v\text{ for all }a\in A\}$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
@@ -696,7 +781,7 @@ For (ii) let $B$ act on the values of maps $A\to V$. The cocycles on $A$ and the
 For fixed $b$ the right side is principal as a function of $a$. Thus the class of $f|_A$ is fixed by $B$. But the space of maps is a direct sum of copies of $V|_B$, one per element of $A$. By semisimplicity and $V^B=0$, no subquotient has a trivial constituent. The fixed class must be zero.
 \end{proof}
 
-% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::unique_minimal
+% PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::lem::unique_minimal
 \begin{lemma}\label{lem:nonprincipal-minimal}
 If $L$ acts faithfully and simply on a nonzero $\F_p$-space $V$ and $f$ is nonprincipal, then $L$ has a unique minimal normal subgroup $M$. It is nonabelian and $f|_M$ is nonprincipal.
 \end{lemma}
@@ -707,6 +792,25 @@ An abelian minimal normal subgroup is elementary abelian. If it is a $p$-group, 
 \end{proof}
 
 The conclusion gives a product of simple groups. A tensor product representation might have many of them acting together on a single constituent. Here the nonprincipal class rules out exactly that possibility. The following argument is the direct-product restriction argument for first cohomology, related to \citet[Lemmas~3.10 and~5.2]{GKKL07}. We include it to specify the subspaces on which we actually compute.
+
+% PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::lem::listed_image
+One consequence of uniqueness will also be useful for a group of matrices. A representation may have been given only on a subgroup of a product. Even in that case one coordinate will suffice for the following nonprincipal equation.
+
+\begin{lemma}\label{lem:listed-affine-image}
+Suppose $H\Le S\times\prod_{i=1}^k D_i$ with $S$ solvable. Suppose its affine action on a simple prime-field module descends to its linear image $L$ and the descended cocycle is nonprincipal. The affine action factors through one of the projections onto the image in a $D_i$. With the groups $D_i$ listed, its transporter can be computed in polynomial time in the explicit data.
+\end{lemma}
+
+\begin{proof}
+Let $\pi:H\to L$ be the linear map of groups and let $K_i$ be the projection kernels, including $K_0$ for $S$. If each $\pi(K_i)$ were nontrivial, each would contain the unique nonabelian minimal normal subgroup $M$ of Lemma~\ref{lem:nonprincipal-minimal}. It is perfect, since its commutator subgroup is nontrivial and characteristic. For normal subgroups $A,B$ of $H$ whose images contain $M$ we have
+\begin{equation*}
+       \pi(A\cap B)\supseteq[\pi(A),\pi(B)]\supseteq[M,M]=M.
+\end{equation*}
+Induction contradicts $\bigcap_iK_i=1$. Hence some $K_i$ lies in $\ker\pi$. The index $i$ cannot be zero because $L$ contains $M$ and a quotient of a subgroup of $S$ is solvable. In particular this case cannot arise for $k=0$.
+
+Compute these kernels on the given cover and test the images of their generators. For a successful $i$, enumerate the actual coordinate image with lifts and compare the affine images of the given point. They are independent of the lifts by descent. If one lift $z$ succeeds, use $gz^{-1}$ for each successful lift $g$ together with the kernel. These generate the source stabilizer by \eqref{eq:transporter}. Compress on the original presentation. The scan is polynomial in a single listed group order and the explicit data.
+\end{proof}
+
+For a permutation source, an alternating factor can have far too many elements for a scan. We first separate the contributions of the simple factors, so that a scan is made only where it is affordable.
 
 % PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::local_affine
 \begin{proposition}\label{prop:affine-components}
@@ -732,7 +836,7 @@ If $f_j|_{T_j}$ had defining vector $v$, projection to $V_k$ for $a\in T_j$ woul
 Finally $C=C_{L_j}(T_j)$ is normal in $L_j$. If it acted nontrivially on $V_j$ its fixed space would be zero and the restriction semisimple by simplicity for $L_j$. Part (ii) of Lemma~\ref{lem:cocycle-tests} would contradict the preceding paragraph. Thus $C$ acts linearly as the identity. By \eqref{eq:commuting-cocycle} we also have $f_j(C)\subseteq V_j^{T_j}=0$. The affine action factors through $L_j/C\Le\Aut(T_j)$, giving the order bound by \eqref{eq:automorphism-order}.
 \end{proof}
 
-At this point the extra coordinate in \eqref{eq:affine-linear} serves a second purpose. It lets us use a procedure for transporting a subspace while retaining the exact value of a vector. Indeed on $V_j\oplus\F_p$ use
+This description of the components will be needed when a normal subgroup is supplied by a pair of lifts in Chapter~\ref{ch:abelian-layers}. For the present problem we have another choice to make. One way to remember the translation term is to add the extra coordinate in \eqref{eq:affine-linear}. For instance, on $V_j\oplus\F_p$ we have
 \begin{equation}\label{eq:point-as-line}
        (x,1)\begin{pmatrix}\bar g|_{V_j}&0\\ f_j(g)&1\end{pmatrix}
                        =(x\bar g+f_j(g),1)\qquad(g\in L_j).
@@ -746,29 +850,75 @@ Matrix multiplication is precisely \eqref{eq:affine-target}. Each line meeting t
   \label{fig:affine-lines}
 \end{figure}
 
+Figure~\ref{fig:affine-lines} illustrates the geometry of \eqref{eq:point-as-line}. The price of this extra coordinate is visible in the invariant hyperplane $z=0$. The enlarged module is reducible, and the original permutation source need not supply this extension. We would like to keep the original simple module. A point has a particularly useful invariant for this purpose, the family of its displacements under conjugate elements.
+
+\subsection*{A point from its displacements}
+
+% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::def::displacement
+On one summand in Proposition~\ref{prop:affine-components} use superscripts for the component affine action of $L_i$. Write
+\begin{equation}\label{eq:displacement}
+       D_x(t)=x^t-x=x(\bar t-1)+f(t)_i,\qquad t^g=g^{-1}tg.
+\end{equation}
+We shall compare differences in the original linear module. There is a reason to do this after isolating the summand. An orbit of elements under the whole group could be long enough that one call per ordered pair would cost too much.
+
+% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::conjugates
+\begin{lemma}\label{lem:short-conjugacy}
+Assume the source of Definition~\ref{def:ordinary-kernel} and suppose $T_i\simeq A_j$ for $j\Ge7$. Let $\cU$ be the set of three-cycles on its natural letters. For $x,y\in V_i$ and $g\in L_i$ we have
+\begin{equation}\label{eq:displacement-test}
+           x^g=y\quad\Longleftrightarrow\quad
+           D_x(t)\bar g=D_y(t^g)\quad\text{for every }t\in\cU .
+\end{equation}
+The comparison in $L_i$ needs at most $|\cU|^2$ ordinary comparisons on $V_i$ and one further compatible table on $|\cU|=2\binom j3$ rows.
+\end{lemma}
+
+\begin{proof}
+Construct the letter action of $T_i$ by Proposition~\ref{prop:effective-letters}. Express the three-cycles in its image generators by Lemma~\ref{lem:presentations-sift} and evaluate the programs back in $T_i$. This gives the specified elements since the letter action is faithful. By Lemma~\ref{lem:outer} conjugation by $L_i$ permutes them. They generate $T_i$ and $V_i^{T_i}=0$ by the support calculation preceding \eqref{eq:component-differences}.
+
+There is a geometric way to read \eqref{eq:conjugate-cocycle}. The two points defining a displacement move by the same affine map, so their difference satisfies
+\begin{equation*}
+ D_x(t)\bar g=(x^t)^g-x^g=(x^g)^{t^g}-x^g=D_{x^g}(t^g).
+\end{equation*}
+A solution passes all the tests. Conversely $g$ permutes $\cU$, so passing them implies $(x^g-y)(\bar u-1)=0$ for every $u\in\cU$. Vanishing of the common fixed space proves \eqref{eq:displacement-test}.
+
+For each $t,u\in\cU$ first find the ordinary transporter of $D_x(t)$ to $D_y(u)$ in the full $L_i$. On a nonempty answer $Ar$ impose $t^g=u$ by point transport under $A$ from $t$ to $u^{r^{-1}}$ and append $r$. Thus the ordinary comparison takes place while the module is simple. The entry transports a pair by conjugation and the genuine linear action, so \eqref{eq:table-law} holds. By \eqref{eq:displacement-test} matching the table with one group element is exactly the desired condition.
+\end{proof}
+
+% PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::prop::affine_table
+\begin{lemma}\label{lem:displacement-table}
+Under Proposition~\ref{prop:affine-components}, suppose the linear action on $V$ has the source of Definition~\ref{def:ordinary-kernel}. In prime-field dimension $u$, ordinary transport with exponent $\mathsf F(d)$ gives full affine transport in $L$ using $(d+u+2)^{O(1)}$ tables with $(d+u+2)^{O(1)}$ rows each. Their individual lengths are $(\mathfrak q_d N)^{O(1)}$ and the total local cost is $2^{O(\mathsf F(d))}N^{O(1)}$.
+\end{lemma}
+
+\begin{proof}
+If $i^g=j$, use the arrow on summands
+\begin{equation}\label{eq:affine-arrow}
+      \phi_{i,g}:V_i\longrightarrow V_j,\qquad
+                         v\longmapsto v\bar g+f(g)_j .
+\end{equation}
+For $j^h=k$ the cocycle law gives $f(gh)_k=f(g)_j\bar h+f(h)_k$. The arrows compose, and the arrow for $g^{-1}$ on the target gives the inverse. Put in entry $(i,j)$ the elements taking $i$ to $j$ and $x_i$ to $y_j$ by this arrow. This is a compatible table, and a common match is exactly a map from $x$ to $y$.
+
+Choose a transporter from $i$ to $j$ and move $y_j$ back by its inverse arrow. Work in $L_i$ on $V_i$. For $T_i$ outside the natural alternating case enumerate the actual conjugation image $J_i\Le\Aut(T_i)$ with lifts, using Propositions~\ref{prop:quotient-algorithms} and~\ref{prop:effective-letters}. By \eqref{eq:automorphism-order} and \eqref{eq:simple-order},
+\begin{equation*}
+          |J_i|\Le |T_i|^2\Le\mathfrak q_d^{1024}.
+\end{equation*}
+Evaluate the affine comparison on those lifts. Proposition~\ref{prop:affine-components} makes the result independent of the lift. Combine the successes into one coset and take its preimage with all of $C_{L_i}(T_i)$. No external request is made during this scan. For a natural alternating factor use Lemma~\ref{lem:short-conjugacy} in $L_i$ itself. The same centralizer acts trivially on both the cycles and the summand, so this answer also retains the full kernel. Restore the chosen transporter on the right.
+
+There are at most $u$ nonzero summands and at most $u^2$ comparisons. A natural comparison uses at most $(2\binom d3)^2$ ordinary calls and one cycle table. Each ordinary call acts on a simple module of dimension at most $u$ inheriting the given permutation source, and has the bounds \eqref{eq:ordinary-budget}. Add one table for \eqref{eq:affine-arrow}. This proves the polynomial bounds independently of the lengths of the lists of the $J_i$. Compress each answer on the original cover. The number of terms in the sum of the local costs is polynomial in $N$, proving the remaining assertion.
+\end{proof}
+
 % PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::thm::vector
 \begin{proposition}\label{prop:relative-affine}
-Under \eqref{eq:local-choice}, relative affine vector transport in Definition~\ref{def:relative-vector} has the following bounds on local work, number of short requests over $G$ and bit length of each request, respectively,
+Suppose ordinary transport is available with local exponent $\mathsf F(d)$. In Definition~\ref{def:relative-vector} let $u$ be the prime-field dimension of the space and suppose the linear part has a permutation source on at most $(\mathfrak q_d N)^{O(1)}$ points. Relative affine vector transport requires no simplicity assumption on the input module. Its local work, number of short requests over $G$ and bit length of each request are bounded respectively by
 \begin{equation}\label{eq:relative-affine}
-      \bigl(2^{O(\Omega+L(d))}N^{O(1)},\quad
-                \mathfrak{q}_d^{O(1)}N^{O(1)},\quad \mathfrak{q}_d^{O(1)}N^{O(1)}\bigr).
+       \bigl(2^{O(\mathsf F(d))}N^{O(1)},\quad
+             (d+u+2)^{O(1)},\quad(\mathfrak q_d N)^{O(1)}\bigr).
 \end{equation}
-Here $\Omega$ is the largest weight required in Proposition~\ref{prop:homogeneous-leaf} over the linear leaves, or zero if there are none. In particular the following work bounds hold separately.
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item For a linear part with a permutation source on $a$ points the work is $2^{O(L(d))}(a+2)^{O(1)}N^{O(1)}$.
-\item For prime-field dimension at most $(d+2+\log N)^k$ with $k$ fixed the work is $2^{O_k(L(d))}N^{O_k(1)}$ without a source assumption.
-\end{enumerate}
 \end{proposition}
 \begin{proof}
-Use Lemma~\ref{lem:affine-descent}. On each simple quotient compute the linear kernel by Proposition~\ref{prop:quotient-algorithms} and use Lemma~\ref{lem:translation-kernel}. If the equation persists, pass to the faithful linear image $R$ on the same permutation cover. Test \eqref{eq:principal} by linear equations on generators. In the principal case transport $v$ to $v+w$. Use endomorphism-field coordinates, Lemma~\ref{lem:chief-split} and Proposition~\ref{prop:homogeneous-leaf}.
+Use Lemma~\ref{lem:affine-descent}. On each simple quotient compute the linear kernel by Proposition~\ref{prop:quotient-algorithms} and apply Lemma~\ref{lem:translation-kernel}. If the equation persists, pass to the faithful linear image $L$ on the same permutation cover. Test \eqref{eq:principal} by linear equations on generators. In the principal case use ordinary transport of $v$ to $v+w$. Otherwise use Lemma~\ref{lem:displacement-table} with source zero and target $w$. The ordinary calls take place on the simple module for $L$ or on a simple summand for its stabilizer. Pull the entire answer back with the kernel.
 
-In the nonprincipal case apply Proposition~\ref{prop:affine-components} to $R$. By \eqref{eq:conjugate-cocycle} the component classes are transported along the factor orbit. For $i^g=j$ the transition from $V_i$ to $V_j$ is $x_i\mapsto x_i\bar g+f(g)_j$. These transitions compose by \eqref{eq:affine-target}, since only the $i$th component contributes linearly to the $j$th. For each ordered pair of indices use an actual transporter and move the target back by its inverse affine transition. In the source stabilizer use the conjugation image on $T_i$, containing $\Inn(T_i)$. The matrices of \eqref{eq:point-as-line} descend to that image by the centralizer calculation. Compute them by lifting the image generators once.
+Each simple quotient leaves just one continuation, in the subgroup part of the returned coset with target as in \eqref{eq:affine-descent}. The dimensions sum to at most the original prime-field dimension. Changing the origin leaves the linear part unchanged. Restricting the group, taking the next quotient and passing to the faithful image preserve the source by Definition~\ref{def:permutation-source}. Passing to the displacements in \eqref{eq:displacement} changes only the vectors. Retain the original size bound when the new input is smaller.
 
-If $T_i\simeq A_k$ with $k\Ge7$, realize this image faithfully on $k\Le d$ letters by Proposition~\ref{prop:effective-letters}. Apply \eqref{eq:single-subspace} with the scalar algebra to the two lines of Figure~\ref{fig:affine-lines}. Its units preserve every line and equality in the slice is exact. This costs $2^{O(L(d))}N^{O(1)}$ and uses no short request. In all other cases list the image using \eqref{eq:simple-order} and \eqref{eq:automorphism-order}, and collect the successful elements directly. Pull each answer back to the component stabilizer and restore the index transporter. The transition law gives a compatible table on the section of $G$.
-
-Each simple quotient leaves just one continuation, in the subgroup part of the returned coset with target as in \eqref{eq:affine-descent}. The dimensions sum to at most the original prime-field dimension. The splitting trees have polynomially many nodes, with the product of field degree and dimension bounded as after \eqref{eq:central-pieces}. All entries for the acting groups are compressed on the original cover by \eqref{eq:reply-size}. Thus the tables at the splits, the leaves and the nonprincipal components have size polynomial in $N$. Invoke Proposition~\ref{prop:short-tables} once for each of them. Equation \eqref{eq:short-table-cost} gives both request bounds in \eqref{eq:relative-affine}. The local calculations in \eqref{eq:mixed-time} and \eqref{eq:point-as-line} supply no additional requests. Their costs enter only the first component.
-
-For (i) all the linear operations leading to a leaf before the fourth power are allowed in Definition~\ref{def:permutation-source}. Translating the origin leaves the linear part unchanged. Lemma~\ref{lem:coordinate-weight} gives $\Omega=O(\log(a+2)+\log N)$, since each $m$ is polynomial in $N$. For (ii) no leaf dimension exceeds the initial prime-field dimension. The second bound of the same lemma gives $\Omega=O_k(d+\log N)$, which is absorbed in the stated work. The range $\log m>d^5$ already has polynomial coordinate cost in both cases.
+At most $u$ simple quotient steps have occurred. By Lemma~\ref{lem:displacement-table} and \eqref{eq:ordinary-budget} they require a total of $(d+u+2)^{O(1)}$ tables, each with $(d+u+2)^{O(1)}$ rows. In dimension zero there is no table. Substitute Proposition~\ref{prop:short-tables} once in each table, taking full preimages in sections by \eqref{eq:wreath-quotient}. The two polynomial counts multiply to give the middle entry in \eqref{eq:relative-affine}. Every subgroup answer is compressed on the original cover by \eqref{eq:reply-size}. The substitution estimate following \eqref{eq:short-absorption} gives the length and local time bounds.
 \end{proof}
 
 \subsection*{An affine action with no fixed point}
@@ -782,7 +932,7 @@ The module $V$ has dimension eight. Every nonzero class has a representative wit
 
 The formula for $f$ resembles \eqref{eq:principal}. Yet $e_1$ has odd weight and cannot supply a vector of $V$. To see why no substitute works, identify $[x]\in V$ with the odd class $[e_1+x]$. In these coordinates the affine action is ordinary permutation of odd subsets, with a subset and its complement identified. This proves the cocycle law. A fixed point would be an odd subset carried by every permutation to itself or its complement. Interchanging a member and a nonmember changes exactly two letters, so achieves neither. The action has no fixed point.
 
-Zero corresponds to the singleton $\{1\}$. Its orbit consists of the ten singleton classes. For instance the answer to $f(g)=[e_1+e_2]$ is the whole coset $\Stab_{S_{10}}(1)(1\,2)$, whereas $f(g)=[e_2+e_3]$ has no solution, since its target corresponds to a triple. The construction in Figure~\ref{fig:affine-lines} makes both tests linear comparisons of lines in dimension nine. Over $\F_2$ there is no scalar ambiguity, but the extra coordinate still carries the translation.
+Zero corresponds to the singleton $\{1\}$. Its orbit consists of the ten singleton classes. For instance the answer to $f(g)=[e_1+e_2]$ is the whole coset $\Stab_{S_{10}}(1)(1\,2)$, whereas $f(g)=[e_2+e_3]$ has no solution, since its target corresponds to a triple. Here $\cU$ can consist of the three-cycles. For $t=(1\,2\,3)$ the displacement at zero is $[e_1+e_2]$, while at the point represented by the odd set $\{1,2,3\}$ it is zero. In general it is the class of the symmetric difference of the odd set and its image. Thus every test in \eqref{eq:displacement-test} is a comparison in the original eight-dimensional space.
 
-We now know how to work on a single elementary abelian section, provided we can afford the short intersections it produces. How often can such sections recur? In a direct product the same calculation may be needed at many coordinates, yet we should be able to remove all those coordinates at once. To measure the number of successive layers we turn to a different property of the acting group.
+We now know how to work on an elementary abelian section with its permutation source, provided we can afford the short intersections it produces. How often can such sections recur? In a direct product the same calculation may be needed at many coordinates, yet we should be able to remove all those coordinates at once. To measure the number of successive layers we turn to a different property of the acting group.
 \fi

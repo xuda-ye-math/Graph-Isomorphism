@@ -7,6 +7,7 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{n,d,T(n,d)}{Graph order, degree bound and worst-case bit cost}{thm:main}
 \Notation{[n],r_i,s_i}{Labels starting at zero and the two neighbor lists at $i$}{sec:problems-and-witnesses}
 \Notation{u(j),\lambda(i),L}{Unary word, code for a label and length-prefixed list code}{eq:unary}
+\Notation{P(\sigma),S_G,S_H}{Permutation word and the two lists of generators}{eq:graph-output}
 \Notation{m,q}{Lengths of the input word and the answer in the graph problem}{eq:lengths}
 \Notation{\delta,D}{Measured maximum degree and working bound $\max(5,\delta)$}{eq:working-degree}
 \Notation{(w,c,b)}{Local work, number of requests and maximum request length}{def:dialogue}
@@ -27,9 +28,10 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{\Inn(T),\Out(T)}{Inner automorphisms and the quotient by them}{sec:automorphisms-and-faithful-actions}
 \Notation{\Delta(T)}{Faithful automorphism domain, using natural letters when available for $A_j$ with $j\Ge7$}{def:letters}
 \Notation{c(D),a(D)}{Composition length and product of abelian factor orders}{eq:primitive-bounds}
-\Notation{r_d,\mathfrak{q}_d,\mathfrak{e}_d}{Rounded logarithm, request scale and local work scale}{eq:cost-scales}
-\Notation{N}{Explicit size bound in the group calculations}{def:cost-scales}
-\Notation{(H\times Z)\wr S_q}{Ambient group of a short wreath request over $H$}{eq:short-wreath}
+\Notation{r_d,\mathfrak q_d}{Rounded logarithm of $d+2$ and the scale $2^{r_d^2}$ for records}{eq:cost-scales}
+\Notation{\mathsf F(d),\nu}{Local exponent and power of the logarithm in the string bound}{eq:three-exponents}
+\Notation{N,\mathfrak s(d,N)}{Explicit size bound and the scale for short domains}{def:cost-scales}
+\Notation{(H\times Z)\wr W}{Short wreath product with specified top $W\Le S_q$}{eq:short-wreath}
 \Notation{\tau(T),\tau(G),\tau_0(G)}{Simple mass, additive mass and its termwise integral version}{def:mass}
 \end{NotationList}
 
@@ -68,7 +70,7 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{D^\circ,\cE,m_{\rm R}}{Joint image, enlargement and mass in a preliminary intersection}{def:preliminary}
 \Notation{u,\ell,m_{\rm V}}{Simple dimension, multiplicity and homogeneous task mass}{eq:homogeneous-task}
 \Notation{\mathrm C,\mathrm R,\mathrm V}{Ordinary, preliminary and homogeneous tasks in a reduction}{def:structural-tree}
-\Notation{s,\mathsf{R}_{d,L}(s)}{Faithful degree and recursive cost for a fixed $d$ and choice of $L$}{eq:faithful-recurrence}
+\Notation{s,\mathsf{R}_{d,\mathsf F}(s)}{Faithful degree and recursive cost for a fixed $d$ and local exponent $\mathsf F$}{eq:faithful-recurrence}
 \end{NotationList}
 
 \clearpage
@@ -97,6 +99,53 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{T_g}{Linear action on the layer algebra}{eq:layer-map}
 \Notation{\Gamma_0,C_0}{Current subgroup of lifts and its coefficient algebra}{def:current-subgroup}
 \Notation{U_i,U'_i,c}{Two ordered lists of subspaces and one unit for the entire comparison}{eq:list-unit}
+\end{NotationList}
+
+\clearpage
+\begin{NotationList}
+\IndexBlock{The degree bound and the two coordinate calculations}
+\Notation{Y(T)}{Compact domain for the full automorphism group of $T$}{lem:compact-action}
+\Notation{a,u,m}{Permutation source degree, original prime dimension and leaf dimension}{def:ordinary-kernel}
+\Notation{\pi_\alpha,D_{\alpha,g}}{Coordinate of a fourth power and its genuine transition map}{eq:genuine-transitions}
+\Notation{P_\alpha,A_\alpha}{Formal group at a coordinate and image of its stabilizer}{def:formal-group}
+\Notation{\rho_*,u}{Cutoff for retained letters and local degree bound}{eq:slot-cutoff}
+\Notation{P_\alpha^0,A_\alpha^0}{First restriction of the formal group and corresponding actual subgroup}{prop:mixed-coordinate}
+\Notation{\Sigma}{Sum of log minimum indices of the original simple slots}{eq:original-price}
+\Notation{P_\alpha^1,A_\alpha^1}{Restriction for a refined coordinate and its actual subgroup}{eq:actual-cover}
+\Notation{\theta,\widetilde A_\alpha}{Covering map and full inverse image of the actual subgroup}{eq:actual-cover}
+\IndexBlock{Movement and comparisons on linear positions}
+\Notation{W,\lambda_k,\mathfrak r}{Total weight, rounded logarithm of $k+2$ and an upper bound for each width and $\lambda_k$}{eq:linear-weight}
+\Notation{\rk_{\mathrm{ss}}(J)}{Maximum number of nonabelian simple factors in a direct product quotient}{def:ss-rank}
+\Notation{\operatorname{mov}_X(Y)}{Dimension of the difference space plus codimension of the fixed space}{eq:movement}
+\Notation{K^{\mathrm{lin}}_{\mathfrak r}(S)}{Join of perfect subgroups of small movement}{eq:linear-join}
+\Notation{\xi,S[\xi],L_\xi(S)}{A frame, the group supported on its two spans and its pointwise stabilizer}{eq:frame-action}
+\Notation{g(Y),\cM(Y)}{Movement on induced modules and set of moved positions}{def:induced-movement}
+\Notation{P,G_i,H}{Solvable factor, listed groups and actual label group at named positions}{eq:named-product}
+\Notation{xC}{Cyclic space generated by $x$ under the correcting algebra}{eq:named-task}
+\Notation{u(B),b(B)}{Sums on a batch from group orders and maximum element orders}{eq:batch-log-sizes}
+\Notation{K_B,D_B,D_B^0}{Kernels on the complement and the batch, and the subgroup commuting with the lifts of $K_B$}{eq:literal-kernel}
+\Notation{g_{\mathrm{act}}(Y)}{Movement on the active factors}{def:movement-gap}
+\Notation{\Psi}{Weight of a node in the frame tree}{eq:frame-weight}
+\Notation{B_\star}{Log order threshold for small simple sections}{eq:small-threshold}
+\Notation{\psi_i,\eta_i}{Representations for inherited width and quadratic weight}{eq:two-representations}
+\Notation{W_a,U,z}{Total inherited width, quadratic weight and log kernel sum}{eq:inherited-width}
+\end{NotationList}
+
+\clearpage
+\begin{NotationList}
+\IndexBlock{Rational coordinates and moving positions}
+\Notation{A,G,T,J}{Natural space, covering group, simple quotient and group of induced automorphisms}{def:rational-lines}
+\Notation{X,E,K}{Slot space, coefficient field and its algebraic closure}{def:rational-lines}
+\Notation{\ell,p,q,Q}{Defining and coefficient characteristics, field parameter and matrix field size}{def:rational-lines}
+\Notation{Z,G_\alpha}{Dual tensor power and stabilizer of a tuple of natural vectors}{eq:rational-span}
+\Notation{\cQ,B}{Quadratic form and its polar form on the natural space}{eq:orthogonal-map}
+\Notation{U_e(w),H(V)}{Elementary isometry and group generated by these isometries}{eq:orthogonal-map}
+\Notation{F(v),L(v)}{Commutator of lifts and additive lift after the quadratic correction}{eq:quadratic-correction}
+\Notation{\cH,u,\lambda_u}{Heavy positions, fixed size bound and weight cutoff}{def:scalar-input}
+\Notation{L_\xi}{Pointwise stabilizer of the three lists of a marked row}{def:moving-marks}
+\Notation{u_\star,\lambda_\star}{Size bound and cutoff for a refined coordinate}{eq:scalar-cutoff}
+\Notation{\chi,\lambda}{Character and required multiplier at a fixed label}{eq:first-scalar}
+
 \IndexBlock{The supplementary estimates}
 \Notation{\lambda,\{t\},C_t}{Partition, tabloid and column group of a tableau}{def:tabloid}
 \Notation{\kappa_t,e_t,S^\lambda}{Column alternation, polytabloid and Specht module}{eq:polytabloid}

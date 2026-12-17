@@ -148,3 +148,37 @@ html:lang(zh-CN) .label { font-size:15px; letter-spacing:.04em }
   .example,.intro img { display:block }
   .example { font-size:11px }
 }
+/* The three proofs in Table 1.1. */
+.stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:22px 0 0; border-block:1px solid var(--edge) }
+.stages a { display:grid; grid-template-rows:auto 1fr auto; gap:10px; text-align:center; padding:17px 8px; color:var(--ink); line-height:1.4 }
+.stages a+a { border-left:1px solid var(--edge) }
+.stages strong,.stages small { font-family:var(--sans) }
+.stages strong { font-size:16px; font-weight:600 }
+.stages small { color:var(--teal); font-weight:550; font-size:14px }
+.stages span { align-self:center; font:24px/1.6 var(--serif) }
+.stages a:last-child { background:var(--wash); color:var(--teal) }
+.stages a:hover,.stages a:focus-visible { background:#e4f2ef; text-decoration:none }
+.stages a:hover small,.stages a:focus-visible small { text-decoration:underline; text-underline-offset:.18em }
+@media (max-width:930px) and (min-width:741px) {
+  .links { gap:7px }
+  .links a { padding:9px 10px; gap:6px }
+  .links a.poster small { display:none }
+}
+@media (max-width:740px) {
+  .links a.main { grid-column:1/-1 }
+  .links a.main small { display:inline }
+  .stages strong { font-size:14px }
+  .stages small { font-size:12px }
+  .stages span { font-size:20px }
+}
+@media (max-width:640px) {
+  .stages { grid-template-columns:1fr }
+  .stages a { text-align:left; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:4px 10px; padding:14px 10px }
+  .stages a+a { border-left:0; border-top:1px solid var(--edge) }
+  .stages span { grid-area:1/2/3/3; padding-inline:.4em; text-align:right; font-size:clamp(16px,4.8vw,21px) }
+  .stages small { grid-column:1 }
+}
+@media (max-width:370px) {
+  .bounds td.b { font-size:15px }
+  .stages a { padding:12px 5px; column-gap:5px }
+}

@@ -202,3 +202,42 @@ Given $K_t(S)$, one obtains a subgroup of index at most $2^{245D}$ containing $K
    $$
 
    Divide [charge](#5_positions/1_support::lem::charge) by $t$ and use the inequality just proved. Taking $N=K_t(S)$ in [selection](#5_positions/1_support::lem::selection) gives $NR$ of index at most $2^{245D}$, with $NR/N$ solvable because it is an image of $R$. $\blacksquare$
+
+---
+
+## Different local orders
+
+<a id="5_positions/1_support::def::width_cost"></a>`def::width_cost` << [def::slots](#5_positions/1_support::def::slots)
+
+**Definition (Cost at a whole-position threshold).**
+For $D$ positions and an integer $t\ge1$ put
+$$
+          \Lambda_t=\sum_{i=1}^D\max\left(1,\frac{\lceil \ell_i\rceil}{t}\right),
+             \qquad \ell_i=\log|G_i|.
+$$
+Use the local groups on the original regular domains, even when the actual subgroup is smaller. If $t$ dominates all the log orders then $\Lambda_t=D$.
+
+---
+
+<a id="5_positions/1_support::cor::weighted"></a>`cor::weighted` << [def::slots](#5_positions/1_support::def::slots), [def::forest](#5_positions/1_support::def::forest), [def::width_cost](#5_positions/1_support::def::width_cost), [2_groups/1_presentations::def::parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters)
+
+**Corollary (One threshold for all types).**
+For $D\ge1$ and integer $t\ge\max(1,\log D)$, one has
+$$
+                    \log\beta(S/K_t(S))\le245\Lambda_t .
+$$
+
+**Proof.**
+
+1. **Fixing the marks.** Use [charge](#5_positions/1_support::lem::charge) at threshold $t$, with the improved weights of [five](#5_positions/1_support::lem::five). The denominator on the left is determined by $K_t(S)$. Fix the forest of this group action. On an orbit $O$ of the position image the common type gives a common log order $\ell_O$. Set $T_O=\max(t,\lceil\ell_O\rceil)$.
+
+2. **Bounding a numerical sum.** The classification of a node as special in [five](#5_positions/1_support::lem::five) is independent of the threshold. On the fixed orbit tree both possible weights $\min(t,|U|)$ and $\min(t,5d_U)$ can only increase on replacing $t$ by $T_O$. The telescoping calculation in [residual](#5_positions/1_support::lem::residual) bounds the sum of the rounded node charges on this tree at $T_O$ by $245 T_O |O|$. Its hypotheses hold since $T_O\ge\log|O|$ and $T_O\ge\ell_O$. The calculation concerns just the node sizes and images, so it requires no new composition series.
+
+   Denote the chosen weight at threshold $t$ by $w_U(t)$. Summing first within each tree gives
+   $$
+     t\log\beta(S/K_t(S))
+       \le\sum_O\sum_{U\subseteq O}w_U(t)\log|Q_U|
+       \le245\sum_O |O|T_O
+       =245t\Lambda_t .
+   $$
+   Here $U$ ranges over nodes of the orbit tree. The subgroup and the marks have stayed at the original threshold even on orbits with $T_O>t$. $\blacksquare$

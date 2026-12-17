@@ -4,7 +4,8 @@ imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/2_sections.md
   - ../2_groups/3_services.md
-  - ../4_tables/2_wreath.md
+  - ../2_groups/5_compact.md
+  - ../4_tables/4_match.md
   - ../7_vectors/6_affine.md
 ---
 
@@ -14,14 +15,16 @@ The structural algorithm keeps a projection to a group called the top. The local
 
 ## Tasks and relative requests
 
-<a id="9_structure/1_matching::def::local"></a>`def::local` << [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection), [2_groups/1_presentations::def::parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
+<a id="9_structure/1_matching::def::local"></a>`def::local` << [2_groups/5_compact::def::compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact),  [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection), [2_groups/1_presentations::def::parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
 **Definition (Local diagonal test).**
 Use $\eta=\eta_d$ throughout the structural algorithm. For a nonabelian simple group $T$ embedding in $S_d$, a local group $B\in\widehat\Gamma_d$ on $m\ge1$ positions is transitive on its positions and satisfies
 $$
         \operatorname{Inn}(T)^m\le B\le\operatorname{Aut}(T)\wr S_m.
 $$
-Use the faithful action on $m$ copies of $\Delta(T)$ from [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes), with compressed generators. A local test intersects a given coset in $B^2$ with the diagonal. It is an intersection request. This includes intersection in $B$ by taking a product of two cosets, and the diagonal in the square of any section by [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets).
+Use the faithful action on $m$ copies of $Y(T)$ from [compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact). It has degree at most $3md\log d$ by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action). Give compressed generators for the actual $B$. Keep the local computations on $\Delta(T)$ of [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes) separate from this degree.
+
+A local test intersects a given coset in $B^2$ with the diagonal. It is an intersection request. This includes intersection in $B$ by taking a product of two cosets, and the diagonal in the square of any section by [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets).
 
 ---
 
@@ -84,10 +87,15 @@ Apply [agreement](../2_groups/1_presentations.md#2_groups/1_presentations::lem::
 <a id="9_structure/1_matching::lem::top"></a>`lem::top` << [def::available](#9_structure/1_matching::def::available), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection)
 
 **Lemma (Location of a request).**
-A direct intersection on an available product or a section of it uses one relative request. A compatible-table or affine-vector algorithm on such a section requires just the short requests of its own bound over that product, with no further wreath level.
+A direct intersection on an available product or a section of it uses one relative request. A compatible-table algorithm, or an affine-vector algorithm satisfying the source hypothesis of [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector), requires just the short requests of its own bound over that product, with no further wreath level. A product $B$ of a bounded number of local groups within the position limit has a faithful action of degree
+$$
+                    (1+M_0)\mathfrak{s}(d,N)^{O(1)} .
+$$
 
 **Proof.**
-Lift a direct intersection to the product as in [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets), with $q=1$ and trivial $Z$. Take full preimages before forming any wreath product as in [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath). Then [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) and [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector) have exactly the asserted form. Project the answer to the desired section. The calculation leaves the current top intact. $\blacksquare$
+Lift a direct intersection to the product as in [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets), with $q=1$ and trivial $Z$. Take full preimages before forming any wreath product as in [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath). Then [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) and [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector) have exactly the asserted form. Project the answer to the desired section. The calculation leaves the current top intact.
+
+For $B$ use the disjoint union of the actions of [local](#9_structure/1_matching::def::local). Thus degrees add, including for a diagonal in the square of one local group. A section can be handled by full preimages with its kernel on that same cover. In particular a quotient need not act faithfully on those points. The degree bound is for the ambient local group to which the test has been lifted. To impose equality on two coordinates retain the subgroup of pairs and both maps until after the diagonal test by [pair](#9_structure/1_matching::lem::pair). $\blacksquare$
 
 ---
 
@@ -136,7 +144,7 @@ The component entry and generators for its local choices can be computed using c
 
 2. **Testing extendibility.** For a specified $i\in U$ and $j\in U^z$ impose $i\mapsto j$. In the source stabilizer of $i$ the top and assigned value at $i$ form a homomorphism by the multiplication rule. On a fixed transporter they give a coset in the corresponding product. Intersect that image with the analogous possible pairs at $i,j$ on each side and pull back within the parameter coset. The analogous cosets are obtained by taking a row transporter in $A$ or $Bu$, and the image on the top and row value of the source row stabilizer. All intersections use [top](#9_structure/1_matching::lem::top).
 
-   These entries have the ternary property. A composition around an inverse agrees with the composed parameter on the known rows, and on each side the three lifts can be composed independently. Align the target by $z^{-1}$, apply [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) in $L$, then restore the alignment. This tests every row of $U$ together. Each surviving assigned row now extends separately to each incident part.
+   These entries have the ternary property. A composition around an inverse agrees with the composed parameter on the known rows, and on each side the three lifts can be composed independently. Align the target by $z^{-1}$, apply [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) in $L$, then restore the alignment. This tests every row of $U$ together. Each surviving assigned row now extends separately to each incident part.
 
    More precisely, if $T_{ij}\subseteq Lz$ records the extendible parameters sending $i$ to $j$, use the table in $L$ with entries $T_{i,k^z}z^{-1}$ for $i,k\in U$. Its movement requirement is $i^l=k$ for $l\in L$. In a product around a middle inverse the factors $z^{-1}z$ cancel, so the aligned entries inherit the same compatibility. Right multiplication by $z$ restores the original coordinates.
 
@@ -148,7 +156,7 @@ The component entry and generators for its local choices can be computed using c
 
    The maps on the indices obey the multiplication rule. Indeed composition of two lifts on the same side provides a lift for the composed parameter, and uniqueness at the starting row forces all the proposed values. Taking a difference with a fixed passing parameter gives the corresponding homogeneous maps. The rule for old values is the induction hypothesis.
 
-4. **Testing consistency.** Use rows consisting of ordered pairs of proposals ending at the same row. For each prescribed image pair, impose equality of the two proposed maps. On the source stabilizer of the pair, the two values are a homomorphism into the square of the local group at their endpoint. Its coset on a fixed transporter has to meet the diagonal. Compute this by one local test on the square, using a section if needed, and pull back by [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets). The equality entries are compatible by composition and inversion of equal maps. Align and apply [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) once more on the parameter group.
+4. **Testing consistency.** Use rows consisting of ordered pairs of proposals ending at the same row. For each prescribed image pair, impose equality of the two proposed maps. On the source stabilizer of the pair, the two values are a homomorphism into the square of the local group at their endpoint. Its coset on a fixed transporter has to meet the diagonal. Compute this by one local test on the square, using a section if needed, and pull back by [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets). The equality entries are compatible by composition and inversion of equal maps. Align and apply [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) once more on the parameter group.
 
    In this step the parameter group and the diagonal test have different roles. The first remains inside $Q_H\times B_a$. On a transporter of a pair of proposals we map its source stabilizer into $B_k^2$ for their common endpoint $k$. After the diagonal test in that square the allowed image coset is already a subcoset of the image being tested. Pulling it back requires only its generators, lifts and the kernel. No additional local factor has to be retained at the next round.
 
@@ -167,7 +175,7 @@ The intersection $A\cap Bu$ can be computed by a polynomial number of applicatio
 
 **Proof.**
 
-1. **Component tests.** By [propagate](#9_structure/1_matching::lem::propagate) compute every component entry of [partial](#9_structure/1_matching::lem::partial). Use [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) on these entries in $Q_H$. If the answer is empty, no global match exists. Otherwise lift its top representative by recovering one assignment in each component. They combine independently at fixed top. Do the same for each source generator times the representative and take differences.
+1. **Component tests.** By [propagate](#9_structure/1_matching::lem::propagate) compute every component entry of [partial](#9_structure/1_matching::lem::partial). Use [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) on these entries in $Q_H$. If the answer is empty, no global match exists. Otherwise lift its top representative by recovering one assignment in each component. They combine independently at fixed top. Do the same for each source generator times the representative and take differences.
 
 2. **Source kernels.** Adjoin the independent source kernels on components from [propagate](#9_structure/1_matching::lem::propagate). Each generator used is in the answer after the appropriate translation, the top image is full and the whole source kernel is included. This gives precisely the required coset. When there are no rows, only the top condition remains.
 

@@ -25,6 +25,25 @@ In ordinary transport $c=1$. In auxiliary transport one may use any one common u
 
 ---
 
+<a id="5_positions/4_ordinary::lem::elementary_span"></a>`lem::elementary_span` << [def::tasks](#5_positions/4_ordinary::def::tasks), [5_positions/3_batches::def::projective](3_batches.md#5_positions/3_batches::def::projective)
+
+**Lemma (One subspace by enumeration).**
+Take one subspace on each side, an actual permutation group $H\le S_t$ and the correcting algebra $C$ of [tasks](#5_positions/4_ordinary::def::tasks). There is a deterministic algorithm of bit cost
+$$
+                         2^{O(t\log(t+2))}N^{O(1)}
+$$
+that returns the empty answer or the full coset and a correcting unit for its representative. It issues no external requests.
+
+**Proof.**
+
+1. Reject unequal dimensions. For two zero spaces return $H$ with the identity unit. Otherwise use [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift) to test membership in $H$ for each permutation of the $t$ letters. Evaluate a lift of each member on the given matrices by the straight-line program from the test. Its scalar ambiguity has no effect on a subspace.
+
+2. For a fixed label $g$, apply [unit_test](2_lifts.md#5_positions/2_lifts::lem::unit_test) with the extra tensor factor one-dimensional to $U\rho(g)$ and $U'$. This gives a correcting unit on success and rejects precisely the other permutations. All tests, including those for unsuccessful labels, take polynomial time per permutation.
+
+3. The lifts commute with $C$ and their scalar defects fix subspaces. Thus the label action descends to the set of $C^\times$-orbits of subspaces. If $h_0$ succeeds, the successful labels form the right coset of the stabilizer of the source orbit through $h_0$. Generate that subgroup from the differences $hh_0^{-1}$ and compress on the original letters. Keep one unit for $h_0$. If the list is empty, reject. The number of permutations is $t!\le(t+2)^t$, including $t=0$. $\blacksquare$
+
+---
+
 <a id="5_positions/4_ordinary::lem::equalizer"></a>`lem::equalizer` << [5_positions/3_batches::def::mixed](3_batches.md#5_positions/3_batches::def::mixed), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection)
 
 **Lemma (Intersection by agreement at positions).**

@@ -1,21 +1,28 @@
-For two simple undirected graphs on $n\Ge1$ vertices of maximum degree at most $d$, \ifpartfour we seek\else we give\fi\ a deterministic isomorphism test that returns a vertex bijection on success and uses
+Given two simple undirected graphs on $n$ vertices of maximum degree at most $d$, \ifpartfive we seek\else we give\fi\ a deterministic algorithm that decides isomorphism and returns generators of both automorphism groups. For $n\Ge2$ and $d\Ge1$, \ifpartfive the target bit bound is\else the bit cost is\fi
 \begin{equation*}
-  2^{O(d)}\,n^{O(1)}
+                d^{O(\log d)}\,n^{O(1)}.
 \end{equation*}
-bit operations.
-We reduce this search to at most $n^2$ string stabilizations in permutation groups whose simple composition factors embed in the symmetric group on $\max(5,d)$ letters.
+On a positive instance it also returns one vertex bijection, which together with either group describes every isomorphism.
+\ifpartfive
+We reduce the computation to at most $4n^2$ string stabilizations in permutation groups whose simple composition factors embed in the symmetric group on $\max(5,d)$ letters.
+\fi
 \ifpartone Part~I proves the reduction and specifies the time bound still required for the group computation.\fi
 \ifpartfour\ifpartone\else
 \ifparttwo
-We show how to compare local choices while retaining all the ways to extend a partial match. For $H\Le S_t$ acting projectively on a vector space, we find all group elements carrying one subspace to another up to a unit in a commuting algebra. The elementary algorithm uses at most $t!$ polynomial-time tests. The global group algorithm and the improvement from factorial to single-exponential dependence are reserved for later parts.
+We show how to compare local choices while retaining all the ways to extend a partial match. For $H\Le S_t$ acting projectively over a finite field of characteristic $p$, we compute the coset carrying one subspace to another up to a unit in a commuting algebra, or decide it is empty. Each of at most $t!$ tests has cost polynomial in $p$ and the length of the explicit data. The global group algorithm and the improvements to the degree bound are reserved for later parts.
 \else
 \ifpartthree
-For the resulting coset intersections we track the choices shared by several nonabelian factors and express the discrepancy between two lifts on an abelian section as an affine equation. A height for finite groups measures the decrease in the remaining intersection problems. The global count and the single-exponential time bound are left to Parts~IV and~V.
+For the resulting coset intersections we track the choices shared by several nonabelian factors and express the discrepancy between two lifts on an abelian section as an affine equation. A height for finite groups measures the decrease in the remaining intersection problems. The global count and the three successive bounds are developed in Parts~IV--VI.
 \else
-We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}n^{O(1)}$. Two successive reductions of a coset intersection yield smaller faithful actions. Their number is polynomial in the original degree of the action whenever recursion is needed. The remaining factorial cost occurs inside a subspace comparison on $O(d)$ letters. Part~V will improve this operation to obtain the displayed bound.
+We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O(1)}$. Two successive reductions of a coset intersection give faithful actions that can be treated directly or have smaller degree. A separate count of the resulting requests permits a factorial search inside one subspace comparison. Parts~V and VI will reduce this local cost.
+
 \fi
 \fi
 \fi\fi
 \ifpartfour\else
-We solve the resulting coset intersections by cutting a faithful permutation action into blocks. Two successive reductions first bound the logarithms of the group orders and then give smaller faithful actions. A height for finite groups controls how often the intersection problem can recur within either reduction. The dependence on $d$ comes down to comparing two subspaces under a projective action of a permutation group on $O(d)$ letters, with one common correction by a unit in a commuting algebra. Enumerating the permutations already gives fixed-parameter tractability. We obtain the displayed bound by restricting the permutation group while retaining its action on the same letters and solving the simultaneous equations for the correction.
+\ifpartfive
+Local enumeration gives fixed-parameter tractability, and comparison of subspaces up to a common unit reduces the degree factor to $2^{O(d)}$. Part~VI supplies the last improvement.
+\else
+We obtain the degree bound by separating the cost of a local comparison from the number of recursive calls and by changing the matrix groups acting on its coordinates.
+\fi
 \fi

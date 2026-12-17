@@ -19,8 +19,8 @@
 \hypersetup{
   pdftitle={Graph Isomorphism at Bounded Maximum Degree is FPT},
   pdfauthor={Xuda Ye, Deming Chu, Guang Lin},
-  pdfsubject={A deterministic isomorphism test with single-exponential dependence on maximum degree},
-  pdfkeywords={graph isomorphism, fixed-parameter tractability, maximum degree, permutation groups},
+  pdfsubject={Deterministic graph isomorphism and automorphism group generators with quasipolynomial dependence on maximum degree},
+  pdfkeywords={graph isomorphism, fixed-parameter tractability, maximum degree, quasipolynomial time, automorphism groups},
   pdflang={en-US}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -86,24 +86,24 @@
 
 \lefttext{46}{218}{\caps{36}\color{Gold}DETERMINISTIC ALGORITHM}
 \copyat{46}{246}{346}{49}{59}{\color{white}%
-  Given two simple undirected graphs with \(n\geqslant 1\)
-  vertices each and at most \(d\) neighbors per vertex,
-  we decide whether relabeling one graph gives
-  the other. If so, we find such a relabeling.}
-\centered{606}{273}{\sizept{126}{126}\color{white}%
-  \(T(n,d)\leqslant {\color{Gold}2^{O(d)}}\,n^{O(1)}\)}
-\centered{606}{312}{\sans{47}\color{Mint}Worst-case bit operations}
+  Given two simple undirected graphs on \(n\) vertices
+  each, we decide isomorphism and give a match if
+  one exists. In either case we return generators
+  of both automorphism groups.}
+\centered{606}{273}{\sizept{111}{111}\color{white}%
+  \(T(n,d)\leqslant {\color{Gold}d^{O(\log d)}}\,n^{O(1)}\)}
+\centered{606}{312}{\sans{46}\color{Mint}Worst-case bit cost for \(n\geqslant 2\) and \(d\geqslant 1\)}
 
-% The polynomial-time range follows by substituting d = O(log n).
+% Corollary 1.1. A squared logarithm of the degree fits in O(log n).
 \fill[Fog] (0,349) rectangle (841,435);
 \centered{420.5}{383}{\sans{56}The problem is
   \textcolor{Teal}{\bfseries fixed-parameter tractable (FPT)} in the maximum degree \(d\).}
-\centered{420.5}{413}{\sans{48}The exponent of \(n\) is independent of \(d\).
-  Even for \(d=O(\log n)\), the running time is polynomial.}
+\centered{420.5}{413}{\sans{48}For every fixed \(C>0\), the running time is polynomial in \(n\) whenever \(d\leqslant 2^{C\sqrt{\log_2 n}}\).}
 
 % A witness from Paper/figures/petersen.tex. The left-hand labels are
 % already transported along the isomorphism, so equal numbers correspond.
-\centered{420.5}{485}{\displayface{77}One graph, two drawings}
+% Section 24.7 counts ten root images and twelve maps for each image.
+\centered{420.5}{485}{\displayface{77}One graph, 120 isomorphisms}
 \def\Radius{123}
 \def\Inner{60}
 \begin{scope}[shift={(188,625)}]
@@ -135,8 +135,8 @@
 \centered{420.5}{597}{\sizept{158}{158}\color{Teal}\(\cong\)}
 \centered{420.5}{635}{\sans{54}\bfseries The Petersen graph}
 \centered{420.5}{667}{\sizept{52}{52}\color{Quiet}\(n=10\qquad d=3\)}
-\centered{420.5}{779}{\sans{48}\textcolor{Teal}{\bfseries Match equal labels.}%
-  \enspace Vertex 10 has neighbors 1, 4 and 7 in both drawings. All 15 edges agree.}
+\centered{420.5}{779}{\sans{47}\textcolor{Teal}{\bfseries Equal labels give one match.}%
+  \enspace Vertex 10 has ten possible images, with twelve matches for each.}
 
 % Proof route. The middle sketch illustrates s = 16 and s^(3/4) = 8.
 \draw[fine] (46,813)--(266,813) (575,813)--(795,813);
@@ -156,9 +156,8 @@
 \end{scope}
 \stepheading{46}{934}{1}{Grow by layers}
 \copyat{46}{960}{229}{44}{53}{%
-  A match near the root can fail one layer later.
-  Use colors to record degrees, shared endpoints and new adjacencies.
-  Keep every compatible relabeling.}
+  When two edges meet in the next layer, their images must meet too.
+  Colors record these tests. Group generators keep track of every match that passes.}
 
 % 2. Group generators, coset intersection and the recurrence in Chapter 12.
 \begin{scope}[shift={(420.5,875)}]
@@ -172,27 +171,25 @@
 \end{scope}
 \stepheading{307}{934}{2}{Shrink the search}
 \copyat{307}{960}{229}{44}{53}{%
-  Permutation groups store the choices.
   Two reductions shrink \(s\) points to at most \(s^{3/4}\) per recursive call.
-  With polynomial branching, the tree has polynomial size.}
+  With polynomial branching, the total number of calls is polynomial in \(s\).}
 
-% 3. Chapter 16 improves the local cost in the transfer theorem of Chapter 12.
-\centered{682}{884}{\sizept{92}{92}%
-  \({\color{Teal}t!}\;\longrightarrow\;{\color{Ochre}2^{O(t)}}\)}
-\stepheading{568}{934}{3}{Avoid a factorial search}
+% 3. Degree factors in Chapters 16 and 24, for the same output in Theorem 12.10.
+\centered{682}{884}{\sizept{78}{78}%
+  \({\color{Teal}2^{O(d)}}\;\longrightarrow\;{\color{Ochre}d^{O(\log d)}}\)}
+\stepheading{568}{934}{3}{Lower the local cost}
 \copyat{568}{960}{227}{44}{53}{%
-  To match subspaces, we restrict the permutations of \(t=O(d)\) symbols
-  and solve for a shared change of coordinates.
-  This gives the \(2^{O(d)}\) factor.}
+  Compare subspaces to avoid a factorial search.
+  Refine the coordinates to work in smaller matrix groups.
+  Use string isomorphism on small sets.}
 
 % Formal scope and links. Lean-M2/Isomorphism/Quartic/OfCFSG.lean, GI.quartic_joint_of_cfsg.
 \fill[Deep] (0,1080) rectangle (841,1189);
 \lefttext{46}{1110}{\caps{32}\color{Gold}LEAN 4\enspace\textperiodcentered\enspace M2}
 \copyat{46}{1133}{402}{38}{47}{\color{white}%
-  Assuming the classification of finite simple groups,
-  Lean verifies \\
-  \(T(n,d)\leqslant 2^{a d^4}(n+2)^b\) for absolute constants \(a,b\).\\
-  The sharper bound above remains to be formalized.}
+  Assuming the classification of finite simple groups, Lean verifies\\
+  \(2^{a d^4}(n+2)^b\) for decision and a witness, with absolute \(a,b\).\\
+  The sharper bound and group generators await formalization.}
 \lefttext{475}{1110}{\caps{32}\color{Gold}\href{\Site}{PROJECT}}
 \lefttext{475}{1137}{\sans{40}\color{white}%
   \href{\Site Paper/main.pdf}{Paper}\enspace\textperiodcentered\enspace

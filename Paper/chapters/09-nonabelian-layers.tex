@@ -38,7 +38,7 @@ For a nonabelian simple $T$ embedding in $S_d$, a \emph{local group} on $m$ posi
 \begin{equation}\label{eq:local-group}
             \Inn(T)^m\Le B\Le\Aut(T)\wr S_m,\qquad 1\Le m\Le M_0 .
 \end{equation}
-Use the faithful action on $m$ copies of $\Delta(T)$ from \eqref{eq:letters}. A \emph{local diagonal test} intersects a given coset in $B^2$ with $\{(b,b):b\in B\}$.
+Give compressed generators of the actual $B$ on $m$ copies of $Y(T)$ from Definition~\ref{def:compact-action}. The action is faithful and its degree is at most $3md\log d$ by \eqref{eq:compact-action}. We may still use $\Delta(T)$ from \eqref{eq:letters} to calculate with individual maps. A \emph{local diagonal test} intersects a given coset in $B^2$ with $\{(b,b):b\in B\}$.
 \end{definition}
 
 The diagonal test includes intersection in $B$, by taking a product of cosets. For a section $U/V$ of $B$, suppose we seek equality modulo $V$ on a given coset of pairs in $U^2$. Project the coset to $(U/V)^2$ and take the full preimage of this image in $U^2$. Test equality there in $B^2$ and project the diagonal answer to $(U/V)^2$. A pair of equal quotient values always admits identical lifts in the full preimage, since it includes both denominator kernels in its source group. Those identical lifts need not belong to the original coset. Pull the quotient answer back \emph{inside the original coset of pairs} by Lemma~\ref{lem:presentations-maps}. This last operation retains exactly the original pairs agreeing modulo $V$.
@@ -51,7 +51,13 @@ A \emph{current top} starts at $Q$ and may be restricted to subgroups. An extens
 We keep these requests separate from recursive ordinary tasks. For instance, placing the whole current kernel into the top would make an ordinary task vacuous and leave a request as large as the original intersection. In the reductions we shall specify every change to the top, including the size of a new permutation action or the structure of a terminal kernel.
 
 % PP Pseudo-Proofs/9_structure/1_matching.md#9_structure/1_matching::lem::top
-Direct intersection on an available product is covered by \eqref{eq:short-wreath} with $q=1$ and trivial $Z$. The compatible table procedure of Proposition~\ref{prop:short-tables} and the vector procedure of Proposition~\ref{prop:relative-affine} can also be used on a section of an available product. Take full preimages as in \eqref{eq:wreath-quotient} before forming the wreath product. Their requests are then short requests over that product, with no additional wreath level. In each case project the answer back to the desired section.
+Direct intersection on an available product is covered by \eqref{eq:short-wreath} with $q=1$ and trivial $Z$. We may also use Proposition~\ref{prop:short-tables} on a section of an available product. For affine vector transport we use Proposition~\ref{prop:relative-affine} when the linear part has the required source. We shall verify this condition by tracing the modules back to a single permutation cover. Take full preimages as in \eqref{eq:wreath-quotient} before forming the wreath product. Their requests are then short requests over that product, with no additional wreath level. In each case project the answer back to the desired section. For $t$ rows charge $(d+t+2)^{O(1)}$ requests by \eqref{eq:short-table-cost}. For an affine space of prime-field dimension $u$ charge $(d+u+2)^{O(1)}$ by \eqref{eq:relative-affine}. We shall give the row counts and dimensions before estimating the lengths of the records in which these objects are stored.
+
+For a product of a bounded number of local groups take the disjoint union of their faithful domains. A square for a diagonal test acts on two disjoint copies. Including such squares, this gives the degree bound
+\begin{equation}\label{eq:local-domain}
+                        (1+M_0)\mathfrak{s}(d,N)^{O(1)} .
+\end{equation}
+A section can be treated on the same cover by full preimages. The degree bound concerns the ambient local group to which the test has been lifted. Its quotient may have no faithful action on the same points. In particular we keep both maps out of a group of pairs until after equality has been imposed.
 
 % PP Pseudo-Proofs/9_structure/1_matching.md#9_structure/1_matching::lem::pair
 \begin{lemma}\label{lem:paired-pullback}
@@ -126,7 +132,7 @@ Join two rows when they share a part on either side. At a fixed top the common a
 \begin{proof}
 At the fixed top take one lift in each operand. All choices are obtained by applying the respective source part kernels on the left. Each component is a union of whole parts on both sides, and the choices on distinct parts of one side are independent. This proves the independence assertion.
 
-For the table follow an assignment, the inverse of another with the same target component, and a third from the resulting source component. For each side compose its three witnessing lifts with the middle one inverted. They stay in $A$ or in $Bu$ by ternary closure, and their maps agree on the specified component by \eqref{eq:row-law}. Thus the top values satisfy \eqref{eq:table-law}. Each entry is empty or a coset by Lemma~\ref{lem:presentations-solution-coset}.
+For the table follow an assignment, the inverse of another with the same target component, and a third from the resulting source component. For each side compose its three witnessing lifts with the middle one inverted. They stay in $A$ or in $Bu$ by ternary closure, and their maps agree on the specified component by \eqref{eq:row-law}. Thus the top values satisfy \eqref{eq:table-law}. Using the same entry three times gives \eqref{eq:ternary}, so the subgroup argument following that formula proves that each entry is empty or a coset.
 \end{proof}
 
 % PP Pseudo-Proofs/9_structure/1_matching.md#9_structure/1_matching::lem::propagate
@@ -164,7 +170,7 @@ The parameter group throughout remains in $Q_H\times B_a$. The square $B_k^2$ wa
 
 \subsection*{Recovering the choices}
 
-Project the successful parameter cosets to the top and combine the branches by Lemmas~\ref{lem:component-table} and~\ref{lem:presentations-cosets}. Keep their individual image maps. For a specified top in the union, membership finds a successful branch and lifting recovers an assignment from the stored maps. In any one successful branch $Lz$ take the kernel of the top map on $L$ and evaluate its generators by the homogeneous assignments. This gives all component choices at top identity. Indeed left multiplication by such a choice preserves a successful assignment and its root image. Conversely the difference of assignments at the same top is such a choice. Thus a single successful branch suffices for this kernel. The balls, proposals and pairs all have polynomial size in the row count, and every table and image calculation uses the stated available products.
+Project the successful parameter cosets to the top and combine the branches by Lemmas~\ref{lem:component-table} and~\ref{lem:presentations-cosets}. Keep their individual image maps. For a specified top in the union, membership finds a successful branch and lifting recovers an assignment from the stored maps. In any one successful branch $Lz$ take the kernel of the top map on $L$ and evaluate its generators by the homogeneous assignments. This gives all homogeneous component choices at top identity. Indeed left multiplication by such a choice preserves a successful assignment and its root image. Conversely the difference of assignments at the same top is such a choice. Thus a single successful branch suffices for this kernel. To count the tests let $t$ be the total number of rows. Each starting row is incident with one part on either side. At most $2t^2+t$ proposals are present in a round, including the old values. Thus the table comparing proposals has at most $(2t^2+t)^2$ rows. The tests for extending a value use pairs of original rows and the two choices of side. Each entry calls for a bounded number of image intersections and pullbacks. There are at most $t+1$ rounds for each of at most $t$ root images, and at most $t^2$ component pairs. All counts are polynomial in $t+2$ before any charge for writing the local permutations.
 \end{proof}
 
 % PP Pseudo-Proofs/9_structure/1_matching.md#9_structure/1_matching::thm::diagonal
@@ -262,7 +268,7 @@ Adjoining the groups $P_O$ independently to $\rho(D)$ gives an ambient group wit
 The image of the ambient row stabilizer on its fiber is a local group in the sense of \eqref{eq:local-group}.
 \end{lemma}
 \begin{proof}
-Use the disjoint union of the domains $\Delta(T)$ for the simple factors of a row as its fiber. Conjugation gives bijections of these fibers, computable by Proposition~\ref{prop:effective-letters}. Definition~\ref{def:linked-rows} gives faithful coordinates on automorphisms. The independent product is normalized by $\rho(D)$, and the latter's top kernel is contained in the product. This proves the kernel assertion. Taking the row images of \eqref{eq:stage-kernel} gives \eqref{eq:row-supplements}.
+Use the disjoint union of the compact domains $Y(T)$ for the simple factors of a row as its fiber. At every position choose an identification with the reference group $T$. If $\iota_i:T\to T_i$ is the chosen map and $c_g:T_i\to T_j$ is the conjugation, the transition is $\iota_i c_g\iota_j^{-1}$ in right action notation. Intermediate identifications cancel, giving \eqref{eq:row-law}, with actual transporters identifying the fibers in each orbit. By Lemma~\ref{lem:compact-action} and Proposition~\ref{prop:effective-letters} the actions are computable, faithful on the automorphisms and of degree at most $3|O|d\log d$ in row $O$. The independent product is normalized by $\rho(D)$, and the latter's top kernel is contained in the product. This proves the kernel assertion. Taking the row images of \eqref{eq:stage-kernel} gives \eqref{eq:row-supplements}.
 
 At a fixed row the stabilizer image contains $P_O$ as a normal subgroup. In particular it contains all the inner maps and is transitive on positions. Modulo $P_O$ it is an image of a subgroup of $Q_0$, so the entire group belongs to $\widehat\Gamma_d$ by extension and section closure. The position limit follows from \eqref{eq:stage-row-group}.
 \end{proof}
@@ -284,7 +290,7 @@ where $\pi$ also denotes the induced top map. Intersect the image coset with the
 \end{equation}
 since $F_{\rm na}$ is centerless and commutes with $F_{\rm ab}$. Conversely any pair agreeing modulo $F_{\rm ab}$ agrees in both images. For trivial discrepancy project to either coordinate and undo the translation in \eqref{eq:stage-alignment}.
 
-The group in \eqref{eq:paired-upper} has top $Q_H$ and two independent copies of every current kernel factor modulo its portion of $F$. Generate it by simultaneous lifts of top generators and the two independent kernel lists. On the two copies of the cover, use the union of the two top parts as top domain. The pointwise condition in \eqref{eq:ordinary-cover} still detects the appropriate local coordinate in either copy. Thus the two upper calls have multiplicities one and two, respectively. At the end of the stages in \eqref{eq:two-stages}, the only remaining upper factors are copies of $P_i/F_i$. Each nontrivial one has potential at most $\Phi-1$ by \eqref{eq:ordinary-potential} and the height drop.
+The group in \eqref{eq:paired-upper} has top $Q_H$ and two independent copies of every current kernel factor modulo its portion of $F$. Generate it by simultaneous lifts of top generators and the two independent kernel lists. We may first take separate top parts on the two covers. To keep the presentation small over repeated calls we will synchronize the lifts on one common top domain when we count the recursive calls. The pointwise condition in \eqref{eq:ordinary-cover} still detects the appropriate local coordinate in either copy. Thus the two upper calls have multiplicities one and two, respectively. At the end of the stages in \eqref{eq:two-stages}, the only remaining upper factors are copies of $P_i/F_i$. Each nontrivial one has potential at most $\Phi-1$ by \eqref{eq:ordinary-potential} and the height drop.
 \end{proof}
 
 \subsection*{The projections in the first stage}
@@ -366,11 +372,11 @@ For $J$ from a row of parent $i$, including $J=1$, exactly one of the following 
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
 \item No projection of $R_D$ has a large support at threshold $\alpha$. Then $h(J)\Le j_i-1$.
 \item The maximal supports $X_u$ for $u\in D$ have common size $s>\alpha t$, and $Y=\prod_{u\in D}A_{X_u}$ is not contained in $J$. Then $\varphi(J)\Le\Phi-\delta$.
-\item The same supports exist and $Y\Le J$. The two quotient maps
+\item The same supports exist and $Y\Le J$. We have two jointly faithful quotient maps
 \begin{equation}\label{eq:support-images}
-                 J\longrightarrow M=J/C_J(Y),\qquad J\longrightarrow D_0=J/Y
+                 J\longrightarrow M=J/C_J(Y),\qquad J\longrightarrow D_0=J/Y.
 \end{equation}
-are jointly faithful. The group $M$ has unique minimal normal subgroup the inner image of $Y$, and
+The group $M$ has unique minimal normal subgroup the inner image of $Y$, and
 \begin{align}
       h(D_0)&\Le j_i-1,\qquad
       \tau(D_0)\Le |D|\bigl(10(t-s)+11\bigr),\label{eq:complement-cost}\\
@@ -460,7 +466,7 @@ Let $Y_A$ be the product of the independent diagonals from Lemma~\ref{lem:main-l
 \end{equation}
 Indeed in this intersection every selected row has a value in $Y_O$ and the other rows are trivial. Within a selected class the main maps come from a single lift. Their value in one row determines all the other values by the main identification, so the tuple is the diagonal already contained in $A$. Conversely that entire diagonal belongs to the intersection.
 
-The ambient quotient on the right of \eqref{eq:main-denominator} has independent factors $D_O$ on selected rows and $A_O$ elsewhere. A cover keeps the top domain and the original letters of each row, using independent row generators and simultaneous top lifts, with $Y^+$ included in the denominator. This is why no faithful representation of a residual quotient on the same letters is needed. A trivial-top lift fixing a row pointwise has trivial image at that row in the quotient.
+The ambient quotient on the right of \eqref{eq:main-denominator} has independent factors $D_O$ on selected rows and $A_O$ elsewhere. Here $Y(A_t)$ consists of the natural letters. A cover keeps the top domain and these same letters of each row, using independent row generators and simultaneous top lifts, with $Y^+$ included in the denominator. This is why no faithful representation of a residual quotient on the same letters is needed. A trivial-top lift fixing a row pointwise has trivial image at that row in the quotient.
 
 Intersect the image of the expanded answer in $A^+/Y^+$ with the image of $A$ and pull back inside the expanded answer. Equality of images here means that the difference belongs to $\widehat A\cap Y^+=Y_A\Le A$, so the membership is exact. Remove $z$ on the right and use the corresponding quotient on the second side, then restore $z$. Neither embedding in \eqref{eq:main-denominator} has to fill its target. The child estimates follow from \eqref{eq:complement-cost} on the selected rows, \eqref{eq:unselected} on the others and the sum of \eqref{eq:stage-row-mass} over disjoint rows.
 \end{proof}
@@ -544,7 +550,7 @@ The second assertion follows from \eqref{eq:complement-cost}. For the first appl
 
 If $A_s$ is of type I then $s<t$, since the original $A_t$ has type II. The inner group, the signs and the permutation on $D$ give
 \begin{equation*}
-                    h(M_Y)\Le\varpi(A_s)+1+h(\Gamma)\Le j_i-1
+                    h(M_Y)\Le\varpi(A_s)+1+h(\Gamma)\Le j_i-1,
 \end{equation*}
 by \eqref{eq:price-gap} and \eqref{eq:support-position}. Both components of \eqref{eq:support-images} thus have the height drop. If $A_s$ has type II, the test \eqref{eq:distinguished} must have failed. When $h(C_D)\Le h(C_D/Y)$ we again have the height drop. Otherwise $h(C_D)\Le h(M_Y)$ by joint faithfulness. Hence
 \begin{equation*}
@@ -579,13 +585,13 @@ Combining this lower bound with \eqref{eq:distinguished} and \eqref{eq:distingui
              \varpi(A_t)-\varpi(A_s)+
                \log\frac{|O|\tau(A_t)}{|D|(\tau(A_s)+11)}\Le\eps_1 .
 \end{equation}
-The price difference is a nonnegative integer. By \eqref{eq:large-degree}, both masses are linear in the degree with $11/\tau(A_s)<2^{-30}$. The log term is therefore at least $-\log(1+2^{-30})$. The integer difference is less than one, hence zero. Exponentiating and using
+The price difference is a nonnegative integer. By \eqref{eq:large-degree}, both masses are linear in the degree with $11/\tau(A_s)<2^{-30}$. The log term is therefore at least $-\log(1+2^{-30})$. The integer difference is less than one, hence zero. Exponentiating gives
 \begin{equation*}
-                  |O|/|D|\Le(1+2^{-13})(1+2^{-30})<(1-2^{-11})^{-1}
+                  |O|/|D|\Le(1+2^{-13})(1+2^{-30})<(1-2^{-11})^{-1}.
 \end{equation*}
-proves \eqref{eq:distinguished-size}. Two disjoint orbits of this size cannot occur.
+This proves \eqref{eq:distinguished-size}. Two disjoint orbits of this size cannot occur.
 
-Consider the image on $D$ of the kernel in $C_O$ fixing all other positions and their letters pointwise. It is normal in $C_D$, and its intersection with $Y$ is all or trivial by transitivity on the simple factors. In the latter case $Y$ would embed in the quotient by this image, a section of the action on the other $e=|O|-|D|$ positions. That action has mass at most $e(10t-2)$ by \eqref{eq:mass-permutation}, allowing $10e$ for the permutation and $10(t-1)-2$ per position. This includes $e=0$. But
+Both $s$ and $t$ are at least seven, so the compact domains used here are the natural letters. Consider the image on $D$ of the kernel in $C_O$ fixing all other positions and their letters pointwise. It is normal in $C_D$, and its intersection with $Y$ is all or trivial by transitivity on the simple factors. In the latter case $Y$ would embed in the quotient by this image, a section of the action on the other $e=|O|-|D|$ positions. That action has mass at most $e(10t-2)$ by \eqref{eq:mass-permutation}, allowing $10e$ for the permutation and $10(t-1)-2$ per position. This includes $e=0$. But
 \begin{equation}\label{eq:pure-mass}
                          e(10t-2)<|D|(10s-13)=\tau(Y),
 \end{equation}
@@ -648,7 +654,7 @@ The row stabilizer image on the distinguished supports contains all the inner ma
 
 Pull $W_0$ back inside each of the two sides and compute the new top and row projections. If any shrinks, keep only the new top and individual conditions from this round. Transfer them back through the common right translation, keep the original links and all earlier individual conditions, and recompute the expanded sides by Lemma~\ref{lem:one-expanded-side}. Apply Proposition~\ref{prop:common-projections} again and find the distinguished orbits afresh. The simultaneous pullback has served only to discover the new individual conditions. Carrying it over in full could couple different classes at a fixed top and invalidate the independence used to compute \eqref{eq:distinguished-image}.
 
-Every genuine solution survives a restart. The new sides are contained in the earlier ones because all earlier conditions are kept. At least one actual projected value has been excluded, so some nonempty side has strictly decreased even after discarding the simultaneous condition. Its order has at least halved. The sum of the two initial log orders bounds the number of restarts, proving the assertion.
+Every genuine solution survives a restart. The new sides are contained in the earlier ones because all earlier conditions are kept. At least one actual projected value has been excluded, so some nonempty side has strictly decreased even after discarding the simultaneous condition. Its order has at least halved. The sum of the two initial log orders bounds the number of restarts. If the sides have permutation covers on at most $v$ points each, we can use $2\log(v!)$. More generally we may sum the logarithms of the orders of the explicit containing products. There is no factor counting the elements discarded in a restart.
 \end{proof}
 
 In the final round choose a \emph{single} value $w\in W_0$ and lifts $a\in A_1$, $b\in B_1z_1$ with $\xi(a)=\xi(b)=w$. These lifts may still differ on full rows. Right translation by $a^{-1}$ gives

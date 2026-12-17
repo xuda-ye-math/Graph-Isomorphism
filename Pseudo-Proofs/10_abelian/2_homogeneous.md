@@ -184,4 +184,4 @@ In the cyclic case a homogeneous task is terminal. In the split case it gives at
                     \log |R_j|\le\log |J_j|\le14\eta(u/b)\log p
    $$
 
-   by [primitive](../2_groups/2_sections.md#2_groups/2_sections::lem::primitive). Normality of $K,K'$ in $L$ gives the transport of pairs. Each image is a section of $K$. $\blacksquare$
+   by [primitive](../2_groups/2_sections.md#2_groups/2_sections::lem::primitive). If $g\in L$ carries block $j$ to block $k$, conjugation takes $K_j$ to $K_k$ and preserves $K^\prime$. It carries the kernel of the action on the first block to the corresponding kernel on the second, since it identifies the full block spaces. Hence it induces an isomorphism $J_j\to J_k$ carrying $R_j$ onto $R_k$. This conclusion concerns the abstract pairs, even when a particular simple copy inside the block was chosen separately. Each image is a section of $K$. $\blacksquare$

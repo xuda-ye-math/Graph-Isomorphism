@@ -4,6 +4,7 @@ imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/3_services.md
   - ../2_groups/4_mass.md
+  - ../2_groups/5_compact.md
   - ../8_height/3_closure.md
   - ../9_structure/1_matching.md
   - ../9_structure/2_layers.md
@@ -23,7 +24,9 @@ The potential controls how many times the recursion can pass through an intersec
 <a id="11_bounds/1_tasks::def::scale"></a>`def::scale` << [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes), [9_structure/1_matching::def::ordinary](../9_structure/1_matching.md#9_structure/1_matching::def::ordinary), [9_structure/1_matching::def::available](../9_structure/1_matching.md#9_structure/1_matching::def::available), [10_abelian/1_equations::def::preliminary](../10_abelian/1_equations.md#10_abelian/1_equations::def::preliminary), [10_abelian/2_homogeneous::def::vector](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::vector), [9_structure/2_layers::def::schedule](../9_structure/2_layers.md#9_structure/2_layers::def::schedule), [9_structure/2_layers::def::potential](../9_structure/2_layers.md#9_structure/2_layers::def::potential)
 
 **Definition (Initial scale and task tree).**
-Start with one ordinary task C of input length $N$ as in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Its kernel is $\prod_i P_i$ and its original top is $Q$. Use $X=16+N$ and $\eta=\eta_d$. Keep the request scale $\mathfrak{q}_d=2^{r_d^2}$ fixed throughout this tree.
+Start with one ordinary task C. Let $b_0\ge16$ bound $d$ and the sum of the initial top and local cover degrees. Its kernel is $\prod_i P_i$ and its original top is $Q$. Use $X=16+b_0$ and $\eta=\eta_d$. Take a compressed input of measure $b_0\le N\le b_0^{O(1)}$ in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Such an input consists of generator arrays, partitions, representatives, denominators and generator images on the initial domains. Extra lifts for recovering an answer on a preceding presentation stay with the caller.
+
+The estimate $X$ controls the number of tasks. It stays fixed even if constructing one task uses lists with $(\mathfrak q_d b_0)^{O(1)}$ entries. Those lists will be used for local group calculations.
 
 Each C node performs the entire two-stage schedule<sup>[schedule](../9_structure/2_layers.md#9_structure/2_layers::def::schedule)</sup>. Its actual recursive children are the final upper groups, projected intersections and tasks from abelian equations. The other nodes are preliminary intersections R and homogeneous vector tasks V. Use the masses and potentials in [potential](../9_structure/2_layers.md#9_structure/2_layers::def::potential), [preliminary](../10_abelian/1_equations.md#10_abelian/1_equations::def::preliminary) and [vector](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::vector). A trivial top-kernel C or R is handled by the top as local work. A terminal V needs no recursive children.
 
@@ -109,7 +112,7 @@ Here [path](#11_bounds/1_tasks::lem::path) bounds $k(t)$, and the initial mass i
 <a id="11_bounds/1_tasks::lem::covers"></a>`lem::covers` << [def::scale](#11_bounds/1_tasks::def::scale), [2_groups/1_presentations::def::presentation](../2_groups/1_presentations.md#2_groups/1_presentations::def::presentation), [9_structure/1_matching::def::ordinary](../9_structure/1_matching.md#9_structure/1_matching::def::ordinary), [10_abelian/2_homogeneous::def::vector](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::vector), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
 **Lemma (Concrete covers and local copies).**
-All child presentations, top maps and independent copies can be constructed as permutation quotients preserving the pointwise condition. All the reset actions use the faithful domains of [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes).
+All child presentations, top maps and independent copies can be constructed as permutation quotients preserving the pointwise condition. For the reset actions use the faithful domains of [compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact).
 
 **Proof.**
 
@@ -119,7 +122,9 @@ All child presentations, top maps and independent copies can be constructed as p
 
    For the synchronization in the paired construction, if the two covers give permutations $t_1,t_2$ on $\Delta$ with the same top element, then $t_1t_2^{-1}$ is in the top denominator. Prepend this element on $\Delta$ alone to the second lift. Now the two top permutations are the same. One copy of the top domain and two copies of each local part realize the desired pair without requiring equal local permutations.
 
-2. **Resets.** For nonabelian projections use disjoint copies of $\Delta(T)$ on the simple factors, retaining the top cover. Choose identifications within each simple type once and use the actual conjugation maps between the copies by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). Each automorphism acts faithfully there, so the pointwise condition holds. The top and conjugation determine the projected image. Adjoin independent local maps on their respective domains. In [first](../9_structure/2_layers.md#9_structure/2_layers::prop::first) combine a selected class into one part. Fixing it fixes its representative coordinate. In [expand](../9_structure/3_alignment.md#9_structure/3_alignment::prop::expand) and [second](../9_structure/4_common.md#9_structure/4_common::thm::second) use the natural letters, grouping the orbits or rows specified there.
+2. **Resets.** For nonabelian projections use disjoint copies of $Y(T)$ on the simple factors, retaining the top cover. Choose identifications within each simple type once and use the actual conjugation maps between the copies by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). Each automorphism acts faithfully there by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action), so the pointwise condition holds. The top and conjugation determine the projected image. Adjoin independent local maps on their respective domains.
+
+   In [first](../9_structure/2_layers.md#9_structure/2_layers::prop::first) combine a selected class into one part. Fixing it fixes its representative coordinate. In [expand](../9_structure/3_alignment.md#9_structure/3_alignment::prop::expand) and [second](../9_structure/4_common.md#9_structure/4_common::thm::second) use the natural letters, grouping the orbits or rows specified there.
 
    In [nonprincipal](../10_abelian/1_equations.md#10_abelian/1_equations::prop::nonprincipal) take the top and the actual conjugation maps on the simple factors of each orbit. If $g,h$ agree on these data, $gh^{-1}$ has trivial top and centralizes the simple product at each source orbit. Its affine action there is trivial by [faithful](../10_abelian/1_equations.md#10_abelian/1_equations::lem::faithful). Thus the permutation data determine the joint image, even though the matrices for the vector calculation are stored separately. Use the respective domains also for the independent copies.
 

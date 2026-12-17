@@ -117,7 +117,7 @@ For a passing top value $q$, choose one lift $g\in D$ and, separately for each $
 
 This argument constructs the right operand of \eqref{eq:preliminary} as a coset. Correct a lift of the top representative and a lift of each top source generator times that representative. Multiplying each of the latter answers by the inverse of the first gives lifts of the source generators. Over the identity one still needs the full product $\prod_\alpha\Stab_{K_\alpha}(x_\alpha)$. For each $\alpha$ restrict the source subgroup of a successful entry in its row to $\Gamma$ and take the component image. Indeed every local stabilizer element lifts to $\Gamma$, and such a lift satisfies exactly the source test for that row. All these operations use Lemma~\ref{lem:presentations-maps}.
 
-Finally impose \eqref{eq:preliminary} and pull back to $D$. Only here are the corrections required to come from one element. A row with $K_\alpha=1$ could already have rejected a top value. It can be discarded from the independent kernel only after the table test.
+Finally impose \eqref{eq:preliminary} and pull back to $D$. Only here are the corrections required to come from one element. A row with $K_\alpha=1$ could already have rejected a top value. It can be discarded from the independent kernel only after the table test. In particular, if every $K_\alpha$ is trivial, the product of the copies contributes nothing. Then $D^\circ$ already contains the whole independent kernel, the preliminary intersection reduces to a top calculation and no child of positive mass is needed.
 \end{proof}
 \fi
 
@@ -153,7 +153,7 @@ Write $\pi_i:\Gamma\to P_i/F_i$ for the projection and $\kappa_O:\Gamma\to K_O$ 
 \end{equation}
 For the surjection from $\pi_i(\Gamma)$, lift to $\Gamma$ and apply $\kappa_O$. This gives the required section with its map.
 
-Finally $K_O$ contains all inner maps on $U_O$ and is transitive on the positions. The same holds for $B_O$, a quotient of $R_O$ and hence a section of the current $H$. Since $|T_j|\Ge2$, the inner maps give the lower bound on $\log|K_O|$ and the section gives the upper bound in \eqref{eq:orbit-order}. This verifies the position limit in the definition of a local group. The position permutation costs at most $14\eta|O|$ in log order by Lemma~\ref{lem:primitive-bounds}. The automorphisms cost at most $2\eta$ per position by \eqref{eq:automorphism-order}. Sum over the orbits and use $r\Le\dim V$, since every $V_j$ is nonzero.
+Finally $K_O$ contains all inner maps on $U_O$ and is transitive on the positions. The same holds for $B_O$, a quotient of $R_O$ and hence a section of the current $H$. Since $|T_j|\Ge2$, the inner maps give the lower bound on $\log|K_O|$ and the section gives the upper bound in \eqref{eq:orbit-order}. This verifies the position limit in the definition of a local group. On $|O|$ copies of $Y(T_j)$ the faithful degree is at most $3|O|d\log d$ by \eqref{eq:compact-action}. The affine transitions on the $V_j$ are computed separately using the same generators. The position permutation costs at most $14\eta|O|$ in log order by Lemma~\ref{lem:primitive-bounds}. The automorphisms cost at most $2\eta$ per position by \eqref{eq:automorphism-order}. Sum over the orbits and use $r\Le\dim V$, since every $V_j$ is nonzero.
 \end{proof}
 
 % PP Pseudo-Proofs/10_abelian/1_equations.md#10_abelian/1_equations::prop::nonprincipal
@@ -161,11 +161,11 @@ Finally $K_O$ contains all inner maps on $U_O$ and is transitive on the position
 A nonprincipal equation of charge $v$ gives at most one preliminary intersection, of mass at most $v$. Its factors $K_O$ are mutually isomorphic and each acts faithfully on a simple $\F_p$-module of dimension at most $\dim V_O$. Other requests for the equation are relative to the top or to a local group.
 \end{proposition}
 \begin{proof}
-Transport zero to $w$ for the affine action. For a possible movement $O\mapsto O'$ use \eqref{eq:component-pullback} with the map from the stabilizer in $D$ onto $B_O$. Lemma~\ref{lem:orbit-faithful} permits the whole affine calculation on this image. Lift generators to obtain its matrices and use Proposition~\ref{prop:relative-affine} with $G=B_O$. The result gives the full entry after lifting and translation. In particular we need no enumeration of $B_O$.
+Transport zero to $w$ for the affine action. For a possible movement $O\mapsto O'$ use \eqref{eq:component-pullback} with the map from the stabilizer in $D$ onto $B_O$. Lemma~\ref{lem:orbit-faithful} permits the whole affine calculation on this image. Lift generators to obtain its matrices. The linear action on $V_O$ pulls back to a direct summand of $V$ restricted to the orbit stabilizer. Here $V$ is itself a subquotient of the current elementary section $E/E_0$, so $V_O$ is a subquotient after restriction as well. Thus we may use Proposition~\ref{prop:relative-affine} with $G=B_O$, retaining the degree of the current cover in the input bound. We trace all such sources together when counting the cost of the structural reduction. The result gives the full entry after lifting and translation. In particular we need no enumeration of $B_O$. If $s=\dim_{\F_p}V$, there are at most $s$ nonzero orbit sums. The comparison uses at most $s^2$ relative affine calls of dimension at most $s$ and one top table on at most $s$ rows, even if the matrices for an individual $B_O$ require a long description.
 
 Apply Lemma~\ref{lem:independent-copies} with $v_O=(\dim V_O)\log p$. These charges sum to $v$ by \eqref{eq:orbit-sums}. Conjugation before the restriction to successful top values identifies the $K_O$ with one another, and the simple faithful actions were obtained in Lemma~\ref{lem:orbit-faithful}.
 
-For the cover use the old top and the actual conjugation maps on copies of $\Delta(T_j)$, grouped by $O$. Proposition~\ref{prop:effective-letters} supplies the maps between these sets. Two elements with the same top and the same maps have quotient centralizing every $U_O$. Its affine action is trivial by the lemma. The permutation data therefore determine the joint image, and the independent copies act on their respective parts with the pointwise condition of \eqref{eq:ordinary-cover}.
+For the cover use the old top and the actual conjugation maps on copies of $Y(T_j)$, grouped by $O$. Lemma~\ref{lem:compact-action} supplies the maps in a common model. Two elements with the same top and the same maps have quotient centralizing every $U_O$. Its affine action is trivial by the lemma. The permutation data therefore determine the joint image, and the independent copies act on their respective parts with the pointwise condition of \eqref{eq:ordinary-cover}.
 \end{proof}
 
 There are two different size estimates here. The order estimate \eqref{eq:orbit-order} still contains $\eta$. The charge of the task counts only vector coordinates. We must keep the latter estimate when the computation is repeated, since payment of a factor depending on $d$ at every repetition would affect the exponent of the input length.
@@ -264,11 +264,11 @@ At each restart the algebra $E=\F_p[A]$ on $U$ is a field. It is commutative and
 
 Within $D$ we now look for independent reasons why its elements might fail to centralize one another. Suppose $B_1,\ldots,B_{j-1}$ have been chosen. As long as $C_D(B_1\cdots B_{j-1})$ is larger than $A$, choose a minimal normal subgroup of $L/A$ inside
 \begin{equation*}
-                         C_D(B_1\cdots B_{j-1})/A
+                         C_D(B_1\cdots B_{j-1})/A,
 \end{equation*}
 and take its preimage $B_j$. For the first choice the available group is $D/A$. All centralizers here are normal in $L$ and contain $A$. To choose the subgroup, intersect an ascending chief series of $L/A$ with the available group and take the first nontrivial intersection. It embeds equivariantly into the corresponding chief factor, since the preceding intersection is trivial. Its image is a nontrivial normal subgroup for the whole action and hence the whole chief factor. This proves minimality and gives a construction by Proposition~\ref{prop:quotient-algorithms}.
 
-An abelian $B_j$ gives the enlargement already described. Otherwise $Z(B_j)=A$. In fact $A$ is central in $B_j$, and for a nonabelian chief factor the quotient $B_j/A$ is centerless. For an elementary abelian chief factor commutation gives a nonzero alternating pairing into $A$. Its radical is invariant under $L$ and is proper, hence zero by minimality. In both cases a noncentral element of $B_j$ belongs to the previous centralizer and leaves the next one. Thus each choice strictly decreases the available centralizer or restarts with a larger $A$. The number of strict changes in either chain is bounded by $\log|K|$.
+An abelian $B_j$ gives the enlargement already described. Otherwise $Z(B_j)=A$. In fact $A$ is central in $B_j$, and for a nonabelian chief factor the quotient $B_j/A$ is centerless. For an elementary abelian chief factor commutation gives a nonzero alternating pairing into $A$. Its radical is invariant under $L$ and is proper, hence zero by minimality. In both cases a noncentral element of $B_j$ belongs to the previous centralizer and leaves the next one. Thus each choice strictly decreases the available centralizer or restarts with a larger $A$. There are at most $\log|K|$ enlargements of $A$ and, for each fixed $A$, at most $\log|K|$ strict decreases of the centralizer.
 
 When the centralizer reaches $A$, put $B=A\prod_j B_j$. Different $B_j$ commute, and each intersects the product of the others and $A$ in exactly $A$, by its center. Also $C_D(B)=A$. Test homogeneity on $B$ itself and return $B$ if the test fails. We can now assume $U|_B$ homogeneous. It remains to show that $A$ satisfies \eqref{eq:terminal-index}.
 
@@ -313,10 +313,10 @@ Here maximality means that the only strictly coarser invariant partition is the 
 
 % PP Pseudo-Proofs/10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::prop::split
 \begin{proposition}\label{prop:homogeneous-split}
-In the cyclic case of Lemma~\ref{lem:cyclic-split} the homogeneous task is terminal. A split gives at most $b^2$ homogeneous tasks with kernel images $J_j$ and simple dimension $u/b$, and at most one preliminary intersection of mass at most $u\log p$ with kernel factors $R_j$. All are sections of $K$. The action of $L$ transports the pairs $(J_j,R_j)$.
+For a homogeneous task with the inherited permutation source of Proposition~\ref{prop:relative-affine}, the cyclic case of Lemma~\ref{lem:cyclic-split} is terminal. A split gives at most $b^2$ homogeneous tasks with kernel images $J_j$ and simple dimension $u/b$, and at most one preliminary intersection of mass at most $u\log p$ with kernel factors $R_j$. Each child kernel factor $J_j$ or $R_j$ is a section of $K$. The action of $L$ transports the pairs $(J_j,R_j)$.
 \end{proposition}
 \begin{proof}
-In the cyclic case use the whole $L$ as a terminal top and apply Proposition~\ref{prop:relative-affine}. The added kernel $K$ has a cyclic subgroup normal in $L$ with the index bound \eqref{eq:terminal-index}. This last extension is used only for relative requests. There is no further structural call from this task. This includes $K=1$.
+In the cyclic case use the whole $L$ as a terminal top. For tasks arising from the elementary section the linear module has kept its permutation source through restrictions and summands. Apply Proposition~\ref{prop:relative-affine} there. The added kernel $K$ has a cyclic subgroup normal in $L$ with the index bound \eqref{eq:terminal-index}. This extension serves only relative requests. There is no further structural call, even for $K=1$.
 
 In a split, intersect the block decomposition with one copy of $U$. The piece in $V_j$ is simple for $K_j$, since the translates of a proper nonzero submodule in the distinct blocks would sum to a proper nonzero $K$-submodule of $U$. The pieces have equal dimension $u/b$. Every isomorphism between copies of $U$ respects this decomposition. Thus $V_j$ is homogeneous on $K_j$ with this simple dimension.
 
@@ -332,9 +332,9 @@ For the table on all blocks we need the movement itself. Use the joint image of 
          Q_1=L/K_\circ,\qquad Q_1/(K/K_\circ)\simeq Q_0,\qquad
                            \log[K:K_\circ]\Le32\eta\log b .
 \end{equation}
-Indeed the induced $K$ is normal and transitive in the primitive image of $L$. Lemma~\ref{lem:independent-copies} applied to the entries already computed in $L$ therefore uses $R_j$ as its independent factors. Assign charge $v_j=(u/b)\log p$ to each. Normality of $K,K_\circ$ in $L$ gives the transport of pairs in \eqref{eq:split-images}. Each factor is a section of $K$, with
+Indeed the induced $K$ is normal and transitive in the primitive image of $L$. Lemma~\ref{lem:independent-copies} applied to the entries already computed in $L$ therefore uses $R_j$ as its independent factors. Assign charge $v_j=(u/b)\log p$ to each. To see the assertion about pairs, let $g\in L$ take $j$ to $k$. It conjugates $K_j$ to $K_k$ and preserves $K_\circ$. The map $V_j\to V_k$ identifies the kernels of the two actions of the stabilizers on their full blocks. Hence $g$ induces an isomorphism $J_j\to J_k$ carrying $R_j$ to $R_k$. This statement about \eqref{eq:split-images} is independent of the copy chosen to measure a simple dimension. Each factor is a section of $K$, with
 \begin{equation*}
-                  \log|R_j|\Le\log|J_j|\Le14\eta (u/b)\log p
+                  \log|R_j|\Le\log|J_j|\Le14\eta (u/b)\log p,
 \end{equation*}
 by Lemma~\ref{lem:primitive-bounds} on the simple type of $J_j$.
 
@@ -357,7 +357,23 @@ Let $K$ be finite with solvable radical $S$. For each minimal normal subgroup of
 An empty list gives no success.
 \end{definition}
 
-The test mentions neither a field nor a representation. This matters when two blocks have been identified by transport and the groups on them are presented in different coordinates. We will use an irreducible representation to prove that the test finds the required section whenever the mass exceeds the linear allowance.
+The test is intrinsic to the group. We will use an irreducible representation to prove that it succeeds whenever the mass exceeds the linear allowance. Transporting the outcome of the test is a different matter. A choice made using a representation may fail to be preserved by an isomorphism of groups.
+
+For a small example take $J=\GL_3(2)$ and $\theta(g)=g^{-T}$. The group $J\rtimes\langle\theta\rangle$ has order $336$ and acts on the sum of the natural module and its dual, with the involution exchanging the two summands. Both are simple, since $J$ is transitive on nonzero vectors in either one. They are inequivalent. Indeed the stabilizer of $e_1$ in the natural module fixes no nonzero linear form. For each $i$ choose $j\notin\{1,i\}$. The stabilizer contains the map adding $e_i$ to $e_j$ and fixing the other basis vectors, so an invariant form must vanish on $e_i$. Thus an isomorphism can exchange the types even though it preserves the abstract group. The following observation lets us use \eqref{eq:split-images} without distinguishing such choices.
+
+% PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::dominant
+\begin{lemma}\label{lem:intrinsic-test}
+If $E$ passes the large-factor test in $K$, then $\tau(E)>\tau(K)/2$, and $E$ is contained in every normal $N\trianglelefteq K$ with $\tau(N)>\tau(K)/2$. In particular there is at most one success. An isomorphism of pairs $(K,R)\to(K',R')$ carries the result of the test to the result in $K'$, including the intersection with $R$ and the decision whether $E\Le R$.
+\end{lemma}
+\begin{proof}
+Since $Z(E)$ is abelian, additivity gives
+\begin{equation*}
+             \tau(K)=\tau(E/Z(E))+\log|Z(E)|+\tau(K/E).
+\end{equation*}
+By \eqref{eq:large-test} the first term alone exceeds $2\tau(K)/3$. The image of $E\cap N$ in $E/Z(E)$ is normal under $K$, hence trivial or full by the direct product description and transitivity. In the first case $E/(E\cap N)$ has $E/Z(E)$ as a quotient and embeds in $K/N$, contradicting $\tau(K/N)<\tau(K)/2$. In the second case $E=(E\cap N)Z(E)$. Taking derived groups gives $E\Le N$ by perfection.
+
+Every candidate is normal in $K$, so any two successes contain one another. Isomorphisms preserve the radical, permute the minimal normal subgroups of the quotient and preserve the last derived terms, centers and the mass comparison. Uniqueness therefore identifies the two outcomes. Intersecting with the distinguished subgroup gives the assertion for pairs.
+\end{proof}
 
 % PP Pseudo-Proofs/10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::normalizer
 \begin{lemma}\label{lem:dual-bounds}
@@ -420,7 +436,7 @@ It follows that $ES/S$ is minimal normal in $K/S$. Moreover $(ES)^{(\infty)}=E$,
 \end{equation*}
 Twice this allowance is less than the $464w$ lower bound in \eqref{eq:crossing-chief}, so \eqref{eq:large-test} holds.
 
-For uniqueness consider any accepted $E$. It maps onto the corresponding minimal normal subgroup of $K/S$, since that subgroup is perfect. Again $E\cap S=Z(E)$, this time directly from the centralization test and normality of the center. If two distinct candidates passed, the second minimal normal subgroup would embed in $K/(E_1S)$ because its intersection with the first is trivial. Its mass would be at most $\tau(K/E_1)$, less than half the mass of the first minimal normal subgroup. Interchanging the two gives a contradiction. All conditions are invariant under automorphisms, so the unique success is characteristic. If $\tau(K)\Le512w$ then \eqref{eq:large-complement} follows at once by additivity.
+By Lemma~\ref{lem:intrinsic-test} the success is unique and invariant under every automorphism of $K$. When $\tau(K)\Le512w$, the same lemma proves uniqueness whenever the test succeeds and \eqref{eq:large-complement} follows from additivity.
 
 For the construction use Proposition~\ref{prop:quotient-algorithms} to compute $S$ and list the minimal normal subgroups of the radical-free quotient. Lift each, descend its derived series to equality and compute its center. Test the prescribed actions on the factors and the commutators on generators. Each mass is the logarithm of an integer obtained by multiplying the orders or power-of-two caps of \eqref{eq:mass-simple}. Thus \eqref{eq:large-test} is an integer comparison, including equality at the boundary.
 \end{proof}
@@ -441,18 +457,18 @@ If the large-factor test fails on the direct factors, one ordinary task of mass 
 \end{equation}
 \end{lemma}
 \begin{proof}
-By invariance the outcome is the same for every factor. On failure retain $\cE$ and use Proposition~\ref{prop:large-alternative} to bound its ordinary mass. On success \eqref{eq:large-complement} and \eqref{eq:large-test} give \eqref{eq:direct-mass}. We explain how to remove the large products without creating a second copy of this mass.
+By Lemma~\ref{lem:intrinsic-test} the outcome is the same for every factor, even if restricting the top to successful values has separated a former orbit. On failure retain $\cE$ and use Proposition~\ref{prop:large-alternative} to bound its ordinary mass. On success \eqref{eq:large-complement} and \eqref{eq:large-test} give \eqref{eq:direct-mass}. We explain how to remove the large products without creating a second copy of this mass.
 
 First pass to the quotient by $Z_*=\prod_i Z_i$, retaining $A,Bz,\Delta$ for the images. Put
 \begin{equation}\label{eq:direct-factors}
         D_i=K_i/Z_i,\qquad F_i=E_i/Z_i\simeq T^r,\qquad
         P_i^*=\im\bigl(D_i\longrightarrow\Aut(F_i)\bigr).
 \end{equation}
-All $P_i^*$ are isomorphic. Each contains the inner group of $F_i$, identified with $F_i$, and acts transitively on its factors. Thus $F_i$ is its unique minimal normal subgroup. A normal subgroup disjoint from $F_i$ would centralize $F_i$ and hence be trivial in $\Aut(F_i)$. The section bounds give $r\Le\log|K_i|\Le M_0$ positions.
+All $P_i^*$ are isomorphic. Each contains the inner group of $F_i$, identified with $F_i$, and acts transitively on its factors. Thus $F_i$ is its unique minimal normal subgroup. A normal subgroup disjoint from $F_i$ would centralize $F_i$ and hence be trivial in $\Aut(F_i)$. The section bounds give $r\Le\log|K_i|\Le M_0$ positions. Use $r$ copies of $Y(T)$ for the faithful action in this row.
 
 Consider the maps from $\Delta$ to all $P_i^*$ and all $D_i/F_i$. Each map is onto. They are jointly faithful, since trivial residual images put the coordinates in $F_i$, where the inner action is faithful. Group the $P_i^*$ by equality of projection kernels. Unequal kernels on this list are incomparable because the indices are equal. No kernel on the residual list can be contained in one on the first list. Such a containment would make $P_i^*$ a quotient of some $D_j/F_j$, whereas
 \begin{equation*}
-              \tau(D_j/F_j)=\tau(K_j/E_j)<\tau(F_i)\Le\tau(P_i^*)
+              \tau(D_j/F_j)=\tau(K_j/E_j)<\tau(F_i)\Le\tau(P_i^*),
 \end{equation*}
 by \eqref{eq:large-test} and the identifications between coordinates.
 
@@ -489,7 +505,7 @@ Apply Proposition~\ref{prop:large-alternative} to $J_j$ on the simple type of di
 \begin{equation*}
                      \tau(R_j)\Le\tau(J_j/E_j)+\log|Z_j|\Le512v_j .
 \end{equation*}
-In either small case we may convert to the ordinary task on $H$. In the full case $E_j=(R_j\cap E_j)Z_j$, so taking derived groups gives $E_j\Le R_j$ by perfectness. Now $R_j/E_j\Le J_j/E_j$ and the strict test \eqref{eq:large-test} gives $\tau(E_j/Z_j)>2\tau(R_j/E_j)$. Additivity and \eqref{eq:large-complement} give \eqref{eq:split-mass}. The transport of the pairs $(J_j,R_j)$ and the invariance of the test make the alternatives uniform.
+In either small case we may convert to the ordinary task on $H$. In the full case $E_j=(R_j\cap E_j)Z_j$, so taking derived groups gives $E_j\Le R_j$ by perfectness. Now $R_j/E_j\Le J_j/E_j$ and the strict test \eqref{eq:large-test} gives $\tau(E_j/Z_j)>2\tau(R_j/E_j)$. Additivity and \eqref{eq:large-complement} give \eqref{eq:split-mass}. Apply Lemma~\ref{lem:intrinsic-test} to the isomorphisms of pairs $(J_j,R_j)$ in Proposition~\ref{prop:homogeneous-split}. The same alternative holds throughout, even when $R_j$ is intransitive on the factors of $E_j/Z_j$.
 
 Pass to $\bar H=H/Z_*$ with $Z_*=\prod_j Z_j$ and let $B$ be the image of $\bar H$ by conjugation on $F=\prod_j(E_j/Z_j)$. These products are normal because the independent groups normalize their own factors and the simultaneous action transports them. The group $B$ contains all inner maps. A lift from $K$ can take a chosen block to any prescribed block. The stabilizer in $K$ of the latter induces $J_j$ there and can then move the arriving simple factor to any desired position in that block. Both maps belong to the full simultaneous action in $H$, so $B$ is transitive on the $br$ positions even if no $R_j$ is transitive on its $r$ positions.
 
@@ -498,7 +514,7 @@ To bound their number, restrict the faithful simple type for $J_j$ to $E_j$. It 
              r\Le\sum_{\text{constituents}}s\Le u/b,\qquad
              br\Le u\Le u\log p\Le M_0 .
 \end{equation}
-The last bound starts at \eqref{eq:support-incidences} and persists under division of the simple dimension. Since $B$ is a quotient of the ambient group, it also has the required parameter bound. This proves locality.
+The last bound starts at \eqref{eq:support-incidences} and persists under division of the simple dimension. Since $B$ is a quotient of the ambient group, it also has the required parameter bound. Use $br$ copies of $Y(T)$ in the common model. By \eqref{eq:compact-action} and \eqref{eq:aggregate-positions} the faithful degree is at most $3M_0d\log d$. This proves locality.
 
 Modulo $Z_*$ compare the two cosets first in the joint image $\rho$ on $Q_1\times B$. Lift all agreeing pairs by Lemma~\ref{lem:paired-pullback}. To require equality also modulo $F$, intersect the image of these pairs with the diagonal in
 \begin{equation*}
@@ -553,6 +569,8 @@ For use in the next chapter collect the estimates in Table~\ref{tab:structural-c
   \caption{Upper bounds for one reduction, with $z$ types or $b$ blocks. Masses in the lower half are per task. Equation rows inherit the drop of their parent for children with nontrivial kernel. A local solution creates no task.}
   \label{tab:structural-costs}
 \end{table}
+
+There are two counts behind Table~\ref{tab:structural-costs}. For a fixed elementary section each nonzero simple quotient consumes at least one dimension of the remaining space. For each such quotient of dimension $s$ there are at most $s$ nonzero summands and at most $s^2$ ordered pairs. Likewise a split into $b$ nonzero blocks compares $b^2$ ordered pairs. These counts include trials whose kernel turns out to be trivial. A comparison of that kind still costs a relative call or a top test, although it contributes no positive mass to the next level. Keeping this distinction will let us use the fourth powers of the masses to count the growing part of the calculation.
 
 \subsection*{Nine successful entries and an empty intersection}
 

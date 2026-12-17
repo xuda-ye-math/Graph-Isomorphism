@@ -5,6 +5,7 @@ imports:
   - ../2_groups/2_sections.md
   - ../2_groups/3_services.md
   - ../2_groups/4_mass.md
+  - ../2_groups/5_compact.md
   - ../8_height/1_prices.md
   - ../8_height/2_linear.md
   - ../8_height/3_closure.md
@@ -78,7 +79,7 @@ $$
     \tau(P_O)\le\tau(P_i),\qquad |O|\le \log |P_i|\le M_0 .
  \end{gathered}
 $$
-The group $F_O$ is the unique minimal normal subgroup of $P_O$. The height of $P_O/F_O$ is at most $j_i-1$. For type I this quotient has height at most $j_i-\omega(T)$, and for type II this last bound holds on the position action on $O$.
+The group $F_O$ is the unique minimal normal subgroup of $P_O$. The height of $P_O/F_O$ is at most $j_i-1$. For type I this quotient has height at most $j_i-\varpi(T)$, and for type II this last bound holds on the position action on $O$.
 
 **Proof.**
 
@@ -86,7 +87,7 @@ The group $F_O$ is the unique minimal normal subgroup of $P_O$. The height of $P
 
 2. **Size and height.** The lower mass bound comes from the subgroup $F_O$. The upper bound comes from the wreath estimate of [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size). The product of $|O|$ simple groups has log order at least $|O|$, and all these groups occur in $P_i$. This gives the slot bound. For the quotient by inner automorphisms, the $i$-coordinate of $S_0$ acts on the factors in $O$ and each element of $F_i$ acts there by inner automorphisms. It follows that the induced outer action is a section of $P_i/F_i$.
 
-   For a type I group restrict the action specified in [height_data](../8_height/1_prices.md#8_height/1_prices::def::height_data) to the stabilizer of $O$ and then to those positions. Its image has height at most $j_i-\omega(T)$ by [height](../8_height/3_closure.md#8_height/3_closure::thm::height). The kernel of the action of $P_O$ modulo inner maps is exactly $F_O$. For type II the same procedure only gives that stronger estimate on the permutation of the positions. The first-stage quotient does not change these actions, since the part already divided out centralizes all remaining factors. $\blacksquare$
+   For a type I group restrict the action specified in [height_data](../8_height/1_prices.md#8_height/1_prices::def::height_data) to the stabilizer of $O$ and then to those positions. Its image has height at most $j_i-\varpi(T)$ by [height](../8_height/3_closure.md#8_height/3_closure::thm::height). The kernel of the action of $P_O$ modulo inner maps is exactly $F_O$. For type II the same procedure only gives that stronger estimate on the permutation of the positions. The first-stage quotient does not change these actions, since the part already divided out centralizes all remaining factors. $\blacksquare$
 
 ---
 
@@ -105,11 +106,13 @@ The stabilizer of a row in the enlarged group induces a local group on its simpl
 
 **Proof.**
 
-1. **Fibers.** A row fiber is the disjoint union of the domains $\Delta(T)$ of its simple factors. Conjugation determines bijections of these fibers. Use actual transporters to identify fibers in an orbit. The corresponding automorphism actions are faithful. The independent product is normalized by $\rho(D)$, and the latter's top kernel is contained in the product by construction. This proves the kernel assertion. Also $S_0=(A\cap S_H)F=(B\cap S_H)F$. Taking the conjugation images at one row gives the displayed equalities.
+1. **Fibers.** A row fiber is the disjoint union of the domains $Y(T)$ of its simple factors from [compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact). Conjugation determines bijections of these fibers. Use actual transporters to identify fibers in an orbit. Use one identification with the reference group $T$ for each simple position. A transition between positions becomes an automorphism by composing the identification at one end with the inverse at the other. At an intermediate position these identifications cancel, giving the product rule. The action is faithful by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action), of degree at most $3|O|d\log d$ in a fiber.
+
+   The independent product is normalized by $\rho(D)$, and the latter's top kernel is contained in the product by construction. This proves the kernel assertion. Also $S_0=(A\cap S_H)F=(B\cap S_H)F$. Taking the conjugation images at one row gives the displayed equalities.
 
    Indeed, given $s\in S_0$, choose $a\in A$ with $aF=sF$ by the common upper image. Then $a$ has trivial top and $s\in(A\cap S_H)F$. The other inclusion follows from $A\le D$ and $F\le S_0$. The proof for $B$ is identical. Adjoining independent $P_O$ changes only the ambient group in which we perform comparisons. The two cosets still use their original correlated projections.
 
-2. **Stabilizer.** At a fixed row the stabilizer image contains $P_O$, normal there. Hence it contains all inner automorphisms and is transitive on positions. The quotient above $P_O$ comes from a subgroup of $Q_0$, so the entire local group belongs to $\widehat\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). The slot bound is [rows](#9_structure/2_layers::lem::rows). The concrete actions and factor identifications can be computed by [compute](../8_height/3_closure.md#8_height/3_closure::thm::compute) and the factor actions of [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). $\blacksquare$
+2. **Stabilizer.** At a fixed row the stabilizer image contains $P_O$, normal there. Hence it contains all inner automorphisms and is transitive on positions. The quotient above $P_O$ comes from a subgroup of $Q_0$, so the entire local group belongs to $\widehat\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). The slot bound is [rows](#9_structure/2_layers::lem::rows). The local groups use [local](1_matching.md#9_structure/1_matching::def::local) on the same compact fibers. The concrete actions and factor identifications can be computed by [compute](../8_height/3_closure.md#8_height/3_closure::thm::compute) and the factor actions of [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). $\blacksquare$
 
 ---
 
@@ -153,9 +156,9 @@ For a row $O$ of simple type $T$ in the first stage, if $1<A_O<P_O$ then $\varph
 
 1. **Projection cases.** The first stage processes $F_a$, so by [schedule](#9_structure/2_layers::def::schedule) the type $T$ is type I or nonalternating type II. By [projection](#9_structure/2_layers::lem::projection), $A_OF_O=P_O$ and $A_O$ permutes the positions in $O$ transitively. Write $R=A_O\cap F_O$. Since $R$ is normal in $A_O$, its simple-coordinate projections are either all proper or all full.
 
-2. **Proper projections.** If all are proper and $T$ is type I then $h(R)\le\tau_0(T)-1$ by the integral mass bound on the proper projections, product and subgroup closure<sup>[height](../8_height/3_closure.md#8_height/3_closure::thm::height)</sup>. The quotient $A_O/R$ is isomorphic to $P_O/F_O$, of height at most $j_i-\omega(T)$ by [rows](#9_structure/2_layers::lem::rows). This gives $h(A_O)\le j_i-1$.
+2. **Proper projections.** If all are proper and $T$ is type I then $h(R)\le\tau_0(T)-1$ by the integral mass bound on the proper projections, product and subgroup closure<sup>[height](../8_height/3_closure.md#8_height/3_closure::thm::height)</sup>. The quotient $A_O/R$ is isomorphic to $P_O/F_O$, of height at most $j_i-\varpi(T)$ by [rows](#9_structure/2_layers::lem::rows). This gives $h(A_O)\le j_i-1$.
 
-   For nonalternating type II use the kernel of the position action. Modulo $R$ it embeds in $\operatorname{Out}(T)^O$, a solvable group by [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer). No projection of the position kernel to $\operatorname{Aut}(T)$ can contain $T$, since a perfect subgroup there would be contained in the corresponding projection of $R$. By [proper_nonalt](../8_height/2_linear.md#8_height/2_linear::lem::proper_nonalt) this kernel has height at most $\omega(T)-1$. The position image has height at most $j_i-\omega(T)$, again giving $h(A_O)\le j_i-1$. In both cases $\tau(A_O)\le\tau(P_i)$, so the potential drops by at least one.
+   For nonalternating type II use the kernel of the position action. Modulo $R$ it embeds in $\operatorname{Out}(T)^O$, a solvable group by [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer). No projection of the position kernel to $\operatorname{Aut}(T)$ can contain $T$, since a perfect subgroup there would be contained in the corresponding projection of $R$. By [proper_nonalt](../8_height/2_linear.md#8_height/2_linear::lem::proper_nonalt) this kernel has height at most $\varpi(T)-1$. The position image has height at most $j_i-\varpi(T)$, again giving $h(A_O)\le j_i-1$. In both cases $\tau(A_O)\le\tau(P_i)$, so the potential drops by at least one.
 
    To check the perfect-image step, write $K$ for the kernel of the position action in $A_O$ and $\pi_u$ for any one coordinate map on $K$. The quotient $\pi_u(K)/\pi_u(R)$ is an image of $K/R$, hence solvable. If $\pi_u(K)$ contained $T$, its image in this solvable quotient would be perfect and therefore trivial. Then $T\le\pi_u(R)$, contradicting properness. Thus the strict height estimate applies to every coordinate of $K$, and $K$ embeds in their product.
 

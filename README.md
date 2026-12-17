@@ -10,26 +10,31 @@
 
 ## English
 
-Graph isomorphism is **fixed-parameter tractable (FPT)** in the maximum degree. Given two simple undirected graphs on $n$ vertices each, with maximum degree at most $d$, our deterministic algorithm decides whether they are isomorphic and returns an isomorphism whenever one exists. For $n\ge 1$ its worst-case cost in bit operations satisfies
+Graph isomorphism is **fixed-parameter tractable in the maximum degree**. Given two simple undirected graphs on $n$ vertices each, of maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns generators of **both full automorphism groups**, even if the graphs are nonisomorphic. When a match exists, the algorithm also returns one isomorphism. Composing it with the automorphisms of the first graph gives every match.
+
+For $n\ge 2$ and $d\ge 1$, the worst-case number of bit operations satisfies
 
 $$
-T(n,d) \le 2^{O(d)} n^{O(1)}.
+T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
 $$
 
-The algorithm reads the two graphs and measures their degrees. It also works for disconnected graphs. The exponent of $n$ is independent of $d$, so even when $d=O(\log n)$ the running time is polynomial.
+The exponent of $n$ is independent of $d$. For each fixed $C>0$, the condition $d\le 2^{C\sqrt{\log_2 n}}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
 
 ### Reading the proof
 
-The [269-page manuscript](Paper/main.pdf) has five parts, sixteen chapters and three appendices. The page numbers below are printed page numbers.
+The [361-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=329) describing all 120 isomorphisms. The table uses printed page numbers.
 
 | Where to start | What to look for |
 | --- | --- |
-| [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–6 | Theorem 1 on p. 2, a Petersen graph example and a guide to the proof. |
-| [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 15–31 | The reduction to at most $n^2$ string stabilizations and recovery of a witness. |
-| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 163–171 | Theorem 3 transfers the local cost to graphs. Corollary 4 already gives FPT with a factor $2^{O(d\log(d+2))}$. |
-| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 225–234 | Proposition 16.10 improves the subspace algorithm. The proof of Theorem 1 on p. 233 gives the single-exponential bound. |
+| [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–7 | [Theorem 1](Paper/main.pdf#page=13) gives the full output and bit cost. [Table 1.2](Paper/main.pdf#page=16) compares the time bounds. |
+| [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 17–33 | At most $4n^2$ string stabilizations suffice to compare the components and recover both groups. |
+| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 183–192 | [Theorem 12.10](Paper/main.pdf#page=202) separates the number of calls from the cost of one local comparison. [Theorem 12.11](Paper/main.pdf#page=203) gives the first degree factor $2^{O(d\log(d+2))}$. |
+| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 246–254 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=265). |
+| [Part VI](Paper/main.pdf#page=266), Chapters 17–24, pp. 255–319 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=328) concludes on p. 317. |
 
-The [proof outline](Pseudo-Proofs/README.md#reading-order) follows dependencies in twelve chapters. Its [offline reader](Pseudo-Proofs/dependencies.html) links 339 mathematical entries and 21 sources to the paper. Open it in a browser with `Paper/` and `Pseudo-Proofs/` side by side. For a shorter route, start at [the graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites.
+The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=55) specifies the inputs and outputs used in the paper.
+
+The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in twelve chapters. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites. The [offline reader](Pseudo-Proofs/dependencies.html) links 487 mathematical entries and 35 references to the paper. To use it locally, keep `Paper/` and `Pseudo-Proofs/` side by side.
 
 ### Lean milestones
 
@@ -40,32 +45,37 @@ Both milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean-M2/
 | [M1 · Uniform FPT](Lean-M1/README.md) | [2026-12-15](Lean-M1/Logs/M1-Summary.log) | [`GI.fpt_of_cfsg`](Lean-M1/Isomorphism/FPT.lean#L18) gives $f(d)(n+2)^c$ for a positive computable function $f$ and an absolute constant $c$. |
 | [M2 · Explicit degree dependence](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives $2^{a d^4}(n+2)^b$ with the same program and absolute constants $a,b$ for the graph specification and the bit RAM interpreter. |
 
-**The paper is not yet fully formalized in Lean.** The [M2 verification record](Lean-M2/Verification/M2/README.md) documents the conditional theorem. The classification hypothesis remains an input, and the paper’s stronger $2^{O(d)}n^{O(1)}$ bound remains to be formalized.
+**The paper is not yet fully formalized in Lean.** The [M2 verification record](Lean-M2/Verification/M2/README.md) covers the decision and a witness under the classification hypothesis. The sharper $d^{O(\log d)}n^{O(1)}$ bound and the recovery of both automorphism groups remain to be formalized.
 
 Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.edu) (Xuda Ye).
 
 ## 中文
 
-以最大度数为参数，图同构问题是**固定参数可解的（FPT）**。给定两个各有 $n$ 个顶点、最大度数均不超过 $d$ 的简单无向图，论文给出的确定性算法判定两图是否同构，并在同构时输出一个同构映射。对 $n\ge 1$，以比特操作次数计的最坏情形时间上界为
+以最大度数为参数，图同构问题是**固定参数可解的（FPT）**。给定两个各有 $n$ 个顶点、最大度数均不超过 $d$ 的简单无向图，论文给出的确定性算法判定两图是否同构。无论两图是否同构，它都输出**两个图各自的完整自同构群的生成集**。若两图同构，它还输出一个同构映射。将第一个图的自同构与这个映射复合，就能得到两图之间的所有同构。
+
+对 $n\ge 2$、$d\ge 1$，最坏情形下的比特操作次数满足
 
 $$
-T(n,d) \le 2^{O(d)} n^{O(1)}.
+T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
 $$
 
-算法只读取两个图的编码，自行计算顶点的度数，也适用于非连通图。由于 $n$ 的指数与 $d$ 无关，即使最大度数增长到 $d=O(\log n)$，同一个算法仍在多项式时间内完成计算。
+其中 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log_2 n}}$，算法就能在关于 $n$ 的[多项式时间](Paper/main.pdf#page=15)内完成计算。算法从输入中自行计算度数，也适用于非连通图。
 
 ### 阅读路线
 
-[论文](Paper/main.pdf)共 269 页，分为五部分、十六章，另有三个附录。下表采用正文印刷页码。
+[论文](Paper/main.pdf)共 361 页，分为六部分、24 章，另有三个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=329)表示全部 120 个同构映射。下表采用正文印刷页码。
 
 | 阅读起点 | 主要内容 |
 | --- | --- |
-| [第 1 章](Paper/chapters/01-introduction.tex)，第 1–6 页 | 第 2 页的主定理、Petersen 图的同构实例和证明思路。 |
-| [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 15–31 页 | 如何用至多 $n^2$ 次字符串稳定子计算判定同构并恢复顶点映射。 |
-| [第 12 章](Paper/chapters/12-intersection.tex)，第 163–171 页 | 定理 3 将局部算法的时间界转化为图算法的时间界。推论 4 以 $2^{O(d\log(d+2))}$ 的参数因子证明 FPT。 |
-| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 225–234 页 | 命题 16.10 改进子空间算法。第 233 页的主定理证明由此得到单指数界。 |
+| [第 1 章](Paper/chapters/01-introduction.tex)，第 1–7 页 | [定理 1](Paper/main.pdf#page=13)给出完整输出和比特复杂度。[表 1.2](Paper/main.pdf#page=16)比较各项时间上界。 |
+| [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 17–33 页 | 如何用至多 $4n^2$ 次字符串稳定子计算比较连通分支，并恢复两个自同构群。 |
+| [第 12 章](Paper/chapters/12-intersection.tex)，第 183–192 页 | [定理 12.10](Paper/main.pdf#page=202)将调用次数和单次局部比较的代价分开估计。[定理 12.11](Paper/main.pdf#page=203)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
+| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 246–254 页 | [定理 16.14](Paper/main.pdf#page=265)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
+| [第六部分](Paper/main.pdf#page=266)，第 17–24 章，第 255–319 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 317 页完成[定理 1 的证明](Paper/main.pdf#page=328)。 |
 
-[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序独立编为十二章。[离线阅读器](Pseudo-Proofs/dependencies.html)将 339 个数学条目和 21 条文献链接到论文中的相应位置。下载仓库后，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列，在浏览器中打开阅读器即可。也可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。
+最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=55)列出调用该算法时所需的输入与输出。
+
+[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序编为十二章，共 76 个编号文件。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。[离线阅读器](Pseudo-Proofs/dependencies.html)将 487 个数学条目和 35 条文献链接到论文中的相应位置。在本地使用时，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列即可。
 
 ### Lean 形式化里程碑
 
@@ -76,6 +86,6 @@ $$
 | [M1 · 统一的 FPT 界](Lean-M1/README.md) | [2026-12-15](Lean-M1/Logs/M1-Summary.log) | [`GI.fpt_of_cfsg`](Lean-M1/Isomorphism/FPT.lean#L18) 给出时间界 $f(d)(n+2)^c$，其中 $f$ 是正值可计算函数，$c$ 是绝对常数。 |
 | [M2 · 显式的度数依赖](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) 给出时间界 $2^{a d^4}(n+2)^b$。图问题的规格与比特 RAM 解释器的实际运行使用同一程序和同一组绝对常数 $a,b$。 |
 
-**论文尚未完全通过 Lean 形式化验证。** [M2 验证记录](Lean-M2/Verification/M2/README.md)给出了条件定理的核验过程。有限单群分类仍是显式前提，论文中更强的单指数界 $2^{O(d)}n^{O(1)}$ 仍有待形式化。
+**论文尚未完全通过 Lean 形式化验证。** [M2 验证记录](Lean-M2/Verification/M2/README.md)覆盖有限单群分类前提下的同构判定与同构映射构造。更强的 $d^{O(\log d)}n^{O(1)}$ 时间界和两个完整自同构群的恢复仍有待形式化。
 
 如果您对本项目感兴趣或有修正建议，请联系 Xuda Ye（[ye481@purdue.edu](mailto:ye481@purdue.edu)）。

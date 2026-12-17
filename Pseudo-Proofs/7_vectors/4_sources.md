@@ -4,7 +4,9 @@ imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/2_sections.md
   - ../2_groups/3_services.md
-  - ../5_positions/3_batches.md
+  - ../2_groups/5_compact.md
+  - ../6_auxiliary/19_light.md
+  - ../6_auxiliary/20_scalar.md
   - 1_slots.md
   - 3_coordinates.md
 ---
@@ -17,43 +19,19 @@ The number of active tensor factors alone would give too weak a time bound. Here
 
 <a id="7_vectors/4_sources::def::minimum"></a>`def::minimum`
 
-**Definition (Minimal index).**
-For a nonabelian finite simple group $T$ let $\mu(T)$ be the least index of a proper subgroup. It equals the least degree of a faithful permutation action. The coset action of any proper subgroup is faithful by simplicity, and any faithful action has a nontrivial orbit.
+**Definition (Index along a list).**
+Use the least proper subgroup index $\mu(T)$ of [minimum](../2_groups/5_compact.md#2_groups/5_compact::def::minimum). For a list of nonabelian simple groups count repeated entries separately, with cost $\sum_i\log\mu(T_i)$. The empty list costs zero.
 
 ---
 
 <a id="7_vectors/4_sources::lem::transitive"></a>`lem::transitive` << [def::minimum](#7_vectors/4_sources::def::minimum)
 
 **Lemma (Transitive source).**
-If a transitive group $R\le S_a$ has a surjection $\psi$ onto a direct product of nonabelian simple groups $T_i$, then
-$$
-                           \prod_i\mu(T_i)\le a^2 .
-$$
-Repetitions are included.
+If a transitive $R\le S_a$ surjects onto a product $\prod_i T_i$ of nonabelian simple groups then $\prod_i\mu(T_i)\le a^2$. More generally, for a subgroup of the product of transitive groups on $a_j$ points which projects onto each of them, the corresponding bound is $\prod_j a_j^2$.
 
 **Proof.**
 
-Induct on $a$, starting at one. Write $\psi_i$ for the component maps. Every normal subgroup of the product is a subproduct. Indeed commuting a nontrivial coordinate with elements in that coordinate gives a nontrivial normal subgroup of the single factor, hence the entire factor.
-
-1. **Imprimitive case.** Choose a smallest nonsingleton block of size $b<a$. Its stabilizer induces a primitive group on it. With $D$ the kernel on the set of blocks, the factors absent from $\psi(D)$ are simultaneous quotients of the transitive block action. Their product of indices is at most $(a/b)^2$ by induction.
-
-   For a block $\Delta$ let $K_\Delta$ be the kernel of $D$ on $\Delta$. For $i$ present in $\psi(D)$, the images $\psi_i(K_\Delta)$ either all vanish or all equal $T_i$, by normality in $D$ and conjugacy in $R$. The latter option is impossible. A left-associated commutator of the subgroups, using each block once, lies in their trivial intersection by normality in $D$. Its proposed image would be $T_i$ by perfection.
-
-   In detail, $K_\Delta$ and $K_{\Delta'}$ are conjugate by any element sending $\Delta$ to $\Delta'$. Since $\psi_i$ is defined on $R$, this conjugacy preserves the alternative of trivial or full image in $T_i$. If all images were full, taking a commutator with the next kernel would preserve the image $[T_i,T_i]=T_i$. At the same time the resulting subgroup would lie in all kernels used so far. After the last block only the identity fixes every block pointwise.
-
-   Thus $\psi(D)$ is a quotient of the action of $D$ on any one block. If nontrivial, this action is transitive as a nontrivial normal subgroup of the primitive block stabilizer image. Apply induction to get the remaining factor $b^2$.
-
-   The same block works for every factor present in $\psi(D)$, so the **joint** map to their product factors through that block. Multiplying the costs of the two disjoint lists of factors gives $(a/b)^2 b^2=a^2$, including an empty list with product one.
-
-2. **Primitive case with abelian socle.** Take a minimal nontrivial normal subgroup $M$. It is transitive. If abelian, it is elementary abelian and regular, and $\psi$ kills it. A point stabilizer therefore maps onto the entire product. It acts faithfully on $M$ by conjugation since a regular abelian group is its own permutation centralizer. The action is irreducible since an invariant subspace would be normal in $R$. Every nonzero vector orbit spans $M$, giving a faithful transitive action of the point stabilizer of degree at most $a-1$. Apply induction.
-
-3. **Nonabelian minimal normal subgroup.** Write $M=S^u$ for $S$ simple and put $Z=C_R(M)$. If nontrivial, $Z$ is transitive by normality and semiregular since it centralizes $M$. Then it is regular. Also $M$ is regular by the same argument, and $Z$ is its full opposite regular group. It is minimal normal because no proper subgroup could act transitively.
-
-   When $u=1$, the quotient by $MZ$ is solvable by solvability of the outer automorphism group, as used in [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer). Hence $\psi(MZ)$ is the entire product. Each of $M,Z$ supplies at most one simple factor with minimal index at most $a$.
-
-   When $u>1$ each $\psi_i$ kills $M$ and $Z$. A nontrivial image of either would be simple, whereas the map would be injective there by minimal normality. Conjugation on the $u$ simple factors of $M$ is transitive. Its kernel modulo $MZ$ embeds in $\operatorname{Out}(S)^u$, a solvable group. Thus $\psi$ factors through the transitive action on those factors.
-
-   To see $u<a$, choose a prime $p$ dividing $|S|$. The group $M$ contains an elementary abelian group of rank $u$. On each orbit of this group the image is regular of order $p^{b_j}$, since a faithful abelian transitive action is regular. The simultaneous restriction to the orbits is injective, so $u\le\sum_j b_j$. From $b_j\le p^{b_j}/p$ we get $\sum_j b_j\le a/p<a$. Induction on the transitive action on the factors is therefore valid. $\blacksquare$
+The first assertion is [orbit_product](../2_groups/5_compact.md#2_groups/5_compact::lem::orbit_product). For the second, assign each $T_i$ to a projection through which its quotient map factors, using [normal_images](../2_groups/2_sections.md#2_groups/2_sections::lem::normal_images). For each $j$ the joint map onto all factors assigned to $j$ is onto and kills the kernel of that projection. Apply the first assertion on the $j$-th orbit and multiply. $\blacksquare$
 
 ---
 
@@ -198,36 +176,54 @@ $$
 
 ---
 
-## The resulting cost parameter
+## What the source pays for
 
-<a id="7_vectors/4_sources::def::weight"></a>`def::weight` << [5_positions/3_batches::def::mixed](../5_positions/3_batches.md#5_positions/3_batches::def::mixed), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
+<a id="7_vectors/4_sources::def::weight"></a>`def::weight` << [def::source](#7_vectors/4_sources::def::source), [7_vectors/3_coordinates::def::profile](3_coordinates.md#7_vectors/3_coordinates::def::profile), [6_auxiliary/19_light::def::widths](../6_auxiliary/19_light.md#6_auxiliary/19_light::def::widths)
 
-**Definition (Weights for listed groups).**
-Write $r_d=\lceil\log(d+2)\rceil$ and $\mathfrak{q}_d=2^{r_d^2}$. At position $v$ let $\ell_v$ be the log order of the local group, zero at a letter. Use the integer width $a_v=\max(1,\lceil\ell_v\rceil)$ and its binary length $h(a_v)=1+\lfloor\log a_v\rfloor$. Put
-$$
-              \omega(S)=\sum_{v\in S}h(a_v),\qquad
-              \omega=\omega(\text{all positions}).
-$$
-Since $h(a_v)=\Theta(\log(2+\ell_v))$, the preceding logarithmic estimates apply. The class of a position means its value of $a_v$. Classes are invariant under the entire mixed group.
+**Definition (Measuring the first restriction).**
+At a leaf with a permutation source of degree $a$, take the positions of [initial](3_coordinates.md#7_vectors/3_coordinates::prop::initial) and let $\omega$ be the sum of the binary lengths of their widths in [widths](../6_auxiliary/19_light.md#6_auxiliary/19_light::def::widths). These widths use the full local groups. We measure them by the original slots before forming the fourth power.
 
 ---
 
-<a id="7_vectors/4_sources::lem::weights"></a>`lem::weights` << [def::weight](#7_vectors/4_sources::def::weight), [def::source](#7_vectors/4_sources::def::source), [7_vectors/3_coordinates::def::leaf](3_coordinates.md#7_vectors/3_coordinates::def::leaf), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
+<a id="7_vectors/4_sources::lem::width_sum"></a>`lem::width_sum` << [def::weight](#7_vectors/4_sources::def::weight)
 
-**Lemma (Two ways to bound a coordinate weight).**
-For a leaf of dimension $m$ with $\log m\le d^5$, consider any mixed instance produced by [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce).
-
-1. If the leaf has a source on $a$ points, then $\omega=O(\log(a+2)+\log m)$.
-2. If $m\le (d+2+\log N)^k$ for fixed $k$, then $\omega=O(d+\log N)$ without any source hypothesis.
+**Lemma (Width sum).**
+For the first restriction, $\omega=O(\log(a+2)+\log m)$. In particular $\omega=O(r_d^2+\log N)$ if $a,m\le(\mathfrak q_d N)^{O(1)}$.
 
 **Proof.**
+A local position comes from one original slot $v$. Even for a short union its formal group is the image of a subgroup of $\operatorname{Aut}(T_v)$. Hence its contribution to $\omega$ is at most
+$$
+                 O\bigl(\log(2+\log|\operatorname{Aut}(T_v)|)\bigr).
+$$
+Sum by [cost](#7_vectors/4_sources::thm::cost). The other positions are individual letters, of cost one each. There are at most $128\log m$ by [initial](3_coordinates.md#7_vectors/3_coordinates::prop::initial). In dimension one the sum is empty. $\blacksquare$
 
-1. **Source.** A listed local group at a small slot $v$ is an image of a subgroup of $\operatorname{Aut}(T_v)$ by [formal](3_coordinates.md#7_vectors/3_coordinates::lem::formal). Its weight is $O(\log(2+\log|\operatorname{Aut}(T_v)|))$. Sum over the original small slots using [cost](#7_vectors/4_sources::thm::cost). At large slots each retained letter contributes exactly one. There are at most $128\log m$ such letters in total by [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce). The source is used on the original leaf, before passing to tensor powers.
+---
 
-2. **Dimension.** The same reduction gives at most $129\log m$ positions of width at most $10^5r_d^2$. Therefore
-   $$
-     \omega=O\bigl(\log m\,\log(r_d+2)\bigr)
-             =O\bigl((r_d+\log(1+\log N))\log(r_d+2)\bigr)
-             =O(d+\log N)
-   $$
-   by [absorb](../2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb). For $m=1$ there are no positions and the weight is zero. $\blacksquare$
+<a id="7_vectors/4_sources::def::linear_weight"></a>`def::linear_weight` << [def::source](#7_vectors/4_sources::def::source), [7_vectors/3_coordinates::def::profile](3_coordinates.md#7_vectors/3_coordinates::def::profile), [6_auxiliary/20_scalar::def::linear_mixed](../6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::linear_mixed)
+
+**Definition (Measuring the refined coordinates).**
+For the last algorithm take the refined labels of [refined](3_coordinates.md#7_vectors/3_coordinates::lem::refined), with $u_\star$, the positions and the covering group of [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce). For each label use the total weight $W$ and the least admissible $\mathfrak r$ for this scalar problem. Charge the logarithm of the number of preliminary cosets separately. The source always refers to the original module.
+
+---
+
+<a id="7_vectors/4_sources::lem::weights"></a>`lem::weights` << [def::linear_weight](#7_vectors/4_sources::def::linear_weight)
+
+**Lemma (Simultaneous weight and index bound).**
+At every refined label of a leaf of dimension $m$ from this source,
+$$
+ \begin{aligned}
+       \log[A_\alpha:A_\alpha^1]+W+u_\star
+                      &=O(\log(a+2)+\log(m+2)),\\
+       \mathfrak r   &=O(r_d+\log(2+\log(m+2))).
+ \end{aligned}
+$$
+If $m,a\le(\mathfrak q_d N)^{O(1)}$, then
+$$
+            \log[A_\alpha:A_\alpha^1]+W+u_\star+\mathfrak r^2
+                                  =O(r_d^2+\log N).
+$$
+
+**Proof.**
+By [cost](#7_vectors/4_sources::thm::cost) the original list has $\Sigma=O(\log(a+2))$. This counts all copies of each active chief factor with their multiplicity, including those later projected to lines. By [reduce](3_coordinates.md#7_vectors/3_coordinates::prop::reduce) all the local restrictions together, including the outer automorphism indices, have log index $O(\log m+\Sigma)$. The same bound holds for $W$. We also have $u_\star=O(\log(m+2))$. The estimate for $\mathfrak r$ there uses only the largest individual weight and $\lambda_\star$.
+
+Squaring gives $\mathfrak r^2=O(r_d^2+\log(m+2))$ by [absorb](../2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb). In the stated range $\log(a+2)+\log(m+2)=O(r_d^2+\log N)$. The same calculation applies for every ratio of the two input parameters. We used the source before forming fourth powers, with no additional source assumption on the refined coordinates. $\blacksquare$

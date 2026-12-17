@@ -1,0 +1,369 @@
+\chapter{Two representations of the same group}\label{ch:named-transport}
+\ifoutline\else
+Suppose we halve the sum $U$ in \eqref{eq:residual-sizes} at each change of group. Starting at $U\Le\mathfrak r W$, we could stop after $\lceil\log\mathfrak r\rceil$ changes. But even a factor of two in the total width at each change would by then allow a width of order $\mathfrak r W$. We would lose what we had gained.
+
+The space on which a simple group first occurs has a property its natural matrix model need not have. It uses dimensions in a space we have already counted. If we can assign disjoint summands to the different simple groups, we can continue to count their widths on those summands. We are still free to measure movement on the natural models. This chapter makes both measurements on the same labels.
+\fi
+
+\section{Widths and dimensions of simple actions}\label{sec:paired-widths}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/15_actions.md#5_positions/15_actions::def::pair
+\begin{definition}\label{def:two-representations}
+Fix the original integer $\mathfrak r$ and the threshold $B_\star$ in \eqref{eq:small-threshold}. A nonabelian simple group $T$ is \emph{large} here if $\log|T|>B_\star$. Let $H$ be a subgroup of a product of a small passive group $P_0$ and active named groups $G_i$. Keep $P_0$ on its actual factors, including the original solvable permutation domain. Give each active position two representations with central kernels in characteristic $p$,
+\begin{equation}\label{eq:two-representations}
+        \psi_i:G_i\longrightarrow\GL_{a_i}(q_i),\qquad
+        \eta_i:G_i\longrightarrow\GL_{n_i}(Q_i).
+\end{equation}
+Use $\psi_i$ for the \emph{inherited width} and $\eta_i$ for the \emph{quadratic weight}, putting
+\begin{equation}\label{eq:inherited-width}
+\begin{aligned}
+       w_i&=a_i\lceil\log q_i\rceil\Le\mathfrak r,&
+       W_a&=\sum_iw_i,\\
+       U&=\sum_i n_i^2\log Q_i,& z&=\sum_i\log|\ker\psi_i| .
+\end{aligned}
+\end{equation}
+All four quantities refer here to active positions. At a residual comparison the movement gap of Definition~\ref{def:movement-gap} uses $\eta_i$ and tests only perfect subgroups trivial on $P_0$.
+\end{definition}
+
+We first study the inherited representation at one position. The estimates for large groups below hold for all sufficiently large $\mathfrak r$ with an absolute threshold. We handle the bounded range directly. Dimensions over the given finite field must be distinguished from those of the tensor factors over its algebraic closure.
+
+% PP Pseudo-Proofs/5_positions/15_actions.md#5_positions/15_actions::lem::tensor
+\begin{lemma}\label{lem:component-dimension}
+Suppose a central product $E$ of quasisimple groups with simple quotients $T_1,\ldots,T_l$ acts faithfully and completely reducibly in dimension $b$ over $\F_q$. Then
+\begin{equation}\label{eq:component-sum}
+                  \sum_{j=1}^l\sqrt{\log|T_j|}\Le b\sqrt{\log q}.
+\end{equation}
+On an absolutely simple constituent over the algebraic closure, each nontrivial tensor factor of dimension $h$ belonging to $T_j$ satisfies $\log|T_j|\Le hb\log q$.
+\end{lemma}
+\begin{proof}
+Restrict first to one component. The restriction is semisimple by normality. For a simple constituent $X$ over $\F_q$ let its commuting field have degree $f$ and put $h=\dim_{\F_{q^f}}X$. The image algebra is $\Mat_h(\F_{q^f})$, so \eqref{eq:split-center} gives $f$ conjugate absolutely simple summands of dimension $h$ after scalar extension. Their types are distinct because the central field acts through distinct embeddings. If the component acts nontrivially its image still covers $T_j$, since a proper normal subgroup of a quasisimple group is central. Hence
+\begin{equation}\label{eq:absolute-component}
+                 \log|T_j|\Le h^2 f\log q\Le hb\log q .
+\end{equation}
+This accounts for every absolute type of the component.
+
+Now take one simple $\F_q E$-summand of dimension $b'$. Over its commuting field of degree $f'$ it is absolutely simple of dimension $b'/f'$. On extension to the closure, one of the conjugates is a tensor product for the individual components by the evaluation argument of Lemma~\ref{lem:primitive-linear} on their external product. Write $h_j\Ge2$ for the dimensions of its nontrivial factors. The same components act nontrivially on all the conjugates, since triviality is preserved by Frobenius.
+
+The $q^{f'}$-power Frobenius preserves the full absolute type. Its restriction to a component is a sum of copies of just one type for that component. This type is therefore also preserved by the same power of Frobenius. Its orbit has size $f$ in the notation of \eqref{eq:absolute-component}, so $f$ divides $f'$. We may consequently use the same $f'$ as an upper bound for every component in this tensor. It follows that
+\begin{equation*}
+     \sum_{j\text{ nontrivial}}\sqrt{\log|T_j|}
+        \Le \sqrt{f'\log q}\sum_{j\text{ nontrivial}}h_j
+        \Le \sqrt{f'\log q}\,\frac{b'}{f'}
+        \Le b'\sqrt{\log q}.
+\end{equation*}
+For the middle inequality a nonempty list of integers at least two has sum at most its product. An empty list contributes zero. Every component acts nontrivially somewhere by faithfulness, so summing over the original summands proves \eqref{eq:component-sum}.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/15_actions.md#5_positions/15_actions::lem::order
+\begin{lemma}\label{lem:small-image-order}
+Let $L\Le\GL_d(q)$ be small and completely reducible with $d\lceil\log q\rceil\Le\mathfrak r$. Then
+\begin{equation}\label{eq:small-image-order}
+                   \log|L|=O(\mathfrak r^{7/8}d\lceil\log q\rceil).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The zero space contributes zero. For $0<d<71$ use $\log|L|\Le d^2\log q$. In all dimensions the normal $p$-core is trivial. Indeed it has a nonzero fixed vector on each simple constituent and the fixed space is invariant by normality. For $d\Ge71$ view $L$ over the algebraic closure and apply \citet[Theorem~A]{Collins07}. With the normal $p$-core already trivial, there are an abelian normal subgroup $N$ and the normal central product $E$ of the components of Lie type in characteristic $p$ with
+\begin{equation*}
+                              [L:NE]\Le(d+2)! .
+\end{equation*}
+We used the larger of the two factorial bounds.
+
+An abelian normal subgroup has trivial $p$-part and is simultaneously diagonalizable over the closure. Its matrix span has dimension at most $d$ already over $\F_q$, since scalar extension preserves rank. Thus both $N$ and $Z(E)$ have order at most $q^d$. Restriction to $E$ is completely reducible. Write $E/Z(E)=\prod_jT_j$. All $\log|T_j|\Le B_\star$ by Lemma~\ref{lem:small-closure}, so \eqref{eq:component-sum} gives
+\begin{align*}
+             \log|L|&\Le\log((d+2)!)+2d\log q+
+                                     \sqrt{B_\star}\sum_j\sqrt{\log|T_j|}\\
+                     &\Le O(d\log(d+2))+2d\log q+d\sqrt{B_\star\log q}.
+\end{align*}
+Now $d\Le\mathfrak r$ and $\sqrt{B_\star}=O(\mathfrak r^{7/8})$, proving \eqref{eq:small-image-order}. We need the existence of $N,E$ here only for the order estimate. The construction below uses the radical and the socle of an explicit group.
+\end{proof}
+\fi
+
+\section{Disjoint summands at one position}\label{sec:inherited-summands}
+\ifoutline\else
+Fix one position and suppress its subscript. Take the actual projection of $H$ to $G_i$ and its image under $\psi_i$. We write $a,q,w$ for the inherited parameters. On a composition series for this matrix image the common kernel on the factors is a normal $p$-subgroup by triangularity. Conversely the normal $p$-core acts trivially on all factors by the fixed-vector argument. Thus dividing by this core gives a group $G$ acting faithfully on the direct sum $M$ of the factors, of dimension $a$ over $\F_q$.
+
+% PP Pseudo-Proofs/5_positions/15_actions.md#5_positions/15_actions::lem::high
+\begin{lemma}\label{lem:large-components}
+There is a computable normal central product $E\Le G$ of quasisimple groups over large simple factors, with $G/E$ small. Every such simple factor $T$ has a constructible large classical model of dimension $h$ over a field of size $Q$ in characteristic $p$, with
+\begin{equation}\label{eq:high-model}
+\begin{aligned}
+  B_\star<\log|T|&\Le h^2\log Q\Le64\log|T|,\\
+           h\log Q&=O(\log\mu(T))=O(\mathfrak r),\qquad
+           h=\Omega(\mathfrak r^{3/4}).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $R=\rad(G)$ and let $\soc(G/R)$ have $l$ simple coordinates. Its centralizer is trivial as in Lemma~\ref{lem:upper-action}. On a composition series for the socle preimage on $M$ the common kernel on the layers is solvable. Thus \eqref{eq:rank-rules}, the rule for several images following it and \eqref{eq:irreducible-rank} give $l\Le7a$. Each simple coordinate $T$ satisfies $\log\mu(T)\Le a\log q$ by \eqref{eq:simple-section-index} on the vectors. Counting permutations and then outer actions using \eqref{eq:compact-action} gives
+\begin{equation*}
+     \log[G/R:\soc(G/R)]\Le\log(l!)+l\log(3\mathfrak r)
+                                      =O(a\log(\mathfrak r+2))<B_\star .
+\end{equation*}
+For sufficiently large $\mathfrak r$ this is uniform. Thus every large composition factor occurs in the socle.
+
+By Lemma~\ref{lem:alternating-lift} any alternating section has degree at most $63a$ and log order $O(\mathfrak r\log(\mathfrak r+2))$. A nonalternating section of minimum index at most $(\mathfrak r+2)^{16}$ has log order $O(\log^2(\mathfrak r+2))$ by \eqref{eq:simple-order}. Neither kind can be large. Take the preimage in $G$ of the subproduct of all large socle factors. It is normal. For each such factor take the terminal derived group $F_j$ of its pure preimage. The groups $F_j$ are permuted by $G$ and are normal in the subproduct preimage.
+
+Restrict $M$ to that preimage and then to each $F_j$. At both steps the restriction is semisimple by normality and remains so over the closure. Since $\mu(T_j)>a^2$, Lemma~\ref{lem:large-index-central} makes $F_j\cap R$ scalar on each absolutely simple constituent. For each $r\in R$ the commutator map on $F_j$ therefore vanishes on these constituents by perfection, as in Lemma~\ref{lem:residual-components}. Here $M$ itself is semisimple and faithful, so $[F_j,R]=1$ in $G$. Each $F_j$ is quasisimple and distinct ones commute by the central commutator argument in the proof of Proposition~\ref{prop:small-change}. Their product $E$ is normal and covers the large subproduct with central kernel. All composition factors of $G/E$ are now abelian or small, so Lemma~\ref{lem:small-closure} applies.
+
+For large $T$, the first alternative of Proposition~\ref{prop:linear-model} is excluded by $\log\mu(T)\Le\mathfrak r$. Take the returned model. Conjugation on the span of the matrices of $F_j$ gives a faithful representation of $T$ in dimension at most $a^2$. A different model characteristic would give $h\log Q=O(\log(\mathfrak r+2))$ by Lemma~\ref{lem:cross-model}, too small for $\log|T|>B_\star$. We now have \eqref{eq:classical-efficiency}. Dividing $B_\star<h^2\log Q$ by the upper bound on $h\log Q$ gives the last assertion of \eqref{eq:high-model}. All the groups used here are subgroups or sections of a listed group. The construction uses the operations of Proposition~\ref{prop:quotient-algorithms} and the individual model searches.
+\end{proof}
+
+The dimension bound just obtained concerns a newly constructed model. We also need a lower bound for any summand in the old space on which the group acts. That is where keeping the field in \eqref{eq:absolute-component} matters.
+
+% PP Pseudo-Proofs/5_positions/15_actions.md#5_positions/15_actions::lem::split
+\begin{lemma}\label{lem:inherited-split}
+With $E$ as in Lemma~\ref{lem:large-components}, put
+\begin{equation}\label{eq:inherited-split}
+      M_{\mathrm{fix}}=M^E,\quad M_{\mathrm{mov}}=[M,E],\quad d=\dim M_{\mathrm{fix}},\quad b=\dim M_{\mathrm{mov}} .
+\end{equation}
+Then $M=M_{\mathrm{fix}}\oplus M_{\mathrm{mov}}$ as $G$-modules. Every nontrivial simple $E$-constituent has exactly one component acting nontrivially and has dimension at least $\mathfrak r^{3/4}$. Let $L$ be the image on $M_{\mathrm{fix}}$ and $G_0$ the subgroup of elements acting on $M_{\mathrm{mov}}$ by elements of $E$. Then $L$ is small, $G_0$ is normal and contains $E$, and
+\begin{align}
+                \log|L|&=O(\mathfrak r^{7/8}d\lceil\log q\rceil),\label{eq:split-passive}\\
+      \log[G:G_0]+\log|Z(E)|&=O(w/\sqrt{\mathfrak r}).\label{eq:split-overhead}
+\end{align}
+\end{lemma}
+\begin{proof}
+Restriction to $E$ is completely reducible. On a nontrivial simple constituent the differences span the whole constituent and the fixed space vanishes. This gives the direct sum, invariant under $G$ by normality of $E$. The image on $M_{\mathrm{fix}}$ is completely reducible and factors through $G/E$, so \eqref{eq:small-image-order} proves \eqref{eq:split-passive}.
+
+The group $E$ acts faithfully on $M_{\mathrm{mov}}$. For a nontrivial absolute tensor factor there of dimension $h'$ belonging to $T$, use \eqref{eq:absolute-component} to obtain
+\begin{equation}\label{eq:inherited-lower}
+      \mathfrak r^{7/4}\Le B_\star<\log|T|
+                  \Le h'b\log q\Le h'\mathfrak r .
+\end{equation}
+Thus $h'>\mathfrak r^{3/4}$. Two active factors in the same absolute tensor would force dimension greater than $\mathfrak r^{3/2}>a$. The conjugates of a simple constituent over $\F_q$ have the same active components. Thus this constituent too sees just one component. If $l_1$ components occur, faithfulness gives $l_1\Le b/\mathfrak r^{3/4}$.
+
+The equations for the matrix centralizer of $E$ on $M_{\mathrm{mov}}$ have the same rank after extending scalars. By Schur's lemma the dimension of the centralizing algebra over the closure is the sum of the squared multiplicities of the absolutely simple constituents. Their multiplicities sum to at most $b/\mathfrak r^{3/4}$, so
+\begin{equation}\label{eq:inherited-centralizer}
+       \log|C_{\GL(M_{\mathrm{mov}})}(E)|\Le
+          b^2(\log q)/\mathfrak r^{3/2}\Le w/\sqrt{\mathfrak r}.
+\end{equation}
+In particular this bounds the center of $E$.
+
+Fix each component setwise and remove outer actions on the simple quotients. By \eqref{eq:compact-action} this costs at most the following log index.
+\begin{equation*}
+              \log(l_1!)+l_1\log(3\mathfrak r)
+                   =O\biggl(\frac{b\log(\mathfrak r+2)}{\mathfrak r^{3/4}}\biggr)
+                   =O(w/\sqrt{\mathfrak r}).
+\end{equation*}
+Cancel the inner actions by one element of $E$. An automorphism of the perfect group $E$ inducing the identity modulo $Z(E)$ is the identity, since its discrepancy is a homomorphism to the center. The corrected element therefore centralizes $E$. On $M_{\mathrm{mov}}$ this leaves at most the number of choices in \eqref{eq:inherited-centralizer}. The preimage of the $E$-image there is normal since $E$ is normal. This is $G_0$ and proves \eqref{eq:split-overhead}. If $b=0$ then $E=1$ and there is no restriction.
+\end{proof}
+\fi
+
+\section{One change on all positions}\label{sec:two-change}
+\ifoutline\else
+We return to $H$ in Definition~\ref{def:two-representations}. The local calculations have been made on its separate projections. Equal simple factors in different projections may still be linked. The next construction keeps only one copy of each diagonal and puts the old passive positions and the newly fixed spaces together on their actual image.
+
+% PP Pseudo-Proofs/5_positions/15_actions.md#5_positions/15_actions::thm::two
+\begin{proposition}\label{prop:two-change}
+Suppose $H$ satisfies the movement gap. There is $H_0\trianglelefteq H$ with a surjection
+\begin{equation}\label{eq:two-change}
+                   H_0\longrightarrow P'_0\times\prod_j T_j,
+\end{equation}
+of kernel $N_1$. Here $P'_0\Le P_0\times\prod_i L_i$ is small, with the images $L_i$ of Lemma~\ref{lem:inherited-split}, omitting zero-dimensional terms. Each $T_j$ is large. There is a normal $p$-subgroup $D$ of $H_0$ in $N_1$ such that
+\begin{align}
+      \log[H:H_0]&=O(W_a/\sqrt{\mathfrak r}),\label{eq:two-index}\\
+       N_1/D&\Le Z(H_0/D),\qquad
+           \log|N_1/D|\Le z+O(W_a/\sqrt{\mathfrak r}).\label{eq:two-central}
+\end{align}
+For each $T_j$ there is a listed group $G'_j$ over it with representations $\psi'_j,\eta'_j$ as in \eqref{eq:two-representations}. With $d_i=\dim M_{\mathrm{fix},i}$ and primed parameters for the new groups,
+\begin{align}
+       \sum_i d_i\lceil\log q_i\rceil+\sum_j w'_j&\Le W_a,\qquad
+                                     w'_j\Le\mathfrak r,\label{eq:width-disjoint}\\
+               n'_j\lceil\log Q'_j\rceil&\Le C w'_j,\qquad
+                     \sum_j(n'_j)^2\log Q'_j\Le C U/t,\label{eq:two-contraction}\\
+           \sum_j\log|\ker\psi'_j|&\Le C W_a/\sqrt{\mathfrak r},\label{eq:width-center}\\
+                 \log|G'_j|&\Le C(n'_j)^2\log Q'_j,\qquad
+                  \log\max_{g\in G'_j}|g|\Le Cw'_j .\label{eq:width-orders}
+\end{align}
+The constants are absolute. Before enumerating cosets the data can be computed in $2^{O(\mathfrak r^2)}N^{O(1)}$ bit operations.
+\end{proposition}
+\begin{proof}
+Let $X_i$ be the projection of $H$ to $G_i$. Apply Lemmas~\ref{lem:large-components} and~\ref{lem:inherited-split} to $\psi_i(X_i)$ at every active position. Write $\bar G_i$ for the group on its semisimplification, $E_i$ for the large central product and $M_{\mathrm{fix},i},M_{\mathrm{mov},i}$ for the two summands in \eqref{eq:inherited-split}. Impose simultaneously the restrictions to $G_0$ in that lemma, obtaining $H_0$. Summing \eqref{eq:split-overhead} gives \eqref{eq:two-index}. Moreover $H/H_0$ embeds in a product of groups of individual log order $O(w_i/\sqrt{\mathfrak r})=O(\sqrt{\mathfrak r})$. Hence it is small by Lemma~\ref{lem:small-closure}, even if its own log order exceeds $B_\star$.
+
+The projection of $H_0$ in each $\bar G_i$ contains $E_i$. Indeed the quotient by that projection is an image of $H/H_0$, whereas every nontrivial image of a quasisimple component of $E_i$ still has its large simple quotient. On $M_{\mathrm{mov},i}$ the image of $H_0$ is therefore exactly the image of $E_i$. Faithfulness of $E_i$ there gives a homomorphism to $E_i$ and hence to $E_i/Z(E_i)$.
+
+All these simple projections together have image a product of diagonal copies $\prod_j T_j$ by Proposition~\ref{prop:diagonals}. Count each diagonal once. Let $P'_0$ be the actual image on the old passive coordinates and the new spaces $M_{\mathrm{fix},i}$. It is small by \eqref{eq:split-passive} and Lemmas~\ref{lem:inherited-split} and~\ref{lem:small-closure}. The kernel of this passive projection maps onto the entire simple product. In fact its image is a normal subproduct, and the quotient by this subproduct is a quotient of $P'_0$. Any missing coordinate would give a large quotient of a small group. This proves the joint surjectivity in \eqref{eq:two-change}.
+
+\subsection*{The kernel on the original labels}
+
+In $X_i$ the kernel of the map to $\bar G_i$ is an extension of a $p$-group by the central subgroup $X_i\cap\ker\psi_i$. A Sylow $p$-subgroup $D_i$ of that kernel together with the central subgroup fills it. Therefore $D_i$ is unique and normal in $X_i$. We obtain a surjection
+\begin{equation*}
+                              X_i/D_i\longrightarrow\bar G_i.
+\end{equation*}
+Its kernel is central of size at most $|\ker\psi_i|$. Take $D$ in $H_0$ to be the joint kernel on $P_0$ and every $X_i/D_i$. It lies in $N_1$ and embeds in the product of the $D_i$, hence is a normal $p$-subgroup.
+
+The image of $N_1$ in $\bar G_i$ acts trivially on $M_{\mathrm{fix},i}$ and on $M_{\mathrm{mov},i}$ by a member of $Z(E_i)$. Since $E_i$ acts trivially on $M_{\mathrm{fix},i}$, faithfulness on the direct sum places this image in $Z(E_i)$. Consequently
+\begin{equation*}
+         \log|N_1/D|\Le\sum_i\bigl(\log|\ker\psi_i|+\log|Z(E_i)|\bigr),
+\end{equation*}
+which gives the size estimate in \eqref{eq:two-central} by \eqref{eq:split-overhead}.
+
+Centrality has to hold before taking the matrix images. In $X_i/D_i$ take the terminal derived group $F_i$ of the full preimage of $E_i$. It is perfect, maps onto $E_i$ and, together with the central kernel, fills the preimage. An element above $Z(E_i)$ centralizes $F_i$, since its commutator on $F_i$ is a homomorphism to the central kernel. Each projected element of $H_0$ acts on $E_i$ by an inner automorphism, by its action on $M_{\mathrm{mov},i}$ and the trivial action of $E_i$ on $M_{\mathrm{fix},i}$. Correct it by an element of $F_i$. The corrected element centralizes $F_i$ by the same commutator argument. Thus it centralizes the entire preimage of $E_i$. The correction itself commutes with every element above $Z(E_i)$. We conclude that the original projected element commutes with the image of $N_1$ in $X_i/D_i$. Since $N_1$ acts trivially on $P_0$, this proves the centrality assertion of \eqref{eq:two-central}.
+
+\subsection*{The two representations}
+
+For each diagonal $T_j$ choose one occurrence in one $E_i$. Take a simple $\F_{q_i}E_i$-summand of $M_{\mathrm{mov},i}$ detecting that occurrence, from a fixed decomposition over the given field. Its dimension and field give $a'_j,q'_j$. By \eqref{eq:inherited-lower} and Lemma~\ref{lem:inherited-split}, different chosen occurrences use disjoint summands. Keeping the original field at each choice gives \eqref{eq:width-disjoint}, including the rounding in the width. In particular each dimension assigned to $M_{\mathrm{fix},i}$ has already been set aside when we choose the new active summands.
+
+Let $J_j$ be the image of the corresponding quasisimple component on this summand. It still covers $T_j$. Use the model $\widetilde T_j$ from Lemma~\ref{lem:large-components} with parameters $n'_j,Q'_j$. With the identifications through the diagonal form
+\begin{equation}\label{eq:two-covers}
+                           G'_j=J_j\times_{T_j}\widetilde T_j .
+\end{equation}
+The first and second projections give the two representations in Figure~\ref{fig:two-representations}. Both have central kernel.
+
+\begin{figure}[htbp]
+ \centering
+ \input{figures/two-representations}
+ \caption{The two projections of one group of pairs. The left action retains the field of the selected summand. The right action uses the field of the natural module.}
+ \label{fig:two-representations}
+\end{figure}
+
+Since $T_j$ is a section on the first summand, \eqref{eq:simple-section-index} on its vectors gives $\log\mu(T_j)\Le w'_j$. By \eqref{eq:high-model},
+\begin{equation*}
+     n'_j\lceil\log Q'_j\rceil\Le C_1w'_j,\qquad
+     \log|\ker\psi'_j|\Le\log Q'_j\Le C_2w'_j/\mathfrak r^{3/4}.
+\end{equation*}
+Here the first kernel uses only scalars of the natural model. This proves the first part of \eqref{eq:two-contraction} and, by summation, \eqref{eq:width-center}. The order of an element of \eqref{eq:two-covers} is at most the product of the orders of its two matrix images. Its logarithm is $O(w'_j)$ by the matrix-power argument of \eqref{eq:paired-order}. The center of $J_j$ lies in the endomorphism field of the simple summand and has log order at most $w'_j$. Thus
+\begin{equation*}
+      \log|G'_j|\Le\log|T_j|+w'_j+\log Q'_j=O((n'_j)^2\log Q'_j),
+\end{equation*}
+since $w'_j\Le\mathfrak r<B_\star<\log|T_j|$. This gives \eqref{eq:width-orders}.
+
+\subsection*{The decrease in quadratic weight}
+
+We used only the first of the old representations to choose the new summands. Now work in the kernel of $H_0\to P'_0$. Its surjection onto the full product in \eqref{eq:two-change} lets us use Proposition~\ref{prop:joint-movement}. Each perfect subgroup $Y_j$ so obtained has nontrivial image and acts trivially on the old passive coordinates. The gap applies to it. Apply \eqref{eq:joint-movement} on each old $\eta_i$-module, with these same groups $Y_j$. This gives
+\begin{equation}\label{eq:large-contraction}
+      4t\sum_j\log|T_j|
+         \Le\sum_i\sum_j(\log|T_j|)
+              \operatorname{mov}_{\F_{Q_i}^{n_i}}\bigl(\eta_i((Y_j)_i)\bigr)
+         \Le C_3 U .
+\end{equation}
+Now $(n'_j)^2\log Q'_j\Le64\log|T_j|$ by \eqref{eq:high-model}. This proves the second part of \eqref{eq:two-contraction} with a constant independent of the preceding representations.
+
+\subsection*{Constructing the maps}
+
+Work at each position with the list of $X_i$ and the matrices in its first image, which has order at most $q_i^{a_i^2}\Le2^{\mathfrak r^2}$. Compute a composition series and the semisimple representation by Proposition~\ref{prop:module-factors}. Use Proposition~\ref{prop:quotient-algorithms} for the socle coordinates, testing the large threshold by integer orders. Take derived groups of the pure preimages. Compute the fixed spaces and differences of \eqref{eq:inherited-split}. To impose the local normal restriction, compare the action on $M_{\mathrm{mov},i}$ with the listed image of $E_i$. Take simultaneous kernels on the disjoint union of the quotient domains. The $D_i$ are computed by the Sylow algorithm in the indicated kernels.
+
+Two simple projections belong to one diagonal exactly when their pair image is the graph of an isomorphism by Proposition~\ref{prop:diagonals}. List these pair images and read off the identifications from the graphs. Decompose the semisimple restrictions and test the component generators to find the detecting summands. Construct the models by Proposition~\ref{prop:linear-model}. The lists used here are for individual groups and pairs. The map \eqref{eq:two-change} and its lifts use generator maps by Lemma~\ref{lem:presentations-maps}, so the full product is never listed. These operations have the stated cost and include the case of an empty large product.
+\end{proof}
+\fi
+
+\section{Iteration on the inherited widths}\label{sec:width-iteration}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/16_iteration.md#5_positions/16_iteration::def::iteration
+Start with the input of Definition~\ref{def:named-comparison} in which the listed groups are faithful matrix groups $G_i\Le\GL_{a_i}(q_i)$ in characteristic $p$. First discard any zero-dimensional positions. Their faithful groups are trivial, so this leaves the transporter unchanged. Initially use this same inclusion for both representations in \eqref{eq:two-representations}. Only the original solvable permutation group is passive. Fix
+\begin{equation}\label{eq:iteration-input}
+       w_i=a_i\lceil\log q_i\rceil,\qquad
+       W=\sum_{i=1}^s w_i,\qquad
+       \mathfrak r=\max\bigl(\{3,\lceil\log(s+2)\rceil\}
+                                 \cup\{w_i:1\Le i\Le s\}\bigr).
+\end{equation}
+The constant deduced from \eqref{eq:large-contraction} is absolute. Choose a fixed integer $t$ at least twice this constant in \eqref{eq:two-contraction}. Include $t$ and all exceptions to the large-$\mathfrak r$ estimates in a bounded initial range. There $\sum_i\log|G_i|\Le\mathfrak r W=O(W)$, so we can enumerate the active image and use Lemma~\ref{lem:small-closure} on its solvable kernel in each coset.
+
+For larger $\mathfrak r$ put $k=\lceil\log\mathfrak r\rceil$. At level $j<k$ start one frame tree for each incoming comparison. Its complementary children stay in that tree. At an enumeration terminal use the small-section calculation on the remaining passive domains. At a residual comparison use one change of group by Proposition~\ref{prop:two-change}. Each resulting comparison starts a new invocation at level $j+1$. At level $k$ enumerate the active image and use the small-section calculation.
+
+In this iteration let $W_c$ count the widths of all surviving active positions in the first representations and of \emph{all} passive listed positions accumulated so far. The original solvable domain contributes no width. Write $U_c=\sum_{i\text{ active}}n_i^2\log Q_i$ on the second representations. The distinction is useful even if an entire active position becomes passive. Its width is still included in $W_c$ but disappears from $U_c$.
+
+% PP Pseudo-Proofs/5_positions/16_iteration.md#5_positions/16_iteration::lem::level
+\begin{lemma}\label{lem:iteration-level}
+At every node of level $j$, with absolute constants uniform in $j$,
+\begin{align}
+       W_c&\Le W,\qquad U_c\Le2^{-j}\mathfrak r W,\qquad
+          \sum_{i\text{ active}}\log|\ker\psi_i|
+                   =O(W/\sqrt{\mathfrak r}),\label{eq:level-weights}\\
+       n_i\lceil\log Q_i\rceil&\Le C_1 w_i,\qquad
+       \log|G_i|\Le C_1 n_i^2\log Q_i,\qquad b_i\Le C_1 w_i
+                  \quad(i\text{ active}).\label{eq:level-orders}
+\end{align}
+The passive positions satisfy the individual smallness and order bounds of Definition~\ref{def:small-sections}. A residual step at prime dimension $m$ sends to the next level comparisons of total prime dimension at most
+\begin{equation}\label{eq:level-dimensions}
+                               2^{O(W/\sqrt{\mathfrak r})}m ,
+\end{equation}
+including all translates. The inherited total $W_c$ does not increase in any such comparison.
+\end{lemma}
+\begin{proof}
+At entry the two representations coincide. The estimates follow from \eqref{eq:inherited-width}, \eqref{eq:iteration-input}, faithfulness and the bound on powers of a matrix used in \eqref{eq:paired-order}. A complementary child deletes the batch with its full inherited width and keeps the passive list. Restrictions of the label group preserve the bounds. As each width is positive and $W\Le s\mathfrak r$, the current log position count is $O(\mathfrak r)$. Thus one fixed $\mathfrak r_0=C_0\mathfrak r$ with a sufficiently large absolute integer $C_0$ suffices in \eqref{eq:active-width} throughout.
+
+At a residual comparison take the actual passive projection as $P_0$. It is small by Lemma~\ref{lem:small-closure}. The gap holds on its kernel by Lemma~\ref{lem:one-residual}. Apply Proposition~\ref{prop:two-change}. Each new passive position on $M_{\mathrm{fix},i}$ satisfies \eqref{eq:split-passive} and has width at most $\mathfrak r$. Keep every old passive position. The sum in \eqref{eq:width-disjoint} proves that $W_c$ does not increase. Formula~\eqref{eq:two-contraction} gives a factor at most $1/2$ for $U_c$, since the residual node still satisfies the bound for level $j$. Formulas~\eqref{eq:width-center} and~\eqref{eq:width-orders} give the remaining bounds for the new positions. The same $C_1$ works at every level because these are estimates on the new representations themselves.
+
+To carry out the change, traverse the cosets of $H_0$ in the residual group and translate the target in each. By \eqref{eq:two-index} there are at most $2^{O(W/\sqrt{\mathfrak r})}$ translates. Apply Proposition~\ref{prop:kernel-dimension} to \eqref{eq:two-change}. By \eqref{eq:two-central} and the incoming bound in \eqref{eq:level-weights} we may take
+\begin{equation*}
+          M=|N_1/D|\Le 2^{z+O(W_a/\sqrt{\mathfrak r})}
+                         \Le2^{O(W/\sqrt{\mathfrak r})}.
+\end{equation*}
+Inflate each image request to its full preimage under
+\begin{equation}\label{eq:level-inflation}
+               P'_0\times\prod_j G'_j\longrightarrow P'_0\times\prod_j T_j .
+\end{equation}
+Here $P'_0$ retains its correlations on the accumulated domains. The inflated group is a subgroup of the required product and receives the projective action by pullback. Its answer projects to the image and the kernel reduction recovers the earlier labels. Summing \eqref{eq:kernel-charge} over the translates gives \eqref{eq:level-dimensions}.
+
+For a separate terminal calculation on the passive list use
+\begin{equation*}
+             \mathfrak r_{\mathrm{pass}}
+                       =\max(\mathfrak r,\lceil\log(W+2)\rceil)=O(\mathfrak r).
+\end{equation*}
+There are at most $W$ such positions. Increasing this parameter preserves \eqref{eq:small-input} and the small-section hypothesis. The threshold $B_\star$ in the active changes is always the original one.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/16_iteration.md#5_positions/16_iteration::lem::count
+\begin{lemma}\label{lem:iteration-count}
+From an initial comparison of prime dimension $m_0>0$, both the number of positive nodes through level $k$ and the square of the prime dimension at any one of them are at most
+\begin{equation}\label{eq:iteration-count}
+                            m_0^2\,2^{O(W+\mathfrak r^2)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At prime dimension $m$ use $\Psi=m^2 2^{c W_c}$ with $c\Ge2C_1$. The passive exponent is constant in each tree. Since $2b_i\Le cw_i$ by \eqref{eq:level-orders}, these weights satisfy \eqref{eq:frame-weight}. At level $j<k$ the parameters in \eqref{eq:frame-cutoff} obey
+\begin{equation}\label{eq:level-parameters}
+      A=O(2^{-j}\mathfrak r W),\qquad e=O(\mathfrak r^2),\qquad
+                            v=O(\mathfrak r).
+\end{equation}
+Indeed $u_i\Le2+\log|G_i|$ and $1\Le n_i^2\log Q_i$, also for a trivial listed group. Use \eqref{eq:level-weights} for the sum. By $M_0\Ge\sqrt{Av}$ the ratio of total node weight in a tree to its entry weight is at most
+\begin{equation*}
+           2^{O(v+Av/M_0)}
+                  \Le 2^{O(\mathfrak r+2^{-j/2}\mathfrak r\sqrt W)},
+\end{equation*}
+by \eqref{eq:frame-sum}. This includes the root.
+
+At each node there is at most one residual comparison. By \eqref{eq:level-dimensions} the sum of entry weights it sends to the next level is at most $2^{O(W/\sqrt{\mathfrak r})}\Psi$. We used that the sum of the squared dimensions is at most the square of their sum and that each new $W_c$ is at most the incoming one. In particular the ratio is independent of $m$. Sum first over the current trees and then apply this multiplier.
+
+Through $k$ levels the logarithm of the product of all these multipliers is
+\begin{equation}\label{eq:iteration-growth}
+          O\biggl(k\mathfrak r+
+             \mathfrak r\sqrt W\sum_{j<k}2^{-j/2}
+                       +\frac{kW}{\sqrt{\mathfrak r}}\biggr)
+                     =O(W+\mathfrak r^2).
+\end{equation}
+Indeed the series is geometric, $k=O(\sqrt{\mathfrak r})$ and $2\mathfrak r\sqrt W\Le\mathfrak r^2+W$. Adding the level totals costs at most a factor $k+1$. The initial weight was $m_0^2 2^{cW}$. Every positive node has weight at least one and at least its squared dimension, proving both assertions.
+\end{proof}
+\fi
+
+\section{Transport at named positions}\label{sec:named-result}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/16_iteration.md#5_positions/16_iteration::thm::named_transport
+\begin{theorem}\label{thm:named}
+Let $P$ be a solvable permutation group and $G_i\Le\GL_{a_i}(q_i)$ individually listed matrix groups at fixed positions. Let $H\Le P\times\prod_iG_i$ be given by joint generators. Suppose all $q_i$ and the coefficient field have the same characteristic $p$. Given the projective action of $H$ and the commuting algebra in Definition~\ref{def:named-comparison}, we can compute the entire transporter \eqref{eq:named-task} at a deterministic bit cost of
+\begin{equation}\label{eq:named-time}
+                            2^{O(W+\mathfrak r^2)}N^{O(1)}.
+\end{equation}
+Here the parameters are those of \eqref{eq:iteration-input}. On success we give a representative, generators of the source stabilizer and a correcting unit.
+\end{theorem}
+\begin{proof}
+The zero cases and the bounded range of $\mathfrak r$ were settled directly. A complementary edge decreases active mass and each change increases the bounded level. At small remaining mass enumerate the active image and apply Proposition~\ref{prop:small-terminal} to its kernel on the passive domains, using Lemma~\ref{lem:iteration-level}. At level $k$ we have $U_c\Le W$ by \eqref{eq:level-weights}. The entire active image now has order at most $2^{O(W)}$ by \eqref{eq:level-orders}. Enumerate it and use the same passive calculation. Induction through Proposition~\ref{prop:frame-tree} and \eqref{eq:level-inflation} proves correctness, keeping full preimages and merging the resulting cosets.
+
+In the original parameters we have at most $W$ listed domains, each of size at most $2^{O(\mathfrak r^2)}$ by \eqref{eq:level-orders} and \eqref{eq:small-input}, along with the original solvable domain. Use regular actions for the lists and compress the generators on their disjoint union by Lemma~\ref{lem:presentations-sift}. Each generator receives its own matrix, evaluated by a membership program in the preceding presentation. Keep the previous lifts, restriction maps and representatives at the parent. No child inherits a chain of generator programs.
+
+At prime dimension $m>0$ write the field in a prime basis with its multiplication table. Both its degree and the matrix dimension are at most $m$. The action matrices, algebra bases and changes of coordinates have size polynomial in these quantities and the permutation data. At a central split Lemma~\ref{lem:central-splitting} adds degree at most $M^2$ locally, with $M$ bounded in the proof of Lemma~\ref{lem:iteration-level}. By \eqref{eq:iteration-count} all node data and these local extensions have size at most \eqref{eq:named-time}, since the initial $W,m_0,p$ are polynomially bounded by $N$. This bounds each new description directly, without iterating a polynomial in the length of the preceding one.
+
+Finally \eqref{eq:level-parameters} gives $M_0=O(\mathfrak r^2+\mathfrak r\sqrt W)$ and $te=O(\mathfrak r^2)$ in a frame tree. Thus \eqref{eq:frame-work}, the enumerations, the group changes and the complete passive calculations all fit \eqref{eq:named-time} per node. By \eqref{eq:iteration-growth} the count in \eqref{eq:iteration-count} adds only $O(W+\mathfrak r^2+\log(m_0+2))$ to the logarithm of this cost. Only the fixed eight changes of Proposition~\ref{prop:small-terminal} used composition of a bounded number of polynomial estimates. Recover the representative's unit on the original module by Lemma~\ref{lem:named-operations}.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/16_iteration.md#5_positions/16_iteration::cor::subspace
+\begin{corollary}\label{cor:named-subspace}
+Under the matrix and characteristic hypotheses of Theorem~\ref{thm:named}, the full transporter of two explicit subspaces for the projective action is computable within \eqref{eq:named-time}.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:named-stack}. Stacking the bases changes neither the positions nor the group, and both the rank and initial prime dimension are polynomially bounded in $N$. The returned labels already give the desired transporter.
+\end{proof}
+
+We have reached the scale suggested by the example of $r$ copies of $\GL_r(2)$. There $W=r^2$ and $\mathfrak r=r$, so even the full coset costs $2^{O(r^2)}N^{O(1)}$. There is still a field condition in Theorem~\ref{thm:named}. The original coordinate calculation can involve a classical group defined in one characteristic acting on vectors over another. We next return to the representations from which those coordinates arose.
+\fi

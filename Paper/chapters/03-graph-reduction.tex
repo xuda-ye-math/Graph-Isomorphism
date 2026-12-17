@@ -1,6 +1,6 @@
 \chapter{From neighborhoods to permutation groups}\label{ch:graph-reduction}
 \ifoutline\else
-We now turn the comparison of neighborhoods into an algorithm. At each radius we keep all the matches still possible and impose the conditions revealed by one more layer. We shall see why this takes only polynomially many group computations, where the degree bound enters those computations, and how to read a vertex bijection from the last answer.
+We now turn the comparison of neighborhoods into an algorithm. At each radius we keep all the matches still possible and impose the conditions revealed by one more layer. We shall see why this takes only polynomially many group computations, where the degree bound enters those computations, and how to read a bijection and two generating sets from the answers. A failed comparison will be just as useful as a successful one in assembling the two groups.
 \fi
 
 \section{Orbits and transporters}\label{sec:orbits-and-transporters}
@@ -75,11 +75,11 @@ Indeed $g\widetilde z^{-1}$ maps into $A$ precisely when $\pi(g)$ belongs to $Az
 
 We use $U\Ge16$ as an upper bound on the entire explicit input length of an elementary calculation and on the degrees of its permutation domains. A permutation is a list of point images. Lists are explicit, with at least one bit charged for each entry even on an empty domain. A string includes its positions and colors, and an additional action is specified by the images of the generators on its domain. A repeated list of generators can be stored once, with indices pointing to the list. When the input includes linear data, $U$ also bounds the dimensions. Field elements are given in coordinates over a prime field, with the arithmetic specified. Whenever a bound charges the characteristic by value, $U$ includes that value. A polynomial in $U$ in this chapter has a fixed exponent independent of any restriction on composition factors.
 
-A subgroup answer on a cover of degree $v$ must contain at most $(v+1)^2$ generators of its full preimage. A positive coset answer adds one representative. The callee pays for compression and writing. The caller pays for reading and any further lifting. Excluding the domain specifications, one answer takes
+A subgroup answer on a cover of degree $v$ must contain at most $(v+1)^2$ generators of its full preimage. A positive coset answer adds one representative. The callee pays for compression and writing. The caller pays for reading and any further lifting. Excluding the domain specifications, the bit length of one answer is
 \begin{equation}\label{eq:reply-size}
-    O\bigl((v+1)^3\log(v+2)\bigr)
+    O\bigl((v+1)^3\log(v+2)\bigr).
 \end{equation}
-bits. In particular a group of very large order is allowed, whereas a list with one element per group member would in general exceed the allowed length.
+In particular a group of very large order is allowed, whereas a list with one element per group member would in general exceed the allowed length.
 
 \subsection*{Finding a permutation in a generated group}
 
@@ -174,7 +174,7 @@ To find generators, compare $a$ with itself. Number the positions $1,\ldots,t$. 
 The first search costs at most $1+t^2$ decisions. The computation of generators considers at most $t^2$ cosets at a cost of at most $1+t^2$ decisions each. This gives at most $(1+t^2)^2\Le(t+1)^4$ calls. We compress the groups on the $t$ positions by Lemma~\ref{lem:presentations-sift} before each call. The strings, labels and generating lists thus use $O((t+2)^3\log(t+2))$ bits, regardless of the size of the cover. Finally pull $Q_a z_0$ back to $H$ by Lemma~\ref{lem:presentations-maps}, including the kernel of the action on positions. All the work outside the decisions is polynomial in $U$.
 \end{proof}
 
-In particular a quasipolynomial decision bound on this small domain gives a full answer at a cost of the form \eqref{eq:small-qp} with $M=U$. The polynomial number of decisions is absorbed by increasing the constant in the quasipolynomial exponent. This observation explains the use of the general string theorem in Section~\ref{sec:previous-approaches}. For the graph reduction we count requests for full stabilizers. If only a decision procedure is available, the extra decisions in this lemma must be charged inside each such request.
+A quasipolynomial decision bound on this small domain gives a full answer at a cost of the form \eqref{eq:small-qp} with $M=U$. The polynomial number of decisions is absorbed by increasing the constant in the quasipolynomial exponent. In particular the cubic logarithm in the analysis of \citet[Appendix~A.2]{HBD17} remains cubic in this passage. It is important here that the number of decisions depends on $t$ alone. Only the separate polynomial term pays for the cover and the recovery of its kernel. For the graph reduction we count requests for full stabilizers. If only a decision procedure is available, the extra decisions in this lemma must be charged inside each such request.
 
 \subsection*{Intersection and agreement}
 
@@ -279,7 +279,7 @@ The group generated at one layer of the graph may permute far more than $d$ poin
 
 A group is \emph{simple} if it is nontrivial and has no proper nontrivial normal subgroup. A composition series of a finite group $H$ is a chain
 \begin{equation}\label{eq:composition-chain}
-     1=H_0\triangleleft H_1\triangleleft\cdots\triangleleft H_\ell=H
+     1=H_0\triangleleft H_1\triangleleft\cdots\triangleleft H_\ell=H,
 \end{equation}
 with each $H_{i-1}$ normal in $H_i$ and each quotient $H_i/H_{i-1}$ simple. These quotients are the composition factors, counted with multiplicity. Only normality in the next group is required. Choosing maximal proper normal subgroups successively gives a composition series, starting from the top. The trivial group has the empty list of factors. A simple abelian group is cyclic of prime order, since every subgroup is normal and every nonidentity element must generate the whole group.
 
@@ -353,7 +353,7 @@ Let the two components have the same positive size, let $E$ denote the edge set 
   X_i=\{x:\operatorname{dist}(x,R)\Le i\},\qquad
   Y_i=X_{i+1}\setminus X_i .
 \end{equation}
-Write $G_i$ for the full group of automorphisms of the graph induced on $X_i$ preserving these colors and stabilizing $R$ as a set. The word \emph{full} is important. An automorphism of the smaller graph can disappear when we enlarge the radius, as it did on the path. We retain all those permitted by the information up to the current radius.
+Write $G_i$ for the full group of automorphisms of the graph induced on $X_i$ preserving these colors and stabilizing $R$ as a set. The word \emph{full} is important. An automorphism of the smaller graph can disappear when we enlarge the radius, as happens to $(a\,c)$ in Figure~\ref{fig:common-neighbor}. We retain all those permitted by the information up to the current radius.
 
 A shortest path from a vertex of $X_i$ to $R$ stays in $X_i$. Hence distances to $R$ computed there are the original distances. In particular every member of $G_{i+1}$ preserves $X_i$ and $Y_i$ separately and restricts on $X_i$ to a member of $G_i$. For the computation in the other direction, assume we have generators of $G_i$. Each edge from an old vertex $a\in X_i$ to a vertex outside $X_i$ ends in $Y_i$, by the distance inequality for adjacent vertices. Make one \emph{flag} for each such incidence, and write
 \begin{equation}\label{eq:flag-sets}
@@ -370,12 +370,12 @@ where the second degree counts neighbors within $X_i$. Both terms are invariant 
 
 Form a permutation group $W$ on the disjoint union of $X_i$ and the flags. It consists of the permutations which act on $X_i$ as some $g\in G_i$ and carry $F_i(a)$ onto $F_i(a^g)$ for every $a$. At this point we have imposed no consistency on the second endpoints of flags in different fibers. Equation~\eqref{eq:flag-count} ensures that every $g$ has a lift. Number each fiber in the order of its new vertex labels and let $\widetilde g$ preserve these numbers as it carries each fiber to its required target. This definition gives $\widetilde{gh}=\widetilde g\,\widetilde h$ because both sides take a numbered flag to the flag with the same number in the same final fiber.
 
-Restriction onto $X_i$ maps $W$ onto $G_i$. Its kernel permutes each flag fiber independently and every choice of these permutations occurs. Thus the sequence
+Restriction onto $X_i$ maps $W$ onto $G_i$. Its kernel permutes each flag fiber independently and every choice of these permutations occurs. Thus we have an exact sequence
 \begin{equation}\label{eq:flag-extension}
     1\longrightarrow\prod_{a\in X_i}\Sym(F_i(a))
-        \longrightarrow W\longrightarrow G_i\longrightarrow 1
+        \longrightarrow W\longrightarrow G_i\longrightarrow 1.
 \end{equation}
-is exact. In particular we can generate $W$ by lifting the given generators and adding adjacent transpositions within the numbered fibers. To see that this suffices, follow any permutation in $W$ by the inverse of the numbered lift of its restriction. What remains lies in the displayed kernel. Empty fibers and singleton fibers require no extra generators.
+In particular we can generate $W$ by lifting the given generators and adding adjacent transpositions within the numbered fibers. To see that this suffices, follow any permutation in $W$ by the inverse of the numbered lift of its restriction. What remains lies in the displayed kernel. Empty fibers and singleton fibers require no extra generators.
 
 Suppose $G_i\in\widehat\Gamma_D$ for $D$ as in \eqref{eq:working-degree}. We have $|F_i(a)|\Le\delta\Le D$, so every symmetric group in the product embeds in $S_D$. Lemma~\ref{lem:presentations-section}, first for these groups and their product and then for the extension \eqref{eq:flag-extension}, gives $W\in\widehat\Gamma_D$. There is no restriction on how many old vertices contribute fibers. The product is described by the separate generators just given, even when its order is exponential in the number of old vertices.
 
@@ -415,11 +415,11 @@ There is a natural isomorphism from $\cS_i$ onto $G_{i+1}$. Given compressed gen
 \end{lemma}
 
 \begin{proof}
-On the flags in \eqref{eq:flag-sets} write $p:F_i\to Y_i$ for the second endpoint map. It is onto, since the penultimate vertex of a shortest path to a new vertex is old. By the first coordinate of \eqref{eq:flag-color}, a permutation $w\in \cS_i$ preserves in both directions the equivalence relation $p(f)=p(g)$. Hence the rule
+On the flags in \eqref{eq:flag-sets} write $p:F_i\to Y_i$ for the second endpoint map. It is onto, since a shortest path to a new vertex passes through an old neighbor. By the first coordinate of \eqref{eq:flag-color}, a permutation $w\in \cS_i$ preserves in both directions the equivalence relation $p(f)=p(g)$. Thus $w$ induces a permutation of $Y_i$ by
 \begin{equation}\label{eq:descend-flags}
-     p(f)^{\bar w}=p(f^w)
+     p(f)^{\bar w}=p(f^w).
 \end{equation}
-defines a permutation of $Y_i$. It does not depend on the choice of $f$ and its inverse is the rule obtained from $w^{-1}$. On $X_i$ take $\bar w$ to agree with $w$. Applying the rule successively to two permutations shows that $w\mapsto\bar w$ is a homomorphism.
+It does not depend on the choice of $f$ and its inverse is the rule obtained from $w^{-1}$. On $X_i$ take $\bar w$ to agree with $w$. Applying the rule successively to two permutations shows that $w\mapsto\bar w$ is a homomorphism.
 
 On the old vertices $\bar w$ belongs by restriction to $G_i$. On a new vertex $y$ take any flag $f$ with $p(f)=y$. The middle entry of the color at $(f,f)$ gives preservation of $\deg y$. For two new vertices take a flag at each. The last entry of the color on that pair gives preservation of adjacency and nonadjacency within $Y_i$. Finally, by the definition of $W$ and by \eqref{eq:descend-flags},
 \begin{equation}\label{eq:flag-endpoints}
@@ -439,36 +439,65 @@ The isomorphism in Lemma~\ref{lem:flag-extension} concerns the subgroup of $W$ i
 Let $\psi$ denote the action homomorphism of $W$ on $F_i^2$. If we perform a stabilization in the permutation image $\psi(W)$, and it returns a group $B$ there, the required answer is $\psi^{-1}(B)$. We can lift the returned generators and adjoin $\ker\psi$ by Lemma~\ref{lem:presentations-maps}. A further compression on $X_i\sqcup F_i$ restores the output bound \eqref{eq:reply-size}. The calculation can equally be done in $W$ from the outset, with the positions regarded as an additional action. There is no need to list the elements of either kernel.
 \fi
 
-\section{Component matching and witnesses}\label{sec:component-matching-and-witnesses}
+\section{Components and their automorphisms}\label{sec:component-matching-and-witnesses}
 \ifoutline\else
-The preceding construction lets us keep all choices through the last layer of a component. At that point there is no further condition within the component, and it is safe to select just one map. For a disconnected graph we still have to decide which pairs of components to compare. The fact that different components cannot have a common neighbor now works in our favor.
+Suppose we have matched two connected components. We could remove them and go on looking for a match of the remainder. That would lose the exchanges between a component we have removed and one we have yet to see. Instead we keep one component of each type and record how to reach all its copies, including those on the same side of the comparison.
 
-% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::flags
-\begin{proposition}\label{prop:flags}
-Given the two input graphs on $n$ vertices, let $\kappa(G)$ be the number of connected components of the first graph, including isolated vertices. With $D$ as in \eqref{eq:working-degree}, the isomorphism problem with a witness reduces deterministically to at most
-\begin{equation}\label{eq:filter-count}
-    n\bigl(n-\kappa(G)\bigr)\Le n^2
-\end{equation}
-string stabilizations in groups belonging to $\widehat\Gamma_D$. Each stabilization is to return compressed generators of the full stabilizer on the given faithful domain. Every request has length polynomial in $n+2$, and all work outside the requests is polynomial in $n+2$, with absolute exponents.
-\end{proposition}
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::root
+\begin{lemma}\label{lem:root-trial}
+For components of the same order $m\Ge1$ and prescribed roots we can find a rooted isomorphism or certify that none exists with at most $m-1$ string stabilizations in groups in $\widehat\Gamma_D$ and polynomial additional work. On two copies of one component $C$ rooted at the same vertex $x$ we can also obtain generators of $\Aut(C)_x$ within this allowance.
+\end{lemma}
 
 \begin{proof}
 For a fixed choice of roots in two components of size $m\Ge1$, start with their two-element set $R$. There is no edge between the two roots. Thus $G_0$ is the full group on two points if the degrees are equal and is trivial otherwise. It belongs to $\widehat\Gamma_D$ because $D\Ge5$. If the degrees differ we may already reject this rooted comparison. Otherwise generate $G_0$ by the transposition, and for every nonempty new layer apply Lemma~\ref{lem:flag-extension} once. This maintains the entire group specified after \eqref{eq:layer-sets} and its class restriction. Every shortest path in a component of $m$ vertices has length at most $m-1$. Hence there are at most $m-1$ calls. The test for an empty next layer is a scan of the edges.
 
 When both components have been exhausted, scan the returned generators for one which exchanges the two roots. If each generator fixes both roots, so does every word in them. Otherwise the restriction of a generator exchanging the roots gives a rooted isomorphism by preservation of paths. Conversely, any rooted isomorphism together with its inverse is an automorphism of the two components preserving the root set and all degree colors, so it lies in the last group. The generator test therefore decides the rooted question for \emph{every} generating list of that group. For $m=1$ the initial transposition suffices with no stabilization.
 
-Compute connected components by starting at the first unvisited vertex, following all edges from newly reached vertices until no more are reached, and repeating. On the source side take the first remaining component $C$ and fix its least vertex as root. Try in increasing vertex order all possible second roots in the still unused target components of size $|C|$. If there is no target of that size, or if every trial fails, reject. Otherwise save the first successful vertex map on $C$ and remove that pair of components. The order of the scans fixes all choices outside the replies to the requests.
+For the additional assertion compute the pointwise stabilizer of the two roots in the last group by Lemma~\ref{lem:presentations-sift}. Merely discarding the exchanging generators could lose products of two of them. Restrict the generators of the pointwise stabilizer to the first component, which they preserve by connectedness. They fix $x$ there, and every member of $\Aut(C)_x$ extends by the identity on the other copy. The image is therefore the required group.
+\end{proof}
 
-To justify the removal, for each connected isomorphism type consider its multiplicity among the remaining components of each graph. These multiplicities are equal for every type exactly when the remaining graphs are isomorphic. Necessity follows because a graph isomorphism permutes connected components. For sufficiency, pair occurrences of the same type arbitrarily and take the union of component isomorphisms. Removing the successful pair subtracts one on each side for precisely one type. The equality test is therefore invariant under this removal. We need never compute the names of the types.
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::connected
+Fix $x$ and try every $y\in C$ as root of the second copy. A successful trial gives an automorphism $g_y$ with $x^{g_y}=y$ after we identify the copies. Take $g_x=1$ and retain the stabilizer from that trial. For any $\alpha\in\Aut(C)$ the trial with $y=x^\alpha$ succeeds and $\alpha g_y^{-1}$ fixes $x$. Thus \eqref{eq:transporter} gives
+\begin{equation}\label{eq:root-cosets}
+       \Aut(C)=\coprod_{y\text{ successful}}\Aut(C)_x g_y .
+\end{equation}
+The retained maps and the stabilizer generators suffice. On a five-vertex path, rooting at an end gives two successes and a trivial stabilizer. Rooting at the middle gives one success and a stabilizer of order two. Both choices recover the reversal. A single vertex needs no calls and admits only the identity.
 
-If no root works, no unused target component is isomorphic to $C$, since any isomorphism would give one of the tried images of its fixed root. This proves rejection is correct even if earlier successes involved several indistinguishable copies. When the source is exhausted, equality of the original orders and the removal of equal sizes imply that the target is exhausted as well. The disjoint union of the saved maps is a bijection. Edges and nonedges within components are respected, and pairs in different components are nonedges on both sides. On the empty pair, there are no trials and this union is the empty permutation.
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::copies
+\begin{lemma}\label{lem:equal-copies}
+Suppose the components of one type in a graph are $C_1,\ldots,C_k$, with $k\Ge1$. Given maps $\tau_i:C\to C_i$ identifying them with a representative and generators of $\Aut(C)$, we can generate the group of their union in polynomial time in these data. Its order is $|\Aut(C)|^k k!$.
+\end{lemma}
 
-We consider each source component at most once. Including failed trials, the number of calls is at most
-\begin{equation*}
-    \sum_{C\ \mathrm{component\ of}\ G} n(|C|-1)
-         =n\bigl(n-\kappa(G)\bigr).
-\end{equation*}
-This proves \eqref{eq:filter-count}. We try at most $n\kappa(G)$ root pairs, including trials that use no calls.
+\begin{proof}
+The action on the components has kernel consisting of the independent internal automorphisms. For each generator $a$ on $C$ use $\tau_i^{-1}a\tau_i$ on $C_i$ and the identity elsewhere. For each $i<k$ use $\tau_i^{-1}\tau_{i+1}$ from $C_i$ to $C_{i+1}$, its inverse on the return journey and the identity on the other components. No edge joins different components. Thus each exchange is an automorphism, and their images generate $S_k$ by adjacent transpositions. Given any automorphism, a word in these exchanges has the same permutation of components. Multiplying by its inverse leaves a member of the kernel. This proves both generation and the order formula. All these permutations are written by composition and inversion on the original vertices, even if $C$ was taken from a different graph.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/copies}
+  \caption{A flip within one edge and an exchange of two edges. The last edge of $H$ has no partner in $G$. The isolated vertices also form a class of their own in each graph.}
+  \label{fig:copies}
+\end{figure}
+
+Figure~\ref{fig:copies} shows two graphs on nine vertices. The first has three independent edges and three isolated vertices. The second has four edges and one isolated vertex. Their groups have orders $2^3\cdot3!\cdot3!=288$ and $2^4\cdot4!=384$, respectively. A discrepancy in the numbers of copies settles the comparison, but there is still work to do on both sides of it.
+
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::flags
+\begin{proposition}\label{prop:flags}
+Let $\kappa(X)$ count all connected components of $X$, including the isolated vertices. The full answer \eqref{eq:graph-output} reduces deterministically to string stabilizations in groups in $\widehat\Gamma_D$, with $D$ as in \eqref{eq:working-degree}. The number of stabilizations is at most
+\begin{equation}\label{eq:filter-count}
+       2n\bigl(2n-\kappa(G)-\kappa(H)\bigr)\Le 4n^2.
+\end{equation}
+Each call returns compressed generators of the full stabilizer on the given faithful domain. Every request has length polynomial in $n+2$, and all work outside the requests is polynomial in $n+2$, with absolute exponents.
+\end{proposition}
+
+\begin{proof}
+Find the components by following edges from the first unvisited vertex until no new vertex is reached and repeating. List the components of $G$ followed by those of $H$, remembering their origins. Take the first unclassified component $C$, root it at its least vertex $x$, and compute the generators in \eqref{eq:root-cosets}. For every other unclassified component of order $|C|$, try its possible roots in order up to the first success of Lemma~\ref{lem:root-trial}. These tests find every copy since an isomorphism must take $x$ somewhere. Save one map $\tau_i$ for each success and the identity for $C$. Mark this type classified and continue until the list is exhausted.
+
+Apply Lemma~\ref{lem:equal-copies} separately to each side on which a type occurs. Extend the generators by the identity outside that type. Every automorphism preserves types and there are no edges between them, so we obtain both full groups. Compress the lists on $n$ vertices by Lemma~\ref{lem:presentations-sift}. Only the groups in the rooted calculations need belong to $\widehat\Gamma_D$. Already the permutations of the isolated vertices could give a symmetric group of arbitrarily large degree.
+
+Unequal multiplicities for any type preclude an isomorphism. In this case return the negative answer with both lists. Otherwise pair the copies of each type in order and use $\tau_i^{-1}\tau_j$ on a source copy paired with a target copy $j$. The union of these maps is an isomorphism, describing all of them by \eqref{eq:all-graph-maps}. For $n=0$ there is no trial and the union is the empty bijection.
+
+For each representative we try at most $2n$ roots, including the self trials. Each trial costs at most $|C|-1$ stabilizations. Summing this quantity over \emph{all} components on the two sides gives $2n-\kappa(G)-\kappa(H)$, which proves \eqref{eq:filter-count}. The number of trials, including those using no calls, is at most $4n^2$.
 
 For a single nonempty layer the two components together contain at most $2n$ vertices and at most $n(n-1)$ edges. Each flag uses a different crossing edge. For the faithful degree $v$ and the number $t$ of string positions we consequently have
 \begin{equation}\label{eq:flag-degrees}
@@ -477,8 +506,6 @@ For a single nonempty layer the two components together contain at most $2n$ ver
 \end{equation}
 By \eqref{eq:flag-count} the number of extra adjacent transpositions is at most $|F_i|$. Lifting the compressed old list and forming the induced permutations on pairs uses polynomially many bits and operations. The entries of \eqref{eq:flag-color} have $O(\log(n+2))$ bits each. Compress the generators on the faithful domain, evaluating the actions on pairs for the retained generators. Each returned list has size bounded by \eqref{eq:reply-size}. After applying \eqref{eq:descend-flags}, compress the new list again on at most $2n$ vertices. These bounds hold afresh at every layer. In particular, the length of a list is bounded in terms of the current domain independently of the number of earlier calls. Together with the counts of trials and calls this proves the polynomial local bound.
 \end{proof}
-
-For example, take two copies of a three-vertex path and one isolated vertex on each side, with a different ordering of the seven labels in the two graphs. A source path can be paired with either target path. If its root is a leaf, a trial at the middle vertex fails the degree test, and a trial at either leaf of either path succeeds. Once a path has been saved, no choice within it can change the rooted comparison on the other path. If the second input had a triangle in place of one of its paths, matching the two available paths would leave one path and one triangle. Every trial for that pair fails. The multiplicity of the path has fallen by one on both sides and the discrepancy remains.
 
 \subsection*{A comparison that fails at the last layer}
 
@@ -529,9 +556,9 @@ Indeed each index uses $O(\log(n+2))$ bits by \eqref{eq:flag-degrees}, even if i
 The tenth power here is a storage bound for a convenient representation. The important point is that its exponent is fixed before the graphs are given. We can now separate the cost of the graph construction from the dependence on the degree in the table algorithm.
 
 \begin{proposition}\label{prop:graph-transfer}
-Let $f$ be a nondecreasing computable function on the nonnegative integers with positive integer values. Suppose a single deterministic procedure, given $D\Ge5$, solves compatible tables on explicit actions of faithfully presented groups in $\widehat\Gamma_D$. Suppose it returns the empty answer or the full coset, compressed on the given faithful domain, using at most $f(D)N^b$ charged operations for an absolute $b\Ge0$. Here $N\Ge16$ is the explicit input size including the permutation degrees and the parameter. Then graph isomorphism with a witness has a deterministic bound
+Let $f$ be a nondecreasing computable function on the nonnegative integers with positive integer values. Suppose a single deterministic procedure, given $D\Ge5$, solves compatible tables on explicit actions of faithfully presented groups in $\widehat\Gamma_D$. Suppose it returns the empty answer or the full coset, compressed on the given faithful domain, using at most $f(D)N^b$ charged operations for an absolute $b\Ge0$. Here $N\Ge16$ is the explicit input size including the permutation degrees and the parameter. Then the graph problem with witness and generators as in \eqref{eq:graph-output} has a deterministic bound
 \begin{equation}\label{eq:graph-transfer}
-       T(n,d)\Le C f\bigl(\max(5,d)\bigr)^e(n+2)^k
+       T(n,d)\Le C f\bigl(\max(5,d)\bigr)^e(n+2)^k,
 \end{equation}
 for absolute constants $C,e,k$ independent of $n,d$. It suffices to solve the tables of Lemma~\ref{lem:flag-table}.
 \end{proposition}
@@ -541,14 +568,19 @@ Decode the input and form $D$ by Lemma~\ref{lem:padding}. In the graph requests 
 
 By \eqref{eq:graph-record} and \eqref{eq:flag-degrees}, all request sizes are at most $(n+2)^r$ for a fixed integer $r$ large enough. Let $P(n+2)$ be a fixed polynomial covering the outer work, the construction of the tables, reading the replies, and recovery and encoding of the output. The calculation of Proposition~\ref{prop:flags} works for any valid compressed lists returned. We can therefore substitute the procedure on the actual requests using \eqref{eq:solved-requests}. The resulting cost before the final simulation is bounded by
 \begin{equation*}
-     P(n+2)+ n^2 f(D)(n+2)^{rb}.
+     P(n+2)+4n^2 f(D)(n+2)^{rb}.
 \end{equation*}
 All requests are resolved. Apply Lemma~\ref{lem:realization} once. Since $f(D)\Ge1$ and $D\Le\max(5,d)$, its fixed polynomial overhead gives \eqref{eq:graph-transfer}.
 \end{proof}
 
 The monotonicity convention costs nothing for fixed-parameter tractability. Given a computable bound $g$, one can take $f(D)=\max\{1,g(0),\ldots,g(D)\}$ for integer-valued $g$. This maximum is used only in the estimate. In particular, \eqref{eq:graph-transfer} would already give \eqref{eq:fpt} without an explicit formula for $f$.
 
-For $f(D)=2^{O(D)}$ the fixed power of $f$ in \eqref{eq:graph-transfer} still has a linear exponent, and \eqref{eq:padding-factor} gives the dependence in Theorem~\ref{thm:main}. A cost $2^{O(D\log(D+2))}$ instead gives $2^{O(d\log(d+2))}(n+2)^{O(1)}$, which already suffices for \eqref{eq:fpt}. Neither substitution requires that the graph program be given $d$ or the function $f$.
+For the three applications of \eqref{eq:graph-transfer}, write a bound on the cost of a table in the form $2^{O(g(D))}N^{O(1)}$. In the order in which we shall prove them the possible values are
+\begin{equation*}
+         g(D)=D\log(D+2),\qquad D,\qquad \lceil\log(D+2)\rceil^2 .
+\end{equation*}
+Each admits a nondecreasing integer majorant for the time factor of the same asymptotic form. Taking the fixed power in \eqref{eq:graph-transfer} multiplies its logarithm by a constant. By \eqref{eq:padding-factor} we may then use $d$ in place of $D$ with an absolute front constant. The program receives neither a degree promise nor a table of allowances for the three computations.
 
-The remaining task is to find all simultaneous matches in a compatible table in $2^{O(D)}N^{O(1)}$ bit operations, or to certify that none exist. For a table obtained from the graph, exhibiting one solution would tell us nothing, since the identity is available before we start. The information we need is which other permutations survive with it. On the marked path these include both orientations until we see the first endpoint. On a general graph several choices may remain even at the last radius. Only then do we read a single map from the generators and put the components together.
+The task that remains is to find all simultaneous matches in a compatible table, or to certify that none exist. For a table obtained from the graph, exhibiting one solution would tell us nothing, since the identity is available before we start. The information we need is which other permutations survive with it. In Figure~\ref{fig:common-neighbor} the equality test on the two flags ending at $x$ detects the pair $\{a,b\}$. Their exchange survives to the end, and it is one of the maps the answer must let us recover.
+
 \fi

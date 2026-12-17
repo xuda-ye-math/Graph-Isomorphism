@@ -3,6 +3,10 @@ namespace: 11_bounds/3_small
 imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/3_services.md
+  - ../2_groups/5_compact.md
+  - ../3_algebra/4_affine.md
+  - ../7_vectors/4_sources.md
+  - ../7_vectors/5_entries.md
   - ../7_vectors/6_affine.md
   - ../10_abelian/2_homogeneous.md
 ---
@@ -50,7 +54,7 @@ Suppose a permutation quotient $L\in\widehat\Gamma_d$ is given with a faithful i
 $$
                        m,p\le(d+2+\log N)^{O(1)} .
 $$
-Every short request over $L$ can be solved in $\mathfrak{e}_d^{O(1)}N^{O(1)}$ time without a recursive intersection routine.
+Every short request over $L$ can be solved in $2^{O(\mathsf F(d))}N^{O(1)}$ time without a recursive intersection routine.
 
 **Proof.**
 
@@ -67,10 +71,10 @@ Every short request over $L$ can be solved in $\mathfrak{e}_d^{O(1)}N^{O(1)}$ ti
              \qquad \sum_{B_i/A=T_i^{a_i}\ {\rm nonabelian}}a_i\le\log u .
    $$
 
-   Use the action on cosets of $D$ and on the factors $B_i/A$ by conjugation. Use the elements of the elementary factors and $a_i$ copies of $\Delta(T_i)$ for a nonabelian layer by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The degree, allowing a dummy point, is at most
+   Use the action on cosets of $D$ and on the factors $B_i/A$ by conjugation. Use the elements of the elementary factors and $a_i$ copies of $Y(T_i)$ for a nonabelian layer by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action). These detect the entire action on the simple factors, including their permutation. For the elementary factors list only the quotients themselves. The degree, allowing a dummy point, is at most
 
    $$
-                           u+u^2+\mathfrak{q}_d^{512}\log u+1 .
+                           u+u^2+3d(\log d)\log u+1 .
    $$
 
    The sum of the orders of the nontrivial elementary factors is bounded by their product, with the empty sum treated as zero.
@@ -85,39 +89,54 @@ Every short request over $L$ can be solved in $\mathfrak{e}_d^{O(1)}N^{O(1)}$ ti
 
    A perfect quotient contributes only the trivial map. An elementary quotient contributes at most its order by cyclicity of $A$. Hence $|E/A|\le u^2$. Compute the quotient by generator images and list it by orbit search.
 
-3. **Three tests.** Take full preimages and use the embedded action of $(L\times Z)\wr S_q$ with $bq$ copies of $J$. Include separate points for the outer blocks, the summands, and the faithful domains of the $Z$ components. In each test act through the image of the current subgroup of pairs. The ambient wreath product supplies coordinates only.
+3. **Three tests.** Take full preimages and use the embedded action of $(L\times Z)\wr W$ with $bq$ copies of $J$. Include separate points for the outer blocks, the summands, and the faithful domains of the $Z$ components. In each test act through the image of the current subgroup of pairs. The ambient wreath product supplies coordinates only.
 
    Use [agreement](../2_groups/1_presentations.md#2_groups/1_presentations::lem::agreement) on the indicated permutation image, including the $J/E$ domain in each summand. Solve that image intersection by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The two entries of each retained pair have the same outer permutation, $Z$-coordinates and summand permutations. Their difference is a tuple in $E^{bq}$. Translation and conjugation in these coordinates are given by the embedding. All subsequent tests are on the coset of pairs just obtained, even when the actual group realizes only some tuples.
 
    Next impose equality modulo $A^{bq}$ by part 1 of [layers](#11_bounds/3_small::lem::layers) on the copies of $E/A$. Finish by part 2 on the cyclic copies of $A$. The prime divisor assumption follows from [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section), since $J$ is a section of $L$. At these two steps the independent factors can be taken in the containing wreath action, and the actual candidates remain the previously constrained pairs.
 
-   In the first test the degree is at most $q$ times the sum of the $Z$-degree, the $b$ summand labels, one outer label and $b$ copies of the displayed domain for $J/E$. In the next tests the degrees are at most $bq u^2$ and $bq d$. All these quantities and their squares are $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$ since $bu=m$ and $q\le d$. The number of tests is polynomial since $\log|A|$ is bounded by the log order of the cover. Apply [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) and retain the coupled pair at every step. $\blacksquare$
+   In the first test the degree is at most $q$ times the sum of the $Z$-degree, the $b$ summand labels, one outer label and $b$ copies of the displayed domain for $J/E$. In the next tests the degrees are at most $bq u^2$ and $bq d$. All these quantities and their squares are $\mathfrak{s}(d,N)^{O(1)}$ since $bu=m$ and $q\le(d+2)^{O(1)}$.
+
+   The number of tests is polynomial since $\log|A|$ is bounded by the log order of the cover. Apply [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) with the string exponent chosen in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes) and retain the coupled pair at every step. The construction of the summands and the subgroup data uses only the subgroup and module operations of [cyclic](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::cyclic) and [blocks](../10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::def::blocks). The three tests use small permutation images or explicit strings. None calls the general intersection algorithm. $\blacksquare$
 
 ---
 
 ## Short requests over a small quotient
 
-<a id="11_bounds/3_small::thm::small"></a>`thm::small` << [2_groups/3_services::def::wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection)
+<a id="11_bounds/3_small::thm::small"></a>`thm::small` << [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [2_groups/3_services::def::wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection)
 
 **Theorem (Small log order up to a cyclic normal group).**
 Suppose $H\in\widehat\Gamma_d$ has a supplied cyclic normal subgroup $A$, possibly trivial, with
 $$
                         \log |H/A|\le (d+2+\log N)^{O(1)} .
 $$
-Internal intersection in $H$ and all short requests over $H$ take $\mathfrak{e}_d^{O(1)}N^{O(1)}$ time.
+Given an implementation of [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) with exponent $\mathsf F(d)$, internal intersection in $H$ and all short requests over $H$ take
+$$
+                     2^{O(\mathsf F(d))}N^{O(1)}
+$$
+bit operations, with no recursive intersection calls.
 
 **Proof.**
 
 1. **Ordinary intersection when $A=1$.** Begin with the direct product of the two input cosets. Use a chief series of $H$ from [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). At every step keep exactly the coset of pairs agreeing modulo the current normal subgroup $D$, and descend to the next term $D'$.
 
-   If $D/D'=T^b$ is nonabelian, the pairs agree modulo $D'$ exactly when they induce identical conjugation on $D/D'$. Indeed $a^{-1}b_0\in D$ for a retained pair $(a,b_0)$, and $D/D'$ is centerless. The faithful action on $b$ copies of $\Delta(T)$ gives a small diagonal test by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic), since $b\le\log|H|$.
+   If $D/D'=T^b$ is nonabelian, the pairs agree modulo $D'$ exactly when they induce identical conjugation on $D/D'$. Indeed $a^{-1}b_0\in D$ for a retained pair $(a,b_0)$, and $D/D'$ is centerless. The faithful action on $b$ copies of $Y(T)$ has degree at most $3bd\log d$ by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action). Here $b\le\log|H|$, so [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) applies to the diagonal on the retained pair. Only the actual conjugation image is needed.
 
-   If $D/D'$ is elementary abelian, the pair action of [layers](#11_bounds/3_small::lem::layers) on the layer is affine over a prime field with $p\le d$. Pull the identity target back through the paired representative. On the homogeneous subgroup take one simple linear quotient and the translation image of its linear kernel, as in [simple_quotients](../7_vectors/6_affine.md#7_vectors/6_affine::lem::simple_quotients) and [translation_kernel](../7_vectors/6_affine.md#7_vectors/6_affine::lem::translation_kernel). A full translation image gives a direct correction. For zero translation image the affine action descends to the faithful irreducible linear image $L$.
+   If $D/D'$ is elementary abelian, the pair action of [layers](#11_bounds/3_small::lem::layers) on the layer is affine over a prime field with $p\le d$. Pull the identity target back through the paired representative. On the homogeneous subgroup take one simple linear quotient and the translation image of its linear kernel, as in [simple_quotients](../3_algebra/4_affine.md#3_algebra/4_affine::lem::simple_quotients) and [translation_kernel](../3_algebra/4_affine.md#3_algebra/4_affine::lem::translation_kernel). A full translation image gives a direct correction. For zero translation image the affine action descends to the faithful irreducible linear image $L$.
 
-   This $L$ is a section of the paired subgroup and belongs to $\widehat\Gamma_d$. Its dimension is at most $\log|H|$. Apply the small dimension alternative of [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector), solving all its short requests over $L$ directly by [irreducible](#11_bounds/3_small::lem::irreducible). This uses no appeal to the present theorem. Pull the full answer back to the paired coset and continue in the remaining submodule with the new subgroup. The total dimension spent is at most $\log|H|$. At the end of the series project the agreeing pairs onto either member. All lists stay compressed on the original pair of covers.
+   To supply a source let $\pi:Y\to H$ be the permutation presentation on $a$ points. In $Y\times Y$ on two disjoint copies take the elementary abelian normal section
+   $$
+                    \frac{\pi^{-1}(D)\times1}{\pi^{-1}(D')\times1}
+                      \simeq D/D' .
+   $$
+   For pairs agreeing modulo $D$ the linear part on this section is conjugation by the first coordinate. Indeed the map of [layers](#11_bounds/3_small::lem::layers) is conjugation by that coordinate followed by translation by the difference. The two conjugations agree modulo $D'$ since $D/D'$ is abelian. Restrict the action of $Y^2$ to the full preimage of the current subgroup of pairs. Pass to the current simple quotient and to its faithful image. By [inherit](../7_vectors/4_sources.md#7_vectors/4_sources::lem::inherit) the source still has degree $2a$, even after earlier successful restrictions.
 
-   In particular the call sequence ends at [irreducible](#11_bounds/3_small::lem::irreducible). Its decomposition uses only group and linear operations, and its final tests are on small domains or cyclic layers.
+   This $L$ is a section of the paired group and belongs to $\widehat\Gamma_d$. Its simple dimension is at most $\log|H|$ and $p\le d$. Apply [vector](../7_vectors/6_affine.md#7_vectors/6_affine::thm::vector) to the descended action **over $L$**, using the source just described. Solve all its short requests directly by [irreducible](#11_bounds/3_small::lem::irreducible). Use a size bound including the current cover and the original input size. Thus no appeal to the present theorem occurs in solving the requests. Pull the answer back to the paired coset and continue in the remaining submodule with its new subgroup.
 
-2. **Wreath products and a cyclic kernel.** In $H\wr S_q$ use [agreement](../2_groups/1_presentations.md#2_groups/1_presentations::lem::agreement) on the quotient by $A^q$. The quotient is $(H/A)\wr S_q$ of log order at most $d\log|H/A|+d\log(d+1)$, so the preceding case applies. The retained pairs agree on the block permutation. Their remaining differences lie in the $q$ cyclic copies of $A$, to which part 2 of [layers](#11_bounds/3_small::lem::layers) applies. Project the equal pairs to obtain the answer.
+   Over the series the total dimension spent on elementary layers is at most $\log|H|$. The cover generators stay compressed on the same pair of domains. A restriction uses the subgroup of the returned coset once. At the end project the agreeing pairs to either member.
 
-   In a short request split off $Z\wr S_q$ using [paired](../2_groups/3_services.md#2_groups/3_services::lem::paired). Its diagonal test uses [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). This preserves the coupling, covers all sections by full preimages, and includes ordinary intersection by choosing $q=1$, $Z=1$. The number and sizes of the inner calls are polynomial in $N$ and $\mathfrak{q}_d$. Enlarging $N$ to $\mathfrak{q}_d^{O(1)}N^{O(1)}$ in a bound on a logarithm keeps it polynomial in $d+2+\log N$. This gives the asserted cost. $\blacksquare$
+2. **Wreath products and a cyclic kernel.** In $H\wr W$ use [agreement](../2_groups/1_presentations.md#2_groups/1_presentations::lem::agreement) on the quotient by $A^q$. The quotient is $(H/A)\wr W$ of log order at most $q\log|H/A|+q\log(q+1)$, so the preceding case applies. The retained pairs agree on the block permutation. Their remaining differences lie in the $q$ cyclic copies of $A$, to which part 2 of [layers](#11_bounds/3_small::lem::layers) applies on at most $qd$ points per step. This is polynomial in $d+2$ even if $q>d$. The class condition uses the supplied $W$, also in the quotient. Project the equal pairs to obtain the answer.
+
+   In a short request split off $Z\wr W$ using [paired](../2_groups/3_services.md#2_groups/3_services::lem::paired). Its diagonal test uses [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) on the square of a domain of at most $q(\deg Z+1)$ points. This preserves the coupling, covers all sections by full preimages, and includes ordinary intersection by choosing $q=1$, $Z=1$. The number and sizes of the inner calls are polynomial in $N$ and $\mathfrak{q}_d$. Enlarging $N$ to $\mathfrak{q}_d^{O(1)}N^{O(1)}$ in a bound on a logarithm keeps it polynomial in $d+2+\log N$.
+
+   The number of occurrences just counted is independent of the ordinary local work allowance. The direct string tests cost $2^{O(\mathsf F(d))}N^{O(1)}$ per occurrence by [irreducible](#11_bounds/3_small::lem::irreducible) and [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The affine calls add $2^{O(\mathsf F(d))}N^{O(1)}$ per occurrence. Apply [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates) to obtain the claim. $\blacksquare$

@@ -3,6 +3,7 @@ namespace: 9_structure/4_common
 imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/4_mass.md
+  - ../2_groups/5_compact.md
   - ../8_height/1_prices.md
   - ../8_height/2_linear.md
   - ../8_height/3_closure.md
@@ -35,14 +36,14 @@ If $D$ is not distinguished and $C_D\ne1$, then $\varphi(C_D)\le\Phi-\epsilon_1/
 
 **Proof.**
 
-1. **Preliminary bounds.** The last assertion is part 3 of [alternative](3_alignment.md#9_structure/3_alignment::lem::alternative). For the first assertion apply that lemma at the stricter threshold $\lambda_2$. Its first two cases give the claimed drop since $\tau(C_D)\le\tau(P_i)$ and $\delta>\epsilon_1/2$. In the third case the same maximal supports would occur at threshold $\lambda$. Write $\Gamma$ for the position action on $D$. By [rows](2_layers.md#9_structure/2_layers::lem::rows) we have $h(\Gamma)\le j_i-\omega(A_t)$.
+1. **Preliminary bounds.** The last assertion is part 3 of [alternative](3_alignment.md#9_structure/3_alignment::lem::alternative). For the first assertion apply that lemma at the stricter threshold $\lambda_2$. Its first two cases give the claimed drop since $\tau(C_D)\le\tau(P_i)$ and $\delta>\epsilon_1/2$. In the third case the same maximal supports would occur at threshold $\lambda$. Write $\Gamma$ for the position action on $D$. By [rows](2_layers.md#9_structure/2_layers::lem::rows) we have $h(\Gamma)\le j_i-\varpi(A_t)$.
 
    The use of two thresholds separates a geometric test from a numerical estimate. A support at the stricter threshold is also large at the weaker threshold. Both tests then give the same set, because the maximal support at the weaker threshold contains the stricter one and hence itself meets the stricter threshold. The quotient and conjugation image are consequently the same. The price comparison below may use the smaller error $1-\lambda_2$.
 
 2. **Type I.** If $A_s$ is type I, use the extension estimate of [height](../8_height/3_closure.md#8_height/3_closure::thm::height) for the inner group, one sign layer and $\Gamma$. By [crossing](../8_height/1_prices.md#8_height/1_prices::lem::crossing),
 
    $$
-                 h(M_Y)\le \omega(A_s)+1+h(\Gamma)\le j_i-1 .
+                 h(M_Y)\le \varpi(A_s)+1+h(\Gamma)\le j_i-1 .
    $$
 
    Since $C_D$ embeds in $M_Y\times C_D/Y$, both components give the height drop.
@@ -65,7 +66,7 @@ If $D$ is not distinguished and $C_D\ne1$, then $\varphi(C_D)\le\Phi-\epsilon_1/
 **Lemma (Uniqueness and a pure lift).**
 For a distinguished orbit $D$ one has
 $$
-    \omega(A_s)=\omega(A_t),\qquad
+    \varpi(A_s)=\varpi(A_t),\qquad
     \frac{|O|\tau(A_t)}{|D|(\tau(A_s)+11)}\le 1+2^{-13},
     \qquad |D|>(1-2^{-11})|O|.
 $$
@@ -76,24 +77,24 @@ Consequently a row has at most one distinguished orbit. Its $Y$ occurs inside $C
 1. **Height estimate.** Let $\Gamma$ be the permutation image on $D$. The subgroup $Y$ witnesses the following height bound on the conjugation image. Indeed $M_Y/Y$ has a sign kernel over $\Gamma$, and the type II action required by [height_data](../8_height/1_prices.md#8_height/1_prices::def::height_data) is exactly $\Gamma$. Counting the signs and the mass of the position permutation gives
 
    $$
-    h(M_Y)\le\omega(A_s)+h(\Gamma),\qquad
+    h(M_Y)\le\varpi(A_s)+h(\Gamma),\qquad
     \tau(M_Y)\le |D|(\tau(A_s)+11).
    $$
 
-   To check the witness conditions, put $k=\omega(A_s)+h(\Gamma)$. The position action has height precisely $k-\omega(A_s)$. The quotient by $Y$ has height at most $1+h(\Gamma)\le k-1$ since the sign kernel is abelian and $\omega(A_s)\ge2$ in this range. This proves the height estimate without adding a sign layer to $k$. For mass, the signs cost at most $|D|$ and the position action at most $10|D|$. Add these to $\tau(Y)$.
+   To check the witness conditions, put $k=\varpi(A_s)+h(\Gamma)$. The position action has height precisely $k-\varpi(A_s)$. The quotient by $Y$ has height at most $1+h(\Gamma)\le k-1$ since the sign kernel is abelian and $\varpi(A_s)\ge2$ in this range. This proves the height estimate without adding a sign layer to $k$. For mass, the signs cost at most $|D|$ and the position action at most $10|D|$. Add these to $\tau(Y)$.
 
    At the parent we have by [rows](2_layers.md#9_structure/2_layers::lem::rows)
 
    $$
-                    \Phi\ge \omega(A_t)+h(\Gamma)+\log(|O|\tau(A_t)).
+                    \Phi\ge \varpi(A_t)+h(\Gamma)+\log(|O|\tau(A_t)).
    $$
 
-   Indeed the original type II witness gives $j_i\ge\omega(A_t)+h(\Gamma)$ because $\Gamma$ is a section of its position action. Also $P_i$ has mass at least $|O|\tau(A_t)$ from the full simple product. The same parent controls both terms in $j_i+\log\tau(P_i)$.
+   Indeed the original type II witness gives $j_i\ge\varpi(A_t)+h(\Gamma)$ because $\Gamma$ is a section of its position action. Also $P_i$ has mass at least $|O|\tau(A_t)$ from the full simple product. The same parent controls both terms in $j_i+\log\tau(P_i)$.
 
 2. **Combining the bounds.** Combining these bounds yields
 
    $$
-    \omega(A_t)-\omega(A_s)+\log\frac{|O|\tau(A_t)}{|D|(\tau(A_s)+11)}
+    \varpi(A_t)-\varpi(A_s)+\log\frac{|O|\tau(A_t)}{|D|(\tau(A_s)+11)}
     \le\epsilon_1 .
    $$
 
@@ -105,9 +106,9 @@ Consequently a row has at most one distinguished orbit. Its $Y$ occurs inside $C
 
    Two disjoint orbits of this size cannot occur.
 
-   More explicitly $0\le\omega(A_t)-\omega(A_s)\le\epsilon_1+\log(1+2^{-30})<1$. The integer gap therefore vanishes. Exponentiating the remaining inequality gives the ratio estimate in the statement. Multiplying it by $(\tau(A_s)+11)/\tau(A_t)\le1+2^{-30}$ gives the bound on $|O|/|D|$.
+   More explicitly $0\le\varpi(A_t)-\varpi(A_s)\le\epsilon_1+\log(1+2^{-30})<1$. The integer gap therefore vanishes. Exponentiating the remaining inequality gives the ratio estimate in the statement. Multiplying it by $(\tau(A_s)+11)/\tau(A_t)\le1+2^{-30}$ gives the bound on $|O|/|D|$.
 
-3. **Pure lift.** The image on $D$ of the kernel fixing all other positions and their letters pointwise is normal in $C_D$. Its intersection with $Y$ is all or trivial, since $C_D$ acts transitively on the simple factors of $Y$. In the latter case $Y$ embeds into the quotient by that image, which is a section of the action on the other positions. That section has insufficient mass by additivity and the symmetric-group bound of [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size), applied to the permutation of the other $|O|-|D|$ positions and to the $t$ letters at each of them, since
+3. **Pure lift.** Here the faithful domains of [compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact) are the natural letters, since $s,t\ge7$. The image on $D$ of the kernel fixing all other positions and their letters pointwise is normal in $C_D$. Its intersection with $Y$ is all or trivial, since $C_D$ acts transitively on the simple factors of $Y$. In the latter case $Y$ embeds into the quotient by that image, which is a section of the action on the other positions. That section has insufficient mass by additivity and the symmetric-group bound of [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size), applied to the permutation of the other $|O|-|D|$ positions and to the $t$ letters at each of them, since
 
    $$
              (|O|-|D|)(10t-2)<|D|(10s-13)=\tau(Y).

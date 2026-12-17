@@ -1,25 +1,27 @@
 \chapter{Graph isomorphism and the degree parameter}\label{ch:introduction}
 \ifoutline\else
-How much does it help to know that each vertex has at most $d$ neighbors? Once we have matched two vertices, there are at most $d!$ ways to pair their neighbors. Branching on those pairings at every vertex could give a search tree of exponential size even for $d=3$. Our aim is to confine the cost of these choices to a single factor depending on $d$, leaving a fixed polynomial in the number of vertices. How long can a local choice remain undecided?
+How much does it help to know that each vertex has at most $d$ neighbors? Once we have matched two vertices, there are at most $d!$ ways to pair their neighbors. Branching on those pairings at every vertex could give a search tree of exponential size even for $d=3$. Our aim is to confine the cost of these choices to a single factor depending on $d$, leaving a fixed polynomial in the number of vertices. We begin with a choice among six possible pairings.
 \fi
 
 \section{Rooted neighborhoods}\label{sec:rooted-neighborhoods}
 \ifoutline\else
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::def::frontier
-Mark a vertex on a path, one edge nearer to the left end than to the right. Make a second copy and put the two marks together. If we uncover the vertices in order of their distance from the mark, for a while we are free to turn the second copy either way. The two arms have the same length in view. Every vertex we have seen has degree two, even if we are told its degree in the whole path. The first endpoint settles the orientation.
-
-We can postpone that moment as long as we please. Take the two arms to have lengths $h+1$ and $h+2$, with $h\Ge1$. At distance $h$ the two visible paths admit two matches taking mark to mark. At distance $h+1$ the last vertex on the shorter arm has degree one, whereas the vertex opposite it on the longer arm has degree two. The match interchanging the arms fails. In Figure~\ref{fig:marked-path} we have drawn the second copy in just the orientation that fails, so one can see where the comparison first distinguishes the two ends.
+Cover the bottom row of Figure~\ref{fig:common-neighbor} with a slip of paper. How many ways can we permute the three neighbors of $r$ while keeping $r$ fixed? All six permutations work so far. Even the degrees in the whole graph cannot distinguish $a,b,c$. Each has one edge to $r$ and one edge still out of sight.
 
 \begin{figure}[htbp]
   \centering
-  \input{figures/marked-path}
-  \caption{Two copies of a path with arms of lengths four and five. Diamonds mark the roots. The numbers give degrees in the whole path, and the vertical lines pair vertices in opposite orientations.}
-  \label{fig:marked-path}
+  \input{figures/common-neighbor}
+  \caption{The dashed line separates the two layers around $r$. The edges below $a$ and $b$ meet at $x$.}
+  \label{fig:common-neighbor}
 \end{figure}
 
-The part of a graph visible out to distance $i$ from a vertex $r$ is the subgraph induced by the vertices at distance at most $i$ from $r$. We distinguish $r$ and label each visible vertex by its original degree. An isomorphism taking one root to the other restricts to an isomorphism of these rooted, labeled neighborhoods at every radius. The path shows that a given isomorphism of smaller neighborhoods need not extend. If we discard one of the two choices before we see the first endpoint, we may have to start again.
+Uncover the last row. The vertices $a$ and $b$ have a second common neighbor, and neither has a second common neighbor with $c$. The pair $\{a,b\}$ must stay together. This fixes $c$ and leaves us free to exchange $a$ and $b$. Both choices extend, each in just one way, since $x$ and $y$ are now determined. To record the whole answer it suffices to give the exchange $(a\,b)$. Doing it twice gives the identity.
 
-On a path a second start costs little. Consider instead a perfect rooted binary tree with $m$ internal vertices. We can keep the branches in place or exchange them at the root, then choose the two branch maps independently. If $A_j$ counts the root-preserving automorphisms of a tree of height $j$, we obtain
+Put a second drawing of this graph beside the first and suppose we have found one way of matching the drawings. We get the other by making the exchange before following our match. These are all the possibilities, since following any match out and the first one back gives a symmetry of the first drawing. Here the root itself can be recognized by its degree. For other graphs we shall try possible images of a chosen root.
+
+At radius $i$ we see the subgraph induced by the vertices at distance at most $i$ from the root, with the root distinguished and the vertices labeled by their degrees in the whole graph. A match of the drawings taking root to root restricts to a match of these neighborhoods at every radius. Here four of the six matches at radius one fail to extend. Keeping only the first match we found might have cost us both solutions.
+
+How much space does it take to keep all the choices? Consider a perfect rooted binary tree with $m$ internal vertices. We can keep the branches in place or exchange them at the root, then choose the two branch maps independently. If $A_j$ counts the root-preserving automorphisms of a tree of height $j$, we obtain
 \begin{equation*}
   A_0=1,\qquad A_j=2A_{j-1}^2=2^{\,2^j-1}\quad (j\Ge1).
 \end{equation*}
@@ -34,42 +36,62 @@ This distinction between the number of matches and the length of a description o
 All graphs are finite, simple and undirected. We are given two graphs $G,H$ on $n$ vertices each. An isomorphism is a bijection $\sigma$ from the vertices of $G$ onto those of $H$ such that
 \begin{equation}\label{eq:adjacency}
   \{u,v\}\in E(G)\quad\Longleftrightarrow\quad
-  \{\sigma(u),\sigma(v)\}\in E(H)
+  \{\sigma(u),\sigma(v)\}\in E(H),
 \end{equation}
-for every pair of vertices. Each input gives the neighbors of each vertex in arbitrary order. We ask for a negative answer if no isomorphism exists and for a list of the images of all vertices if one exists. The graphs may be disconnected, and vertices in the same graph may have different degrees.
+for every pair of vertices. Each input gives the neighbors of each vertex in arbitrary order. An automorphism of $G$ is an isomorphism of $G$ to itself. We write $\Aut(G)$ for the group of these permutations. We want a generating set for each of the two groups, even if the graphs have no isomorphism between them. The graphs may be disconnected, and vertices in the same graph may have different degrees.
 
 For a given algorithm let $T(n,d)$ denote the maximum cost over all presentations of pairs of this kind with both maximum degrees at most $d$. We count bit operations, including address bits and the lengths of the input and output. Chapter~\ref{ch:computation} specifies the words and the charges. All logarithms have base two.
 
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main
-\begin{theorem}\label{thm:main}
-\ifpartfour\textup{(Statement for the full paper)}\enspace\ignorespaces\fi
-There is one deterministic algorithm with the following guarantee for absolute integers $C>0$ and $a,b\Ge0$. For all integers $n,d\Ge0$ it decides isomorphism of two graphs on $n$ vertices of maximum degree at most $d$ and returns an isomorphism on every positive instance within
+\begin{maintheorem}\label{thm:main}
+\ifpartfive\textup{(Statement for the full paper)}\enspace\ignorespaces\fi
+There is a single deterministic algorithm and there are absolute integers $C>0$ and $a,b\Ge0$ with the following property. For all integers $n,d\Ge0$ the algorithm decides isomorphism of two graphs on $n$ vertices of maximum degree at most $d$ and gives generators of $\Aut(G)$ and $\Aut(H)$ on every input. If the graphs are isomorphic it also gives one isomorphism. The number of bit operations satisfies
 \begin{equation}\label{eq:main-bound}
-  T(n,d)\Le C\,2^{ad}(n+2)^b
+              T(n,d)\Le C\,2^{a\lceil\log(d+2)\rceil^2}(n+2)^b.
 \end{equation}
-bit operations. The input consists solely of the two graph presentations.
-\end{theorem}
+The input consists solely of the two graph presentations. Equivalently, for $n\Ge2$ and $d\Ge1$ there are absolute positive integers $a',b'$ such that
+\begin{equation*}
+                     T(n,d)\Le d^{a'\lceil\log d\rceil}n^{b'}=d^{O(\log d)}n^{O(1)}.
+\end{equation*}
+\end{maintheorem}
 
-\ifpartfour
-\ifpartone
-This part proves the reduction in Proposition~\ref{prop:flags} and the conditional running-time bound in Proposition~\ref{prop:graph-transfer}. Parts~II--V are devoted to the group algorithm required for Theorem~\ref{thm:main}.
-\else
-\ifparttwo
-Part~I proves the reduction in Proposition~\ref{prop:flags} and the conditional bound in Proposition~\ref{prop:graph-transfer}. Part~II develops the local calculations. The proof of Theorem~\ref{thm:main} requires the group algorithm and the running-time analysis of Parts~III--V.
-\else
-\ifpartthree
-Part~I proves the reduction in Proposition~\ref{prop:flags} and the conditional bound in Proposition~\ref{prop:graph-transfer}. Part~II develops the local algorithms. Part~III reduces an intersection to further problems on specified sections. The proof of Theorem~\ref{thm:main} still requires the global time analysis of Part~IV and the sharper local algorithm of Part~V.
-\else
-Through Part~IV we prove the bound $2^{O(d\log(d+2))}(n+2)^{O(1)}$ in Corollary~\ref{cor:first-fpt}. This already gives fixed-parameter tractability. To reach Theorem~\ref{thm:main} it remains to improve the local algorithm for subspaces in Part~V.
-\fi
-\fi
-\fi
-\else
-Corollary~\ref{cor:first-fpt} gives a first bound of $2^{O(d\log(d+2))}(n+2)^{O(1)}$ using a direct search in one local problem. The proof of Theorem~\ref{thm:main} in Chapter~\ref{ch:radical-lifting} replaces this search while keeping the same graph algorithm.
-\fi
-The algorithm can read the largest degree from the lengths of the rows. The same run must satisfy \eqref{eq:main-bound} for every admissible $d$. In particular the two empty graphs have the empty bijection as their answer, and for $n\Ge1$ we can replace $n+2$ by $3n$ in the upper bound.
+The row lengths give the maximum degree. The same run must satisfy \eqref{eq:main-bound} for every admissible $d$. In the second form of the bound the degree factor is one at $d=1$, where a fixed polynomial in $n$ absorbs all constants. The first form also covers edgeless graphs and the empty bijection at order zero.
 
-It is worth looking at a positive answer before discussing the time needed to find it. The drawing on the left in Figure~\ref{fig:petersen} has an outer pentagon, an inner star and five spokes. Write the vertices in the order $u_0,\ldots,u_4,v_0,\ldots,v_4$, with subscripts read modulo five. On the right, the exterior is a cycle on nine vertices. A possible output, in the given order, is
+To see what the two lists record, compose maps from left to right. If $\sigma$ is one match, then another match $\tau$ gives automorphisms $\tau\sigma^{-1}$ of $G$ and $\sigma^{-1}\tau$ of $H$. Conversely, composing with any automorphism gives a match. Thus the set of isomorphisms satisfies
+\begin{equation}\label{eq:all-graph-maps}
+   \operatorname{Iso}(G,H)=\Aut(G)\sigma=\sigma\Aut(H),\qquad
+   \Aut(H)=\sigma^{-1}\Aut(G)\sigma.
+\end{equation}
+When the set on the left is empty, neither of the two groups can be recovered from the other by this formula. We shall compute them in the course of sorting the connected components of the two graphs.
+
+The three rows of Table~\ref{tab:stages} correspond to different ways of making a local comparison. In the first we can afford to examine all the permutations of a small set. This alone gives an exponent of $n$ independent of the degree. The next two calculations reduce the price of the comparison while leaving its answer unchanged.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \toprule
+    Local calculation & Bit operations on the graphs & Proof \\
+    \midrule
+    Enumerate a batch & $2^{O(d\log(d+2))}(n+2)^{O(1)}$ &
+      \ifpartthree Part IV\else\hyperref[proof:first-fpt]{Theorem~\ref*{thm:first-fpt}}\fi\\
+    Compare spans up to a unit & $2^{O(d)}(n+2)^{O(1)}$ &
+      \ifpartfour Part V\else\hyperref[proof:linear]{Theorem~\ref*{thm:linear}}\fi\\
+    Refine coordinates and change groups & $2^{O(\log^2(d+2))}(n+2)^{O(1)}$ &
+      \ifpartfive Part VI\else\hyperref[proof:main]{Theorem~\ref*{thm:main}}\fi\\
+    \bottomrule
+  \end{tabular*}
+  \caption{Three algorithms with the output of Theorem~\ref{thm:main}. The last column locates each proof.}
+  \label{tab:stages}
+\end{table}
+
+\ifpartfive
+This reading copy ends before the last proof. Each entry in the last column gives the theorem proved here or the part in which the argument will be completed.
+\fi
+
+\Needspace{6\baselineskip}
+Consider the bijection in a positive answer. The drawing on the left in Figure~\ref{fig:petersen} has an outer pentagon, an inner star and five spokes. Write the vertices in the order $u_0,\ldots,u_4,v_0,\ldots,v_4$, with subscripts read modulo five. On the right, nine vertices form the outer cycle. One bijection is
 \begin{equation}\label{eq:petersen}
   \bigl(\sigma(u_0),\ldots,\sigma(u_4),\sigma(v_0),\ldots,\sigma(v_4)\bigr)
   =(4,3,2,6,5,10,8,1,7,9).
@@ -86,27 +108,31 @@ For instance, the three neighbors $u_0,v_2,v_3$ of $v_0$ go to $4,1,7$, precisel
 \begin{equation*}
   (4,3,2,6,5),\qquad (10,1,9,8,7).
 \end{equation*}
-The spokes give the pairs $\{4,10\},\{3,8\},\{2,1\},\{6,7\},\{5,9\}$. These account for all fifteen edges in the second drawing, nine around the outside, three to the center and three chords. The ten images are distinct, so distinct pairs map to distinct pairs. This verifies both directions of \eqref{eq:adjacency}. The order in which the three neighbors of any vertex happened to be written in an input row played no role.
+The spokes give the pairs $\{4,10\},\{3,8\},\{2,1\},\{6,7\},\{5,9\}$. These account for all fifteen edges in the second drawing, nine around the outside, three to the center and three chords. The ten images are distinct, so distinct pairs map to distinct pairs. This verifies both directions of \eqref{eq:adjacency}. The order in which the three neighbors of any vertex happened to be written in an input row played no role. We will return to these drawings to find all the choices for the ten images in \eqref{eq:petersen}.
 \fi
 
 \section{What the bound changes}\label{sec:what-the-bound-changes}
 \ifoutline\else
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::cor::window
-Suppose first that we test only graphs of degree at most three. A bound of the form $n^{g(d)}$ gives a polynomial in $n$, and so does \eqref{eq:main-bound}. Either estimate suffices to answer the question about polynomial time on this class. If we pass to degree four, the first estimate may ask us to pay an extra power of $n$ on every input. In the second estimate increasing the degree allowance by one multiplies the bound by $2^a$, independently of $n$. This order of the quantifiers is what matters in fixed-parameter tractability.
+Suppose first that we test only graphs of degree at most three. A bound of the form $n^{g(d)}$ gives a polynomial in $n$, and so does \eqref{eq:main-bound}. If we pass to degree four, the former estimate may ask us to pay an extra power of $n$ on every input. In all three rows of Table~\ref{tab:stages}, the change affects only a multiplicative constant independent of $n$. This order of the quantifiers is what matters in fixed-parameter tractability.
 
-The dependence on $d$ also tells us how far the degree may grow while the bound remains polynomial. The following is an immediate consequence of the stated theorem.
+What distinguishes the three estimates is how far the degree can grow while the guarantee remains polynomial. The first two give polynomial time, for instance, when $d\log(d+2)=O(\log(n+2))$ and $d=O(\log(n+2))$, respectively. In the last the exponent of two is quadratic in the binary length of the degree.
 
+\Needspace{11\baselineskip}
 \begin{corollary}\label{cor:window}
-\ifpartfour Assume Theorem~\ref{thm:main}. For each fixed $c>0$, its algorithm\else For each fixed $c>0$ the algorithm of Theorem~\ref{thm:main}\fi\ runs in polynomial time on the inputs satisfying $d\Le c\log(n+2)$. It does not need $c$ as an input.
+\ifpartfive Assume Theorem~\ref{thm:main}. For each fixed $c>0$, its algorithm\else For each fixed $c>0$ the algorithm of Theorem~\ref{thm:main}\fi\ runs in polynomial time whenever
+\begin{equation}\label{eq:polynomial-window}
+                 \log(d+2)\Le c\bigl(\log(n+2)\bigr)^{1/2}.
+\end{equation}
+The algorithm does not need $c$ as input.
 \end{corollary}
-
 \begin{proof}
-The degree restriction gives $2^{ad}\Le(n+2)^{ac}$. Substituting in \eqref{eq:main-bound} gives the bound $C(n+2)^{b+ac}$ for the very same program.
+The ceiling in \eqref{eq:main-bound} increases the left side of \eqref{eq:polynomial-window} by less than one. Its square is at most $(c+1)^2\log(n+2)$, so the same program has cost at most $C(n+2)^{b+a(c+1)^2}$.
 \end{proof}
 
-To compare three degree scales at the same graph order, take $n=2^k$ with $k\Ge2$. At degree three the factor $2^{ad}$ is constant. At degree $k$ it becomes $n^a$. On the other hand, even the slowly growing exponent $\log d$ in $n^{\log d}$ gives $n^{\log k}$ at this second scale. For any fixed power of $n$ there are values of $k$ for which this last expression exceeds that power.
+For instance let $n=2^{k^2}$ and $d=2^k$ with $k\Ge1$. The degree is already larger than any fixed power of $\log n$ for all sufficiently large $k$. Yet $\log(d+2)\Le k+1$ and the corollary applies with $c=2$. The exponent of $n$ stays bounded as $k$ grows. The expression $n^{\log d}$ would now give $n^k$.
 
-At the other end of the range, take $d=n-1$. The degree restriction now excludes no graphs. With a positive $a$, the right side of \eqref{eq:main-bound} grows exponentially in $n$, whereas the general quasipolynomial bound of Babai \citep{Babai16} grows more slowly than $2^{\eps n}$ for every fixed $\varepsilon>0$. Indeed, any fixed power of $\log(n+2)$ is $o(n)$. For two deterministic tests supplying the same kind of answer we may alternate their operations and use the first answer produced. The simulation has fixed polynomial overhead. These comparisons concern upper bounds. A large upper bound at a particular degree gives no lower bound on the time spent by the algorithm on graphs of that degree.
+At the other end of the range, take $d=n-1$ for $n\Ge2$. The degree restriction excludes no graphs. In \eqref{eq:main-bound} the exponent of two is now $O(\log^2(n+2))$. Substitution alone gives no polynomial guarantee there. We shall return to this gap at the end of the paper.
 \fi
 
 \section{Previous approaches}\label{sec:previous-approaches}
@@ -119,9 +145,12 @@ The difficult case in this approach occurs when every position can be carried to
 % PP Pseudo-Proofs/references.md#references::ref::Babai
 Another possibility is to extract information about the colors without trying all permutations of the parts. Babai's algorithm \citep{Babai16} uses local certificates to study large alternating actions. The theorem we use concerns arbitrary permutation groups. Given two strings on the same set of $m$ positions and a permutation group there by generators, it decides in quasipolynomial time whether some group element takes one string to the other. Here we take the generating list and the colors to have length polynomial in $m+2$. A string assigns a color to each position. Even the unrestricted graph problem has this form. Color each unordered pair of vertices by its adjacency bit and use the action of all vertex permutations on these pairs. This action loses the degree restriction, so we keep the groups from the neighborhood construction.
 
-The precise power of the logarithm in the general bound has a different role from the existence of an absolute power. In the account of \citet[Theorem~1.1 and Appendix~A.2, pp.~39--42]{HBD17}, the analysis of the recurrence gives $\exp(O((\log m)^3))$ for strings on $m$ positions with compact input. Taking $m=\binom{n}{2}$ gives the first bound in Table~\ref{tab:comparison}. For the applications to small domains in this paper we only need some fixed exponent. To see one reason, if the logarithm of the domain size is bounded by a fixed power of $\log(d+2)$, every fixed power of that logarithm is $O(d+1)$. Lemma~\ref{lem:string-recovery} accounts separately for the cost of reading a long generating list and for recovering the complete set of maps from decisions.
+For the first two rows of Table~\ref{tab:stages} we use \citet[Theorem~1.1.1]{BabaiMS} with the analysis of \citet[Appendix~A.2]{HBD17}. The resulting bound for strings with a compact description is $2^{O(\log^3(m+2))}$. Taking $m=\binom{n}{2}$ gives the first entry in Table~\ref{tab:comparison}. We use this result on a small domain at the end of a recursion. If its size is polynomial in $d+2$, this contributes $2^{O(\log^3(d+2))}$, which fits either of the first two degree factors.
 
-Grohe, Neuen and Schweitzer \citep{GNS23} made the degree restriction useful in this setting by constructing a sequence of invariant partitions on a suitable permutation domain. Their almost $d$-ary sequences let the local analysis use the sizes and actions of the successive refinements. In the resulting bound the exponent of $n$ is polynomial in $\log d$. A preprint of \citet[version~2, Theorem~1.1 and Corollary~1.2]{HJ26} reports an exponent linear in $\log(d+2)$ by retaining decompositions in auxiliary coloring problems. We include that estimate for comparison. No subsequent argument here uses the preprint.
+Grohe, Neuen and Schweitzer \citep{GNS23} made the degree restriction useful in this setting by constructing a sequence of invariant partitions on a suitable permutation domain. Their almost $d$-ary sequences let the local analysis use the sizes and actions of the successive refinements. In the resulting bound the exponent of $n$ is polynomial in $\log d$. A preprint of \citet[version~2, Theorem~1.1 and Corollary~1.2]{HJ26} reports an exponent linear in $\log(d+2)$ by retaining decompositions in auxiliary coloring problems. We use their graph theorem for comparison. A different result of the same preprint enters the proof of Theorem~\ref{thm:main}.
+
+% PP Pseudo-Proofs/2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings
+For an arbitrary permutation group given by generators, \citet[version~2, Proposition~7.2]{HJ26} give a string algorithm with time $2^{O(\log^2(m+2))}$ times a polynomial in the description length. On success it gives a match and generators of the entire color stabilizer. We use this estimate at the small domains in the last row of Table~\ref{tab:stages}. After allowing polynomial work in the explicit data, a domain of size polynomial in $d+2$ costs $2^{O(\log^2(d+2))}$. We must obtain the same bound for our calculations between calls.
 
 \begin{table}[htbp]
   \centering
@@ -138,14 +167,21 @@ Grohe, Neuen and Schweitzer \citep{GNS23} made the degree restriction useful in 
                   & $n^{O(d/\log d)}$ & \citep{BKL83,BL83} \\
                   & $n^{O((\log d)^c)}$ & \citet{GNS23} \\
                   & $n^{O(\log d)}$ & \citet{HJ26}, preprint \\
-                  & $2^{O(d)}n^{O(1)}$ & Theorem~\ref{thm:main} \\
+    \midrule
+    Maximum degree $d$ & $d^{O(\log d)}\,n^{O(1)}$ & Theorem~\ref{thm:main} \\
+
     \bottomrule
   \end{tabular*}
-  \caption{Deterministic bounds for graph isomorphism on $n\Ge2$ vertices. The degree parameter in the table is at least two and $c$ is an absolute constant. \ifpartfour The last row gives the target of the full paper.\else The last row follows from the proof in Chapter~\ref{ch:radical-lifting}.\fi}
+  \caption{Deterministic bounds for graph isomorphism on $n\Ge2$ vertices. The degree parameter in the table is at least two and $c$ is an absolute constant.}
   \label{tab:comparison}
 \end{table}
 
-The last row of Table~\ref{tab:comparison} combines two improvements. For fixed-parameter tractability any computable factor depending only on $d$ would suffice. For the polynomial range of Corollary~\ref{cor:window}, we also need control of its growth. It will be useful to know exactly which operation determines this factor.
+Let $\delta$ be the larger of the two maximum degrees. Write $L=\log(\delta+2)$ and $X=\log(n+2)$. Since $1\Le L\Le X$, the two degree-sensitive estimates at the bottom of Table~\ref{tab:comparison} have logarithmic scales related by
+\begin{equation}\label{eq:comparison-scales}
+   \frac{L^2+X}{LX}=\frac{L}{X}+\frac{1}{L}\Le2.
+\end{equation}
+The ratio tends to zero whenever $L$ tends to infinity with $L=o(X)$. At bounded degree both scales give a polynomial. At the largest degree they both give a quadratic logarithm. This comparison concerns the upper bounds on time. It does not predict which algorithm will finish first on a given pair of graphs.
+
 \fi
 
 \section{A guide to the proof}\label{sec:a-guide-to-the-proof}
@@ -155,7 +191,7 @@ It helps to follow one choice of a neighbor from the beginning of the calculatio
 
 Suppose the slips at $a$ and $b$ refer to edges ending at the same new vertex. Their images have to refer to one new vertex too. This condition is a color on an ordered pair of slips. In the same color we can record the original degree of the first new endpoint and whether the two new endpoints are adjacent. The slips are called \emph{flags}. We allow an old permutation and all bijections on its flag lists, and ask for the subgroup preserving the resulting string on pairs. A new vertex may occur on many lists, but it can be recovered from any one of its flags. This gives a way of passing from a group on a graph with a split boundary to the exact group on the next neighborhood.
 
-The graph calculation will make only polynomially many such requests. It needs an answer on a particular set. Some permutations of the old vertices might move no flags at all. They disappear if we describe the answer only by its effect on pairs of flags. We must keep them when we restore the old vertices. This small example of a kernel recurs throughout the argument whenever a calculation takes place in a smaller action.
+To recover a connected graph group, we can keep one root fixed in the first copy and try all its possible images in a second copy. The trial in which the two roots agree supplies the stabilizer of the root. The other successful trials tell us how to leave it. The graph calculation will make only polynomially many requests in all. It needs an answer on a particular set. Some permutations of the old vertices might move no flags at all. They disappear if we describe the answer only by its effect on pairs of flags. We must keep them when we restore the old vertices. This small example of a kernel recurs throughout the argument whenever a calculation takes place in a smaller action.
 
 % PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful
 To see what can be lost in reducing a group calculation, let $T$ be any nontrivial group. The diagonal in $T\times T$ projects onto $T$ in each coordinate. The whole product gives exactly the same two projections. Yet a choice of the first coordinate on the diagonal determines the second, whereas in the product every second coordinate is available. This difference arises even when all questions about one coordinate at a time have been answered completely.
@@ -165,14 +201,14 @@ One way to express a joint restriction is to specify two cosets in the same grou
 \begin{figure}[htbp]
   \centering
   \input{figures/argument}
-  \caption{The argument read from the local problem up to the graph problem. The two lower entries show the dependence on the number $t$ of letters, with polynomial factors in the explicit data omitted. Arrows indicate the use of an answer in the calculation above it.}
+  \caption{The argument read from the local problem up to the graph problem. The lower entries give three ways of answering the same vector question. They indicate the dependence on the degree after accounting for the sizes of all local data. Polynomial factors in the input size are omitted.}
   \label{fig:argument}
 \end{figure}
 
 Parts~III and~IV study how to reduce these problems without separating coordinates that are still linked. In a product of nonabelian simple groups, several coordinate maps may describe the same simple quotient. The correspondences between them can differ in the two subgroups we are intersecting. Following one correspondence and returning along the other gives a condition on the original value. In an elementary abelian layer we can instead subtract two proposed lifts. Their difference is a vector, and changing the lifts changes that difference by prescribed linear terms. Here the problem becomes one of carrying a vector to another under a group of affine transformations. It is at this stage that the linear algebra at the bottom of Figure~\ref{fig:argument} enters the proof.
 
 % PP Pseudo-Proofs/6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span
-The number of letters in the local question can be small even when the dimension of the space is large. There is a permutation group on $t$ letters, with $t$ at most a constant times the working degree bound. Each permutation acts also on a vector space, up to multiplication by a nonzero scalar. We are given two subspaces. The space is over a finite field, and we count its characteristic $p$ by value in the size of the explicit data. For each generating permutation we have a matrix inducing its action. A unital matrix algebra is also given, each of whose elements commutes with those matrices. After applying a permutation to the first subspace, we may apply any one unit of this algebra to carry its image to the second. The units need not commute with one another. One and the same correction must work on the entire subspace. Testing the vectors of a basis independently would neglect this requirement, just as the separate flag lists neglected the common endpoint.
+The number of letters in the local question can be small even when the dimension of the space is large. There is a permutation group on $t$ letters. In the first two algorithms $t$ is bounded in terms of the working degree and the dimension of the current module. The part of the cost due to the dimension will be polynomial. Each permutation acts also on a vector space, up to multiplication by a nonzero scalar. We are given two subspaces. The space is over a finite field, and we count its characteristic $p$ by value in the size of the explicit data. For each generating permutation we have a matrix inducing its action. A unital matrix algebra is also given, each of whose elements commutes with those matrices. After applying a permutation to the first subspace, we may apply any one unit of this algebra to carry its image to the second. The units need not commute with one another. One and the same correction must work on the entire subspace. Testing the vectors of a basis independently would neglect this requirement, just as the separate flag lists neglected the common endpoint.
 
 Even when the permutation group is trivial this distinction matters. Write $e_1,e_2,e_3$ for the standard basis of $\F_2^3$ and take the algebra of all linear maps sending the line spanned by $e_2$ into itself. Consider the planes with ordered bases
 \begin{equation*}
@@ -180,9 +216,13 @@ Even when the permutation group is trivial this distinction matters. Write $e_1,
 \end{equation*}
 The identity matches the first vectors. The map fixing $e_2,e_3$ and sending $e_1$ to $e_1+e_2+e_3$ matches the second vectors and is its own inverse. Yet no unit carries the first plane to the second. Every unit fixes $e_2$, the only nonzero vector on the distinguished line. The first plane contains this vector and the second misses it.
 
-One could enumerate the $t!$ permutations, discard those outside the group and solve the remaining fixed-permutation tests by linear algebra and module algorithms. The bound $t!\Le t^t$ for $t\Ge1$ explains the first cost in the figure. The other approach imposes restrictions on whole sets of permutations before solving for the correction. The two procedures \ifpartfour are intended to have\else have\fi\ the same output, including a short description of \emph{all} successful permutations and a correction for one of them. This common output is what lets the rest of the algorithm use either procedure.
+One could enumerate the $t!$ permutations, discard those outside the group and solve the remaining fixed-permutation tests by linear algebra and module algorithms. The bound $t!\Le t^t$ for $t\Ge1$ accounts for the logarithm multiplying the degree in the first algorithm. The other approach imposes restrictions on whole sets of permutations before solving for the correction. The two procedures have the same output specification, including a short description of \emph{all} successful permutations and a correction for one of them. This common output is what lets the rest of the algorithm use either procedure.
 
 There is a qualification to this substitution. If an expensive test produces one recursive call for each ordering that it tries, its cost may recur as a branching factor. If instead we combine the successful orderings before making any further requests, we can charge the enumeration to work done at a single vertex of the recursion tree. To appreciate the difference, suppose the current permutation degree is $s$ and a recursive child has degree at most $s^{3/4}$. Along a path the logarithms of the degrees at the internal vertices, each of degree at least two in this example, sum to at most $4\log s$. If a vertex of degree $u$ produces at most $u^k$ children, the product of these bounds along the path is at most $s^{4k}$. A fresh factor depending exponentially on $d$ at every branching could accumulate even along such a short path. Chapter~\ref{ch:computation} develops the counting argument. Part~IV must justify the degree decrease and the separate branching estimate for the calls actually made.
 
-The chapters can be read in several orders. Chapters~1--3 lead from the graphs to the group problem. With the intervening results granted, the transfer argument in Chapter~12 and the last application in Chapter~16 lead back to the graph. For fixed-parameter tractability alone the route through Chapters~1--12 uses the enumeration in Chapter~6. The remaining four chapters supply the sharper dependence on the degree. A reader interested principally in the subspace problem can read the preliminaries in Chapters~2--6 and then turn to Chapters~13--16. Within the present part the first four sections of Chapter~\ref{ch:computation} give background on complexity and the first three sections of Chapter~\ref{ch:graph-reduction} develop the group operations. Readers familiar with those topics can concentrate on the cost conventions, the required form of a reply and the construction at the boundary of a neighborhood.
+% PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::thm::scalar
+The third algorithm asks a different question about the same vector. Suppose for a moment that the local choices are invertible matrices on $h$ binary coordinates. Describing such a matrix uses $h^2$ bits. Describing the image of one given vector takes only $h$. Can we compare a few such images and still keep all possible extensions? To answer this we need both the structure of the simple factors and a bound on how many of them can act together. We also need the subspace algorithm of Part~V for the comparisons that remain after some of the images have been prescribed.
+
+The first twelve chapters give a route to fixed-parameter tractability. A reader interested primarily in the sharper estimates can first read the graph reduction in Chapter~3 and the transfer in Chapter~12, taking the group algorithm between them for granted. Chapters~13--16 develop the subspace algorithm. Chapters~17--22 show how to make a succession of comparisons under smaller matrix groups. Chapter~23 constructs the coordinates to which this method applies. Chapter~24 returns to the two drawings of Figure~\ref{fig:petersen}. For the subspace problem alone one can pass from the preliminaries in Chapters~2--6 directly to Chapter~13.
+
 \fi

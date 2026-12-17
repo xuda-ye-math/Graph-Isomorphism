@@ -1,18 +1,18 @@
 \chapter{Paths and simultaneous changes of coordinates}\label{ch:synchronization}
 \ifoutline\else
-The two corrections can be described on individual matrix components. When several comparisons use the same component, they must all use the same change of coordinates there. We show how to enforce this agreement along paths and then across whole families of paths. The result is a procedure for the semisimple case whose requests fit the bounds of Chapter~\ref{ch:restrictions}.
+In \eqref{eq:two-units} a single pair of units must work on every component. For one pair of matrix blocks we already know both corrections. When several comparisons use the same component, they must all use the same change of coordinates there. We show how to enforce this agreement along paths and then across whole families of paths. The result is a procedure for the semisimple case whose requests fit the bounds of Chapter~\ref{ch:restrictions}.
 \fi
 
 \section{Moving centers}\label{sec:moving-centers}
 \ifoutline\else
-Take two copies of the line $F(1,0)$ in a plane. Ask that the first go to $F(1,0)$ and the second to $F(0,1)$. Either request alone is possible. The identity answers one and an interchange of coordinates answers the other. Together they ask a function to take two different values on one input.
+Take two copies of the line $F(1,0)$ in a plane. Ask that the first go to $F(1,0)$ and the second to $F(0,1)$. Either request alone is possible. The identity answers one and an interchange of coordinates answers the other. Together they ask a function to take two different values on one input. We have already met this obstruction in Figure~\ref{fig:common-neighbor}. Two flags with a common endpoint had to reach two flags whose endpoints also agreed. Here the object shared by two conditions is itself an unknown linear map.
 
 There is a less visible version of the same difficulty in a product of matrix algebras. We follow two paths of matrix components to a common endpoint $w$. Write $U_1,U_2$ for the invertible maps along the paths and $V_1,V_2$ for the required maps after a movement. In Figure~\ref{fig:shared-endpoint} the two requirements read
 \begin{equation}\label{eq:shared-endpoint}
                     U_1 S_w=S_{v_1}V_1,\qquad
                     U_2 S_w=S_{v_2}V_2 .
 \end{equation}
-There is just one $S_w$. If the two paths were tested separately we might have obtained two different values for it, both supported by perfectly good solutions of the individual tests.
+There is just one $S_w$. For instance, with $U_1=U_2=V_1=V_2=I$ a common $S_w$ exists exactly when $S_{v_1}=S_{v_2}$. It then equals their common value, regardless of the dimension of the matrices. If the two paths were tested separately we might have obtained two different values for it, both supported by perfectly good solutions of the individual tests.
 
 \begin{figure}[htbp]
   \centering
@@ -42,11 +42,11 @@ The stabilizer $H$ can correlate the three factors of $G$. Equation~\eqref{eq:ce
 
 % PP Pseudo-Proofs/6_auxiliary/9_centers.md#6_auxiliary/9_centers::lem::local
 \begin{lemma}\label{lem:center-table}
-On $V=\Hom_K(D,C)$ put $x_j=\eps_j$, $y_j=\eps'_j$, with pointwise multiplication algebras $A=R_C$, $B=L_C$. The action
+On $V=\Hom_K(D,C)$ put $x_j=\eps_j$, $y_j=\eps'_j$, with pointwise multiplication algebras $A=R_C$, $B=L_C$. Define the action by
 \begin{equation}\label{eq:center-action}
-                     (z\rho(h))(v)=\gamma_h\bigl(z(v^{h^{-1}})\bigr)
+                     (z\rho(h))(v)=\gamma_h\bigl(z(v^{h^{-1}})\bigr).
 \end{equation}
-gives the following rule, also on any stable subspace containing the marked vectors. For the actual equations, or a necessary subspace test under one of the two actions below, full local success on every ordered pair gives simultaneous source and target lifts. On a failure the exact local answers give a terminating restriction by a compatible table.
+The following rule applies also on any stable subspace containing the marked vectors. For the actual equations, or a necessary subspace test under one of the two actions below, full local success on every ordered pair gives simultaneous source and target lifts. On a failure the exact local answers give a terminating restriction by a compatible table.
 \end{lemma}
 \begin{proof}
 The field maps cancel in the argument $v$ in \eqref{eq:center-action}, giving a $K$-linear operator function. The action on $z$ is genuinely semilinear and conjugates both multiplication algebras by the entrywise field map. Write $S_j$ on rows as $u_0\mapsto\gamma_h(u_0)S$. Equation~\eqref{eq:center-test} becomes
@@ -61,11 +61,11 @@ Indeed the second map sends $\gamma_h(u_0)S$ to $\gamma_{hk}(u_0)\gamma_k(S)R$. 
 
 For each ordered pair of centers test the identity of $H$ from the first source to the second target and the generators of $H$ from the first source to itself. Retain witnessing matrices. These tests give fullness since local transports project to cosets by \eqref{eq:center-law}. Source transports between any two centers can be made by composing through a common target. For a fixed $g$ the centers can now choose their witnesses independently, giving simultaneous lifts and a product kernel.
 
-On failure obtain the exact local answer at each ordered pair. A nonempty answer $Lr$ becomes the entry
+On failure obtain the exact local answer at each ordered pair. A nonempty answer $Lr$ gives in $G$ the entry
 \begin{equation*}
-                 g_j^{-1}Lr g_l=(g_j^{-1}L g_j)(g_j^{-1}r g_l)
+                 g_j^{-1}Lr g_l=(g_j^{-1}L g_j)(g_j^{-1}r g_l).
 \end{equation*}
-in $G$. A comparison, an inverse comparison and a third comparison compose at matching endpoints. Thus the table is compatible and Lemma~\ref{lem:same-letters} applies. A failed local target label excludes an actual permutation by \eqref{eq:center-coordinate}. A failed source test also rules out fullness, since full target success would imply all source tests by composition through the target. A necessary test therefore returns a restriction, even when its surviving labels have yet to satisfy other conditions.
+A comparison, an inverse comparison and a third comparison compose at matching endpoints. Thus the table is compatible and Lemma~\ref{lem:same-letters} applies. A failed local target label excludes an actual permutation by \eqref{eq:center-coordinate}. A failed source test also rules out fullness, since full target success would imply all source tests by composition through the target. A necessary test therefore returns a restriction, even when its surviving labels have yet to satisfy other conditions.
 \end{proof}
 
 % PP Pseudo-Proofs/6_auxiliary/9_centers.md#6_auxiliary/9_centers::thm::moving
@@ -73,9 +73,9 @@ in $G$. A comparison, an inverse comparison and a third comparison compose at ma
 For Definition~\ref{def:moving-centers} we can reject, give a proper coset containing all solution labels, or give a full relaxation. Only the first two outcomes can use recursive requests. There are at most
 \begin{equation}\label{eq:center-requests}
                  2^{O(s)}u^4\quad\text{exact two-unit requests on at most }
-                               3s/4\text{ letters}
+                               3s/4\text{ letters}.
 \end{equation}
-over $K$ in dimension at most $p^2a$ with genuine linear actions. Other work takes $2^{O(s)}N^{O(1)}$ bit operations.
+These use genuine linear actions over $K$ in dimension at most $p^2a$. Other work takes $2^{O(s)}N^{O(1)}$ bit operations.
 \end{proposition}
 \begin{proof}
 Put $H_0=\ker\gamma$ in $H$, and for any subproduct $X$ of the three factors write $X_0=X\cap H_0$. The latter is normal in $H$ since $X$ is normal in $G$. By Lemma~\ref{lem:abelian-image} applied to the cyclic field image,
@@ -107,7 +107,7 @@ Each is necessary since the omitted correction belongs to the omitted algebra an
 
 At the first failure compute the exact table. For the first test write $h=\sigma\tau r$ with $\sigma\in X_0$, $\tau\in Y_0$ and $r$ a fixed right coset representative in $H$. Moving $\rho(r)$ to the right replaces $S$ by $S'=\gamma_r^{-1}(S)$ entrywise. Also $\rho(\tau)$ is a unit of $T$ commuting with $\rho(\sigma)$ and $A$, so we may move it next to $x_jT$ and absorb it there. The equation becomes
 \begin{equation*}
-                     (x_jT)\rho(\sigma)R_{S'}=(y_l\rho(r)^{-1})T
+                     (x_jT)\rho(\sigma)R_{S'}=(y_l\rho(r)^{-1})T,
 \end{equation*}
 for an arbitrary invertible $S'$. This is one exact two-unit request on $X_0$ with coefficients $A,T$ by \eqref{eq:center-split}. If its answer is $Lz$, the branch gives $(L\times Y_0)zr$. Restoring $r$ keeps the correlations imposed by the original stabilizer. Combine the passing branch cosets for each ordered pair by Lemma~\ref{lem:presentations-cosets}. The second test interchanges the sides. In either case we use at most $u^2(u2^s)^2$ requests by \eqref{eq:center-index}. The omitted side has at least $s/4$ letters, proving \eqref{eq:center-requests}. Return the table answer immediately.
 
@@ -307,7 +307,7 @@ Choose fresh lifts of the generators of $G$ from words. At each of the two fixed
 
 To justify the change, correcting a physical lift and preceding its implementing map by the same block unit changes the free correction by the inverse. A further scalar change of implementer premultiplies the transported edge by the inverse starting scalar and postmultiplies it by the ending scalar. The internal scalars cancel along paths. Proportionality and scalar transfer are preserved, with a bijective change of endpoint variables. Recompute the weights in these choices. On an identity word $z$ the endpoint scalars from cancellation of the physical lifts are now signs. Thus \eqref{eq:option-identity} gives
 \begin{equation*}
-                 \mu_{l,z}=c_{w,z}/\theta_l(c_{v,z})=c_{w,z}/c_{v,z}
+                 \mu_{l,z}=c_{w,z}/\theta_l(c_{v,z})=c_{w,z}/c_{v,z},
 \end{equation*}
 for every option. This is a common $F$-scalar even if the different $\theta_l$ disagree. Hence \eqref{eq:path-vector} has the projective action required in Definition~\ref{def:two-units}, with dimension bounded by \eqref{eq:path-size}.
 
@@ -341,17 +341,17 @@ In the \emph{word version} these laws hold on words with free cancellation, with
 A \emph{full relaxation} gives a subgroup of source lifts over all labels or words and a right coset of target lifts containing the respective true solutions with their maps. Its kernel at the identity or empty word is a product over centers of unit groups of explicit proper unital $F$-subalgebras. Comparisons conjugate the algebras onto the corresponding source or target algebras. Supply generator witnesses and one identity target witness, retaining the simultaneous scalars in the word version.
 \end{definition}
 
-For example, take as leaves the pairs of Lemma~\ref{lem:path-pair} and as centers their first endpoints. When all individual comparisons pass, the projection of \eqref{eq:path-kernel} gives $C_z$, and the scalar at the first endpoint in \eqref{eq:option-identity} works simultaneously. More generally, two words for a label differ by inserting an identity word and cancelling inverses. By \eqref{eq:leaf-identity} we can transfer solutions between these words, even for a subset of the leaves. We keep actual maps for the words we use.
+For example, take as leaves the pairs of Lemma~\ref{lem:path-pair} and as centers their first endpoints. When all comparisons in the path table pass, the projection of \eqref{eq:path-kernel} gives $C_z$, and the scalar at the first endpoint in \eqref{eq:option-identity} works simultaneously. More generally, two words for a label differ by inserting an identity word and cancelling inverses. By \eqref{eq:leaf-identity} we can transfer solutions between these words, even for a subset of the leaves. We keep actual maps for the words we use.
 
 % PP Pseudo-Proofs/6_auxiliary/11_batches.md#6_auxiliary/11_batches::def::arrows
 \begin{definition}\label{def:arrow-batch}
 An \emph{arrow} at an index $z$ above $i$ is a $K_i$-linear map
 \begin{equation}\label{eq:leaf-arrow}
-                  N_z:P(i)\longrightarrow Q_z\otimes_{E_z}D_z
+                  N_z:P(i)\longrightarrow Q_z\otimes_{E_z}D_z,
 \end{equation}
 for a finite extension $E_z/K_i$. Take a target arrow $N'_z$ of the same type. The indices form a transitive set. Both tensor factors are nonzero, and their respective dimensions over $E_z$ are constant on this set. Field motions on the $E_z$ extend $\gamma_{i,h}$ and compose exactly. Prescribed invertible semilinear maps $d_{z,h}$ on the $D_z$ have those motions and compose up to scalar. The comparison requires
 \begin{equation}\label{eq:arrow-comparison}
-                  N_z(T_z\otimes d_{z,h})=S_i N'_{z^h}
+                  N_z(T_z\otimes d_{z,h})=S_i N'_{z^h},
 \end{equation}
 with independent invertible maps $T_z$ on the $Q_z$ of the same field types, using $N$ for $N'$ in a source comparison. A \emph{batch} uses one center map for its whole list and independent leaf variables. Its \emph{projected algebra} consists of the center coordinates of solutions of the source equations at the identity, allowing singular maps and taking $d_{z,1}=1$.
 \end{definition}
@@ -452,7 +452,7 @@ There is a reason for allowing $F$-algebras in Definition~\ref{def:leaf-cosets}.
 \begin{lemma}\label{lem:subfield-form}
 For the data of Definition~\ref{def:leaf-cosets} one can enlarge all $C_z$ to proper $K_i$-algebras with permutation cosets retaining every solution, or write
 \begin{equation}\label{eq:subfield-algebra}
-                         C_z=\Mat_p(K_{0,i})
+                         C_z=\Mat_p(K_{0,i}),
 \end{equation}
 in a $K_i$-basis depending on $z$. Here $F\Le K_{0,i}<K_i$, the subfield is common to the leaves at $i$, and the field motions transport these subfields.
 \end{lemma}
@@ -473,11 +473,11 @@ In the coordinates of \eqref{eq:subfield-algebra} the Frobenius map remembers th
 Let $\phi_i:t\mapsto t^{q_0}$, with $q_0=|K_{0,i}|$. There are invertible $\phi_i$-semilinear maps $J_z$ with $K_i$-linear commutants $C_z$. Put
 \begin{equation}\label{eq:frobenius-ratio}
         J'_z=V_z^{-1}J_z V_z,\qquad M_{z,y}=J_z J_y^{-1},\qquad
-                              M'_{z,y}=J'_z(J'_y)^{-1}
+                              M'_{z,y}=J'_z(J'_y)^{-1},
 \end{equation}
 for leaves over one center. If some $M_{z,y}$ is nonscalar, the orbit of this pair gives necessary conditions
 \begin{equation}\label{eq:frobenius-target}
-                S_i^{-1}M_{z,y}S_i=M'_{z^h,y^h}\beta_{z,y,h}
+                S_i^{-1}M_{z,y}S_i=M'_{z^h,y^h}\beta_{z,y,h},
 \end{equation}
 and their source versions, with genuine semilinear composition on permutations. Use arrows of output dimension $2p$ over $K_i$, with proper projected algebra somewhere and at most $w^2$ new leaves per center.
 \end{lemma}
@@ -499,7 +499,7 @@ For the two leaves use the same $S_i$. From \eqref{eq:frobenius-ratio} and \eqre
           &=J'_{z^h}(\alpha_{z,h}/\alpha_{y,h})(J'_{y^h})^{-1}\\
           &=M'_{z^h,y^h}\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h}).
 \end{align*}
-Thus $\beta_{z,y,h}=\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h})$. The inverse here acts on the field automorphism. It enters because the scalar must pass through the inverse Frobenius on the right.
+Thus $\beta_{z,y,h}=\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h})$. The inverse field automorphism acts on the scalar ratio. It enters because the scalar must pass through the inverse Frobenius on the right.
 
 The $\beta$ obey the same law as \eqref{eq:frobenius-product}. On an identity word $d$ use $c_{i,d}$ from \eqref{eq:leaf-identity}. Conjugation by this scalar multiplies every $J_z$ over $i$ on the right by $\phi_i(c_{i,d}^{-1})c_{i,d}$. The ratio is one. Thus the $\beta$ descend to permutations, even when the individual $\alpha$ do not.
 
@@ -586,7 +586,7 @@ Extend equivariantly over all parents by the coset construction. Each index has 
 
 By \eqref{eq:sync-shrink} each covering step shrinks the subset size by at least $2^{7s}$ while increasing the product of level size and subset size by at most $2^s$. The final subdivision leaves this product unchanged. There are at most $t\Le(\log n)/(7s)$ covering steps, so the size of every level is at most
 \begin{equation*}
-                       u n\,2^{st}\Le u n^{8/7}\Le(uw)^{16/7}
+                       u n\,2^{st}\Le u n^{8/7}\Le(uw)^{16/7},
 \end{equation*}
 by $n\Le w^2$. The cost of duplicating occurrences is included in this estimate.
 \end{proof}
@@ -701,7 +701,7 @@ All other work takes $2^{O(s)}N^{O(1)}$ deterministic bit operations.
 \begin{proof}
 Use Proposition~\ref{prop:subfield-reduction}. Unless it gives an immediate answer, build the forest of Lemma~\ref{lem:sync-forest} and apply Lemma~\ref{lem:sync-large} until a failure, successful completion, or a root level of size below $R_0$. Only in the last case use Lemmas~\ref{lem:sync-small} and~\ref{lem:sync-radical}. These start with intact child cosets or original ratio occurrences, so we have required no small-root procedure for arbitrary arrows.
 
-At every stage the actual center maps for source and target solutions survive. After subfield reduction the kernel algebras are $K_i$-algebras and contain every center scalar. Pulling the permutation systems back to words therefore retains all simultaneous scalars. The immediate answer in Lemma~\ref{lem:common-form} retains them directly. A full relaxation can still include spurious solutions. It gives a proper algebra at each center which can be used to decrease a coefficient algebra.
+At every stage the actual center maps for source and target solutions survive. On a branch continuing to synchronization after subfield reduction, the kernel algebras are $K_i$-algebras and contain every center scalar. Pulling the permutation systems back to words therefore retains all simultaneous scalars. The immediate answer in Lemma~\ref{lem:common-form} retains them directly. A full relaxation can still include spurious solutions. It gives a proper algebra at each center which can be used to decrease a coefficient algebra.
 
 Level sizes and the number of levels are polynomial in the explicit data. Each successful level stores actual matrices in fresh bases over the same center fields. The extensions in Lemma~\ref{lem:leaf-arrows} have relative degree at most $p$ by \eqref{eq:leaf-decomposition}. Discard the enlarged spaces after extracting witnesses. Thus one polynomial bounds the data passed between levels. The bounds include the work of solving the terminating table.
 \end{proof}
@@ -748,7 +748,7 @@ We can obtain a non-full restriction by family \textup{(a)} or \textup{(b)}, or 
 \begin{proof}
 Use $V_{ji}=f_j V e_i$ and $x_{ji},y_{ji}$ as in Definition~\ref{def:edge-data}. On each orbit of pairs impose
 \begin{equation}\label{eq:individual-tests}
-                   x_{ji}a_i p_h=b_j r_h y_{j^h,i^h}
+                   x_{ji}a_i p_h=b_j r_h y_{j^h,i^h},
 \end{equation}
 with fresh units at each pair, and similarly for the source. These units extend by identities in the remaining factors. Composing the actual matrices and inverting them on reversed comparisons proves the rectangle law for the orbit table with its required movements of indices.
 
@@ -782,7 +782,7 @@ A proper projection at a matrix block of rank $p$ costs up to $\ell p^2$ coordin
 \begin{lemma}\label{lem:proper-endpoint}
 If one endpoint projection in Lemma~\ref{lem:physical-endpoints} is proper, we can obtain a terminating non-full restriction without recursion or a transitive family of simultaneous leaf cosets retaining every true center map. For $v$ total leaves, rank $p$ and field degree $\ell$, the family satisfies
 \begin{equation}\label{eq:endpoint-bounds}
-                       \ell p^2\Le m,\qquad \ell p^2\sqrt v\Le 2^{Ds}m
+                       \ell p^2\Le m,\qquad \ell p^2\sqrt v\Le 2^{Ds}m,
 \end{equation}
 for an absolute $D$.
 \end{lemma}
@@ -799,7 +799,7 @@ Construct the target spaces from $y$. If the actual block maps satisfy $x_{ji}P=
 
 Put $L=wr/p$ and $R_*= \lceil2^{s+1}\max\{1,L\}\rceil$. When $R_*\Le w$ use Lemma~\ref{lem:indexed-cover} at one center stabilizer with $k\Le s^2R_*$ indices per center and at most $2^s w/R_*$ incidences per subset. Otherwise take singletons, $k=w$. At each index take the sum of the $Y_z$ on the right or their intersection on the left. The dimension on the right or codimension on the left is positive and at most
 \begin{equation*}
-                            2^s w r/R_*\Le p/2
+                            2^s w r/R_*\Le p/2,
 \end{equation*}
 for the cover, and at most $r<p$ for singletons. Every resulting subspace is therefore nonzero and proper.
 

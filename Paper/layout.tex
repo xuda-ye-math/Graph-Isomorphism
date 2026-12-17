@@ -14,7 +14,7 @@
   before skip=9pt,after skip=9pt,parbox=false
 }
 \hypersetup{linkcolor=Accent,urlcolor=Accent,citecolor=Accent}
-\hypersetup{pdfsubject={A deterministic single-exponential algorithm for graph isomorphism parameterized by maximum degree}}
+\hypersetup{pdfsubject={Graph isomorphism in fixed-parameter time with quasipolynomial dependence on maximum degree}}
 \ifpartone
   \hypersetup{pdfsubject={Part I. The graph problem}}
 \else
@@ -26,7 +26,9 @@
         \hypersetup{pdfsubject={Parts I through III. The graph problem. Groups, algebras and tables. The structure of an intersection}}
       \else\ifpartfour
         \hypersetup{pdfsubject={Parts I through IV. A uniform polynomial exponent for bounded-degree graph isomorphism}}
-      \fi\fi
+      \else\ifpartfive
+        \hypersetup{pdfsubject={Parts I through V. The single-exponential bound}}
+      \fi\fi\fi
     \fi
   \fi
 \fi
@@ -51,7 +53,7 @@
 \renewcommand{\sectionmark}[1]{}
 \makeatletter
 \renewcommand{\chaptermark}[1]{\markboth{\@chapapp~\thechapter\quad #1}{}}
-% Each part has its own contents page and starts with its first chapter.
+% Each part starts a fresh contents page. Part VI continues on a second page.
 \renewcommand{\part}[1]{%
   \clearpage\refstepcounter{part}%
   \addcontentsline{toc}{part}{\protect\numberline{Part \thepart}#1}%

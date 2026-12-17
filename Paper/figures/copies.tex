@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1.5cm,y=1cm,font=\small,text=Ink,
+   swap/.style={Accent,line width=.85pt,<->,>=Stealth,shorten <=3pt,shorten >=3pt}]
+  \foreach \row/\name/\last in {0/G/2,-1.55/H/3} {
+    \node at (-.6,\row) {$\name$};
+    \foreach \i in {0,...,\last}{
+      \draw[gi edge] (\i,\row)--({\i+.52},\row);
+      \node[gi point] at (\i,\row) {};
+      \node[gi point] at ({\i+.52},\row) {};
+    }
+  }
+  \foreach \i in {4.5,5,5.5} \node[gi point] at (\i,0) {};
+  \node[gi point] at (4.5,-1.55) {};
+  \draw[swap] (0,0) to[bend left=78] (.52,0);
+  \draw[swap] (1.26,.10) to[bend left=54] (2.26,.10);
+  \draw[Accent,rounded corners=4pt,dashed] (2.80,-1.88) rectangle (3.72,-1.22);
+  \draw[Ink!36] (4.02,.58)--(4.02,-1.99);
+\end{tikzpicture}

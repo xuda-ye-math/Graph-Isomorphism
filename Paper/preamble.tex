@@ -18,7 +18,7 @@
 \definecolor{Accent}{HTML}{285F64}
 \definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
 
-\newcommand{\PaperKeywords}{graph isomorphism, bounded maximum degree, fixed-parameter tractability, permutation group algorithms, coset intersection, radical lifting}
+\newcommand{\PaperKeywords}{graph isomorphism, bounded maximum degree, fixed-parameter tractability, quasipolynomial time, automorphism groups, coset intersection, vector transport}
 
 % Define the shared title page before hyperref wraps the contact footnotes.
 \makeatletter
@@ -30,11 +30,11 @@
     \ifoutline
       {\color{Accent}\large\scshape Manuscript outline\par}
     \else
-      \ifpartfour
+      \ifpartfive
         {\color{Accent}\large\scshape
          \ifpartone Part I\quad The graph problem\else
            \ifparttwo Parts I and II\else
-             \ifpartthree Parts I--III\else\ifpartfour Parts I--IV\fi\fi\fi\fi\par}
+             \ifpartthree Parts I--III\else\ifpartfour Parts I--IV\else Parts I--V\fi\fi\fi\fi\par}
       \fi
     \fi
     \vspace{20pt}
@@ -75,10 +75,11 @@
 \usepackage{bookmark}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 % The report class numbers equations within each chapter.
-\newtheorem{theorem}{Theorem}
+\newtheorem{maintheorem}{Theorem}
 \newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{theorem}[lemma]{Theorem}
 \newtheorem{proposition}[lemma]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{corollary}[lemma]{Corollary}
 \theorembodyfont{\normalfont}
 \newtheorem{definition}[lemma]{Definition}
 \newtheorem{remark}[lemma]{Remark}
@@ -156,7 +157,7 @@
 
 \makeatletter
 
-% The outline collects a whole part on one page. In the full manuscript
+% The outline gives a page to each part and two to Part VI. In the full manuscript
 % the contents also give individual chapter page numbers.
 \newlength{\OutlineIndent}
 \newcommand{\NextContentsPage}{%
@@ -167,12 +168,12 @@
   \fi}
 \setlength{\OutlineIndent}{.83in}
 \renewcommand{\l@part}[2]{%
-  \par\addvspace{10pt}\noindent
-  {\color{Ink}\large\bfseries\@tempdima=\OutlineIndent #1\hfill #2\par}\nobreak\vskip 2pt}
+  \par\ifoutline\addvspace{5pt}\else\addvspace{10pt}\fi\noindent
+  {\color{Ink}\large\bfseries\@tempdima=\OutlineIndent #1\hfill #2\par}\nobreak\ifoutline\vskip 1pt\else\vskip 2pt\fi}
 \renewcommand{\l@chapter}[2]{%
   \begingroup
     \parindent=0pt\leftskip=2em\@tempdima=\dimexpr\OutlineIndent-2em\relax
-    \normalsize\baselineskip=15pt\relax #1\ifoutline\else\hfill #2\fi\par
+    \normalsize\baselineskip=13.5pt\relax #1\ifoutline\else\hfill #2\fi\par
   \endgroup}
 \renewcommand{\tableofcontents}{%
   \noindent{\color{Ink}\Huge\bfseries\contentsname\par}

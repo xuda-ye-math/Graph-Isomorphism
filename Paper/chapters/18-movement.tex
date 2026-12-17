@@ -1,0 +1,390 @@
+\chapter{What a short list of vectors detects}\label{ch:movement}
+\ifoutline\else
+A shear can move nearly every vector in a space. Yet all its differences lie on a single line, and a single linear equation describes all its fixed vectors. If we record both pieces of information, we can recognize other transformations that commute with the shear. This observation gives us the rows of a new table.
+
+The harder question concerns the transformations left over when these rows have been tested. We begin with named linear positions, then allow permutations of them. The given subgroup $S\Le\prod_{i\in\cI}G_i$ can have arbitrary relations between positions. We shall bound a residual index by $2^{O(W)}$, with $W$ as in \eqref{eq:linear-weight}, even if the product of the group orders is much larger.
+\fi
+
+\section{Vectors and linear forms}\label{sec:frames}
+\ifoutline\else
+For example, let $g$ act on $V=F^3$ by $(a,b,c)g=(a,b+a,c)$. The line of differences is $Fe_2$. The plane of fixed vectors has equation $a=0$. In Figure~\ref{fig:shear-frame}, the vector $e_2$ and the linear form $e_1^*$ record two different features of the same action. A group can require more than one mark of either kind.
+
+\begin{figure}[htbp]
+ \centering
+ \input{figures/shear-frame}
+ \caption{A shear on row vectors and the corresponding linear form. On the left $x=e_1$, with its image and the fixed plane. On the right the marked direction is in the dual space.}
+ \label{fig:shear-frame}
+\end{figure}
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::def::linear_positions
+\begin{definition}\label{def:movement}
+For a finite group $Y$ acting linearly on a finite-dimensional space $X$, write $[X,Y]$ for the span of the differences $xy-x$ and $X^Y$ for the common fixed space. Define its \emph{movement} by
+\begin{equation}\label{eq:movement}
+ \operatorname{mov}_X(Y)=\dim[X,Y]+\operatorname{codim}_X X^Y,\qquad
+ \operatorname{mov}_{\cI}(Y)=\sum_{i\in\cI}\operatorname{mov}_{V_i}(Y).
+\end{equation}
+The second definition uses $Y\Le S$ and takes dimensions separately over the fields $E_i$. Put
+\begin{equation}\label{eq:linear-join}
+ K^{\mathrm{lin}}_{\mathfrak r}(S)=
+   \bigl\langle Y\Le S:Y=[Y,Y],\ \operatorname{mov}_{\cI}(Y)\Le4\mathfrak r\bigr\rangle .
+\end{equation}
+\end{definition}
+
+Conjugation preserves both terms in the movement, so the group in \eqref{eq:linear-join} is normal. Each active position contributes at least one. We can therefore still cover the support of a group of small movement by a small set of positions. Within a position we now have more information.
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::def::frames
+\begin{definition}\label{def:frames}
+A \emph{frame} $\xi$ is a list of at most $4\mathfrak r$ vectors or linear forms, each marked with its position. The list may be empty. Write $U_i\Le V_i$ and $F_i\Le V_i^*$ for the two spans at position $i$, and $A_i$ for the annihilator of $F_i$ in $V_i$. For $h=(h_i)_i$ put
+\begin{align}
+ S[\xi]&=\{h\in S: V_i(h_i-1)\subseteq U_i,\ A_i(h_i-1)=0\text{ for every }i\},\label{eq:frame-action}\\
+ L_\xi(S)&=\{h\in S:h\text{ fixes each mark of }\xi\}.\label{eq:frame-rows}
+\end{align}
+A \emph{row} is a frame followed by the empty test or by an ordered tuple of at most fourteen vectors in a single position. Its stabilizer is the subgroup of $L_\xi(S)$ fixing the additional vectors pointwise. A linear form transforms by $\lambda^h(v)=\lambda(vh_i^{-1})$.
+\end{definition}
+
+The first condition in \eqref{eq:frame-action} fixes $U_i^\perp$ pointwise in the dual, and the second fixes $A_i$ pointwise in the original space. Thus $S[\xi]$ is a subgroup. The group $L_\xi(S)$ of \eqref{eq:frame-rows} fixes $U_i$ and $F_i$ pointwise. At an unmarked position $S[\xi]$ acts trivially, while the basic row imposes no condition at that position. We take every possible extra test, including the empty one. The image of a row under an element of $S$ is again a row.
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::lem::frame_join
+\begin{lemma}\label{lem:frame-generation}
+The terminal derived subgroups of all $S[\xi]$ generate $K^{\mathrm{lin}}_{\mathfrak r}(S)$. The number of pairs consisting of a row and one of its cosets in $S$ is $2^{O(\mathfrak r^2)}$, counting repeated rows. We can find the group in \eqref{eq:linear-join}, all rows and their transversals in $2^{O(\mathfrak r^2)}N^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+In each $S[\xi]$ the differences lie in $U_i$ and the fixed space contains $A_i$. The sum of $\dim U_i+\dim F_i$ over $i$ is at most the frame length. One inclusion follows since the terminal derived subgroup is perfect. Conversely, for $Y$ in \eqref{eq:linear-join}, mark bases of $[V_i,Y]$ and $(V_i^Y)^\perp$ at every position. The length is precisely \eqref{eq:movement} summed over the positions. Now $Y\Le S[\xi]$, and perfection puts it in every term of the derived series.
+
+There are at most $2k\,2^{\mathfrak r}$ possibilities for a single mark. Hence the number of frames, and also the number of images of any one frame, is at most $2^{O(\mathfrak r^2)}$. For the extra tuple we have at most $1+14k\,2^{14\mathfrak r}$ choices, including the position. With no positions only the empty frame occurs. Adjoin the vector and dual domains to the given permutation action, evaluating the generators on these points. Pointwise stabilizers of bases give the groups in \eqref{eq:frame-action}. Use Lemmas~\ref{lem:presentations-sift} and~\ref{lem:presentations-maps} to compute the terminal derived subgroups, compressing generators after each join. Orbit search on the tuple of marks, with the additional tuple when required, gives the rows and transversals. All the permutation degrees and list lengths in these computations satisfy the asserted bound.
+\end{proof}
+
+\fi
+
+\section{A test in one position}\label{sec:short-test}
+\ifoutline\else
+The last tuple in a row has a different purpose from the frame. Suppose a subgroup of the frame stabilizer maps onto a nonabelian simple group. We want one more test to cut down the image in that quotient. Fixing a point in a regular fiber would specify an entire matrix. Fourteen vectors suffice, even over the two-element field. The distinction matters when we have to compare many such rows in succession.
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::lem::colors
+\begin{lemma}\label{lem:two-subsets}
+Suppose $\psi:J\to T$ is a surjection from a permutation group on $\Omega$ onto a nonabelian simple group. There are two subsets of $\Omega$ whose common setwise stabilizer in $J$ has proper image in $T$.
+\end{lemma}
+\begin{proof}
+Induct on the degree. If there are several orbits, $\psi$ factors through one of the orbit images by Lemma~\ref{lem:perfect-image}, and subsets of this orbit suffice. In a transitive imprimitive group let $B$ be the kernel on a nontrivial system of blocks. If $\psi(B)=1$, apply induction on the block set and take the unions of the blocks in the two subsets.
+
+Otherwise $\psi(B)=T$. The kernels of $B$ on individual blocks have trivial intersection, so $\psi$ kills one of them, say the kernel on $\Delta$. Let $D$ be the pointwise stabilizer of $\Delta$ in $J$. Since $[D,B]\Le D\cap B$, the image of $D$ centralizes $T$ and is trivial. Thus the induced action of $J_\Delta$ on $\Delta$ still maps onto $T$, since $B\Le J_\Delta$. Apply induction there. One chosen subset is nonempty, so preserving it preserves the block.
+
+In the primitive case, outside the natural alternating and symmetric groups, four distinguished colors suffice to give a coloring with trivial stabilizer \citep[Theorem~2.5]{BS13}. Write the colors in two bits and take the two sets where the respective bits are one. In degree at most four the group is solvable. In higher degree a singleton suffices in the natural alternating group by simplicity. A symmetric group of such degree has no nonabelian simple quotient. Its alternating subgroup would have to map isomorphically onto that quotient, leaving a nontrivial kernel centralizing the alternating group. The supports of three-cycles rule this out.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::lem::fourteen
+\begin{lemma}\label{lem:fourteen}
+Let $J\Le\GL(V)$ over a finite field admit a surjection $\psi:J\to T$ onto a nonabelian simple group. Some tuple of at most fourteen vectors of $V$ has pointwise stabilizer with proper image in $T$.
+\end{lemma}
+\begin{proof}
+View $V$ over the prime field. On a composition flag the common kernel on the layers is unitriangular and hence solvable. Its image in $T$ is trivial. By Lemma~\ref{lem:perfect-image} the map factors through the action on one simple layer. Lift a tuple from this layer to the corresponding term of the flag. Fixing the lifts fixes the original tuple on the layer. We may therefore assume that $J$ acts faithfully and irreducibly.
+
+If the action is imprimitive, take permuted direct summands of smallest dimension. As in Proposition~\ref{prop:irreducible-rank}, the stabilizer image on a summand is primitive and irreducible. If the kernel on the summand indices is killed by $\psi$, use Lemma~\ref{lem:two-subsets} on these indices. For each subset take a vector having nonzero component precisely on its members. An element fixing these two vectors must preserve both supports. If the kernel maps onto $T$, the same restriction argument as for the block $\Delta$ in Lemma~\ref{lem:two-subsets} gives a summand whose stabilizer image on it maps onto $T$. A separating tuple there contains a nonzero vector, so its pointwise stabilizer in $J$ preserves the summand. It remains to prove the primitive case.
+
+Choose a field structure $E$ of maximum extension degree for which $J$ acts semilinearly. By the field reduction in the proof of \citet[Theorem~5.4]{HLM18}, the linear subgroup $J^\circ=J\cap\GL_E(V)$ is absolutely irreducible. An $E$-linear decomposition permuted by $J$ would also be one over the prime field. The quotient $J/J^\circ$ is cyclic, so $J^\circ$ maps onto $T$. Moreover if a tuple stabilizer $D\Le J$ maps onto $T$, then $D\cap J^\circ$ does as well, since $D/(D\cap J^\circ)$ is cyclic. Thus it suffices to cut down the image in $J^\circ$.
+
+A strong base is a list of lines whose common stabilizer acts by scalars. If $J^\circ$ has one of length at most fourteen, take nonzero representatives of its lines. The remaining scalars are central in $J^\circ$ and are killed. Otherwise \citet[Proposition~5.9]{HLM18} places $J^\circ$ in a tensor product of linear groups over $E$. One factor has a strong base of length at most fourteen. The others are symmetric groups on fully deleted permutation modules or classical groups on their natural modules over subfields. The alternating subgroups and the terminal derived subgroups of the classical groups occur in the respective projections, by the assertion there about the generalized Fitting subgroup. We use the natural module conventions of \citet[Section~3.3 and the discussion before Theorem~3.17]{DHM16}.
+
+Each projective projection is well defined. Two expressions for the same nonzero pure tensor have proportional factors. Their common projective kernel consists of scalars, so $\psi|_{J^\circ}$ factors through a single projective image $R$ by Lemma~\ref{lem:perfect-image}. In the first factor use the strong base. In any other factor of dimension $e\Le13$, only scalars preserve each of the $e$ basis lines and the line of the sum of the basis vectors.
+
+In the remaining cases $R$ has a nonabelian simple normal subgroup $S$ with solvable quotient. We exhibit a line $\lambda$ such that
+\begin{equation}\label{eq:line-stabilizer}
+                              1<S_\lambda<S .
+\end{equation}
+On a fully deleted permutation module there are at least fifteen letters. Use the projective alternating image and the line of the difference of the first two coordinate vectors. A three-cycle on other letters fixes the line, and a three-cycle changing just the first of the two letters moves it. The difference and its translate are nonproportional even modulo constant vectors, by inspecting an unchanged outside coordinate. The alternating image is faithful by simplicity and has index at most two in $R$.
+
+For a natural classical module take the projective image of the terminal derived group over the specified subfield. This group is simple in these dimensions, and the quotient is solvable by the derived series. We need only three ordinary coordinates in the linear case or three hyperbolic pairs in the cases with a form. These exist in dimension at least fourteen, including the nonsplit case. The copy of $\SL_3$ acting on the three coordinates, with inverse transpose on the partners when present, lies in the terminal derived group by perfection, as in Lemma~\ref{lem:classical-row}. One elementary addition fixes the first coordinate line and another moves it. Both properties persist on extending the field.
+
+Write $D=\ker(R\to T)$. The solvable quotient $R/S$ forces $S\nleq D$, so $[D,S]\Le D\cap S=1$. If $R_\lambda$ mapped onto $T$, we would have $R=R_\lambda D$. Every line in $\lambda^R$ would then be a $D$-translate, with the same stabilizer in $S$ by commutation. Thus $S_\lambda$ would be normal in $S$, contrary to \eqref{eq:line-stabilizer}. One line therefore suffices.
+
+Finally tensor a representative of each selected line with fixed nonzero vectors in the other factors. Fixing each resulting tensor preserves the chosen line in the selected factor. This produces the promised tuple of ordinary vectors.
+\end{proof}
+
+The nonabelian hypothesis in these two lemmas is useful. The proof of Lemma~\ref{lem:perfect-orbit} needs only a simple quotient of a nontrivial perfect image. Such a quotient is necessarily nonabelian. We can now apply that lemma to the rows of a frame.
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::thm::frame_separation
+\begin{lemma}\label{lem:frame-separation}
+Let $s(g)$ be lifts of $S$ modulo $A^\times$ as in Definition~\ref{def:lift-algebra}. If $Y\Le S$ is perfect of movement at most $4\mathfrak r$ on $\cI$ and $s(Y)\subseteq D_L$ for every row stabilizer $L$, then $s(Y)\subseteq A^\times$.
+\end{lemma}
+\begin{proof}
+Use the frame of bases in Lemma~\ref{lem:frame-generation}. Put $L=L_\xi(S)$. For $y\in Y$ and $l\in L$, the image of $y_i-1$ is fixed by $l_i$. The dual marks give $V_i(l_i-1)\subseteq V_i^Y$. Thus
+\begin{equation*}
+              (y_i-1)(l_i-1)=(l_i-1)(y_i-1)=0.
+\end{equation*}
+It follows that $Y$ and $L$ commute. For any $J\Le L$ mapping onto a nonabelian simple group, one of its coordinate kernels maps trivially by Lemma~\ref{lem:perfect-image}. The surjection therefore factors through that matrix projection. Apply Lemma~\ref{lem:fourteen} there. Intersecting $J$ with the stabilizer of the corresponding additional tuple gives a proper image. Thus the row stabilizers for this one frame, including $L$, satisfy the hypotheses of Proposition~\ref{prop:algebra-separation}. This gives the assertion, including the case where $Y\cap L$ is nontrivial.
+\end{proof}
+\fi
+
+\section{Movement through a filtration}\label{sec:movement-extensions}
+\ifoutline\else
+The shear in Figure~\ref{fig:shear-frame} acts trivially on both the fixed plane and its quotient. Thus movement need not be the sum of the movements on the factors of a series. For a perfect group two facts help. Its images in additive groups are trivial, and we can often lift a simple group using only two generators.
+
+% PP Pseudo-Proofs/5_positions/7_movement.md#5_positions/7_movement::lem::two_generators
+\begin{lemma}\label{lem:two-generator-lifts}
+A finite quasisimple group is generated by two elements. Given a surjection of finite groups onto a two-generated perfect group, every subgroup of least order still mapping onto it is perfect and generated by two elements.
+\end{lemma}
+\begin{proof}
+For the first assertion lift a generating pair of the simple quotient from Lemma~\ref{lem:outer}. Together with the center they generate the group, so their subgroup contains the derived group, which is the whole group. For the second assertion both the derived group of the chosen subgroup and the subgroup generated by two lifts in it still map onto the target. Minimality gives both equalities.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/7_movement.md#5_positions/7_movement::def::contribution
+Write $\delta_X(Y)$ for the sum of the dimensions of the nontrivial $Y$-composition factors of $X$, with multiplicity and over the indicated coefficient field. Jordan--H\"older makes this independent of the series. It is additive along invariant filtrations and unchanged on inflating through a surjection.
+
+% PP Pseudo-Proofs/5_positions/7_movement.md#5_positions/7_movement::lem::movement
+\begin{lemma}\label{lem:movement-series}
+For a perfect group $Y$ generated by $u,v$ and any finite-dimensional $Y$-module $X$,
+\begin{equation}\label{eq:movement-series}
+                         \operatorname{mov}_X(Y)\Le4\delta_X(Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identities $ab-1=a(b-1)+(a-1)$ and $a^{-1}-1=-a^{-1}(a-1)$ give
+\begin{equation*}
+                  [X,Y]=X(u-1)+X(v-1).
+\end{equation*}
+For one step $X'\Le X''$ of a composition series with nontrivial quotient of dimension $e$, lifts of a basis of the quotient contribute at most $2e$ new dimensions to the difference space. For a trivial quotient, consider $X''/[X',Y]$. The action fixes both the subspace $X'/[X',Y]$ and the quotient pointwise. Its image lies in the additive group of off-diagonal maps. Perfection kills the image, so no new differences occur. Summing gives $\dim[X,Y]\Le2\delta_X(Y)$. The dual series has the same dimensions and trivial factors in reverse order. The annihilator of $[X^*,Y]$ in $X$ is $X^Y$. The dual bound therefore supplies the other half of \eqref{eq:movement-series}.
+\end{proof}
+
+To apply \eqref{eq:movement-series} to many simple quotients at once we shall choose small subgroups over their coordinates. The original kernel can be arbitrary. We can first reduce it, using a subgroup in the original action that still sees the full quotient.
+
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::lem::supplement
+\begin{lemma}\label{lem:nilpotent-supplement}
+For $N\trianglelefteq H$ there exists $F\Le H$ with $H=NF$ and $F\cap N$ nilpotent. Then $\beta(F)=\beta(H/N)$ and every nonabelian simple section of $F$ is a section of $H/N$.
+\end{lemma}
+\begin{proof}
+Choose $F$ minimal under inclusion with $NF=H$, and put $D=F\cap N$. For every Sylow subgroup $P$ of $D$, conjugacy in $D$ and normality of $D$ in $F$ give $F=D N_F(P)$. Thus $N N_F(P)=H$. Minimality makes $P$ normal in $F$, so $D$ is nilpotent. The kernel of $F\to H/N$ is therefore solvable. This gives the assertion about $\beta$. For any subgroup of $F$ mapping onto a nonabelian simple group, its intersection with $D$ has solvable normal image, hence trivial image. The map factors through a subgroup of $H/N$.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/7_movement.md#5_positions/7_movement::thm::simultaneous
+\begin{proposition}\label{prop:joint-movement}
+Let $\theta:H\to\prod_{v=1}^m T_v$ be a surjection of finite groups with each $T_v$ nonabelian simple. There are two-generated perfect subgroups $Y_v\Le H$, with nontrivial image supported on the pure $v$-th coordinate, such that on every $H$-module $V$ of dimension $n\Ge1$ over $\F_q$,
+\begin{align}
+        \sum_v\operatorname{mov}_V(Y_v)&\Le28n\log n,\label{eq:plain-movement}\\
+        \sum_v(\log|T_v|)\operatorname{mov}_V(Y_v)
+                            &\Le C n^2\log q.\label{eq:joint-movement}
+\end{align}
+The subgroups are chosen independently of $V$ and $q$. Their images need not be all of $T_v$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:nilpotent-supplement} to choose $J\Le H$ still mapping onto the product, with nilpotent kernel $N=J\cap\ker\theta$. In each $T_v$ use the $b_v$ commuting blocks $E_{vj}$ with simple central quotient $U_v$ from Lemma~\ref{lem:perfect-blocks}. Let $B$ be the preimage in $J$ of the subgroup generated by all the blocks. In the preimage of each pure block choose a subgroup $Y_{vj}$ of least order mapping onto the block. Lemma~\ref{lem:two-generator-lifts} applies. Set $Y_v=Y_{v1}$. This finishes the choices of subgroups.
+
+Now take a simple $B$-factor $X$ of $V$ and write $G_X,N_X$ for the images of $B,N$ on $X$. Call a block active on $X$ if its image in $G_X/N_X$ is nontrivial. This is equivalent to $Y_{vj}$ acting nontrivially on $X$. Indeed if the block disappears, the perfect image of $Y_{vj}$ lies in the solvable group $N_X$ and is trivial.
+
+The active images commute in pairs and generate $G_X/N_X$. Each has the same simple central quotient as its block. To see this, every proper normal subgroup of a quasisimple group is central. Otherwise it surjects modulo the center and contains the whole derived group. Also an element central modulo a central kernel has central commutators with the whole group, which vanish by perfection. Finally, in the multiplication map from the external product of the active images, any relation is central in each coordinate. Its entry in one factor is the inverse of a product of commuting partners. Thus $G_X$ surjects onto the product of all active simple central quotients, with a separate coordinate for every active block.
+
+Write $k_v$ for the number of active blocks of family $v$ on $X$, and $k=\sum_v k_v$. Formula~\eqref{eq:irreducible-rank} gives $k\Le7\log\dim X$. Restrict a $B$-series to $Y_v$ and refine it. The factor $X$ can contribute to $\delta_V(Y_v)$ only if the first block of family $v$ is active, and then contributes at most $\dim X$. Summing over $v$ and all factors with multiplicities gives
+\begin{equation*}
+             \sum_v\delta_V(Y_v)
+                  \Le\sum_X 7(\dim X)\log\dim X\Le7n\log n .
+\end{equation*}
+This proves \eqref{eq:plain-movement} by \eqref{eq:movement-series}.
+
+For the weighted estimate we must use the freedom to interchange blocks. Group the factors $X$ according to their list $(k_v)_v$. In one such class let
+\begin{equation}\label{eq:active-choices}
+               x=\sum_{X\text{ in the class}}\dim X,\qquad
+               P=\prod_v\binom{b_v}{k_v}.
+\end{equation}
+Independent permutations within the families lift to elements of $J$ normalizing $B$. Transporting the composition series by a lift permutes the sets of active blocks accordingly. The multiset of simple factors is unchanged by Jordan--H\"older. Thus all $P$ possible sets occur with the same total dimension $x/P$. In particular, the first block of family $v$ is active on factors of total dimension $xk_v/b_v$.
+
+Omit classes with $k=0$. For the remaining ones put $L=\max_{v:k_v>0}\log\mu(U_v)$. Apply \eqref{eq:field-rank} on any one of the factors in the class. It gives
+\begin{equation*}
+                        2^{k/14}L\Le C_1(x/P)\log q ,
+\end{equation*}
+since $\dim X\Le x/P$. For $0<k_v<b_v$ we have $b_v\Le\binom{b_v}{k_v}\Le P$. For $k_v=b_v>0$ we have $b_v\Le k$. It follows that $\sum_v b_vk_v\Le k\max(P,k)\Le Pk^2$. Combining these estimates with \eqref{eq:block-index} yields
+\begin{align*}
+         \sum_v(\log|T_v|)\frac{xk_v}{b_v}
+          &\Le C_2 x\sum_v b_vk_v\log\mu(U_v)\\
+          &\Le C_2 xPk^2 L
+           \Le C_3 k^2 2^{-k/14}x^2\log q .
+\end{align*}
+The factor $k^2 2^{-k/14}$ is bounded. Summing over the classes of \eqref{eq:active-choices} uses $\sum x^2\Le n^2$. Apply \eqref{eq:movement-series} to obtain \eqref{eq:joint-movement}.
+\end{proof}
+
+One detail of the proof will matter when we allow the positions themselves to move. We sometimes have to impose extra conditions in choosing a subgroup over five letters. The estimate on the nontrivial composition factors survives any choice of perfect lift.
+
+% PP Pseudo-Proofs/5_positions/7_movement.md#5_positions/7_movement::lem::alternating
+\begin{lemma}\label{lem:alternating-lift}
+Suppose $E\to A_a$, $a\Ge5$, is onto with solvable kernel. Let $F\Le E$ be perfect with image a natural five-letter subgroup. On any $h$-dimensional $E$-module $X$ over a finite field or its algebraic closure,
+\begin{equation}\label{eq:five-dimension}
+          \delta_X(F)\Le d(h,a):=
+                 \min\biggl(h,\frac{7h\log(h+1)}{\lfloor a/5\rfloor}\biggr).
+\end{equation}
+Moreover, if $A_a$ is a section of any finite linear group of dimension $h$ over these fields, then $a\Le63h$.
+\end{lemma}
+\begin{proof}
+Complete the five letters to $b=\lfloor a/5\rfloor$ disjoint five-letter sets, including the first. Take the preimage of $A_5^b$. As in Proposition~\ref{prop:joint-movement}, on a simple factor of dimension $e$ at most $7\log e$ blocks are active. If the first is inactive then $F$ acts there through a solvable group, hence trivially. The permutations of the blocks make their active dimensions equal. The total for the first is at most $7h\log(h+1)/b$, proving \eqref{eq:five-dimension}.
+
+For the section assertion choose a subgroup mapping onto $A_a$ and restrict to the preimage of $A_5^b$. On a composition series of the $h$-space the joint kernel is unitriangular and solvable. By the rank bound for several images following \eqref{eq:rank-rules}, and by \eqref{eq:irreducible-rank}, we have $b\Le7\sum_e\log e\Le7h$, with factor dimensions counted with multiplicity. Now $a\Le9b$. This argument imposed no condition on the kernel of the map to $A_a$.
+\end{proof}
+\fi
+
+\section{The index at fixed names}\label{sec:fixed-index}
+\ifoutline\else
+Suppose for the moment that there is no nontrivial perfect subgroup of small movement. In a group with trivial solvable radical the socle accounts for a large part of the order. Its simple factors can still be permuted. We bound each orbit length by finding a position where all its factors are visible together.
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::lem::upper_action
+\begin{lemma}\label{lem:upper-action}
+Let $F\Le\prod_i\GL(V_i)$, put $D=\rad(F)$ for its largest solvable normal subgroup, and write $Q=F/D$. Then $\soc(Q)=\prod_{v=1}^m S_v$ with nonabelian simple factors. For every orbit $\mathcal O$ of $Q$ on these factors,
+\begin{equation}\label{eq:upper-action}
+    \sum_{v\in\mathcal O}\log|S_v|\Le\mathfrak r^2,\qquad
+    \log\beta(F)\Le\sum_{v=1}^m\log|S_v|+2m\log\mathfrak r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The quotient $Q$ has trivial solvable radical. Its minimal normal subgroups have the stated form by Lemma~\ref{lem:chief-shape}. Distinct ones commute and are centerless, so the product is direct. Its centralizer in $Q$ is trivial. Otherwise it would contain a minimal normal subgroup lying in the socle and hence in its center.
+
+Let $L$ be the inverse image of the socle in $F$. For each $i$ the kernel $N_i$ of $L$ on $V_i$ is normal in $F$, since $L$ is normal and every position is fixed. Their intersection is trivial. If each $N_i$ mapped onto one given $S_v$, their intersection would do so by Lemma~\ref{lem:perfect-image} applied in $L$. Thus some $N_i$ projects trivially there. Its image in the socle is a $Q$-invariant normal subproduct, so $N_i$ projects trivially on the orbit $\mathcal O$ of $v$. Thus $L/N_i$ maps onto the product for that orbit. The bound $|L/N_i|\Le q_i^{n_i^2}$ and \eqref{eq:linear-order} give the first estimate.
+
+Conjugation embeds $Q$ in the automorphism group of its socle. Modulo the socle, the kernel on factors embeds in $\prod_v\Out(S_v)$, which is solvable by Lemma~\ref{lem:outer}. The action on factors has log order at most
+\begin{equation*}
+        \sum_{\mathcal O}\log(|\mathcal O|!)\Le\sum_{\mathcal O}|\mathcal O|\log(\mathfrak r^2)=2m\log\mathfrak r ,
+\end{equation*}
+since the first estimate bounds each orbit size by $\mathfrak r^2$. Multiplicativity of $\beta$ gives the second. For $Q=1$ use the empty product.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::lem::fixed
+\begin{lemma}\label{lem:fixed-price}
+In Lemma~\ref{lem:upper-action}, if every nontrivial perfect subgroup of $F$ has movement above $4\mathfrak r$,
+\begin{equation}\label{eq:fixed-price}
+      \log\beta(F)\Le C\sum_i n_i+\frac C{\mathfrak r}\sum_i n_i^2\log q_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the map $L\to\prod_v S_v$ in Lemma~\ref{lem:upper-action}. The subgroups $Y_v$ given by Proposition~\ref{prop:joint-movement} work on all $V_i$ simultaneously, even with different characteristics. Each $Y_v$ is nontrivial. Summing \eqref{eq:plain-movement} and \eqref{eq:joint-movement} over the positions therefore gives
+\begin{align*}
+          4\mathfrak r\,m
+               &\Le 28\sum_i n_i\log n_i,\\
+          4\mathfrak r\sum_v\log|S_v|
+               &\Le\sum_i\sum_v(\log|S_v|)\operatorname{mov}_{V_i}(Y_v)
+                \Le C_1\sum_i n_i^2\log q_i .
+\end{align*}
+The second line pays for the simple groups. The first gives $2m\log\mathfrak r=O(\sum_i n_i)$, since $n_i\Le\mathfrak r$ and $(\log\mathfrak r)^2/\mathfrak r$ is bounded. Apply \eqref{eq:upper-action}.
+\end{proof}
+
+In particular the right side of \eqref{eq:fixed-price} is $O(W)$. There was no need to find a perfect subgroup acting on just one of the spaces $V_i$. Such a choice would generally be impossible for a diagonal subgroup.
+\fi
+
+\section{When the positions move}\label{sec:induced-movement}
+\ifoutline\else
+A perfect subgroup may now move a whole set of names. Replacing a moved position of dimension $h$ by an ordinary letter would discard its $h$ independent directions. We use the direct sum of the spaces, where the local matrix and the permutation are parts of one linear action.
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::def::induced
+\begin{definition}\label{def:induced-movement}
+Let $S$ act on linear positions as in \eqref{eq:positions}, with field, dimension and local group constant on each type. On a type $I$ take the \emph{induced module} $\bigoplus_{i\in I} V_i$, with the local maps followed by the permutation of the summands. For $Y\Le S$ let $g(Y)$ be the sum of the movements on these modules. Let $\cM(Y)$ be the set of positions sent elsewhere by at least one element of $Y$. Call $Y$ \emph{eligible} if it is perfect and
+\begin{equation}\label{eq:two-movements}
+             \sum_{i\in\cM(Y)} n_i\Le8\mathfrak r,\qquad
+             \sum_{i\notin\cM(Y)}\operatorname{mov}_{V_i}(Y)\Le4\mathfrak r .
+\end{equation}
+Write $K$ for the group generated by all eligible subgroups.
+\end{definition}
+
+Movement adds over invariant direct sums. We can therefore split a type into $Y$-orbits. When every position is named we recover \eqref{eq:movement}, and $K$ is precisely \eqref{eq:linear-join}.
+
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::lem::mobile
+\begin{lemma}\label{lem:moving-join}
+The subgroup $K$ is normal in $S$ and contains every perfect $Y$ with $g(Y)\Le4\mathfrak r$. Every eligible subgroup has support of size at most $12\mathfrak r$. We can find generators of $K$ in $2^{O(\mathfrak r^2)}N^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+Both sums in \eqref{eq:two-movements} are invariant under conjugation in $S$. On an orbit of $l\Ge2$ positions of dimension $n$, a fixed vector is determined by its component at one position. Its fixed space has codimension at least $(l-1)n\Ge ln/2$. Thus $g(Y)\Le4\mathfrak r$ implies the first bound. The second follows by additivity. Each moved position has dimension at least one and each remaining active position has positive movement, which proves the support bound.
+
+Enumerate sets $I$ with $\sum_{i\in I}n_i\Le8\mathfrak r$ and frames of length at most $4\mathfrak r$ outside $I$. Fix every name outside $I$ and impose the two point conditions of \eqref{eq:frame-action} there. Compute the terminal derived subgroup. Retain it only if it moves every position in $I$, in the sense that each of these positions has an orbit of size at least two. Indeed, a position in $I$ which happens to stay fixed would enter the second sum of \eqref{eq:two-movements} without having been tested. Every retained group is eligible.
+
+Conversely, for an eligible $Y$ choose $I=\cM(Y)$ and the basis frame of Lemma~\ref{lem:frame-generation} on the complement. By perfection $Y$ lies in the terminal derived subgroup, which consequently moves every position of $I$. This subgroup is retained. Generating the join therefore gives exactly $K$. Padding a list of positions gives at most $(k+1)^{8\mathfrak r}$ choices of $I$. Use \eqref{eq:linear-weight} and the frame count of Lemma~\ref{lem:frame-generation}, compressing the generators after each addition.
+\end{proof}
+
+The cost of constructing $K$ is now known. To estimate $\beta(S/K)$ we will work in a supplement, in which every nontrivial perfect subgroup has movement greater than $4\mathfrak r$. The difficulty is to use this inequality when some names move. Consider first the action of a group $S$ satisfying this movement condition.
+
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::def::refinement
+\begin{definition}\label{def:linear-forest}
+Let $S_0$ be the kernel on the positions. At a representative $i$ of each orbit, extend $V_i$ to an algebraic closure and take a composition flag for the stabilizer $S_i$. On each simple layer use a decomposition into permuted summands of smallest dimension, allowing a single summand. Transport the flag and the systems of summands across the orbit. Let $\Omega$ be the set of \emph{refined positions}, each a summand with its original position and layer. Write $h_\omega$ for its dimension and $S_1$ for the kernel on $\Omega$.
+\end{definition}
+
+The stabilizer preserves the flag and each system, so the choices on the orbit are independent of the transporter. Every position supplies at least one summand. Consequently $S_1\Le S_0$ and
+\begin{equation}\label{eq:refined-positions}
+       \sum_{\omega\in\Omega}h_\omega=\sum_i n_i,\qquad
+       h_\omega\Le\mathfrak r,\qquad
+       |\omega^S|\Le n_i|i^S|\quad(\omega\text{ over }i).
+\end{equation}
+Adding the corresponding flag terms across an orbit gives an invariant filtration on its induced module. The layers are sums of permuted spaces. Extension of the field preserves movement because the dimensions in \eqref{eq:movement} are computed by ranks. All these choices are for the estimate alone.
+
+Use the block forest preceding Lemma~\ref{lem:mark} on the orbits in $\Omega$. A leaf image acts primitively and irreducibly on its summand by Proposition~\ref{prop:irreducible-rank} and its proof. For an internal node $U$ write $a$ for its number of children, $z$ for the number of leaves per child and $h$ for the common dimension at each leaf below it. We distinguish the nodes satisfying
+\begin{equation}\label{eq:distinguished-linear}
+             a\Ge9,\qquad A_a\Le Q_U,\qquad z<a-1,\qquad a-1>63h .
+\end{equation}
+Compare \eqref{eq:special}. The last test now concerns the possible alternating sections within one linear action. A large field can make the order of that group a poor guide to this question.
+\fi
+
+\section{The index after the short tests}\label{sec:linear-index}
+\ifoutline\else
+Lift a composition series of $S/S_1$ to $S$. Consider one nonabelian link $A\triangleleft B$ with $B/A=T$. We follow the least normal subgroup $J$ of $B$ mapping onto $T$, marking the first nontrivial images down the forest. This is the procedure of Lemma~\ref{lem:mark}. Its proof uses just the map $B\to T$ and the maps on the node stabilizers, so \eqref{eq:mark} holds even when the combined action on the layers has a kernel. Some mark is internal, since otherwise $J$ would fix every summand as a name and lie in $S_1\Le A$. At a given node, marks from different links give different composition occurrences in $Q_U$ by the projected subnormal chain, as in Lemma~\ref{lem:node-charge}.
+
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::lem::localize
+\begin{lemma}\label{lem:local-five}
+If all internal marks of the link satisfy \eqref{eq:distinguished-linear}, then $T\simeq A_a$ with the same $a$ at all these marks. There is a nontrivial two-generated perfect subgroup $F\Le B$ with
+\begin{equation}\label{eq:local-five}
+       g(F)\Le4\biggl(\sum_{\text{internal marks}} 5zh
+                    +\sum_{\text{leaf marks}}d(h,a)\biggr),
+\end{equation}
+where $d(h,a)$ is given by \eqref{eq:five-dimension} and $h$ denotes the leaf dimension at the mark.
+\end{lemma}
+\begin{proof}
+The subnormal argument of Lemma~\ref{lem:five-children} gives $\pi_U(J)=A_a$ and $\pi_U(J\cap A)=1$ at every internal mark. This identifies $T$ with $A_a$. The order determines $a$ and the identifications differ only by conjugation on letters by Lemma~\ref{lem:outer}. Fix one five-letter subgroup $D\Le T$. It moves five children at each internal mark.
+
+Inside $J$ take a subgroup $E$ surjecting onto $T$ with solvable kernel by Lemma~\ref{lem:nilpotent-supplement}. Write $E_D$ for the preimage of $D$ in $E$. We need to select a lift within $E_D$ that acts trivially inside every child fixed by $D$, at all the internal marks at once.
+
+For such a child the stabilizer in $E$ maps onto its $A_{a-1}$. Its action inside the child, including the linear maps between the summands, has no section isomorphic to $A_{a-1}$. Indeed the permutation image on the $z$ leaves has order at most $z!<|A_{a-1}|$. The kernel embeds in a product of linear groups in dimension $h$, where such a section is excluded by Lemma~\ref{lem:alternating-lift}. Exclusion passes to products and extensions. In a subgroup surjecting onto a simple group the intersection with the normal kernel either surjects or is killed.
+
+The kernel of the inside action must therefore map onto $A_{a-1}$. Its image is normal, and a trivial image would give exactly the excluded section. Its intersection with $E_D$ is normal in $E_D$ and maps onto $D$. Intersect all these kernels in $E_D$, using $E_D$ itself if the list is empty. The intersection still maps onto $D$ by Lemma~\ref{lem:perfect-image}. In it take a subgroup $F$ of least order surjecting onto $D$. It is perfect and two-generated by Lemma~\ref{lem:two-generator-lifts}.
+
+At each internal mark only the five moving children can now contribute to the nontrivial composition dimension on the layers. Their sum is invariant under $F$ and has dimension $5zh$. At a marked leaf $E$ itself preserves the summand, so Lemma~\ref{lem:alternating-lift} bounds its contribution by $d(h,a)$ for this particular $F$. Outside the marks $J$ acts trivially on the layers. Add along the invariant filtrations of Definition~\ref{def:linear-forest} and use \eqref{eq:movement-series} on the full induced modules. This last step accounts also for differences between the layers.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::lem::moving
+\begin{lemma}\label{lem:moving-price}
+If every nontrivial perfect subgroup $Y\Le S$ has $g(Y)>4\mathfrak r$, then
+\begin{equation}\label{eq:moving-price}
+       \log\beta(S/S_1)\Le C\sum_i n_i+
+                   \frac C{\mathfrak r}\sum_i n_i\log|i^S| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a link with an internal mark outside \eqref{eq:distinguished-linear}, assign the whole $\log|T|$ to one such mark. At a node these log orders sum to at most $\log|Q_U|$. Distribute this equally over its $az$ leaves. If $a\Le8$ or $Q_U$ misses $A_a$, then $\log|Q_U|=O(a)$ by Lemma~\ref{lem:primitive-order}. This gives $O(1/z)$ per leaf. If $z\Ge a-1$, the bound $\log(a!)\Le a\log a$ gives $O(\log(z+1)/z)$. Otherwise $a-1\Le63h$ and the same bound gives $O(\log(h+2)/z)$. Along a path up from a leaf the successive values of $z$ at least double. Since $\log(z+1)/z$ decreases and $\sum_{j\Ge0}(j+1)2^{-j}$ converges, the total at a leaf is $O(1+\log(h+2))=O(h)$.
+
+Every remaining link has the subgroup from \eqref{eq:local-five}. By the hypothesis,
+\begin{equation*}
+              \mathfrak r<\sum_{\text{internal marks}}5zh
+                                   +\sum_{\text{leaf marks}}d(h,a).
+\end{equation*}
+Multiply by $(\log|T|)/\mathfrak r$ and add over the links. At an internal node the marked log orders total at most $\log(a!)$. Dividing the contribution equally over its $az$ leaves gives at most $5h\log a/\mathfrak r$ per leaf. The product of the child counts along a path is the orbit size, because the children at each node have equal sizes. Hence by \eqref{eq:refined-positions} the internal total is at most
+\begin{equation*}
+             \frac5{\mathfrak r}\sum_{\omega\in\Omega}h_\omega\log|\omega^S|
+             \Le\frac5{\mathfrak r}\sum_i n_i(\log n_i+\log|i^S|).
+\end{equation*}
+
+For a leaf of dimension $h$, Lemma~\ref{lem:primitive-linear} gives all but at most $\log h$ of the nonabelian composition factors a combined log order $O(\log^2(h+2))$. Their contribution before division by $\mathfrak r$ is $O(h\log^2(h+2))$. Each of the exceptional factors that occurs here is $A_a$ with $a\Le63h$ by Lemma~\ref{lem:alternating-lift}. Since $\lfloor a/5\rfloor\Ge a/9$, we have
+\begin{equation*}
+       d(h,a)\log|A_a|\Le 63h\log(h+1)\log a=O(h\log^2(h+2)).
+\end{equation*}
+Thus the total before division is $O(h\log^3(h+2))=O(h^2)$, also for $h=1$. After division it is $O(h)$ since $h\Le\mathfrak r$. Add over the leaves, using \eqref{eq:refined-positions} and $\log n_i\Le\mathfrak r$.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/8_supplement.md#5_positions/8_supplement::thm::supplement_index
+\begin{proposition}\label{prop:linear-index}
+Let $S$ act on linear positions as in Definition~\ref{def:induced-movement}. For any normal subgroup $K$ containing all perfect $Y\Le S$ with $g(Y)\Le4\mathfrak r$,
+\begin{equation}\label{eq:linear-index}
+     \log\beta(S/K)\Le C\sum_i n_i+
+       \frac C{\mathfrak r}\sum_i n_i\bigl(n_i\log q_i+\log|i^S|\bigr)=O(W).
+\end{equation}
+We can find the join $K$ in Definition~\ref{def:induced-movement}, a supplement $J$ with $J\cap K$ nilpotent and solvable $J_0\Le S$ with
+\begin{equation}\label{eq:linear-solvable}
+                     [S:KJ_0]\Le2^{O(W)}.
+\end{equation}
+The construction takes $2^{O(\mathfrak r^2)}N^{O(1)}$ bit operations.
+\end{proposition}
+\begin{proof}
+Take $S=KJ$ by Lemma~\ref{lem:nilpotent-supplement}. Every perfect subgroup of $J$ with movement at most $4\mathfrak r$ lies in the nilpotent intersection and is trivial. Form the refinement for $J$. Its kernel on the refined positions fixes every original name and so satisfies \eqref{eq:fixed-price}. Apply \eqref{eq:moving-price} to the quotient by this kernel. Now $\beta(S/K)=\beta(J)$, and the $J$-orbits have size at most the corresponding $S$-orbit sizes. Multiplicativity gives \eqref{eq:linear-index} since $n_i\log q_i$ and $\log|i^S|$ are both at most $\mathfrak r$.
+
+Use Lemma~\ref{lem:moving-join} for $K$ and Proposition~\ref{prop:quotient-algorithms} for the supplement. The solvable subgroup of Lemma~\ref{lem:common-solvable} gives \eqref{eq:linear-solvable}. These constructions use neither the summands over the algebraic closure nor the perfect lifts chosen in the estimate.
+\end{proof}
+
+The distinction between $J$ and $J_0$ will be useful. When a comparison already admits all of $K$, we can complete it by a search of index \eqref{eq:linear-solvable} with a solvable group. When some coordinates have been set aside, their action may remain nonsolvable. In that case we use the supplement $J$ and keep the remaining action. Both operations change the group on which we must do the comparison. We next develop a way to carry the data of a comparison through such changes.
+\fi

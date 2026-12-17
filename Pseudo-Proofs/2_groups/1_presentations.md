@@ -15,7 +15,7 @@ In a right action, $x^{gh}=(x^g)^h$. If $x^z=y$, then $x^g=y$ exactly when $gz^{
 <a id="2_groups/1_presentations::def::graph_time"></a>`def::graph_time` << [1_model/1_target::def::instance](../1_model/1_target.md#1_model/1_target::def::instance), [1_model/1_target::def::uniform](../1_model/1_target.md#1_model/1_target::def::uniform)
 
 **Definition (Maximum-degree running time).**
-For a fixed algorithm write $T(n,d)$ for the maximum charged cost over all presentations of a graph pair<sup>[instance](../1_model/1_target.md#1_model/1_target::def::instance)</sup> of order $n$ and maximum degree at most $d$. We use the one-based working labels of [padding](../1_model/1_target.md#1_model/1_target::lem::padding). For $n\ge1$ the estimate $2^{O(d)}n^{O(1)}$ has the meaning of [uniform](../1_model/1_target.md#1_model/1_target::def::uniform), since $n+2\le3n$. In particular both exponents are absolute.
+For a fixed algorithm write $T(n,d)$ for the maximum charged cost over all presentations of a graph pair<sup>[instance](../1_model/1_target.md#1_model/1_target::def::instance)</sup> of order $n$ and maximum degree at most $d$. We use the one-based working labels of [padding](../1_model/1_target.md#1_model/1_target::lem::padding). Use the shifted parameters $d+2,n+2$ throughout, so the target of [uniform](../1_model/1_target.md#1_model/1_target::def::uniform) includes $d=0$ and $n<2$. The algorithm computes the measured degree on the input and receives no promised upper bound. The charge includes both generator lists even on a negative instance. The three implementations below will have different worst-case time functions. Each occurrence of $T(n,d)$ refers to the algorithm under discussion.
 
 ---
 
@@ -216,18 +216,29 @@ For the subgroup, lift each generator of $D$ to a pair, then adjoin the two kern
 
 ---
 
-<a id="2_groups/1_presentations::lem::binary"></a>`lem::binary` << [def::presentation](#2_groups/1_presentations::def::presentation)
+<a id="2_groups/1_presentations::def::string_bound"></a>`def::string_bound` << [def::presentation](#2_groups/1_presentations::def::presentation)
 
-**Lemma (Binary strings on a faithful domain).**
-Let a permutation group on $t$ points act on binary strings. Given two strings, their full transporter, including a compressed generating list, costs
+**Definition (A string bound).**
+For a fixed integer $\nu\ge1$, a string bound of exponent $\nu$ means a deterministic decision algorithm for two binary strings on $t$ positions under an arbitrary permutation group on those positions given by generators. It must work on every subgroup as well, in
 $$
-                       U^{O(1)}+2^{O(\log^c(t+2))}
+                       2^{O(\log^\nu(t+2))}U^{O(1)}
 $$
-for an absolute $c$. The same estimate applies to an action supplied by a map into this permutation group.
+bit operations. Here $U$ includes the generator lists. We will supply the algorithm separately for each graph conclusion.
+
+---
+
+<a id="2_groups/1_presentations::lem::binary"></a>`lem::binary` << [def::presentation](#2_groups/1_presentations::def::presentation), [def::string_bound](#2_groups/1_presentations::def::string_bound)
+
+**Lemma (From decision to a full string transporter).**
+Given [string_bound](#2_groups/1_presentations::def::string_bound) of exponent $\nu$, the full transporter, including a compressed generating list for the source stabilizer, costs
+$$
+                       U^{O(1)}+2^{O(\log^\nu(t+2))}
+$$
+bit operations. The same estimate applies to an action supplied by a map into the permutation group on the $t$ positions.
 
 **Proof.**
 
-Use the arbitrary-group string algorithm of [Babai](../references.md#references::ref::Babai). Only its decision version with a fixed quasipolynomial exponent is needed. For a coset $Hq$ move the target back by $q^{-1}$. First test the full input and return the empty answer if the test fails. On an empty domain the identity is the only image permutation. To construct a witness otherwise, process the points in order. Partition the surviving coset by the possible images of the next point, using its stabilizer and orbit. Keep any part with a positive decision. After the last point a positive part determines one permutation.
+For a coset $Hq$ move the target back by $q^{-1}$. First test the full input and return the empty answer if the test fails. On an empty domain the identity is the only image permutation. To construct a witness otherwise, process the points in order. Partition the surviving coset by the possible images of the next point, using its stabilizer and orbit. Keep any part with a positive decision. After the last point a positive part determines one permutation.
 
 For the stabilizer compare the source with itself. At each prefix, restrict the ambient group to its pointwise stabilizer. For every possible image of the next point, recover one witness when possible. These witnesses form a transversal for the next link of the source stabilizer chain. Removing successive transversal elements expresses every stabilizer element as a product of the recovered permutations. The original witness now gives the right coset.
 
@@ -235,16 +246,36 @@ Perform this search in the permutation image. By [sift](#2_groups/1_presentation
 
 ---
 
-<a id="2_groups/1_presentations::lem::product"></a>`lem::product` << [def::intersection](#2_groups/1_presentations::def::intersection)
+<a id="2_groups/1_presentations::cor::cubic_strings"></a>`cor::cubic_strings` << [def::presentation](#2_groups/1_presentations::def::presentation), [def::string_bound](#2_groups/1_presentations::def::string_bound)
+
+**Corollary (Cubic logarithm for strings).**
+The exponent $\nu=3$ is available for full string transport.
+
+**Proof.**
+The string decision theorem of [Babai](../references.md#references::ref::Babai) with the time estimate of [Helfgott](../references.md#references::ref::Helfgott) gives [string_bound](#2_groups/1_presentations::def::string_bound) for $\nu=3$. Apply [binary](#2_groups/1_presentations::lem::binary). In particular the decision algorithm suffices for the two graph bounds that use this exponent. $\blacksquare$
+
+---
+
+<a id="2_groups/1_presentations::cor::square_strings"></a>`cor::square_strings` << [def::presentation](#2_groups/1_presentations::def::presentation), [def::string_bound](#2_groups/1_presentations::def::string_bound)
+
+**Corollary (Squared logarithm for strings).**
+The exponent $\nu=2$ is available for full string transport.
+
+**Proof.**
+Use the arbitrary-group string algorithm of [HJ](../references.md#references::ref::HJ). On the permutation image it returns either emptiness or a map and generators of the color-preserving subgroup. This gives [string_bound](#2_groups/1_presentations::def::string_bound) with $\nu=2$ and already supplies the full answer there. Compress the input generators by [sift](#2_groups/1_presentations::lem::sift) to make their length polynomial in $t+2$. Lift once with the full kernel as in [binary](#2_groups/1_presentations::lem::binary). The same time estimate follows. $\blacksquare$
+
+---
+
+<a id="2_groups/1_presentations::lem::product"></a>`lem::product` << [def::intersection](#2_groups/1_presentations::def::intersection), [def::string_bound](#2_groups/1_presentations::def::string_bound)
 
 **Lemma (One extra coordinate).**
-Intersection in a subgroup of $G\times P$ requires at most one intersection in $G$ and one diagonal test on a coset in $P^2$, plus polynomial work. If $P$ acts faithfully on $v$ points, everything after the first intersection costs at most $U^{O(1)}+2^{O(\log^c(v+2))}$ for a fixed $c$.
+Intersection in a subgroup of $G\times P$ requires at most one intersection in $G$ and one diagonal test on a coset in $P^2$, plus polynomial work. If $P$ acts faithfully on $v$ points, everything after the first intersection costs, given [string_bound](#2_groups/1_presentations::def::string_bound) of exponent $\nu$, at most $U^{O(1)}+2^{O(\log^\nu(v+2))}$.
 
 **Proof.**
 
 Apply [agreement](#2_groups/1_presentations::lem::agreement) to the first coordinates. Map the surviving pair coset to the two $P$-coordinates. Impose equality there and pull the result back to the **pair coset** by [cosets](#2_groups/1_presentations::lem::cosets). Both entries of each remaining pair now agree in both coordinates. Projecting to either entry returns the original intersection.
 
-On a faithful domain $E$ the condition $a=b$ is equivalent to $(a,b)$ preserving $\{(e,e):e\in E\}$. Use [binary](#2_groups/1_presentations::lem::binary) on the characteristic string of this set in $E^2$, moving the target back by the paired representative. Since $\log(v^2+2)=O(\log(v+2))$, this gives the estimate. The refined analysis in [Helfgott](../references.md#references::ref::Helfgott) permits the cubic exponent for the string bound. Only a fixed exponent is used here. $\blacksquare$
+On a faithful domain $E$ the condition $a=b$ is equivalent to $(a,b)$ preserving $\{(e,e):e\in E\}$. Use [binary](#2_groups/1_presentations::lem::binary) on the characteristic string of this set in $E^2$, moving the target back by the paired representative. Since $\log(v^2+2)=O(\log(v+2))$, this gives the estimate. $\blacksquare$
 
 ---
 

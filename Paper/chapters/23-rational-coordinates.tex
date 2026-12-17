@@ -1,0 +1,447 @@
+\chapter{Rational coordinates in different characteristics}\label{ch:rational-coordinates}
+\ifoutline\else
+A coordinate of a vector is the value of a linear functional. If the functional is known only up to a scalar, its kernel is still a well-defined label. We may therefore ask for a small set of hyperplanes which the group permutes and whose intersection is zero. Each hyperplane then supplies a one-dimensional output. The group that moves the hyperplanes disappears from the projective comparison at a fixed label.
+
+This observation will let us apply Theorem~\ref{thm:named} when some groups are given over fields of the wrong characteristic. We will choose these hyperplanes over the field of the vectors being compared. For some classical groups we can do so on the original module. For the others we will use a second or fourth tensor power. Both fit into the fourth power already used in \eqref{eq:fourth-coordinates}.
+\fi
+
+\section{Lines over the coefficient field}\label{sec:rational-lines}
+\ifoutline\else
+% PP Pseudo-Proofs/3_algebra/5_linear.md#3_algebra/5_linear::def::dual
+\begin{definition}\label{def:rational-lines}
+Take a large classical model of Definition~\ref{def:large-classical} with natural space $A$ of dimension $s\Ge20$, field parameter $q$ of characteristic $\ell$, matrix field of size $Q\in\{q,q^2\}$ and group $G=\widetilde T$ with simple scalar quotient $T$. Let
+\begin{equation*}
+                       T=\Inn(T)\Le J\Le\Aut(T).
+\end{equation*}
+Give these groups by lists and identifications. Suppose $J$ acts projectively by evaluable lifts on an $h$-dimensional space $X$ over a finite field $E$ of characteristic $p\ne\ell$, with $h\Ge2$. Assume projective faithfulness and absolute irreducibility on $T$. Write $K=\overline E$ and $X_K=K\otimes_E X$.
+
+A \emph{rational family of degree $a$} is a $J$-invariant set of $E$-lines spanning $(X^*)^{\otimes a}$. We require representatives over $E$, at most $(h+2)^{O(1)}$ lines and a deterministic construction polynomial in the explicit group lists and matrix data, with the field conventions of Proposition~\ref{prop:algebra-cost}.
+\end{definition}
+
+The right dual action takes $\varphi$ to the functional $x\mapsto\varphi(xg^{-1})$ for a chosen lift of $g$. Its line is independent of the lift. Our choices of degree are given in Table~\ref{tab:dual-powers}. The lower limit twenty leaves room to remove two hyperbolic pairs while staying in the range of the covering results. Models of dimension sixteen through nineteen already satisfy $\log|T|=O(\log\mu(T))$ by \eqref{eq:rank-index}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Natural action & Degree $a$ & Products for degree four\\
+    \midrule
+    Special linear & $1$ & four lines\\
+    Special unitary & $2$ & two lines\\
+    Symplectic, $q$ even & $2$ & two lines\\
+    Symplectic, $q$ odd & $4$ & one line\\
+    Orthogonal & $1$ & four lines\\
+    \bottomrule
+  \end{tabular}
+  \caption{Tensor powers of the dual module over $E$. In the symplectic rows $q$ is the defining field size.}
+  \label{tab:dual-powers}
+\end{table}
+
+% PP Pseudo-Proofs/3_algebra/5_linear.md#3_algebra/5_linear::lem::linearize
+\begin{lemma}\label{lem:rational-lifts}
+For the special linear, special unitary and symplectic groups in natural dimension at least sixteen the inner projective action pulls back to a constructible linear action of $G$ over $E$. A projective action of such a $G$ over $K$ also lifts uniquely. In all four series $[J:T]\Le3\log|T|$.
+\end{lemma}
+\begin{proof}
+The Schur cover of the simple group is isomorphic to the indicated simply connected group in this range \citep[proofs of Lemmas~2.4, 3.2, 4.1 and~5.1]{Nguyen11}. In particular $G$ is perfect. The universal central extension maps onto our specified cover $G\to T$. Indeed its image together with the central kernel fills $G$, and taking commutators leaves the image. The orders agree, so the map is an isomorphism. Thus the universal property applies to the particular projection we are using.
+
+Pull back $\GL(X)\to\PGL(X)$ to $T$. This is a central extension over $E$ itself, so the universal property supplies the lift on $G$. To evaluate it, use arbitrary representative matrices for every pair of elements of $G$ and form their commutators. All scalar choices cancel. We obtain the genuine values on the commutators, which generate $G$. Traversal of the table gives the linear action without a search through $E^\times$.
+
+For a projective action of $G$ itself, take the corresponding central extension $D\to G$. Its derived group $D'$ maps onto $G$. A lift of a central element of $G$ has central commutators in $D$, so its commutator map is a homomorphism to the central kernel and kills $D'$. Thus $D'\to T$ is central. The universal map $G\to D'$ projects to the identity on $G$ by uniqueness over $T$. This is a lift, unique because two lifts differ by a character of the perfect group $G$. For the argument over $K$ the finitely many representatives may first be placed in a finite extension of $E$. Finally the index bound follows from \eqref{eq:compact-action}. The orthogonal case will require a lift only on an additive subgroup.
+\end{proof}
+
+In the next lemma the direction of the module map is important. We allow $p$ to divide the order of $G$. Occurrence as a composition factor in a permutation module would give no right to project the permutation module onto that factor.
+
+% PP Pseudo-Proofs/3_algebra/5_linear.md#3_algebra/5_linear::lem::rational
+\begin{lemma}\label{lem:dual-descent}
+Assume the linear lift of Lemma~\ref{lem:rational-lifts}. For fixed $a\Ge1$, if there is a $G$-equivariant embedding
+\begin{equation}\label{eq:rational-embedding}
+             X_K^{\otimes a}\lhook\joinrel\longrightarrow K[A^u],
+                 \qquad |A|^u\Le(h+2)^C,
+\end{equation}
+with absolute $C$, one can construct a rational family of degree $a$.
+\end{lemma}
+\begin{proof}
+Put $Z=(X^*)^{\otimes a}$. The point basis identifies a permutation module with its dual. Dualizing \eqref{eq:rational-embedding} gives the surjection
+\begin{equation}\label{eq:dual-surjection}
+                     K[A^u]\longrightarrow K\otimes_E Z .
+\end{equation}
+The image of a point is fixed by its stabilizer. Thus the fixed spaces of all the point stabilizers span the target. A fixed space is the kernel of stacked differences from the identity. Extending scalars preserves the ranks of these equations and of the sum of the resulting spaces, so already over $E$ we have
+\begin{equation}\label{eq:rational-span}
+                           Z=\sum_{\alpha\in A^u} Z^{G_\alpha}.
+\end{equation}
+
+Try tuple lengths starting at zero until \eqref{eq:rational-span} holds. Compute stabilizers from the list and the fixed spaces by linear equations. At one point per orbit take a basis of the fixed space, then take the $G$-orbits of the basis lines. These span all the indicated spaces by transport. Each basis vector is fixed by the entire point stabilizer, so at most $h^a |A|^u$ lines are needed before closing under $J$. The same rule at length zero applies if the entire space is fixed.
+
+To bound the extra factor for $J$, the first-row subgroup inside the copy of $\SL_j(q)$ of Lemma~\ref{lem:classical-row} acts nontrivially on $X_K$ by projective faithfulness. Its order is prime to $p$. The character argument of Lemma~\ref{lem:cross-model} on this subgroup gives $h\Ge q^{j-1}-1$ with $j-1\Ge s/4$. Thus even if the search stops at zero,
+\begin{equation}\label{eq:dual-size}
+               |A|=Q^s\Le(h+1)^8,\qquad
+               \log|T|\Le s^2\log Q=O(\log^2(h+2)).
+\end{equation}
+Apply Lemma~\ref{lem:rational-lifts}. Normalize each line by its first nonzero coordinate and remove repetitions. The search through all shorter lengths costs at most a geometric sum in $|A|$, and all the final calculations are over $E$.
+\end{proof}
+\fi
+
+\section{Special linear groups}\label{sec:rational-linear}
+\ifoutline\else
+The special linear case allows a direct construction. One nonzero vector of $X^*$ suffices if its orbit is small. We follow a sequence of stabilizers and at each costly step pass to a smaller rational subspace.
+
+% PP Pseudo-Proofs/3_algebra/5_linear.md#3_algebra/5_linear::thm::special_linear
+\begin{proposition}\label{prop:rational-linear}
+For $G=\SL_s(q)$ a single orbit gives a rational family of degree one.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:rational-lifts} on $X^*$. At dimension $j$ keep a nonzero $E$-space $W$ on which the current subgroup acts through either $G_j=\SL_j(q)$ or a stabilizer $P_j$ of a nonzero natural vector or covector. Keep the kernels of previous quotient maps, acting trivially on $W$. Begin with $G_s$ and $W=X^*$. If $j\Le2$, take the kernel of this last action at index less than $q^3$ and choose any nonzero vector of $W$.
+
+For $j\Ge3$ the stabilizer $P_j$ is $U\rtimes G_{j-1}$ with $U$ the additive row or column group of dimension $j-1$, by writing matrices in an adapted basis. If a full $G_j$ acts trivially, stop. Otherwise enter $P_j$ at index $q^j-1$ by transitivity on the nonzero vectors. In such an entry $U$ acts nontrivially, since its conjugates contain the elementary additions generating $G_j$. If we already have $P_j$ and $U$ acts trivially, retain $U$ in the kernel and continue with $G_{j-1}$ at no index cost.
+
+When $U$ acts nontrivially take a nonzero $\F_\ell$-linear functional on $\F_q$ and apply it to the first entry in $U$, obtaining $\lambda$. Put $U_0=\ker\lambda$. Over $K$ the $t=q^{j-1}-1$ nontrivial characters of $U$ have common positive multiplicity $b$. Indeed the dot product followed by our functional parametrizes the characters after choosing a primitive $\ell$-th root, and $G_{j-1}$ acts transitively on nonzero parameters. On the given space over $E$ form
+\begin{equation}\label{eq:rational-weight}
+              W'=W^{U_0}\cap\ker\biggl(|U|^{-1}\sum_{u\in U}\rho(u)\biggr),
+\end{equation}
+using the current genuine action. The average removes the trivial character. The nontrivial characters trivial on $U_0$ are the $\ell-1$ nonzero multiples of $\lambda$. By invariance of rank under scalar extension,
+\begin{equation*}
+                 0<\dim W'=(\ell-1)b,\qquad
+                       t\Le(\ell-1)\dim W/\dim W'.
+\end{equation*}
+The stabilizer of $\lambda$ in the complement is a $P_{j-1}$ and preserves $W'$. Retain $U_0\rtimes P_{j-1}$ at index $\ell t$ and continue on $W'$ with quotient $P_{j-1}$.
+
+Including a possible entry from $G_j$, this step has index at most
+\begin{equation*}
+                  \ell t^3\Le\ell^4(\dim W/\dim W')^3,
+\end{equation*}
+since $q^j-1\Le(q^{j-1}-1)^2$ for $j\Ge3$. The dimension ratios telescope. A final nonzero vector is fixed by a subgroup of index at most $\ell^{4s}q^3h^3$. The initial first-row argument gives $h\Ge q^{s-1}-1$, so this index is polynomial in $h$. Its line has at most this many inner images. Close under $J$ using Lemma~\ref{lem:rational-lifts}. The orbit spans by irreducibility of the dual, since the annihilator of a proper nonzero invariant dual space would be a proper nonzero invariant subspace of $X$. The subgroups and averages use the listed model, and \eqref{eq:rational-weight} requires no extension-field vector.
+\end{proof}
+\fi
+
+\section{Unitary and symplectic restrictions}\label{sec:classical-restriction}
+\ifoutline\else
+% PP Pseudo-Proofs/3_algebra/6_unitary.md#3_algebra/6_unitary::def::parabolic
+For the unitary and symplectic groups we will construct the embedding \eqref{eq:rational-embedding}. We use the idea of the parabolic arguments in \citet[proofs of Theorems~3.5 and~3.6]{GLT19}. We give the maps on modules explicitly, since restriction to a smaller classical group need not be semisimple over $K$.
+
+For the matrix formulas and module maps in these calculations we use left actions on columns, replacing a right module by $g\cdot x=x\rho(g^{-1})$. This changes neither equivariance nor the fixed spaces. Write $G_j$ for the same classical series in natural dimension $j$. At $j\Ge20$ remove $a/2$ hyperbolic pairs, retaining their perpendicular complement $B$ of dimension $j-a$. The group $G_{j-a}$ acts there and fixes the removed pairs pointwise. The local integer $a$ now counts the dimensions removed. For the parameter $z\in B^b$ use the following choices.
+\begin{equation}\label{eq:parabolic-parameters}
+ \begin{array}{lccc}
+           &a&b& |B|^{b/2}\\ \hline
+   \text{Special unitary}&2&1&q^{j-2}\\
+   \text{Symplectic, }q\text{ even}&4&2&q^{j-4}\\
+   \text{Symplectic, }q\text{ odd}&2&1&q^{(j-2)/2}
+ \end{array}.
+\end{equation}
+Write $[e_i,f_k]=\delta_{ik}$ for the alternating pairings. Take the Hermitian form $(x,y)$ linear in $y$ and write $\bar z=z^q$ for field conjugation. In the unitary case choose $\kappa+\bar\kappa=1$. The trace onto $\F_q$ is surjective because the linear map given by $z+z^q$ is nonzero, as its degree is less than $q^2$. The norm onto $\F_q^\times$ is surjective by cyclicity.
+
+% PP Pseudo-Proofs/3_algebra/6_unitary.md#3_algebra/6_unitary::lem::parameters
+\begin{lemma}\label{lem:parabolic-parameters}
+In each row of \eqref{eq:parabolic-parameters} there is a subgroup of $G_j$ with central parameters $Z(t)$ and representatives $U(z)$ for its quotient by this central subgroup, $z\in B^b$. The group $G_{j-a}$ centralizes $Z$ and sends $U(z)$ to $U(gz)$ by conjugation. The product has the form
+\begin{equation}\label{eq:parabolic-product}
+                   U(z)U(w)=Z(c(z,w))U(z+w),
+\end{equation}
+with $c$ biadditive and additive over orthogonal direct sums of $B$. There is a nonzero subgroup $Z_0$ of the central parameters whose nonzero elements give nonscalar matrices. For every $z\ne0$, the values $c(z,w)-c(w,z)$ as $w$ varies cover $Z_0$.
+\end{lemma}
+\begin{proof}
+In the special unitary group fix $e$ of a removed pair $e,f$ with $(e,f)=1$. Use the maps
+\begin{equation*}
+   x\longmapsto x-(z,x)e\quad(x\in B),\qquad
+   f\longmapsto f+z+te,\qquad t+\bar t=-(z,z).
+\end{equation*}
+The mixed pairings with the image of $f$ vanish and the trace condition gives its zero norm. These matrices are unitriangular. Composition adds the two $z$'s and adds the $t$'s with correction $-(z,w)$. At $z=0$ we obtain the trace-zero line $Z=Z_0$. Use $t=-\kappa(z,z)$ for $U(z)$. Subtracting the parameter for $z+w$ gives
+\begin{equation*}
+    c(z,w)=\kappa(w,z)-\bar\kappa(z,w),\qquad
+    c(z,w)-c(w,z)=(w,z)-(z,w).
+\end{equation*}
+For $z\ne0$ the value $(z,w)$ ranges over $\F_{q^2}$ and $\bar y-y$ ranges over the trace-zero line.
+
+In the symplectic group with $q$ even, fix $e_1,e_2$ and for a two by two matrix $R$ take
+\begin{align*}
+       x&\longmapsto x+\sum_i[z_i,x]e_i\quad(x\in B),\\
+       f_k&\longmapsto f_k+z_k+\sum_i R_{ik}e_i,\qquad
+                           R+R^{\mathsf T}=([z_i,z_k])_{ik}.
+\end{align*}
+The matrix condition gives zero pairings between the images of the $f_k$, and the other pairings follow by cancellation. Products add the parameters with an extra matrix $([z_i,w_k])_{ik}$. At $z=0$ we have the space $Z$ of symmetric matrices. In $U(z)$ set all entries but $R_{12}=[z_1,z_2]$ to zero. Subtracting the section at $z+w$ gives
+\begin{equation*}
+      c(z,w)=\begin{pmatrix}
+           [z_1,w_1]&[z_2,w_1]\\ [z_2,w_1]&[z_2,w_2]
+            \end{pmatrix}.
+\end{equation*}
+The commutator parameter has zero diagonal and off-diagonal entry $[z_2,w_1]+[w_2,z_1]$. For $z\ne0$ it covers the symmetric off-diagonal line $Z_0$.
+
+For the symplectic group with $q$ odd use one pair. Fix $e$, take $x\mapsto x+[z,x]e$ on $B$ and $f\mapsto f+z+te$ for $t\in\F_q$. The mixed pairing is preserved since $[x,z]+[z,x]=0$. At $z=0$ use $Z=Z_0=\F_q$ and take $t=0$ in $U(z)$. The correction is $c(z,w)=[z,w]$, so the commutator parameter $2[z,w]$ ranges over the field. This is the calculation that requires two pairs in even characteristic.
+
+In each case a nonzero central parameter changes some $f_i$ and fixes the $e_i$, so it is nonscalar. The asserted conjugations, biadditivity and additivity over orthogonal sums follow from the displayed form expressions.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/6_unitary.md#3_algebra/6_unitary::def::twisted
+\begin{definition}\label{def:twisted-operators}
+Fix a character $\chi:Z\to K^\times$ nontrivial on $Z_0$. For any nondegenerate space $C$ in the same series use the corresponding formula for $c$, keeping $\kappa$ fixed when needed. The \emph{twisted group algebra} $\cD(C,\chi)$ has a basis indexed by $C^b$ with product
+\begin{equation}\label{eq:twisted-operators}
+                         D_zD_w=\chi(c(z,w))D_{z+w}.
+\end{equation}
+\end{definition}
+
+Biadditivity gives associativity, $D_0$ is the identity and each $D_z$ is a unit. The point of the twist is that a whole space of operators becomes visible in a single character space.
+
+% PP Pseudo-Proofs/3_algebra/6_unitary.md#3_algebra/6_unitary::lem::matrix
+\begin{lemma}\label{lem:twisted-module}
+The algebra $\cD(C,\chi)$ is the full endomorphism algebra of a space $W(C,\chi)$ of dimension $|C|^{b/2}$. For $\dim C\Ge16$ the group of the given series on $C$ has a genuine action on $W(C,\chi)$ implementing $D_z\mapsto D_{gz}$. On restriction to the group of a nondegenerate summand $C'$ of dimension at least sixteen, fixing its perpendicular complement, the module contains a copy of $W(C',\chi)$.
+\end{lemma}
+\begin{proof}
+Conjugation by $D_w$ multiplies $D_z$ by $\chi(c(w,z)-c(z,w))$. These characters of $w$ are distinct by Lemma~\ref{lem:parabolic-parameters} applied to each nonzero difference of indices. Averaging those conjugations against the inverse of one character projects onto its basis line. Indeed $|C|^b$ is invertible in $K$ and the sum of a nontrivial character vanishes by translation. A nonzero two-sided ideal therefore contains a basis unit. The algebra is simple and, over the algebraically closed field $K$, a full matrix algebra. Comparing dimensions gives the asserted dimension of $W(C,\chi)$.
+
+The isometries in the specified group act by algebra automorphisms. Each is implemented by an invertible matrix unique up to scalar by the matrix-unit proof of Lemma~\ref{lem:inner-matrix}. The projective action lifts uniquely by Lemma~\ref{lem:rational-lifts}. On $C=C'\perp C''$ additivity of $c$ identifies the algebra by its product basis with $\cD(C',\chi)\otimes\cD(C'',\chi)$. Its simple module is the tensor product of the two simple modules. On the smaller group the first genuine action tensored with the identity implements the same conjugation as the restricted action. Their scalar discrepancy is a character of a perfect group and vanishes. Tensoring with any nonzero vector in the second factor gives the inclusion. We needed no lift on the possibly small space $C''$.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/6_unitary.md#3_algebra/6_unitary::lem::descent
+\begin{lemma}\label{lem:complement-quotient}
+For a nontrivial simple $K G_j$-module $Y$ with $j\Ge20$, there are a character as in Definition~\ref{def:twisted-operators} and a simple $K G_{j-a}$-module $Y'$ with an equivariant surjection
+\begin{equation}\label{eq:complement-quotient}
+           Y\!\downarrow_{G_{j-a}}\longrightarrow
+                    W(B,\chi)\otimes Y',\qquad
+                   \dim Y\Ge |B|^{b/2}\dim Y'.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $Z_0$ acts trivially, the kernel has nontrivial image in the simple scalar quotient by Lemma~\ref{lem:parabolic-parameters}. This image is the whole quotient. The remaining action would be abelian, hence trivial by perfection. Thus some character $\chi$ nontrivial on $Z_0$ occurs. Since $Z$ is an $\ell$-group and $p\ne\ell$, projection onto its $\chi$-space $Y_\chi$ exists and commutes with $G_{j-a}$.
+
+On $Y_\chi$ the operators $U(z)$ satisfy \eqref{eq:twisted-operators} by \eqref{eq:parabolic-product}. By Lemma~\ref{lem:twisted-module} and the matrix units we have $Y_\chi=W(B,\chi)\otimes L$ for a nonzero multiplicity space $L$. Divide the action matrix of each element of $G_{j-a}$ by the implementing matrix on the first factor. The result lies in the commutant $1\otimes\End(L)$. This gives a genuine action on $L$, since both original actions are genuine and the two tensor factors commute. Choose a simple quotient $Y'$ of $L$. Compose projection onto $Y_\chi$ with the quotient on the second factor. This gives the surjection even when the original restriction to $G_{j-a}$ is not semisimple.
+\end{proof}
+\fi
+
+\section{Embeddings into permutation modules}\label{sec:permutation-embedding}
+\ifoutline\else
+The arrow in \eqref{eq:complement-quotient} goes out of a restriction. Our aim is an injection for the whole group as in \eqref{eq:rational-embedding}. We first determine which tensor power turns the implementing modules into permutation modules. We then translate a map on a subgroup to obtain the required injection.
+
+% PP Pseudo-Proofs/3_algebra/7_symplectic.md#3_algebra/7_symplectic::lem::powers
+\begin{lemma}\label{lem:permutation-power}
+For $W=W(C,\chi)$ as in Lemma~\ref{lem:twisted-module} with $\dim C\Ge16$ we have a genuine module isomorphism
+\begin{equation}\label{eq:permutation-power}
+     W^{\otimes e}\simeq K[C^{be/2}],\qquad
+       e=\begin{cases}
+         2&\text{in unitary type or symplectic type with }q\text{ even},\\
+         4&\text{in symplectic type with }q\text{ odd}.
+       \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The operators $D_z^{-\mathsf T}$ on $W^*$ have the same product \eqref{eq:twisted-operators} with character $\chi^{-1}$, since inverse transpose preserves the order of multiplication. They are a basis, each proportional to $D_{-z}^{\mathsf T}$. Both bases are permuted under the respective conjugation actions. In particular
+\begin{equation}\label{eq:dual-permutation}
+                  W\otimes W^*\simeq\End(W)\simeq K[C^b].
+\end{equation}
+An equivariant algebra isomorphism between the full endomorphism algebras of two genuine modules for this group gives a module isomorphism. Indeed transport of matrix units gives a linear isomorphism of the spaces, and the remaining scalar discrepancy of the actions is a character, trivial by perfection.
+
+For symplectic type with $q$ even we have $\chi=\chi^{-1}$. In unitary type take $\delta$ of norm $-1$, so $c(\delta z,\delta w)=-c(z,w)$ and scaling commutes with the group. In both cases, with $\delta=1$ in the first case, $D_z\mapsto D_{\delta z}^{-\mathsf T}$ is an equivariant algebra isomorphism. Therefore $W\simeq W^*$ and \eqref{eq:dual-permutation} proves the assertion.
+
+Suppose $q$ is odd in symplectic type. Choose $v,w\in\F_q$ with $v^2+w^2=-1$. The squares and $-1$ minus the squares intersect since each set has size $(q+1)/2$. On entries two and four of $C^4$ apply the matrix
+\begin{equation*}
+                  \begin{pmatrix}v&-w\\w&v\end{pmatrix},
+\end{equation*}
+leaving entries one and three fixed. The resulting transformation $R$ is invertible, commutes with the diagonal group and satisfies
+\begin{equation*}
+          \sum_{i=1}^4[(Rz)_i,(Rz')_i]
+                       =\sum_{i=1}^4(-1)^{i+1}[z_i,z'_i] .
+\end{equation*}
+Thus the basis tensors $\bigotimes_i D_{(Rz)_i}$ have the same multiplication rule as the corresponding tensors
+\begin{equation*}
+              D_{z_1}\otimes D_{z_2}^{-\mathsf T}\otimes
+              D_{z_3}\otimes D_{z_4}^{-\mathsf T}.
+\end{equation*}
+Matching the bases gives an equivariant algebra isomorphism. The preceding character argument now gives $W^{\otimes4}\simeq(W\otimes W^*)^{\otimes2}$, which is $K[C^2]$ by \eqref{eq:dual-permutation}. The change of indices took place over the defining field and works also when $p=2$.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/7_symplectic.md#3_algebra/7_symplectic::lem::embed
+\begin{lemma}\label{lem:induced-embedding}
+There are $t\Ge1$ characters $\chi_1,\ldots,\chi_t$ as in Definition~\ref{def:twisted-operators} and a pointwise stabilizer $H$ of $f\Le23t$ ordered natural vectors such that
+\begin{equation}\label{eq:induced-embedding}
+         X_K\lhook\joinrel\longrightarrow K[G/H]\otimes
+                       \bigotimes_{i=1}^t W(A,\chi_i),\qquad
+                       \log_q h\Ge st/4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with the simple $K G_s$-module $X_K$ from Lemma~\ref{lem:rational-lifts}. Apply Lemma~\ref{lem:complement-quotient} while the simple module is nontrivial and the natural dimension at least twenty. Projective faithfulness ensures a first step. After $t$ steps the remaining dimension $r=s-at$ is at least sixteen. At each step tensor the new surjection with the restrictions of the preceding implementing modules. The composite is a $G_r$-surjection from $X_K$ onto their restricted product tensored with the final simple module. By \eqref{eq:parabolic-parameters} and \eqref{eq:complement-quotient},
+\begin{equation*}
+              \log_q h\Ge\tfrac12\sum_{i=1}^t(s-ai)
+                     =\frac{t(s+r-a)}4\Ge\frac{st}4 .
+\end{equation*}
+
+Put $D=\bigotimes_i W(A,\chi_i)$. If the terminal simple module is trivial, set $H=G_r$ and take the $f=at$ vectors of the removed hyperbolic pairs. Their span is nondegenerate, so their pointwise stabilizer is exactly $G_r$, with the determinant-one condition on the remaining block in unitary type. By Lemma~\ref{lem:twisted-module} each earlier implementing module embeds on restriction into the corresponding full-dimensional one. Compose these inclusions with the surjection just obtained. We now have a nonzero $H$-map $\varphi:X_K\to D$.
+
+If the terminal simple module is nontrivial, then $r\Le19$. Take $H=1$ and use a basis of $f=s=at+r\Le23t$ vectors. In this case any nonzero linear map $\varphi:X_K\to D$ suffices. In either case define
+\begin{equation}\label{eq:induced-map}
+                 x\longmapsto\sum_{gH\in G/H}
+                              e_{gH}\otimes g\varphi(g^{-1}x).
+\end{equation}
+Replacing $g$ by $gu$ for $u\in H$ leaves the term unchanged by equivariance of $\varphi$. Translating the summands gives equivariance for $G$. The identity coset shows that the map is nonzero, and its kernel is zero by simplicity of $X_K$. This proves \eqref{eq:induced-embedding} without splitting any of the surjections in \eqref{eq:complement-quotient}.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/7_symplectic.md#3_algebra/7_symplectic::thm::families
+\begin{proposition}\label{prop:rational-symplectic}
+There is a rational family of degree two in special unitary type for every $q$ and in symplectic type for even $q$. In symplectic type for odd $q$ there is one of degree four.
+\end{proposition}
+\begin{proof}
+Raise \eqref{eq:induced-embedding} to the power $e$ of \eqref{eq:permutation-power} and regroup. The target is the permutation module on
+\begin{equation*}
+                          (G/H)^e\times A^{bet/2}.
+\end{equation*}
+The coset $gH$ is the ordered translate of the $f$ vectors. Thus this set embeds equivariantly into $A^u$ with $u=ef+bet/2\Le96t$, and its permutation module embeds by the point basis. By $Q\Le q^2$ and \eqref{eq:induced-embedding},
+\begin{equation*}
+                             |A|^u\Le q^{192st}\Le h^{768}.
+\end{equation*}
+Lemma~\ref{lem:dual-descent} gives the rational lines, with \eqref{eq:dual-size} controlling the final enlargement to $J$. The exponent here only certifies that the search in \eqref{eq:rational-span} is polynomial. The auxiliary characters, the map in \eqref{eq:induced-map} and the algebraic closure enter the proof of termination. The search itself uses the original field.
+\end{proof}
+\fi
+
+\section{An additive lift for orthogonal groups}\label{sec:orthogonal-lift}
+\ifoutline\else
+In the orthogonal case we need only lift the additive subgroup on which we take character spaces. This will give a small orbit of a rational line directly, including for both even-dimensional signs. We continue with left actions in the matrix calculations.
+
+% PP Pseudo-Proofs/3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::def::orthogonal
+Write $\cQ$ for the quadratic form on the current natural space $V$ of dimension $m$ over $\F_q$, and put $B(v,w)=\cQ(v+w)-\cQ(v)-\cQ(w)$. We use nondegenerate $B$, which allows odd dimension when $q$ is odd. In even characteristic the odd-dimensional simple series was placed in symplectic type in Proposition~\ref{prop:linear-model}. Let $O(V)$ be the isometry group and $\Omega(V)=O(V)'$. For a nonzero singular $e$ and $w\in e^\perp$ put
+\begin{equation}\label{eq:orthogonal-map}
+       U_e(w)z=z+B(z,e)w-B(z,w)e-\cQ(w)B(z,e)e .
+\end{equation}
+Set $U_0(w)=1$. Let $H(V)$ be generated by all these maps. Use hyperbolic pairs $e,f$ with $B(e,f)=1$ and $\cQ(e)=\cQ(f)=0$.
+
+% PP Pseudo-Proofs/3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::lem::elementary
+\begin{lemma}\label{lem:elementary-isometries}
+For $m\Ge8$ we have $H(V)\Le\Omega(V)$. The group $H(V)$ is transitive on ordered hyperbolic pairs and $[O(V):H(V)]\Le q^{49}$.
+\end{lemma}
+\begin{proof}
+In dimension at least three, the sum of $1-\cQ^{q-1}$ over all vectors vanishes in $\F_q$. Each monomial has a variable of degree less than $q-1$ and its sum in that variable vanishes by scaling, or by $q=0$ in the field for degree zero. Thus the number of zeros of $\cQ$ is divisible by $\ell$. Besides the origin there is a nonzero singular $e$. Choose $f$ pairing to one and replace it by $f-\cQ(f)e$. In a space with such a pair the singular vectors span additively. Indeed for $w$ in the plane complement the vector $e+w-\cQ(w)f$ is singular, and all scalar multiples of singular vectors are singular.
+
+Write $a=B(z,e)$ and $b=B(z,w)$. The change of norm in \eqref{eq:orthogonal-map} is $a^2\cQ(w)+ab-a(b+a\cQ(w))=0$. The polar identity gives $U_e(w)U_e(v)=U_e(w+v)$, and adding a multiple of $e$ to $w$ has no effect. Thus we may take $w$ in the complement $C$ of the pair. Conjugation by an isometry transports both indices.
+
+Differences $gv-v$ for $g\in O(C)$ span $C$ additively. Indeed, given a nonzero singular $a_0$ choose a partner and a second perpendicular hyperbolic pair with first vector $b_0$. A shear taking $b_0$ to $b_0+a_0$, with inverse transpose on the partners, realizes $a_0$ as a difference. The dimension of $C$ is at least six, and singular vectors span. Extending $g$ trivially on the first pair gives
+\begin{equation*}
+             [g,U_e(v)]=U_e(gv-v),\qquad [g,h]=ghg^{-1}h^{-1}.
+\end{equation*}
+Hence all generators lie in $\Omega(V)$.
+
+To send $e$ to $bf$ for $b\ne0$, choose $w\in C$ with $\cQ(w)=-b$ using another pair. First $U_f(w)$ gives $e+w+bf$. Then $U_e(-w/b)$ removes the component in $C$, and singularity forces the result to be $bf$. By choice of partner this reaches any singular target pairing nontrivially with $e$. For independent orthogonal singular $e,e'$ choose $z$ pairing to one with both. Use the singular intermediate $z-\cQ(z)e$, which still pairs to one with both. For proportional vectors use a partner.
+
+With $e$ fixed, \eqref{eq:orthogonal-map} on $f$ shows that $U_e(C)$ acts transitively on singular partners pairing to one. Thus $[O(V):H(V)]$ reduces to an index in the pair stabilizer $O(C)$, whose intersection with $H(V)$ contains $H(C)$. Repeat until the remaining dimension is at most seven. Even all matrices there number at most $q^{49}$.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::def::heads
+When $m\Ge20$ choose three perpendicular hyperbolic pairs with first vectors spanning $D=\langle e_1,e_2,e_3\rangle$. Write $W$ for the perpendicular complement of the six-dimensional space, $x=e_1$, $y=e_2$. For vectors $x,y$ in $D$ use the notation
+\begin{equation}\label{eq:orthogonal-center}
+           Z(x,y;t)z=z+t\bigl(B(z,x)y-B(z,y)x\bigr).
+\end{equation}
+These maps are $U_x(ty)$ and commute with each other and all $U_{x'}(v)$ for $x'\in D$, $v\in W$. They add in each parameter separately under multiplication. The group $\SL(D)$ with inverse transpose on the partners lies in $\Omega(V)$ by perfection. Extend $\Omega(W)$ trivially on the pairs.
+
+% PP Pseudo-Proofs/3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::lem::lift
+\begin{lemma}\label{lem:orthogonal-lift}
+In any projective action of $\Omega(V)$ on an $E$-space $M$ there is an additive lift $L:W\to\GL(M)$ of $v\mapsto U_y(v)$. Conjugation by any lift of $g\in\Omega(W)$ sends $L(v)$ exactly to $L(gv)$.
+\end{lemma}
+\begin{proof}
+In the notation of \eqref{eq:orthogonal-center}, direct substitution in \eqref{eq:orthogonal-map} gives
+\begin{align}
+           [U_x(v),U_y(w)]&=Z(x,y;B(v,w)),\label{eq:orthogonal-pairing}\\
+                  U_x(v)U_y(v)&=Z(x,y;\cQ(v))\,U_{x+y}(v).\label{eq:orthogonal-sum}
+\end{align}
+For the first identity the two orders introduce the cross terms $-B(z,y)B(v,w)x$ and $-B(z,x)B(v,w)y$. For the second use $B(v,v)=2\cQ(v)$.
+
+For commuting group elements the scalar commutator of arbitrary lifts is independent of choices, multiplicative in either argument against the fixed other one and invariant under simultaneous conjugation. The shear sending $e_3$ to $e_3+y$ and fixing $x,y$ centralizes each $U_x(v),U_y(w),Z(x,y;b)$ and each element of $\Omega(W)$. All these commute downstairs with $Z(x,e_3;t)$. The shear takes this last element to $Z(x,e_3;t)Z(x,y;t)$. Comparing its scalar commutator with each of the indicated elements before and after this shear proves that the lifts of $Z(x,y;t)$ commute literally with lifts of each of them.
+
+Write tildes for arbitrary lifts and put
+\begin{equation*}
+                   C(v,w)=[\widetilde U_x(v),\widetilde U_y(w)] .
+\end{equation*}
+By \eqref{eq:orthogonal-pairing} and the commutation just proved, these values commute with both lifted groups and each other. The commutator identities give biadditivity into this abelian group since scalar discrepancies cancel. Since the values also commute with the lifts of $\Omega(W)$ we have $C(gv,gw)=C(v,w)$ for that group.
+
+Fix a nonzero singular $v\in W$. If $g$ fixes $v$ then $C(v,gw-w)=1$. Such differences generate $v^\perp$ additively in $W$. Indeed take a partner $f$ and the plane complement $C'$ there. The maps $U_v(c)$ with $c\in C'$ belong to $\Omega(W)$ by Lemma~\ref{lem:elementary-isometries}. Differences on $z\in C'$ give $-B(z,c)v$ and differences on $f$ give $c-\cQ(c)v$. Thus $C(v,w)$ depends additively only on $B(v,w)$. Transitivity on nonzero singular vectors makes this function the same for every such $v$. Since they span additively,
+\begin{equation}\label{eq:orthogonal-canonical}
+                           C(v,w)=C_0(B(v,w)),
+\end{equation}
+for one additive map $C_0$ whose value at $t$ lifts $Z(x,y;t)$.
+
+Take the shear $g$ sending $x$ to $x+y$ and fixing $y,e_3$. Set
+\begin{equation}\label{eq:quadratic-correction}
+      F(v)=[\widetilde g,\widetilde U_x(v)],\qquad
+                        L(v)=F(v)C_0(-\cQ(v)).
+\end{equation}
+By \eqref{eq:orthogonal-sum} and \eqref{eq:orthogonal-pairing},
+\begin{equation*}
+       [g,U_x(v)]=U_{x+y}(v)U_x(v)^{-1}=Z(x,y;\cQ(v))U_y(v).
+\end{equation*}
+Thus $L(v)$ is a lift of $U_y(v)$. In a commutator replace the lift of $U_x(v+w)$ by the product of lifts. This gives
+\begin{align*}
+ F(v+w)&=F(v)\widetilde U_x(v) F(w)\widetilde U_x(v)^{-1}\\
+       &=F(v)F(w)C_0(B(v,w)).
+\end{align*}
+For the second equality use \eqref{eq:orthogonal-canonical}, since $F(w)$ differs from a lift of $U_y(w)$ by a commuting central value and a scalar. The polar identity now gives $L(v+w)=L(v)L(w)$ in \eqref{eq:quadratic-correction}. Every element of $\Omega(W)$ commutes with $g$ downstairs. Conjugating the commutator defining $F$ cancels the possible scalar on $\widetilde g$ and preserves $C_0$. This proves equivariance, without division by two.
+\end{proof}
+\fi
+
+\section{An orthogonal orbit and the fourth power}\label{sec:orthogonal-orbit}
+\ifoutline\else
+% PP Pseudo-Proofs/3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::thm::orthogonal
+\begin{proposition}\label{prop:rational-orthogonal}
+In the orthogonal series a single orbit gives a rational family of degree one.
+\end{proposition}
+\begin{proof}
+Start with $V=A$ and the projective action on $M=X^*$ pulled back from $T$. At a later stage we will have a nonzero subspace $M$ invariant under the current $\Omega(V)$, with $m=\dim_{\F_q}V$. We need the orbit of a line, so invariance and restriction are well defined for the projective action. If $m<20$, stop with any line in $M$. Its orbit under the current group has size at most $q^{361}$.
+
+For $m\Ge20$ take $y,W$ as in Lemma~\ref{lem:orthogonal-lift}. If $U_y(W)$ acts projectively trivially, the kernel contains $U_y(c)$ for a nonzero singular $c$ in $W$. In the full complement of the pair of $y$ we can move $c$ to any nonzero singular vector by Lemma~\ref{lem:elementary-isometries}, keeping $y$ fixed. Such parameters span additively. By \eqref{eq:orthogonal-map} and transitivity on the possible first vectors, the kernel therefore contains $H(V)$. We can stop with any line in $M$ at a cost of at most $q^{49}$ images.
+
+Otherwise use the additive lift $L$ of Lemma~\ref{lem:orthogonal-lift}. For a nonzero additive functional $\lambda:W\to\F_\ell$ put
+\begin{equation}\label{eq:orthogonal-weight}
+             M_\lambda=M^{L(\ker\lambda)}
+                  \cap\ker\biggl(\frac{1}{|W|}\sum_{v\in W}L(v)\biggr).
+\end{equation}
+As in \eqref{eq:rational-weight}, extension to $K$ selects exactly the character spaces indexed by the nonzero $\F_\ell$-multiples of $\lambda$. Some $M_\lambda$ is nonzero since the projective action on the subgroup is nontrivial. Write $\lambda(w)=\operatorname{Tr}_{q/\ell}B(u,w)$. The trace polynomial is nonzero of degree less than $q$. For each $u\ne0$ we can prescribe $B(u,w)$ arbitrarily, so this parametrization is injective and hence exhaustive.
+
+Every such $u$ has at least $q^{m-8}$ images in $W$ under $\Omega(W)$. Indeed, take a singular $b$ with $B(u,b)\ne0$ by singular spanning and choose a partner. As $c$ runs over the pair complement in $W$, the components of $U_b(c)u$ there differ by the corresponding multiples of $B(u,b)$, by \eqref{eq:orthogonal-map}. All these maps belong to $\Omega(W)$. Equivariance of $L$ makes the multiplicities of characters constant on each orbit. Each of the $\ell-1$ possible summands of \eqref{eq:orthogonal-weight} thus has dimension at most $\dim M/q^{m-8}$. Choose a nonzero $M_\lambda$, obtaining
+\begin{equation}\label{eq:orthogonal-drop}
+               0<\dim M_\lambda\Le
+              \frac{(\ell-1)\dim M}{q^{m-8}}\Le\frac{\dim M}{q^{m-9}}.
+\end{equation}
+The initial step is of this kind. For $w\ne0$ in $W$ the map $U_y(w)$ moves a partner of $y$ by a vector with component $w$, so its image in $T$ is nontrivial. Projective faithfulness and \eqref{eq:orthogonal-drop} give $h\Ge q^{s-9}$.
+
+Inside $W\cap u^\perp$ take a nondegenerate subspace $W_0$ of codimension at most two in $W$. If $B(u,u)\ne0$ use the whole perpendicular space in $W$. Otherwise remove the plane spanned by $u$ and any vector pairing to one with it. The determinant of the polar form there is $-1$. By extending isometries by the identity we get a subgroup $\Omega(W_0)$ fixing $u$ and preserving $M_\lambda$. A basis of $W_0^\perp$ in $V$ has at most $q^{8m}$ images under $O(V)$, and its pointwise stabilizer is $O(W_0)$. Hence Lemma~\ref{lem:elementary-isometries} on $W_0$ and \eqref{eq:orthogonal-drop} give
+\begin{equation*}
+ [\Omega(V):\Omega(W_0)]\Le q^{8m+49}
+     \Le\biggl(\frac{\dim M}{\dim M_\lambda}\biggr)^{22},
+\end{equation*}
+since $8m+49\Le22(m-9)$ for $m\Ge20$. Continue with $W_0,M_\lambda$. The new action need not be irreducible.
+
+The product of the indices along this one sequence is at most $h^{22}$. The stopping cost is polynomial in $h$ by the initial lower bound. So is $[J:T]$ by Lemma~\ref{lem:rational-lifts} and $|T|\Le q^{s^2}$. For the construction scan the smaller isometry groups, vectors and functionals within the bound \eqref{eq:classical-efficiency} for the original model. To compute $C_0(t)$ in \eqref{eq:orthogonal-canonical} use any pair with pairing $t$. All restrictions and the calculation of \eqref{eq:orthogonal-weight} are linear algebra over $E$. Close the final line under $J$. As in Proposition~\ref{prop:rational-linear}, its orbit spans by irreducibility of $X^*$.
+\end{proof}
+
+% PP Pseudo-Proofs/3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::cor::fourth
+\begin{corollary}\label{cor:rational-fourth}
+Every model in Definition~\ref{def:rational-lines} admits a constructible rational family of degree four.
+\end{corollary}
+\begin{proof}
+Use Propositions~\ref{prop:rational-linear}, \ref{prop:rational-symplectic} and~\ref{prop:rational-orthogonal} as in Table~\ref{tab:dual-powers}. From a family of degree $a$ take the tensor products of all ordered $4/a$ choices, allowing repetitions. They span since the original family spans. The simultaneous action preserves the family. Normalizing representatives and deleting repeated lines preserve both properties, and the size is at most the fourth power of the original bound.
+\end{proof}
+\fi
+
+\section{Coordinates for a whole type}\label{sec:rational-refinement}
+\ifoutline\else
+Return to the right action on a homogeneous leaf of dimension $m$ and its common coefficient field $E$ of characteristic $p$. In particular $m$ now denotes the dimension of the module being compared. The table of the group on a single slot may be considerably larger than this dimension. We can afford to consult the table, but we must bound the number of coordinates we keep in terms of $m$ alone.
+
+% PP Pseudo-Proofs/7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::refined
+\begin{lemma}\label{lem:rational-refinement}
+In $(\mathfrak q_d N)^{O(1)}$ bit operations we can choose a family as in Definition~\ref{def:permitted-projections} such that each uncompressed slot left with its entire fourth tensor space satisfies one of the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Its simple group $T$ has $\log|T|=O(\log\mu(T))$.
+\item It has a large classical model in characteristic $p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Work one type at a time outside the compressed alternating slots. As in Definition~\ref{def:formal-group} we keep different chief layers separate, even when the simple groups are isomorphic. At a representative $v$ use Proposition~\ref{prop:simple-slots} to obtain $T$, the stabilizer image $J$ and projective matrices on the slot $X_v$ of dimension $h_v$. We can list $J$ and its matrices by following generators, since $J\Le\Aut(T)$ and a generating pair of $T$ has at most $|T|^2$ images. Apply Proposition~\ref{prop:linear-model}. Count natural dimensions below twenty with the first case by \eqref{eq:rank-index}. In either case of the statement retain the identity projection.
+
+Otherwise we have a model of dimension at least twenty in characteristic different from $p$. The action of the inner group is projectively faithful and remains absolutely irreducible over the common field by the matrix algebra calculation in \eqref{eq:simple-slots}. Use Corollary~\ref{cor:rational-fourth} on $X_v$. Each chosen line supplies a nonzero functional on $X_v^{\otimes4}$ and hence a surjection onto $E$. Label it by its kernel. Two such maps have the same kernel precisely when they are proportional, and their common kernel over the whole family is zero by spanning.
+
+Carry the family to the other slots of this type by the fixed transporters. A slot transition reduced using the identifications at both ends comes from $J$. Its contragredient fourth tensor carries the selected lines to selected lines, also when the transition uses an outer automorphism. Changing a lift has no effect on this permutation of kernels. For an absolute $C$ the extra number of choices is at most
+\begin{equation*}
+           \prod_{v\ \mathrm{refined}}(h_v+2)^C
+              \Le\prod_{v\ \mathrm{refined}}h_v^{2C}\Le m^{2C},
+\end{equation*}
+by $h_v\Ge2$ and \eqref{eq:chief-tensor}. Keep every choice, including a functional vanishing on the particular input and lines outside any one orbit. By Lemma~\ref{lem:small-letters} and Proposition~\ref{prop:effective-letters} the tables can be constructed within $(\mathfrak q_d N)^{O(1)}$ bit operations. The field constructions of Chapter~\ref{ch:algebras} apply. The number of labels, its square and the total target dimension are polynomial in $m+2$.
+
+Tensor these surjections with the others of Lemma~\ref{lem:fourth-coordinates}. As in Definition~\ref{def:permitted-projections} we have joint injectivity and the kernel condition for every arrow. Compute each transition by a section in \eqref{eq:genuine-transitions}. This restores the scalar from normalizing the functional and gives exact composition.
+\end{proof}
+
+\fi

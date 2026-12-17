@@ -1,0 +1,208 @@
+\chapter{The cost of simultaneous simple quotients}\label{ch:simple-factors}
+\ifoutline\else
+Take $r$ copies of $\GL_r(2)$, each acting on its own row of $r$ bits. Even when the rows have names and cannot be interchanged, the order of the group is at least
+\begin{equation*}
+                   \bigl(2^{r(r-1)/2}\bigr)^r=2^{r^2(r-1)/2}.
+\end{equation*}
+We counted only the upper triangular matrices with diagonal entries one. A list of the $r$ rows takes $r^2$ bits. If $r$ is of order $\log(d+2)$, we can afford to try all possible images of this list at the scale of Theorem~\ref{thm:main}. An enumeration of the matrices would introduce an extra logarithm in the exponent.
+
+We shall meet groups of this kind when we return to the coordinate calculation in \eqref{eq:coordinate-entry}. The example already poses the question we need to answer. How much of a group of matrices can we see by following the images of a few vectors? We begin with an irreducible action. On such an action the presence of one large simple quotient can severely limit the number of other simple quotients visible at the same time.
+\fi
+
+\section{The two sizes of a matrix action}\label{sec:matrix-sizes}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/5_frames.md#5_positions/5_frames::def::linear_positions
+Recall the group in \eqref{eq:mixed-group}. A wreath factor permutes positions and assigns a local map to each position. An alternating factor permutes letters. We use matrices for the local maps and regular domains for group calculations. The given generators may tie all these choices together.
+
+\begin{definition}\label{def:linear-positions}
+A \emph{linear position} $i$ consists of a row space $V_i=E_i^{n_i}$, with $n_i\Ge1$ and $|E_i|=q_i$, and a listed subgroup $G_i\Le\GL(V_i)$. Positions of one type use the same field, ordered basis and group. Give a letter weight one and a linear position weight $w_i=n_i\lceil\log q_i\rceil$. For the set $\cI$ of all $k$ positions, including individual letters, put
+\begin{equation}\label{eq:linear-weight}
+ W(I)=\sum_{i\in I}w_i,\qquad W=W(\cI),\qquad
+ \lambda_k=\lceil\log(k+2)\rceil,\qquad
+ \mathfrak r\Ge\max\bigl(\{3,\lambda_k\}\cup\{w_i:i\in\cI\}\bigr).
+\end{equation}
+The integer $\mathfrak r$ stays fixed when positions are removed. Positions are \emph{named} if they are fixed individually by the action on positions. Their local groups can still act. For named linear positions we are given a subgroup $S\Le\prod_i G_i$ by generators on the regular domains, with the local matrix evaluations. In structural statements the actions alone suffice.
+\end{definition}
+
+With field elements numbered from zero, $w_i$ bits describe one vector. One can also convert to the polynomial basis of Chapter~\ref{ch:algebras}. At a linear position, counting the possible rows of a matrix gives
+\begin{equation}\label{eq:linear-order}
+             \ell_i=\log|G_i|\Le n_i^2\log q_i\Le n_iw_i
+                    \Le w_i^2\Le\mathfrak r w_i .
+\end{equation}
+This last estimate holds also at a letter, where $\ell_i=0$. Throughout these calculations $N$ includes the sizes of the lists and regular domains, all dimensions and the characteristics by value. The fields $E_i$ serve to describe the local groups. The space $V$ of \eqref{eq:mixed-transport} has a separate coefficient field $F$.
+
+The group in the opening example has $W=r^2$ and we may set $\mathfrak r=r$ for $r\Ge3$. A subgroup acting diagonally, with the same matrix at every position, has exactly the same weights. Its simple quotients behave quite differently. For instance the projection to two coordinates has diagonal image, with just one independent simple coordinate. The following count detects this difference.
+\fi
+
+\ifoutline\else\Needspace{7\baselineskip}\fi
+\section{Simultaneous simple quotients}\label{sec:simple-quotient-rank}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/6_components.md#5_positions/6_components::def::rank
+A composition series can show the same simple group on several layers, even when we cannot project onto two of the copies at once. On one irreducible constituent we must count the copies visible at once.
+
+\begin{definition}\label{def:ss-rank}
+Let $\rk_{\mathrm{ss}}(J)$ be the largest $u$ such that $J$ has a quotient which is the direct product of $u$ nonabelian simple groups. Isomorphic factors are counted with their multiplicities. The empty product gives $u=0$ when there is no such nontrivial quotient.
+\end{definition}
+
+% PP Pseudo-Proofs/5_positions/6_components.md#5_positions/6_components::lem::rank_rules
+If $D\trianglelefteq J$, then
+\begin{equation}\label{eq:rank-rules}
+             \rk_{\mathrm{ss}}(J)\Le\rk_{\mathrm{ss}}(D)+\rk_{\mathrm{ss}}(J/D).
+\end{equation}
+Indeed the image of $D$ in a direct product quotient is a subproduct, by taking commutators in each coordinate. The remaining product is a quotient of $J/D$. Also, if several images of $J$ have solvable common kernel, the sum of their ranks bounds the rank of $J$. For any simple coordinate of a product quotient, at least one of the individual kernels maps trivially to that coordinate by Lemma~\ref{lem:perfect-image}. Assign the coordinate to this image. All coordinates assigned to the same image give one product quotient of it. Finally a transitive permutation group of degree $a$ has rank at most $2\log a$ by Lemma~\ref{lem:transitive-product}, since every proper subgroup index is at least two.
+
+We first consider an irreducible group over an algebraic closure. Call it \emph{primitive} in its linear action if it preserves no direct sum decomposition into two or more nonzero spaces up to permutation of those spaces.
+
+% PP Pseudo-Proofs/5_positions/6_components.md#5_positions/6_components::lem::geometric
+\begin{lemma}\label{lem:primitive-linear}
+Let $J$ be a finite primitive linear group acting irreducibly in dimension $m$ over an algebraically closed field. Write $Z$ for its scalar subgroup. There is a normal subgroup $A$ containing $Z$ such that
+\begin{equation}\label{eq:primitive-layer}
+ A/Z=\prod_{\nu=1}^h T_\nu,\qquad h\Le\log m,\qquad
+ \log\beta(J/A)=O\bigl(\log^2(m+2)\bigr),
+\end{equation}
+where all $T_\nu$ are nonabelian simple. Moreover $\rk_{\mathrm{ss}}(J)\Le7\log m$.
+\end{lemma}
+\begin{proof}
+A normal subgroup acts semisimply. The translates of any one simple submodule span the space by irreducibility, and a sum of simple submodules is semisimple. The isotypic components are permuted by $J$. There is just one by primitivity. In particular every abelian normal subgroup acts by scalars.
+
+Start with $C=J$. While $C>Z$, take a minimal nontrivial normal subgroup of $J/Z$ lying in $C/Z$, denote its inverse image by $U_j$, and replace $C$ by $C\cap C_J(U_j)$. The group $C$ stays normal and contains $Z$. Each new $U_j$ commutes with all its predecessors. Its center, abelian and normal in $J$, equals $Z$. Thus $U_j$ is nonabelian, the centralizer decreases strictly and the procedure ends at $C=Z$.
+
+By Lemma~\ref{lem:chief-shape} each $U_j/Z$ is either elementary abelian of order $p_j^{e_j}$ or a product of $h_j$ isomorphic nonabelian simple factors permuted transitively by $J$. Write $\cE$ and $\cN$ for the two sets of indices. Take $A$ to be the product of $Z$ with the groups $U_j$ for $j\in\cN$. The latter quotients commute and are centerless, so their product modulo $Z$ is direct. Elements of $A$ realize inner automorphisms independently in each coordinate.
+
+For each simple coordinate take the terminal derived group of its preimage in $U_j$. This subgroup is perfect and maps onto the simple factor with central kernel. Two such subgroups commute. Their commutators are central, and for fixed second argument the commutator map on the first is then a homomorphism to an abelian group. The product of these perfect groups with the $U_j$ for $j\in\cE$ is normal in $J$, since conjugation permutes the indicated factors.
+
+Take one simple constituent for this normal product. Inflated to the external product of the commuting groups, it is a tensor product. To see this, choose a simple submodule for one factor. Its translates under the others are isomorphic to it and span. Schur's lemma over the algebraically closed field identifies the space with the tensor product of this submodule and its multiplicity space. The remaining groups act irreducibly on the latter. Iterating gives the assertion. A perfect factor contributes dimension at least two. Otherwise it would act trivially on this constituent, hence on all its copies and on the original faithful space.
+
+For $j\in\cE$, commutation in $U_j$ gives a nondegenerate pairing on $U_j/Z$ with values in $Z$, since $Z(U_j)=Z$. On the corresponding tensor factor the matrices of representatives of $U_j/Z$ are simultaneous eigenvectors for conjugation, with distinct characters. Indeed a nonidentity scalar in $Z$ acts by its actual scalar on the constituent. Applying a conjugation separating two characters to a shortest dependence and subtracting a multiple of that dependence proves linear independence. The endomorphism space of this tensor factor therefore has dimension at least $p_j^{e_j}$. Multiplying dimensions and putting $h=\sum_{j\in\cN}h_j$ gives
+\begin{equation}\label{eq:primitive-dimensions}
+                       h+\tfrac12\sum_{j\in\cE}e_j\log p_j\Le\log m .
+\end{equation}
+
+Let $L$ be the kernel of the combined action on the elementary quotients and on the sets of simple factors in the other quotients. It contains $A$. On the latter quotients the action of $L$ is coordinatewise, with all inner actions realized by $A$. The image modulo inner actions is solvable by Lemma~\ref{lem:outer}. An element $g$ acting trivially on all $U_j/Z$ defines the homomorphisms
+\begin{equation*}
+                    U_j/Z\longrightarrow Z,\qquad uZ\longmapsto u^{-1}u^g.
+\end{equation*}
+They are multiplicative in $g$ as well, since $Z$ is central. The common kernel is $Z$ by the construction of $C$. Thus this last group is solvable, and so is $L/A$. It follows that
+\begin{equation*}
+ \log\beta(J/A)\Le\log|J/L|
+       \Le\sum_{j\in\cE} e_j^2\log p_j+\log(h!)=O\bigl(\log^2(m+2)\bigr),
+\end{equation*}
+by \eqref{eq:primitive-dimensions}. This proves \eqref{eq:primitive-layer}.
+
+Each elementary action is irreducible by minimal normality. The image acts faithfully on any nonzero vector orbit, since the orbit spans. Its transitive degree is at most $p_j^{e_j}$. The other actions are transitive of degrees $h_j$. Apply the rank bounds preceding the lemma to $J/L$, and \eqref{eq:rank-rules} to $L\trianglelefteq J$. Since the contribution of $L$ is at most $h$, we get
+\begin{equation*}
+  \rk_{\mathrm{ss}}(J)
+   \Le h+2\sum_{j\in\cE}e_j\log p_j+2\sum_{j\in\cN}\log h_j
+   \Le7\log m .
+\end{equation*}
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/6_components.md#5_positions/6_components::thm::linear_rank
+\begin{proposition}\label{prop:irreducible-rank}
+For a faithful irreducible action of a finite group $J$ in dimension $n$ over a finite field or its algebraic closure,
+\begin{equation}\label{eq:irreducible-rank}
+                         \rk_{\mathrm{ss}}(J)\Le7\log n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Over a finite field choose a simple submodule after extending scalars to the algebraic closure. The sum of its conjugates under the $q$-power Frobenius of the initial field $\F_q$ is defined over the initial field. Indeed its reduced row echelon basis is unique, hence Frobenius invariant. The sum therefore spans the original module after scalar extension. All the conjugates have the same group kernel. Thus the chosen simple submodule is faithful, of dimension at most $n$, and we can work over the algebraic closure.
+
+Choose a direct sum decomposition into as many nonzero summands permuted by the group as possible. The action on the $a$ summands is transitive. A summand stabilizer acts irreducibly on its summand, since translates of any proper nonzero invariant subspace would give a proper nonzero submodule. Its image there is primitive, since any further decomposition could be transported to all the summands. Denote their common dimension by $m$.
+
+Consider a surjection from $J$ onto a direct product of nonabelian simple groups. Let $D$ be the kernel on the summand indices. Its image is a subproduct. The remaining factors number at most $2\log a$ by the transitive bound. For a coordinate in the subproduct, the kernels of $D$ on the individual summands are normal in $D$ and conjugate in $J$. Their images in this coordinate are therefore all trivial or all full. The latter is impossible by Lemma~\ref{lem:perfect-image}, since their intersection is trivial.
+
+Choose just one summand. If $g$ in its stabilizer acts trivially there, $[g,D]$ is contained in the kernel of $D$ on that summand. Thus $g$ centralizes the image of $D$ in the product quotient and projects trivially onto the subproduct. The primitive image on this one summand consequently maps onto the whole subproduct, since already $D$ does. Lemma~\ref{lem:primitive-linear} bounds its rank by $7\log m$. Adding gives $2\log a+7\log m\Le7\log n$.
+\end{proof}
+
+The argument with a single summand is essential. Adding a separate estimate for every summand would replace $\log m$ by $a\log m$.
+\fi
+
+\section{The field of definition}\label{sec:field-rank}
+\ifoutline\else
+Consider the natural module for $\SL_2(q)$. Its dimension stays two as $q$ increases, yet the simple quotient can have arbitrarily large minimum index. Passing to the algebraic closure served us well for counting the simple quotients. We now need to keep track of the field over which we can write their matrices.
+
+% PP Pseudo-Proofs/5_positions/6_components.md#5_positions/6_components::lem::degree
+% PP Pseudo-Proofs/5_positions/6_components.md#5_positions/6_components::thm::field_rank
+\begin{proposition}\label{prop:field-rank}
+Let $J\Le\GL_n(q)$ act irreducibly over $\F_q$, and let
+$\theta:J\longrightarrow\prod_{j=1}^k T_j$ be a surjection onto a product of $k\Ge1$ nonabelian simple groups. With an absolute constant $C$ we have
+\begin{equation}\label{eq:field-rank}
+             2^{k/14}\max_{1\Le j\Le k}\log\mu(T_j)
+                              \Le Cn\log q .
+\end{equation}
+There is no restriction on the kernel.
+\end{proposition}
+\begin{proof}
+We use induction on $n$ over all finite fields at once. In dimension one there is no such quotient. Fix a coordinate $j$, and write $\theta_j$ for its map. By \eqref{eq:irreducible-rank} the multiplier $2^{k/14}$ is at most $\sqrt n$. Thus an index at most $\max(n^2,7\log n)$ suffices, with the same absolute $C$ for every $n$ and $q$. In particular we may set aside any coordinate obtained as a section of a permutation group of at most this degree, by \eqref{eq:simple-section-index}.
+
+Suppose first that $J$ permutes $z\Ge2$ direct summands over $\F_q$, each of dimension $s=n/z$. Let $B$ be the kernel on the indices. Its image under $\theta$ is a subproduct with, say, $k_1$ coordinates. The other $k_2=k-k_1$ coordinates are quotients of a transitive permutation group of degree $z$, so $k_2\Le2\log z$ and each has minimum index at most $z$.
+
+For the first subproduct we can use just one summand, exactly as in the proof of Proposition~\ref{prop:irreducible-rank}. In fact the kernels of $B$ on the summands are conjugate. In any coordinate of this subproduct their images cannot all be full since their intersection is trivial. They are therefore all trivial there. An element of the summand stabilizer acting trivially on that summand centralizes the image of $B$ in the subproduct and so has trivial projection to it. Hence the irreducible stabilizer image on this summand maps onto all $k_1$ factors. For $k_1>0$ and any of its coordinates induction gives
+\begin{equation*}
+         2^{k/14}\log\mu(T_j)\Le 2^{k_2/14}Cs\log q
+                               \Le zCs\log q=Cn\log q .
+\end{equation*}
+
+We may now assume primitivity over $\F_q$. On restriction to any normal subgroup the module $V=\F_q^n$ is a direct sum of copies of one simple module, by the argument at the start of Lemma~\ref{lem:primitive-linear}. Each copy is faithful for that subgroup. If some abelian normal subgroup $D$ acts by more than scalars, then $E=\F_q[D]$ in $\End_{\F_q}(V)$ is a proper extension field of $\F_q$. Indeed the commutative algebra acts through a field on one simple constituent and the kernels on all copies are the same. The group $J$ normalizes $E$, so $J_0=C_J(E)$ has cyclic quotient in $J$. It follows that $\theta(J_0)$ is the whole perfect target.
+
+Choose a simple $\F_q J_0$-submodule $X$. It is faithful on $J_0$ and stable under $E$ since $D\Le J_0$. It remains irreducible for the $E$-linear action. Induction in the smaller dimension $\dim_E X$ applies to the same $k$ coordinates. It gives \eqref{eq:field-rank}, since
+\begin{equation*}
+                  (\dim_E X)\log|E|=(\dim_{\F_q}X)\log q\Le n\log q .
+\end{equation*}
+This is the point at which the factor $\log q$ allows us to change fields without increasing the estimate.
+
+There remains the case in which every abelian normal subgroup is scalar. Write $Z$ for the scalar subgroup of $J$. The centralizer construction of Lemma~\ref{lem:primitive-linear} used only this scalar property to select the commuting normal subgroups $U_i$ with common centralizer $Z$ and $U_i/Z$ minimal normal in $J/Z$. Put $U=\prod_i U_i$. For each elementary layer $U_i/Z$ the commutator pairing is nondegenerate and the representatives have distinct characters under conjugation on $\End_{\F_q}(V)$. Thus $|U_i/Z|\Le n^2$, already over the original field. If $U_i/Z=S_i^{h_i}$ is nonabelian, apply \eqref{eq:irreducible-rank} on a faithful simple $U_i$-constituent to obtain $h_i\Le7\log n$.
+
+If $\theta_j(U)=1$, take the joint kernel $D_0$ of the actions on the elements of the elementary layers and on the factor indices of the nonabelian layers. The quotient $D_0/U$ is solvable. First take the kernel of the solvable outer images, then cancel the inner actions by elements of $U$. The remaining action is measured by the homomorphisms $U_i/Z\to Z$ in the proof of Lemma~\ref{lem:primitive-linear}. Therefore $\theta_j(D_0)=1$. By Lemma~\ref{lem:perfect-image}, $\theta_j$ kills one individual permutation kernel. The action has degree at most $\max(n^2,7\log n)$.
+
+Otherwise some $U_i$ maps onto $T_j$. Scalars are killed. The layer is nonabelian and all its simple factors have conjugate images, so each maps onto $T_j$. Since distinct factors commute, $h_i=1$. The terminal derived group $Q$ of $U_i$ is perfect, and the kernel of $\theta_j$ on $Q$ is $Z(Q)$. Its joint image is the pure $j$-th factor, since it is a normal subproduct and $Q$ has just one nonabelian composition factor.
+
+For $g\in J$ choose $v\in Q$ with $\theta_j(v)=\theta_j(g)$. Conjugation by $gv^{-1}$ on $Q$ is the identity modulo $Z(Q)$, and the discrepancy defines a homomorphism $Q\to Z(Q)$. Perfection makes it trivial. Hence
+\begin{equation*}
+                 J=Q C_J(Q),\qquad
+                 \theta\bigl(C_J(Q)\bigr)=\prod_{\ell\ne j}T_\ell .
+\end{equation*}
+Write $V|_Q\simeq X^m$ with $X$ simple and faithful. The action of $Q$ on the vectors of $X$ and \eqref{eq:simple-section-index} give $\log\mu(T_j)\Le(\dim_{\F_q}X)\log q$. On the other hand $C_J(Q)$ acts faithfully and irreducibly on the multiplicity space $\Hom_Q(X,V)$ of dimension $m$ over the finite field $\End_Q(X)$. Indeed evaluation identifies $V$ with the tensor product of $X$ and this space over the endomorphism field. A nonzero proper invariant multiplicity space would give such a submodule for $J$.
+
+Now \eqref{eq:irreducible-rank} gives $k-1\Le7\log m$. Consequently
+\begin{equation*}
+  2^{k/14}\log\mu(T_j)
+      \Le 2^{1/14}\sqrt m\,(\dim_{\F_q}X)\log q
+      \Le 2^{1/14}n\log q .
+\end{equation*}
+One absolute choice of $C$ covers this case and the small indices at the start of the proof. The two induction steps preserve that choice.
+\end{proof}
+
+The two estimates \eqref{eq:irreducible-rank} and \eqref{eq:field-rank} have different uses. The first controls the number of simple factors that can act simultaneously, even after scalar extension. The second controls their size over the field in which we compare vectors. To use it we need to relate the order of a simple group to a minimum index. It is useful to be free to take that index in a smaller group.
+\fi
+\section{Commuting subgroups in a simple group}\label{sec:symmetric-blocks}
+\ifoutline\else
+The paired spaces of Lemma~\ref{lem:classical-row} serve a second purpose here. In a large classical group we can move disjoint triples of basis vectors into one another. The three-dimensional actions on these triples give commuting subgroups. Their symmetry will let us estimate how often a given subgroup can act on a composition factor.
+
+% PP Pseudo-Proofs/3_algebra/3_models.md#3_algebra/3_models::def::blocks
+\begin{definition}\label{def:perfect-blocks}
+A finite group is \emph{quasisimple} if it is perfect and its quotient by the center is nonabelian simple. We call subgroups $E_1,\ldots,E_b$ of $T$ a \emph{family of blocks} in this section if they are distinct, quasisimple, commute in pairs and have the same simple central quotient $U$ up to isomorphism. We require that the normalizer of the family in $T$ induce the full symmetric group on the $b$ indices.
+\end{definition}
+
+Here blocks are subgroups. The only permutation action in the definition is on the list of these subgroups. Trivial intersections of their centers are unnecessary.
+
+% PP Pseudo-Proofs/3_algebra/3_models.md#3_algebra/3_models::lem::small_blocks
+\begin{lemma}\label{lem:perfect-blocks}
+Every nonabelian finite simple group $T$ admits a family of $b\Ge1$ blocks such that
+\begin{equation}\label{eq:block-index}
+                          \log|T|\Le C b^2\log\mu(U),
+\end{equation}
+for an absolute $C$.
+\end{lemma}
+\begin{proof}
+In $A_j$ take $b=\lfloor j/5\rfloor$ alternating groups on disjoint sets of five letters. An odd permutation inducing a prescribed permutation of the sets can be corrected by a transposition inside one set. Since $j\Le9b$, the estimate follows from $\log|A_j|\Le j\log j$ with $U=A_5$. In case~\textup{(i)} of Proposition~\ref{prop:linear-model} we simply take $T$ itself.
+
+In the remaining case use the copy of $\SL_j(q)$ constructed in Lemma~\ref{lem:classical-row}. Divide its basis into $b=\lfloor j/3\rfloor$ disjoint triples and at most two unused vectors. Each triple gives a copy of $\SL_3(q)$ which embeds even after taking scalar classes, because it fixes a vector outside the triple. These subgroups commute. A permutation of the triples has its determinant corrected by a diagonal matrix on one triple, normalizing every subgroup on the list. The simple quotient is $U=\PSL_3(q)$. The subgroup of additions in position $(1,3)$ has order $q$ also in $U$. By \eqref{eq:rank-index} at rank two,
+\begin{equation*}
+                  \log q\Le\log|U|\Le32\log\mu(U).
+\end{equation*}
+Now $b$ is at least an absolute positive multiple of $h$, and $\log|T|\Le h^2\log Q\Le2h^2\log q$. These inequalities prove \eqref{eq:block-index}.
+\end{proof}
+
+The family in \eqref{eq:block-index} will only be used to bound the size of a search. We do not need to locate it in a group given by generators. Consider what happens if we follow just the first of $b$ blocks. On constituents where only one block acts, symmetry allows us to divide the total dimension by $b$. Where many blocks act, we have a simultaneous quotient and can use \eqref{eq:field-rank}. To combine these two estimates we need a measure of the effect of a subgroup on vectors that works even when the whole action is reducible.
+\fi

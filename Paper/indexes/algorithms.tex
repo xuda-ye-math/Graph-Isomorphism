@@ -3,8 +3,11 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 
 \begin{ProcedureList}
 \AlgorithmBlock{Graph isomorphism}
-\Procedure{Witness search}{Two graphs on $n$ vertices}{A vertex bijection or a negative answer}{proof:main}
-\Procedure{Component matching}{Two lists of connected components}{Paired components and maps, or failure}{prop:flags}
+\Procedure{Graph isomorphism}{Two graphs on $n$ vertices}{Both automorphism groups and a map if one exists}{proof:main}
+\Procedure{Component matching}{The components of both graphs}{Types, multiplicities and maps from representatives}{prop:flags}
+\Procedure{Rooted trial}{Two components with roots}{A rooted map or failure, and a root stabilizer on equal copies}{lem:root-trial}
+\Procedure{Equal components}{Maps from one representative and generators on it}{Generators on the whole union of copies of this type}{lem:equal-copies}
+
 \Procedure{One more radius}{Current rooted group and next layer}{The full group on the enlarged neighborhood}{lem:flag-extension}
 \Procedure{Flag colors}{Action on flags and pair colors}{A table for the color stabilizer}{lem:flag-table}
 \AlgorithmBlock{Permutation presentations}
@@ -14,7 +17,7 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 \Procedure{Agreement}{Two cosets with maps into one group}{Pairs agreeing in the image, by intersection}{lem:presentations-agreement}
 \Procedure{Quotient calculations}{A permutation cover and a denominator}{Normal series, radical and specified local subgroups}{prop:quotient-algorithms}
 \Procedure{Simple letters}{A nonabelian simple section and automorphisms}{A faithful domain and the induced permutations}{prop:effective-letters}
-\Procedure{One wreath product}{A compatible table on $q$ positions}{One intersection giving the solution coset}{prop:one-wreath}
+\Procedure{One wreath product}{A table on $q$ positions and an optional listed row image}{One intersection with the chosen top group}{prop:one-wreath}
 \AlgorithmBlock{Finite fields and modules}
 \Procedure{Factorization}{A polynomial over a finite field}{Irreducible factors with multiplicities}{lem:field-factors}
 \Procedure{Field extension}{A field and a positive degree}{Multiplication data for an extension of that degree}{lem:field-extension}
@@ -29,6 +32,8 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 \AlgorithmBlock{Tables and positions}
 \Procedure{Label transport}{Two labels on one domain}{All maps carrying the first label to the second}{lem:label-transport}
 \Procedure{Cluster splitting}{Listed local maps or natural letters}{Smaller label problems and their coset assembly}{prop:sparse-labels}
+\Procedure{Refining cosets}{A listed simple group and a subgroup outside the natural alternating case}{A chain with bounded branching and controlled length}{thm:coset-chain}
+\Procedure{Listed factors}{A nonabelian merge on listed simple groups}{A solution by merging along the coset chain}{lem:listed-merge}
 \Procedure{Table reduction}{A compatible table in an explicit action}{Its solutions via short wreath requests}{prop:short-tables}
 \Procedure{Solvable transport}{A solvable permutation group and action data}{A subspace or affine vector transporter}{prop:solvable-transport}
 \Procedure{One correcting unit}{An algebra and two subspaces in a tensor product}{A unit mapping one subspace to the other, or failure}{prop:unit-test}
@@ -40,12 +45,12 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 \Procedure{Chief coordinates}{A homogeneous step with a nonabelian factor}{Tensor positions for the simple copies}{prop:simple-slots}
 \Procedure{Retained letters}{An absolutely simple projective alternating action}{A set size and a dual line invariant off the set}{prop:alternating-line}
 \Procedure{Second construction}{An absolutely simple projective alternating action}{A dual line with the partition bound on the retained set}{prop:second-line}
-\Procedure{Mixed coordinates}{A small homogeneous component in the stated range}{A subgroup and a mixed action for its comparison}{prop:mixed-coordinate}
+\Procedure{Mixed coordinates}{A fourth-power coordinate at a homogeneous leaf}{A subgroup and a mixed action for its comparison}{prop:mixed-coordinate}
 \Procedure{Inner batches}{A weighted mixed problem}{All matches by recursion on positions}{prop:mixed-time}
-\Procedure{Homogeneous leaf}{Two vectors in a linear leaf}{The transporter using one compatible table}{prop:homogeneous-leaf}
-\Procedure{Cocycle test}{A cocycle on generators}{A fixed point or failure}{def:principal}
+\Procedure{Homogeneous leaf}{Two vectors in a linear leaf}{The transporter with at most one compatible table}{prop:homogeneous-leaf}
+\Procedure{Cocycle test}{A cocycle on generators}{A fixed point or failure}{lem:cocycle-tests}
 \Procedure{Component actions}{A nonprincipal action in the minimal normal case}{Summands and the induced affine problems}{prop:affine-components}
-\Procedure{Relative transport}{An affine action and two vectors}{The coset of matches via short requests}{prop:relative-affine}
+\Procedure{Relative transport}{An affine action with a permutation source and two vectors}{The coset of matches via short requests}{prop:relative-affine}
 \end{ProcedureList}
 
 \clearpage
@@ -68,7 +73,7 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 \Procedure{Orbit cut}{A faithful action on $s$ points}{An embedding with bounds on the top and local orders}{lem:faithful-cut}
 \Procedure{Faithful recursion}{Two cosets on a compressed faithful domain}{Their intersection}{prop:faithful}
 \Procedure{Quotient recursion}{Cosets or a table on a permutation quotient}{The answer lifted to the given presentation}{prop:all-quotients}
-\Procedure{Graph transfer}{A solver for one subspace on $t$ letters}{A graph algorithm with the corresponding degree bound}{thm:transfer}
+\Procedure{Graph transfer}{Ordinary transport with local exponent $\mathsf F$}{A graph algorithm with both groups and the degree bound}{thm:transfer}
 \end{ProcedureList}
 
 \clearpage
@@ -94,4 +99,50 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 \Procedure{Two units}{Two vectors and commuting correction algebras}{The label coset and two units for a representative on success}{thm:two-units}
 \Procedure{One subspace}{Two subspaces and a correcting algebra}{The same output as elementary search in single-exponential time}{prop:sharp-span}
 \Procedure{Common unit}{Two ordered lists of subspaces}{Labels admitting one common unit and a unit on success}{thm:common-unit}
+\end{ProcedureList}
+
+\clearpage
+\begin{ProcedureList}
+\AlgorithmBlock{Passage to smaller representations}
+\Procedure{Compact action}{A presented nonabelian simple section}{A small faithful action of its automorphism group}{lem:compact-action}
+\Procedure{Invariant subspace}{Endomorphisms given by matrices}{A minimal nonzero common invariant subspace}{cor:matrix-list}
+\Procedure{Conjugate displacements}{A nonprincipal cocycle in the minimal normal case}{A table on displacements of three-cycles}{lem:displacement-table}
+\Procedure{Linear model}{A listed simple group outside the natural alternating family}{A classical cover or a bound in terms of the minimum index}{prop:linear-model}
+\Procedure{Frames}{A subgroup on named linear positions}{The join generated by perfect groups of small movement}{lem:frame-generation}
+\Procedure{Moving positions}{An action permuting linear positions}{Generators of the join of all eligible groups}{lem:moving-join}
+\Procedure{Solvable subgroup}{A subgroup on linear positions}{The join and a solvable subgroup with bounded joint index}{prop:linear-index}
+\AlgorithmBlock{Cyclic spaces on named positions}
+\Procedure{Prescribed label}{A cyclic comparison and a fixed group element}{A correcting unit or failure}{lem:named-operations}
+\Procedure{Stacking a basis}{Two subspaces of the same rank}{One cyclic comparison on a direct sum}{lem:named-stack}
+\Procedure{Irreducible sections}{A cyclic comparison}{Subspace comparisons of bounded total charge}{prop:prime-dimension}
+\Procedure{Central kernel}{A change of group through a central section}{New cyclic comparisons with a dimension bound}{prop:kernel-dimension}
+\Procedure{Batch rows}{An aligned comparison and a set of marked positions}{Comparisons for row algebras and the sum of squared dimensions}{prop:row-squares}
+\Procedure{Frame tree}{A cyclic comparison on active and passive factors}{Residual comparisons and their total weight bound}{prop:frame-tree}
+\Procedure{Small sections}{A comparison with bounded simple sections}{The full transporter after a bounded number of changes}{prop:small-terminal}
+\Procedure{Two representations}{A residual comparison with the movement gap}{A new product with smaller quadratic weight}{prop:two-change}
+\Procedure{Named positions}{A projective action of the actual label group}{The transporter and a correcting unit on success}{thm:named}
+\Procedure{Named subspaces}{Two subspaces under the same field hypotheses}{The full subspace transporter}{cor:named-subspace}
+\end{ProcedureList}
+
+\clearpage
+\begin{ProcedureList}
+\AlgorithmBlock{Rational families in different characteristics}
+\Procedure{Descent}{A power admitting a permutation embedding}{A family of rational dual lines from fixed spaces}{lem:dual-descent}
+\Procedure{Special linear}{A large model and a projective action}{A spanning orbit in the dual}{prop:rational-linear}
+\Procedure{Unitary and symplectic}{A large model and a projective action}{Rational lines spanning the dual square or fourth power}{prop:rational-symplectic}
+\Procedure{Orthogonal lift}{A projective action and an additive subgroup}{An equivariant additive lift}{lem:orthogonal-lift}
+\Procedure{Orthogonal orbit}{A large orthogonal model}{A spanning orbit of rational dual lines}{prop:rational-orthogonal}
+\Procedure{Refined coordinates}{The slots of a homogeneous leaf}{Surjections, labels and genuine transitions}{lem:rational-refinement}
+\AlgorithmBlock{Comparisons on moving positions}
+\Procedure{Light positions}{A comparison with light positions only}{All solutions with the given coefficient algebra}{lem:light-only}
+\Procedure{Heavy positions}{A batch containing the named heavy positions and a light subset}{The span coset in the full batch group}{lem:heavy-spans}
+\Procedure{Marked rows}{A branch and its span coset}{The relaxed entry with subgroup relations restored}{lem:marked-rows}
+\Procedure{Scalar comparison}{Two lines and a group on the positions}{The full line transporter}{thm:scalar}
+\Procedure{Coordinate cover}{A refined coordinate at a fixed label}{A covering group and the full preimage of the restricted action}{prop:coordinate-cover}
+\Procedure{Coordinate entry}{An ordered pair of labels and two coordinate vectors}{Exact transports with the first scalar restored}{prop:exact-coordinate}
+\Procedure{Ordinary transport}{A simple module with a permutation source}{All vector matches after the second scalar test}{thm:sharp-ordinary}
+\AlgorithmBlock{Three algorithms for the output in \eqref{eq:graph-output}}
+\Procedure{First bound}{The graph words}{Both groups and a possible map by local enumeration}{proof:first-fpt}
+\Procedure{Second bound}{The graph words}{The same output by subspace restriction}{proof:linear}
+\Procedure{Final bound}{The graph words}{The same output by refined coordinate comparisons}{proof:main}
 \end{ProcedureList}

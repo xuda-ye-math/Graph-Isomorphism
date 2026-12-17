@@ -4,7 +4,6 @@ imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/3_services.md
   - ../3_algebra/1_fields.md
-  - ../4_tables/2_wreath.md
 ---
 
 # Chief factors and tensor coordinates
@@ -16,7 +15,7 @@ We will solve affine transport relative to intersection in short wreath products
 <a id="7_vectors/1_slots::def::transport_data"></a>`def::transport_data` << [2_groups/1_presentations::def::presentation](../2_groups/1_presentations.md#2_groups/1_presentations::def::presentation), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection), [3_algebra/1_fields::def::field_data](../3_algebra/1_fields.md#3_algebra/1_fields::def::field_data), [2_groups/1_presentations::def::parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters), [2_groups/3_services::def::wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
 **Definition (Relative vector transport).**
-Let $G\in\widehat\Gamma_d$ be a permutation quotient. For a section $H$ of $G$ seek all $h\in H$ taking one specified vector to another under a given action. Return the empty set or a right coset of the source stabilizer. Use the input measure $N$ from [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes) including the characteristic $p$ by value. Write $\eta=\eta_d$ for the bound of [parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters). We account separately for work and for the number and size of short requests over $G$.
+Let $G\in\widehat\Gamma_d$ be a permutation quotient. For a section $H$ of $G$ seek all $h\in H$ taking one specified vector to another under a given action. Return the empty set or a right coset of the source stabilizer. Use the input measure $N$ from [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes) including the characteristic $p$ by value. Write $\eta=\eta_d$ for the bound of [parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters). We count compatible tables over sections of $G$ and their rows before substituting the algorithm for short requests. We bound the work and the length of the written data separately.
 
 ---
 
@@ -74,7 +73,7 @@ The algebras $A_i$ are semisimple, with $A_0=E$ and $A_c=\operatorname{End}_E(V)
                      \quad\text{in }V_\lambda
    $$
 
-   recursively and multiply the answer by $t$. Composition, inversion and the required movements give compatible entries. Apply [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables). A single returned element satisfies all component equalities. Their direct sum is exactly $x\rho(h)=y$ in $V_D$, which is equivalent to the equality over $E$ by injectivity of scalar extension. $\blacksquare$
+   recursively and multiply the answer by $t$. Composition, inversion and the required movements give compatible entries. Submit this one table on $z$ rows in the current group. Every element returned satisfies all component equalities simultaneously. Their direct sum is exactly $x\rho(h)=y$ in $V_D$, which is equivalent to the equality over $E$ by injectivity of scalar extension. $\blacksquare$
 
 ---
 

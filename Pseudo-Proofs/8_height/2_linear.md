@@ -18,7 +18,7 @@ All height estimates in this module are conditional on the earlier levels of the
 <a id="8_height/2_linear::lem::elementary"></a>`lem::elementary` << [8_height/1_prices::def::price](1_prices.md#8_height/1_prices::def::price)
 
 **Lemma (A projective degree for alternating groups).**
-If $A_t$ with $t\ge5$ embeds in $\operatorname{PGL}_m(q)$ then $t\le16m$. For any nonabelian simple $T$ embedded there, $\omega(T)\le C_*m\sqrt{\log q}$.
+If $A_t$ with $t\ge5$ embeds in $\operatorname{PGL}_m(q)$ then $t\le16m$. For any nonabelian simple $T$ embedded there, $\varpi(T)\le C_*m\sqrt{\log q}$.
 
 **Proof.**
 
@@ -94,10 +94,10 @@ Induct on $|G|$. The trivial group is immediate. Write $n=\log|G|\ge1$ and $l=\l
 
 2. **Pay for each type.** Use $K/Z$ as the witness in $G/Z$ at level $l-1$. For one of its types $T^r$ write $x=\log|T|$, so $rx\le k$. The action required in [height_data](1_prices.md#8_height/1_prices::def::height_data) factors through $G/K$.
 
-   - If $r\ge\sqrt n$, then $\omega(T)\le x\le k/\sqrt n$. The preceding saving gives $h(G/K)+\omega(T)\le l-1$. Pass to the action quotient by the inductive range.
+   - If $r\ge\sqrt n$, then $\varpi(T)\le x\le k/\sqrt n$. The preceding saving gives $h(G/K)+\varpi(T)\le l-1$. Pass to the action quotient by the inductive range.
    - If $r<\sqrt n$, the permutation image has integral mass at most $10r$ by [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size). For type I its additional kernel embeds into a product of outer groups and has derived length at most four by [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer). Thus the required action has height at most $10r+4$. The applications of the mass and extension bounds are valid because
      $$
-             10r+4+\omega(T)\le10\sqrt n+4+p(G)\le l-1 .
+             10r+4+\varpi(T)\le10\sqrt n+4+p(G)\le l-1 .
      $$
 
 3. **Restore the center.** The quotient above the witness has height at most $l-2$, and step 2 gives the required height for every type. Hence $h(G/Z)\le l-1$. Since $Z$ is abelian, the extension inequality through level $l\le j-1$ gives $h(G)\le l$. $\blacksquare$
@@ -196,11 +196,11 @@ $$
 <a id="8_height/2_linear::lem::proper_nonalt"></a>`lem::proper_nonalt` << [8_height/1_prices::def::price](1_prices.md#8_height/1_prices::def::price), [8_height/1_prices::def::height_data](1_prices.md#8_height/1_prices::def::height_data), [8_height/1_prices::def::induction](1_prices.md#8_height/1_prices::def::induction)
 
 **Lemma (Nonalternating type II projection).**
-Assume $\mathcal I(j)$ and let $T$ be a nonalternating type II simple group of price at most $j$. If $H\le\operatorname{Aut}(T)$ does not contain the inner group $T$, then $h(H)\le\omega(T)-1$.
+Assume $\mathcal I(j)$ and let $T$ be a nonalternating type II simple group of price at most $j$. If $H\le\operatorname{Aut}(T)$ does not contain the inner group $T$, then $h(H)\le\varpi(T)-1$.
 
 **Proof.**
 
-Put $U=H\cap T<T$, $n=\log|T|$ and $w=\omega(T)$. By [nonalternating](1_prices.md#8_height/1_prices::lem::nonalternating), $n>C_*^2$ and $w\ge C_*\sqrt n-2$. We prove $h(U)\le w-5$, reserving four levels for $H/U$ by [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer).
+Put $U=H\cap T<T$, $n=\log|T|$ and $w=\varpi(T)$. By [nonalternating](1_prices.md#8_height/1_prices::lem::nonalternating), $n>C_*^2$ and $w\ge C_*\sqrt n-2$. We prove $h(U)\le w-5$, reserving four levels for $H/U$ by [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer).
 
 1. **No dominant price.** If $p(U)\le(63/64)C_*\sqrt n$, then
    $$
@@ -216,7 +216,7 @@ Put $U=H\cap T<T$, $n=\log|T|$ and $w=\omega(T)$. By [nonalternating](1_prices.m
    The first estimate uses $x\le\log|U|$ and the order bound for $T$. The price difference satisfies
    $$
    \begin{aligned}
-          w-\omega(S)&\ge C_*(\sqrt n-\sqrt x)-2\\
+          w-\varpi(S)&\ge C_*(\sqrt n-\sqrt x)-2\\
                   &\ge C_*a/(2\sqrt n)-2\ge q+9 ,
    \end{aligned}
    $$
@@ -228,7 +228,7 @@ Put $U=H\cap T<T$, $n=\log|T|$ and $w=\omega(T)$. By [nonalternating](1_prices.m
 
    Use $S=B/A$ as the witness in $U/A$. Its permutation action on one coordinate is trivial. Any additional outer image has height at most four. Thus [height_data](1_prices.md#8_height/1_prices::def::height_data) gives
    $$
-      h(U/A)\le\max\{1+h(U/B),\,\omega(S)+4\}.
+      h(U/A)\le\max\{1+h(U/B),\,\varpi(S)+4\}.
    $$
    Both terms are at most $w-5-q$. The extension by $A$ adds at most $q$, proving $h(U)\le w-5$.
 
@@ -239,11 +239,11 @@ In either case the last extension by $H/U$ has total height at most $w-1\le j-1$
 <a id="8_height/2_linear::lem::primitive_alt"></a>`lem::primitive_alt` << [8_height/1_prices::def::price](1_prices.md#8_height/1_prices::def::price), [8_height/1_prices::def::height_data](1_prices.md#8_height/1_prices::def::height_data), [8_height/1_prices::def::induction](1_prices.md#8_height/1_prices::def::induction)
 
 **Lemma (Nonnatural primitive projections).**
-Assume $\mathcal I(j)$ and let $A_t$ be of type II with $\omega(A_t)\le j$. For $2\le s\le t$ let $D\le S_s$ be primitive and not contain $A_s$. Then $h(D)\le\omega(A_t)-1$.
+Assume $\mathcal I(j)$ and let $A_t$ be of type II with $\varpi(A_t)\le j$. For $2\le s\le t$ let $D\le S_s$ be primitive and not contain $A_s$. Then $h(D)\le\varpi(A_t)-1$.
 
 **Proof.**
 
-By [dyadic](1_prices.md#8_height/1_prices::lem::dyadic), $B(t)\ge C_{\rm alt}(\log t-3/2)-1$. By [crossing](1_prices.md#8_height/1_prices::lem::crossing), $\log t>41$ and $\omega(A_t)\ge B(t)-2$. We check that the bounds from the two alternatives of [primitive_order](../2_groups/3_services.md#2_groups/3_services::lem::primitive_order) are each at most $B(t)-3$. This ensures that all height estimates used below are available through level $j-1$.
+By [dyadic](1_prices.md#8_height/1_prices::lem::dyadic), $B(t)\ge C_{\rm alt}(\log t-3/2)-1$. By [crossing](1_prices.md#8_height/1_prices::lem::crossing), $\log t>41$ and $\varpi(A_t)\ge B(t)-2$. We check that the bounds from the two alternatives of [primitive_order](../2_groups/3_services.md#2_groups/3_services::lem::primitive_order) are each at most $B(t)-3$. This ensures that all height estimates used below are available through level $j-1$.
 
 1. **Small order.** If $\log|D|\le512\log^2s$, then [nonalternating](1_prices.md#8_height/1_prices::lem::nonalternating) bounds every composition factor price by $C_*\sqrt{512}\log s$. Thus
    $$
@@ -252,9 +252,9 @@ By [dyadic](1_prices.md#8_height/1_prices::lem::dyadic), $B(t)\ge C_{\rm alt}(\l
    $$
    Apply [coarse](#8_height/2_linear::lem::coarse).
 
-2. **Product action.** Otherwise $D\le S_v\wr S_r$ with $v\ge5$, $v\le2\sqrt s$ and $r\le\log s$. The height of $S_v$ is at most $1+\omega(A_v)$ by extension, and the height of $S_r$ is at most $10r$ by [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size) and the integral mass bound. For the wreath product, first form the direct product of $r$ copies of $S_v$ and then extend by $S_r$. The resulting bound is
+2. **Product action.** Otherwise $D\le S_v\wr S_r$ with $v\ge5$, $v\le2\sqrt s$ and $r\le\log s$. The height of $S_v$ is at most $1+\varpi(A_v)$ by extension, and the height of $S_r$ is at most $10r$ by [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size) and the integral mass bound. For the wreath product, first form the direct product of $r$ copies of $S_v$ and then extend by $S_r$. The resulting bound is
    $$
-          1+\omega(A_v)+10r
+          1+\varpi(A_v)+10r
           \le 1+C_{\rm alt}(1+\tfrac12\log t)+10\log t
           \le B(t)-3 .
    $$
@@ -265,14 +265,14 @@ By [dyadic](1_prices.md#8_height/1_prices::lem::dyadic), $B(t)\ge C_{\rm alt}(\l
 <a id="8_height/2_linear::lem::proper_alt"></a>`lem::proper_alt` << [def::large](#8_height/2_linear::def::large), [8_height/1_prices::def::height_data](1_prices.md#8_height/1_prices::def::height_data), [8_height/1_prices::def::induction](1_prices.md#8_height/1_prices::def::induction)
 
 **Lemma (Alternating projections without a large support).**
-Assume $\mathcal I(j)$ and let $A_t$ be of type II with $\omega(A_t)\le j$. A subgroup $H\le S_t$ without a large support at threshold $\lambda_2$ satisfies $h(H)\le\omega(A_t)-1$. This applies also if large supports are excluded at threshold $\lambda$.
+Assume $\mathcal I(j)$ and let $A_t$ be of type II with $\varpi(A_t)\le j$. A subgroup $H\le S_t$ without a large support at threshold $\lambda_2$ satisfies $h(H)\le\varpi(A_t)-1$. This applies also if large supports are excluded at threshold $\lambda$.
 
 **Proof.**
 
 1. **Orbit projections.** Take the actions of $H$ on its individual orbits. For an orbit of size $s\le\lambda_2t$ and $s\ge5$ use
 
    $$
-                    h(S_s)\le1+\omega(A_s)\le\omega(A_t)-2
+                    h(S_s)\le1+\varpi(A_s)\le\varpi(A_t)-2
    $$
 
    by [crossing](1_prices.md#8_height/1_prices::lem::crossing). For smaller sizes use the bound by integral mass. These estimates hold within the known range.
@@ -282,7 +282,7 @@ Assume $\mathcal I(j)$ and let $A_t$ be of type II with $\omega(A_t)\le j$. A su
    For a primitive projection now apply [primitive_alt](#8_height/2_linear::lem::primitive_alt). For an imprimitive projection write $s=ab$ with $a,b\ge2$. Its block kernel embeds in a product of copies of $S_a$, with top in $S_b$. For $q=a,b$ we have $h(S_q)\le1+B(q)$ by the alternating price for $q\ge5$ and by the small integral mass bound otherwise. By [dyadic](1_prices.md#8_height/1_prices::lem::dyadic) the sum is at most
    $$
         2+B(a)+B(b)\le 2+B(s)-C_{\rm alt}/2
-                 \le B(t)-3\le\omega(A_t)-1.
+                 \le B(t)-3\le\varpi(A_t)-1.
    $$
 
    This allows each use of the inductive range. Finally $H$ embeds in the product of the orbit images. Product and subgroup closure through $j-1$ give the conclusion. $\blacksquare$

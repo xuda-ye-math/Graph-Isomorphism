@@ -23,7 +23,7 @@ M. Furst, J. Hopcroft and E. Luks, [Polynomial-time algorithms for permutation g
 
 W. M. Kantor and E. M. Luks, [Computing in quotient groups](https://pages.uoregon.edu/kantor/PAPERS/quotient.pdf), *STOC* (1990), 524–534. See the [list of problems](https://pages.uoregon.edu/kantor/PAPERS/quotient.pdf#page=4) on pp. 526–527. P10(iii) gives faithful representations of composition factors, P11(iii) gives a chief series, and P12 identifies the simple type. P13(i),(iii) construct a Sylow subgroup and normalize a Sylow subgroup of a normal subgroup in the ambient group.
 
-For intersections under normalization P4(i) suffices. The proof uses neither P4(iii) nor P7. For centralizers of normalized sections we use P6(i), restated by Luks and Miyazaki as Lem. 3.2. For linear kernels we use their Lem. 3.16. This avoids appealing to the deferred proofs of P9(ii)–(iii).
+For intersections under normalization P4(i) suffices. Our algorithm makes no direct call to P4(iii) or P7. For centralizers of normalized sections we use P6(i), restated by Luks and Miyazaki as Lem. 3.2. For linear kernels we use their Lem. 3.16. This avoids appealing to the deferred proofs of P9(ii)–(iii).
 
 ---
 
@@ -59,7 +59,7 @@ For the corollary choose a prime divisor of the permutation degree. In the theor
 
 <a id="references::ref::Babai"></a>`ref::Babai`
 
-L. Babai, [Graph isomorphism in quasipolynomial time](https://arxiv.org/abs/1512.03547), *STOC* (2016). The references here are to the author's [revision 2.5](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=5), dated 2 November 2018. Thm. 1.1.1 gives quasipolynomial time for string isomorphism with a permutation group specified by generators. See Section 1.1.2 and [Section 11.1](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=79) for the coset formulation. This theorem alone suffices for the asymptotic graph bound.
+L. Babai, [Graph isomorphism in quasipolynomial time](https://arxiv.org/abs/1512.03547), *STOC* (2016). The references here are to the author's [revision 2.5](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=5), dated 2 November 2018. Thm. 1.1.1 gives quasipolynomial time for string isomorphism with a permutation group specified by generators. See Section 1.1.2 and [Section 11.1](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=79) for the coset formulation. The cubic logarithmic exponent needed for the sharper degree dependence is the one in the analysis by Helfgott below.
 
 ---
 
@@ -137,4 +137,88 @@ S. Law, [Representation Theory of Symmetric Groups](https://math.berkeley.edu/~l
 
 <a id="references::ref::HLM"></a>`ref::HLM`
 
-Z. Halasi, M. W. Liebeck and A. Maróti, [Base sizes of primitive groups: bounds with explicit constants](https://doi.org/10.1016/j.jalgebra.2018.10.043), *Journal of Algebra* **521** (2019), 16–43. [Cor. 1.3 in the preprint](https://arxiv.org/pdf/1802.06972v1#page=2) gives a base of size at most $\max(\sqrt n,25)$ for a primitive group of degree $n$ missing $A_n$. Only existence is used.
+Z. Halasi, M. W. Liebeck and A. Maróti, [Base sizes of primitive groups: bounds with explicit constants](https://doi.org/10.1016/j.jalgebra.2018.10.043), *Journal of Algebra* **521** (2019), 16–43. [Cor. 1.3 in the preprint](https://arxiv.org/pdf/1802.06972v1#page=2) gives a base of size at most $\max(\sqrt n,25)$ for a primitive group of degree $n$ missing $A_n$. Only existence of the base is used. We also use [Prop. 5.9](https://arxiv.org/pdf/1802.06972v1#page=16) for the strong-base alternative and the [field reduction in the proof of Thm. 5.4](https://arxiv.org/pdf/1802.06972v1#page=17).
+
+---
+
+<a id="references::ref::BLS"></a>`ref::BLS`
+
+T. C. Burness, M. W. Liebeck and A. Shalev, [Generation and random generation from simple groups to maximal subgroups](https://doi.org/10.1016/j.aim.2013.07.009), 2013. [Thm. 1](https://www.ma.imperial.ac.uk/~mwl/maxgenfinal.pdf#page=2) gives four generators for every maximal subgroup of a finite simple group.
+
+---
+
+<a id="references::ref::BEJ"></a>`ref::BEJ`
+
+A. Ballester-Bolinches, R. Esteban-Romero and P. Jiménez-Seral, [Maximal subgroups of small index of finite almost simple groups](https://arxiv.org/abs/2203.16976). [Theorem A(4)](https://arxiv.org/pdf/2203.16976#page=4) bounds the order of the outer automorphism group of a nonabelian simple group by three times the binary logarithm of its least proper subgroup index. The restrictions in part (5) concern a sharper bound.
+
+---
+
+<a id="references::ref::Guo"></a>`ref::Guo`
+
+Z. Guo, [$\mathcal P$-schemes and deterministic polynomial factoring over finite fields](https://arxiv.org/abs/1706.10028). [Thm. 8.1](https://arxiv.org/pdf/1706.10028#page=207) recalls the classification of finite simple groups. Only the list of families is used.
+
+---
+
+<a id="references::ref::DKST"></a>`ref::DKST`
+
+B. Das, A. Kumar, S. Sharma and D. Thakkar, [Linear space data structures for finite groups with constant query-time](https://arxiv.org/abs/2303.01957). [Thm. 7(iii) in the preprint](https://arxiv.org/pdf/2303.01957#page=11) specifies the classical families. We use the odd orthogonal representative in odd characteristic, with the symplectic series covering the corresponding even characteristic groups.
+
+---
+
+<a id="references::ref::Harrigan"></a>`ref::Harrigan`
+
+K. Harrigan, [Aschbacher's theorem for the general linear group](https://arxiv.org/abs/2112.02430). [Lem. 0.1.13](https://arxiv.org/pdf/2112.02430#page=9) and [Definitions 0.2.7–0.2.8](https://arxiv.org/pdf/2112.02430#page=12) give the form types, isometry groups and their projective versions.
+
+---
+
+<a id="references::ref::GPS"></a>`ref::GPS`
+
+N. Gill, L. Pyber and E. Szabó, [A generalization of a theorem of Rodgers and Saxl for simple groups of bounded rank](https://arxiv.org/abs/1901.09255). [Prop. 2.3](https://arxiv.org/pdf/1901.09255#page=2) bounds the order of a finite simple group of Lie type of rank $s$ by the $8s^2$ power of its least nontrivial complex representation degree.
+
+---
+
+<a id="references::ref::HJ"></a>`ref::HJ`
+
+M. Hajiaghayi and M. JafariRaviz, [Deterministic $n^{O(\log n)}$ graph isomorphism algorithm via inherited decompositions](https://arxiv.org/abs/2611.01399v2), preprint, version 2 (2026). We use [Prop. 7.2](https://arxiv.org/pdf/2611.01399v2#page=24) for arbitrary permutation groups by generators, including the subgroup in the answer and the polynomial in the description length. The bounded-degree result [Thm. 1.1](https://arxiv.org/pdf/2611.01399v2#page=2) is used only for comparison.
+
+---
+
+<a id="references::ref::AB"></a>`ref::AB`
+
+S. H. Alavi and T. C. Burness, [Large subgroups of simple groups](https://arxiv.org/abs/1311.6733v2). We use the classical order estimates in Lem. 4.2 and Cor. 4.3, the geometric types of [Sect. 4.2](https://arxiv.org/pdf/1311.6733v2#page=8), the lists in Props. 4.7, 4.17, 4.22 and 4.23 and the exclusion in [Cor. 4.31](https://arxiv.org/pdf/1311.6733v2#page=20). The application of the lists is only in natural dimension at least 32. The construction of a chain inside an arbitrary subgroup is given here.
+
+---
+
+<a id="references::ref::BS"></a>`ref::BS`
+
+T. C. Burness and Á. Seress, [On Pyber's base size conjecture](https://arxiv.org/abs/1309.5584v2), [Thm. 2.5](https://arxiv.org/pdf/1309.5584v2#page=5). For a primitive permutation group of degree $n$ other than $A_n,S_n$, four distinguished colors suffice to leave just the identity.
+
+---
+
+<a id="references::ref::DHM"></a>`ref::DHM`
+
+H. Duyan, Z. Halasi and A. Maróti, [A proof of Pyber's base size conjecture](https://arxiv.org/abs/1611.09487v2). For the convention on natural projective classical actions see [Sect. 3.3](https://arxiv.org/pdf/1611.09487v2#page=17) and the discussion preceding Thm. 3.17. We use the explicit tensor statement of Halasi, Liebeck and Maróti.
+
+---
+
+<a id="references::ref::NS"></a>`ref::NS`
+
+N. Nikolov and D. Segal, [On finitely generated profinite groups, II. Products in quasisimple groups](https://arxiv.org/abs/math/0604400v1). For the order of the Schur multiplier of a simple group of Lie type and the quotient description of its perfect central covers see the [end of Sect. 2](https://arxiv.org/pdf/math/0604400v1#page=8). We use the bound by 48 outside the two linear series, and the rank-plus-one bound in those series away from finitely many exceptions.
+
+---
+
+<a id="references::ref::Collins"></a>`ref::Collins`
+
+M. J. Collins, [Modular analogues of Jordan's theorem for finite linear groups](https://arxiv.org/abs/0709.3245), [Thm. A](https://arxiv.org/pdf/0709.3245#page=2). For a finite linear group in characteristic $p$ in dimension $a\ge71$, after dividing by the normal $p$-core there is an abelian normal subgroup whose product with the components of Lie type in characteristic $p$ has index at most $(a+2)!$. We apply the result over the algebraic closure and use the trivial order bound below that dimension.
+
+---
+
+<a id="references::ref::Nguyen"></a>`ref::Nguyen`
+
+H. N. Nguyen, [Quasisimple classical groups and their complex group algebras](https://arxiv.org/abs/1108.2896v1). The [proof of Lem. 2.4](https://arxiv.org/pdf/1108.2896v1#page=3) records the exceptional multipliers and the simply connected covers away from them. For the ordinary special linear, special unitary and symplectic covers see also the proofs of Lems. 3.2, 4.1 and 5.1. We use these group identifications only in natural dimension at least 16.
+
+---
+
+<a id="references::ref::GLT"></a>`ref::GLT`
+
+R. M. Guralnick, M. Larsen and P. H. Tiep, [Character levels and character bounds. II](https://arxiv.org/abs/1904.08070v2), [proofs of Thms. 3.5–3.6](https://arxiv.org/pdf/1904.08070v2#page=8). Background for the parabolic and character-orbit arguments. The embeddings used for the modular representations are proved here.

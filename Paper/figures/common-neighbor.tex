@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    vertex/.style={circle,draw=Ink,fill=white,text=Ink,line width=.65pt,
+                    inner sep=0pt,minimum size=18pt},
+    level/.style={text=Ink,anchor=west,font=\footnotesize}]
+  \coordinate (r) at (0,0);
+  \coordinate (a) at (-2,-1.3);
+  \coordinate (b) at (0,-1.3);
+  \coordinate (c) at (2,-1.3);
+  \coordinate (x) at (-1,-2.94);
+  \coordinate (y) at (2,-2.94);
+  \foreach \i in {a,b,c} \draw[gi edge] (r)--(\i);
+  \foreach \i in {-2,0,2} \draw[gi edge] (\i,-1.3)--(\i,-2.01);
+  \draw[gi edge] (2,-2.01)--(y);
+  \draw[Accent,line width=1.4pt] (-2,-2.01)--(x)--(0,-2.01);
+  \draw[Ink!46,densely dashed] (-3.0,-2.01)--(5.6,-2.01);
+  \node[vertex,fill=Ink,text=white] at (r) {$r$};
+  \foreach \i in {a,b,c,x,y} \node[vertex] at (\i) {$\i$};
+  \node[level] at (3.1,0) {Root};
+  \node[level] at (3.1,-1.3) {Six choices};
+  \node[level] at (3.1,-2.94) {Two choices};
+\end{tikzpicture}

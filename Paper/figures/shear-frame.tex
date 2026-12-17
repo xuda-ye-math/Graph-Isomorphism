@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink,
+    vec/.style={-{Stealth[length=5pt]},line width=1pt,draw=Accent},
+    axis/.style={-{Stealth[length=4pt]},line width=.55pt,draw=Ink!70}]
+  \begin{scope}[shift={(-3.5,0)}]
+    \coordinate (o) at (0,0);
+    \filldraw[fill=Accent!8,draw=Accent!50]
+          (-2.48,-.66)--(1.35,-.66)--(2.48,.66)--(-1.35,.66)--cycle;
+    \draw[axis] (o)--(0,2.22) node[above] {$Fe_1$};
+    \draw[axis] (o)--(.94,1.12) node[above left] {$Fe_3$};
+    \draw[vec] (-2.02,0)--(2.08,0) node[right] {$Fe_2$};
+    \draw[Ink!70,densely dashed] (o)--(1.65,1.58);
+    \draw[vec] (0,1.58)--node[above] {$xg-x$}(1.65,1.58);
+    \fill (0,1.58) circle (1.5pt) node[left] {$x=e_1$};
+    \fill (1.65,1.58) circle (1.5pt) node[right] {$xg$};
+    \node at (0,-1.15) {$V^g=\ker e_1^*$};
+  \end{scope}
+  \begin{scope}[shift={(3.5,0)}]
+    \draw[axis] (-1.93,0)--(2,0) node[right] {$Fe_2^*$};
+    \draw[axis] (-.55,-.64)--(.95,1.12) node[right] {$Fe_3^*$};
+    \draw[vec] (0,-.59)--(0,2.22) node[above] {$Fe_1^*$};
+    \node[align=left,anchor=east] at (-.25,1.5) {annihilator\\of $V^g$};
+    \fill (0,0) circle (1.5pt);
+    \node at (0,-1.15) {$(V^g)^\perp=F e_1^*$};
+  \end{scope}
+\end{tikzpicture}

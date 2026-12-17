@@ -2,6 +2,8 @@
 \addcontentsline{toc}{part}{Preface}
 \markboth{Preface}{}
 
+Suppose someone hands us a bijection between two drawings of a graph and we have checked every edge. How many choices did the person who found it have? Even a drawing with very few edges can admit so many answers that we could spend far longer writing them down than we spent checking the first one.
+
 Before we can count the ways to join a set of points, we have to decide when two drawings show the same arrangement. In 1874 Arthur Cayley \citep{Cayley1874} faced this question in the study of chemical isomers. He drew points for atoms and links for bonds, with a limit on the number of links at a point. A carbon atom could have four. For the hydrocarbons he considered, one could erase all the hydrogen atoms and recover them afterwards by filling the vacant places at each carbon. What remained to be counted, in the case of an open chain with possible branches and only single bonds, were trees of degree at most four.
 
 Here are three drawings on six points. How many trees do they represent?
@@ -10,7 +12,7 @@ Here are three drawings on six points. How many trees do they represent?
 \end{center}
 Each has a unique point of degree three, shown as a filled circle. From that point in $A$ the three ends are one, one and three edges away. In $B$ the distances are one, two and two. No redrawing can change these distances. In $C$ we find the distances of $A$ again, and this time we can give an exact correspondence. Follow the long arm from the marked point in each drawing. The two short arms can be paired either way. Thus there are two trees here, and there are two ways to identify the first drawing with the last.
 
-The distinction between these two counts is useful. A graph is a set of vertices together with a record of which pairs are adjacent. An isomorphism is a one-to-one correspondence between the vertices that preserves this record in both directions. The enumeration problem asks how many graphs remain when we identify isomorphic ones. We are given just two graphs and ask for one such correspondence, if it exists. Much of the work in this paper goes into finding a description of \emph{all} the correspondences between parts of the two graphs.
+The distinction between these two counts is useful. A graph is a set of vertices together with a record of which pairs are adjacent. An isomorphism is a one-to-one correspondence between the vertices that preserves this record in both directions. The enumeration problem asks how many graphs remain when we identify isomorphic ones. We are given two graphs and ask for a description of \emph{all} their correspondences. Even if the drawings represent different graphs, we ask which rearrangements of each drawing preserve it.
 
 Why keep so much information? In a tree, removing a vertex separates its branches. We can compare the branches recursively, beginning at their tips, and exchange branches of the same shape at will. In a graph two branches can meet again. A decision at one end of a long path may then oblige us to make a particular choice at the other. It is easy to imagine having to try all the combinations of the earlier choices. Even a connected graph of degree three can have a great many symmetries.
 
@@ -25,7 +27,7 @@ The change from colors to degrees is substantial. In a connected graph in which 
 \Needspace{13\baselineskip}
 There is a second question hidden in the word \emph{fixed}. Suppose we have proved a bound of $n^{g(d)}$ on graphs of order $n$ and maximum degree at most $d$. We can let the graphs grow while keeping $d$ fixed. But if we ask for one exponent $b$ to serve for every degree, then even a very slow unbounded growth of $g$ matters. Choose a degree with $g(d)>b$. No finite allowance depending on that degree alone can bound $n^{g(d)-b}$ as $n$ grows. Could a different analysis or a different algorithm give a bound of the form
 \begin{equation*}
-                                  f(d)\,n^b
+                                  f(d)\,n^b,
 \end{equation*}
 with $f$ computable and $b$ absolute? This is the question of fixed-parameter tractability. As Neuen \citep[p.~1]{Neuen26} recalls, Downey and Fellows \citep{DF99} asked it for graph isomorphism parameterized by maximum degree in 1999.
 
@@ -37,8 +39,8 @@ The difficulty can arise even when all the operations on a single neighborhood a
 \end{equation*}
 No individual trial need be expensive for the degree to enter the exponent this way. Conversely, quite a costly local search may be affordable if its answer lets the rest of the calculation proceed just once.
 
-This observation suggests separating two questions. How often do we have to solve a local problem? How much does it cost to solve one? In Part~IV we reach a point where we can afford to try every permutation of a set of size at most a constant times $d+1$. The exponent of $n$ is already independent of $d$. In Part~V we ask how much of that search we can avoid. The two arguments meet at a precise requirement on the output of a local comparison. Whatever method we use to find one match, we must be able to tell the next comparison exactly how much freedom remains.
+This observation suggests separating two questions. How often do we have to solve a local problem? How much does it cost to solve one? By the end of Part~IV we can afford to try every permutation in a local comparison. The exponent of $n$ is already independent of $d$. Part~V shows how to examine many permutations at once. Part~VI starts with an apparent loss. Describing the action of a matrix on a basis can take as many bits as describing the whole matrix. We shall specify the images of a few vectors and ask what can still move. Repeating this question on smaller groups leads to a bound quadratic in the number of bits of the degree, in the exponent of two. All three arguments meet at a precise requirement on the output of a local comparison. Whatever method we use to find one match, we must be able to tell the next comparison exactly how much freedom remains.
 
 Return to the three drawings. If a later condition singles out a tip of a short arm in $A$ and one in $C$, a correspondence chosen earlier might fail. Knowing that we can exchange the two short arms answers the new question without a fresh comparison of the trees. In a graph the available exchanges may be linked to one another, and the proof must keep track of the links as well.
 
-We begin with a path. We can read it from either end, and for a long time either way can look right.
+What becomes of these exchanges when two branches meet again? We begin with a graph on six vertices.

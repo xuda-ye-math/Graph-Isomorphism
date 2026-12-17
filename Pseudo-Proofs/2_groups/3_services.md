@@ -12,20 +12,29 @@ We separate local work from the number and size of intersection requests. In the
 
 ## Cost scales and small faithful domains
 
-<a id="2_groups/3_services::def::sizes"></a>`def::sizes` << [2_groups/1_presentations::def::presentation](1_presentations.md#2_groups/1_presentations::def::presentation), [2_groups/1_presentations::def::composition](1_presentations.md#2_groups/1_presentations::def::composition), [2_groups/1_presentations::def::parameters](1_presentations.md#2_groups/1_presentations::def::parameters), [1_model/2_machine::def::dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue)
+<a id="2_groups/3_services::def::sizes"></a>`def::sizes` << [2_groups/1_presentations::def::string_bound](1_presentations.md#2_groups/1_presentations::def::string_bound), [2_groups/1_presentations::def::presentation](1_presentations.md#2_groups/1_presentations::def::presentation), [2_groups/1_presentations::def::composition](1_presentations.md#2_groups/1_presentations::def::composition), [2_groups/1_presentations::def::parameters](1_presentations.md#2_groups/1_presentations::def::parameters), [1_model/2_machine::def::dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue)
 
 **Definition (Parameter estimates).**
-Fix $d\ge5$ and let $N\ge16$ bound the explicit input measure, including $p$ by value when working over a field of characteristic $p$. Use the class $\widehat\Gamma_d$, including its restriction on prime cyclic factors. The denominator of a presentation can be arbitrary. Define
+Fix $d\ge5$ and let $N\ge16$ bound the explicit input measure, including $d$, the permutation degrees, all explicit dimensions and $p$ by value when working over a field of characteristic $p$. Use the class $\widehat\Gamma_d$, including its restriction on prime cyclic factors. The denominator of a presentation can be arbitrary. Define
 $$
-    r_d=\lceil\log(d+2)\rceil,\qquad \mathfrak{q}_d=2^{r_d^2},\qquad \mathfrak{e}_d=2^d.
+    r_d=\lceil\log(d+2)\rceil,\qquad \mathfrak{q}_d=2^{r_d^2},\qquad \mathfrak{s}(d,N)=(d+2)(1+\lceil\log N\rceil).
 $$
-All exponents in bounds on work and calls are absolute. An external request is an internal coset intersection<sup>[intersection](1_presentations.md#2_groups/1_presentations::def::intersection)</sup>. Use the three quantities of [dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue) in order,
-$$
-  \left(\mathfrak{e}_d^{O(1)}N^{O(1)},\ \mathfrak{q}_d^{O(1)}N^{O(1)},\ \mathfrak{q}_d^{O(1)}N^{O(1)}\right).
-$$
-The first entry bounds local work. The last two bound the number of requests and the maximum length of one request. Restricting a request to a section uses full preimages by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). Write $\eta=\eta_d$ as in [parameters](1_presentations.md#2_groups/1_presentations::def::parameters) unless a local bound is specified.
+For a relative calculation separate local work, the number of external requests and the maximum length of one request, in this order as in [dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue). A request is a full coset intersection as in [intersection](1_presentations.md#2_groups/1_presentations::def::intersection) unless a table is specified. Restricting to a section uses full preimages by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). Write $\eta=\eta_d$ as in [parameters](1_presentations.md#2_groups/1_presentations::def::parameters) unless a local bound is specified.
 
-A **small domain** for a nonabelian simple composition factor $T$ of a group in $\Gamma_d$ will mean
+Use a fixed local exponent $\mathsf F(d)$ and a supplied algorithm satisfying [string_bound](1_presentations.md#2_groups/1_presentations::def::string_bound). Use [binary](1_presentations.md#2_groups/1_presentations::lem::binary) for full cosets. Take the exponent $\nu$ so that $r_d^\nu=O(\mathsf F(d))$. The pairs used below are
+$$
+ (\mathsf F(d),\nu)=(d\log(d+2),3),\qquad (d,3),\qquad (r_d^2,2).
+$$
+By [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb) they all satisfy this condition. The first two calculations have the same coordinates and differ in a subspace comparison. The last refines the coordinates and uses matrix groups in a common characteristic. All three use a permutation source.
+
+Say the **count parameter** of a call is $d\le a\le N$ when its three estimates have the form
+$$
+        \bigl(2^{O(\mathsf F(d))}N^{O(1)},\
+                   (a+2)^{O(1)},\ (\mathfrak q_d N)^{O(1)}\bigr).
+$$
+Each use specifies $a$ independently of the length of a record. Counts of continuing calls will use the original cover degrees, dimensions or row counts. The factor $\mathfrak q_d$ is allowed in a list constructed locally. Enumerating this list gives no license to make one external call per entry. For calculations completed entirely inside a node only the total time matters. The exponents are absolute for each of the three implementations.
+
+A **local domain** for a nonabelian simple composition factor $T$ of a group in $\Gamma_d$ will mean
 $$
  \Delta(T)=
  \begin{cases}
@@ -33,18 +42,20 @@ $$
  T & \text{otherwise}.
  \end{cases}
 $$
-A choice of isomorphism is part of the construction in the first case.
+A choice of isomorphism is part of the construction in the first case. The local domain $\Delta(T)$ may have $\mathfrak{q}_d^{O(1)}$ points. This bound alone does not permit a direct binary string test on that domain.
 
 ---
 
 <a id="2_groups/3_services::lem::rates"></a>`lem::rates` << [def::sizes](#2_groups/3_services::def::sizes), [1_model/2_machine::def::dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue)
 
 **Lemma (Fixed compositions).**
-The three bounds in [sizes](#2_groups/3_services::def::sizes) are preserved by a fixed number of substitutions at the same $d$ when all intermediate records presented to the next procedure have size $\mathfrak{q}_d^{O(1)}N^{O(1)}$. A factor bounded by a fixed power of $1+\log N$ in a short domain becomes at most $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$.
+A fixed number of substitutions preserves the three bounds in [sizes](#2_groups/3_services::def::sizes) if the intermediate record lengths are $(\mathfrak q_d N)^{O(1)}$ and each next count parameter is polynomial in the original $a+2$. A degree bounded by a fixed power of $\mathfrak{s}(d,N)$ remains so.
 
 **Proof.**
 
-For $N'\le C\mathfrak{q}_d^aN^b$, a bound $\mathfrak{q}_d^u(N')^v$ becomes at most $C^v\mathfrak{q}_d^{u+av}N^{bv}$. Also $1+\log N'=O(1+r_d^2+\log N)$ and $\mathfrak{q}_d\le \mathfrak{e}_d^{O(1)}$ by [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb). In [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) multiply counts by counts and add the local cost once per occurrence. Only the latter sum uses $\mathfrak{e}_d$. Repeating a fixed number of times leaves fixed exponents. An unbounded recursion requires a separate count. $\blacksquare$
+For $N'\le C\mathfrak{q}_d^uN^v$ a bound $\mathfrak{q}_d^h(N')^k$ becomes at most $C^k\mathfrak{q}_d^{h+uk}N^{vk}$. Also $1+\log N'=O(1+r_d^2+\log N)$, giving $\mathfrak{s}(d,N')\le\mathfrak{s}(d,N)^{O(1)}$. To bound the work assume $a$ at most polynomial in $\mathfrak q_d N$, as one may by taking $N$ to include the dimensions, degrees and row counts. The factor $\mathfrak q_d^{O(1)}$ is absorbed by $2^{O(\mathsf F(d))}$.
+
+Apply [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) to multiply the occurrence counts, using $(a+2)^{O(1)}$ at each interface. Add the work once for each occurrence. This proves the assertion for one substitution and hence for any fixed number. A recursion of unbounded depth needs a separate count. $\blacksquare$
 
 ---
 
@@ -89,7 +100,7 @@ All algorithms below are deterministic.
 
 1. On permutation quotients the following operations take polynomial time in the explicit data. Compute chief and composition series, the solvable radical, Sylow subgroups, normalizers of Sylow subgroups of normal subgroups, linear kernels and centralizers of normalized sections. Inside a nontrivial normal subgroup find one minimal normal subgroup of the ambient group. In a group with trivial solvable radical list all minimal normal subgroups and decompose each into simple direct factors. For $K\trianglelefteq H$ compute a supplement meeting $K$ in a nilpotent subgroup. Compute a solvable subgroup of $H$ of index at most $\beta(H)$.
 2. A nonabelian simple section $T$ in $\Gamma_d$ and its automorphisms have the action on $\Delta(T)$ of degree $\mathfrak{q}_d^{O(1)}$. All identifications and actions needed between copies are computable in $\mathfrak{q}_d^{O(1)}N^{O(1)}$ time.
-3. On a faithful domain of degree at most $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$, binary string transport, diagonal tests and internal intersection take $\mathfrak{e}_d^{O(1)}N^{O(1)}$ time, including pullback.
+3. On a faithful domain of degree at most $\mathfrak{s}(d,N)^{O(1)}$, binary string transport, diagonal tests and internal intersection take $2^{O(\mathsf F(d))}N^{O(1)}$ time, including pullback.
 
 **Proof.**
 
@@ -135,18 +146,13 @@ All algorithms below are deterministic.
 
    In every other case $|T|\le \mathfrak{q}_d^{512}$ by [letters](#2_groups/3_services::lem::letters). Use the elements of $T$ themselves as points, enumerating by generators. Generating pairs exist by [GK](../references.md#references::ref::GK). Testing the two images of one such pair and verifying the products suffices to find an isomorphism between two copies. This also permits listing the automorphisms. The alternating case uses a table only for $|T|\le b^8$.
 
-3. **Diagonal.** Write $m$ for the faithful degree. Use [binary](1_presentations.md#2_groups/1_presentations::lem::binary) on the string domain or [product](1_presentations.md#2_groups/1_presentations::lem::product) on its square. The logarithm of the string cost satisfies
-
+3. **Diagonal.** At faithful degree $m\le\mathfrak{s}(d,N)^{O(1)}$ apply [binary](1_presentations.md#2_groups/1_presentations::lem::binary) or [product](1_presentations.md#2_groups/1_presentations::lem::product) with the choice of [sizes](#2_groups/3_services::def::sizes). The diagonal on a square uses at most $m^2$ positions. By [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb),
    $$
-   \begin{aligned}
-       O(\log^c(m^2+2))
-           &\le O\bigl((r_d^2+\log(1+\log N))^c\bigr)\\
-           &\le O\bigl(r_d^{2c}\bigr)+O\bigl(\log^c(1+\log N)\bigr)\\
-           &\le O(d)+O(\log N).
-   \end{aligned}
+       \log^\nu(m^2+2)
+            =O\bigl(r_d^\nu+\log^\nu(2+\log N)\bigr)
+            =O(\mathsf F(d)+\log N).
    $$
-
-   The first step substitutes the degree bound, the second uses $(a+b)^c\le 2^{c-1}(a^c+b^c)$, and the third uses [absorb](1_presentations.md#2_groups/1_presentations::lem::absorb). Reading, compressing and lifting records of length polynomial in $m,N$ also fits $\mathfrak{e}_d^{O(1)}N^{O(1)}$.
+   Reading, compressing and lifting polynomially many records of size polynomial in $m,N$ fits the same time allowance.
 
    An internal intersection of $Au$ and $Bv$ on this domain is obtained by imposing the diagonal on $(A\times B)(u,v)$, then projecting. For a correlated pair coset use its actual subgroup in the string call. In both cases lift the entire answer by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). $\blacksquare$
 
@@ -159,18 +165,20 @@ All algorithms below are deterministic.
 **Definition (Short wreath product).**
 For a group $H\in\widehat\Gamma_d$ let a request of short length over $H$ be intersection in a section of
 $$
-                   (H\times Z)\wr S_q,\qquad 1\le q\le d,
+                   (H\times Z)\wr W,\qquad W\le S_q,\qquad 1\le q\le (d+2)^{O(1)},
 $$
-where $Z\in\widehat\Gamma_d$ has a supplied faithful domain of degree $\mathfrak{q}_d^{O(1)}(1+\log N)^{O(1)}$. The group $Z$ can be trivial. Wreath products use the imprimitive action. A tuple of local maps $(u_i)_{i\in I}$ followed by a permutation $\pi$ of $I$ multiplies a second such pair $(v,\sigma)$ to give local maps $u_i v_{i^\pi}$ and permutation $\pi\sigma$.
+where $W,Z\in\widehat\Gamma_d$ and $Z$ has a supplied faithful domain of degree $\mathfrak{s}(d,N)^{O(1)}$. The group $Z$ can be trivial. Take $W=S_q$ when $q\le d$ if desired. For $q>d$ we will supply an actual row group in the required class.
 
-In lifting over a subgroup $H_1\le H$ with denominator $H_2$, the group $(H_1/H_2)\wr S_q$ is the quotient of $H_1\wr S_q$ by $H_2^q$. More generally these products are represented on $q$ copies of the given covers, adjoining block points when necessary. The diagonal pairs of images in two such products keep the very same outer permutation.
+The base is a product of $q$ independent copies, so [section](1_presentations.md#2_groups/1_presentations::lem::section) applies to its extension by $W$. Wreath products use the imprimitive action. A tuple of local maps $(u_i)_{i\in I}$ followed by a permutation $\pi$ of $I$ multiplies a second such pair $(v,\sigma)$ to give local maps $u_i v_{i^\pi}$ and permutation $\pi\sigma$.
+
+In lifting over a subgroup $H_1\le H$ with denominator $H_2$, the group $(H_1/H_2)\wr W$ is the quotient of $H_1\wr W$ by $H_2^q$. More generally these products are represented on $q$ copies of the given covers, adjoining block points when necessary. The diagonal pairs of images in two such products keep the very same outer permutation.
 
 ---
 
 <a id="2_groups/3_services::lem::one"></a>`lem::one` << [def::wreath](#2_groups/3_services::def::wreath), [2_groups/1_presentations::def::table](1_presentations.md#2_groups/1_presentations::def::table)
 
 **Lemma (One intersection for a table).**
-A compatible table on $q\ge1$ rows for $H$ can be solved by a single intersection in $H\wr S_q$ and polynomial work. For $q\le d$ this is a request of short length. The reduction also applies to tables in a section of $H$.
+A compatible table on $q\ge1$ rows for $H$ can be solved by a single intersection in $H\wr S_q$ and polynomial work. For $q\le d$ this is a request of short length. One may instead use $H\wr W$ for the actual row image $W$ at polynomial additional cost in the length of a supplied list of $W$. This gives a short request also for $q\le(d+2)^{O(1)}$ when $H\in\widehat\Gamma_d$. Both reductions apply in sections by taking full preimages.
 
 **Proof.**
 
@@ -193,16 +201,18 @@ A compatible table on $q\ge1$ rows for $H$ can be solved by a single intersectio
 
    Indeed a map with outer permutation $\pi$ in this expression has local value $x_i^{-1}u_i y_{i^\pi}$ with $u_i\in U_c$. The indicated base subgroup is normalized by the product of the symmetric groups because they preserve the component assignment. The subgroups $U_c$ can be different for different components.
 
-   To store the displayed expression as a right coset, write $W$ for the subgroup in parentheses. Then $x^{-1}W\tau y=(x^{-1}Wx)(x^{-1}\tau y)$. A generating list consists of the conjugates of one copy of the appropriate $U_c$ at every source row, together with the conjugated within-component transpositions. No enumeration of the row permutations is required.
+   Write $L$ for the subgroup between $x^{-1}$ and $\tau y$. Then $x^{-1}L\tau y=(x^{-1}Lx)(x^{-1}\tau y)$. Its source subgroup has generators obtained from generators of $U_c$ at each source row and within-component transpositions.
 
-3. **Pullback.** Intersect with the image of the injective map $h\mapsto ((h)_{i\in I},\pi(h))$, where $\pi$ is the actual row action. Projection of the answer to its common local value gives exactly the matches, including their full subgroup. Lift the inputs from a section as in [wreath](#2_groups/3_services::def::wreath) and [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). The operations are polynomial in the explicit table and cover sizes. $\blacksquare$
+   For the restricted version search the list of $W$ for a $\tau$ with $I_c^\tau=J_c$ simultaneously for every $c$, rejecting if none exists. Form $W_0$ by listing the elements of $W$ fixing each $I_c$ setwise. Now the admissible top permutations are exactly $W_0\tau$. Replace the symmetric product in $L$ by $W_0$. This subgroup normalizes the independent base since it preserves each assignment of $U_c$. The same local calculation gives precisely the permitted independent choices.
+
+3. **Pullback.** Intersect with the image of the injective map $h\mapsto ((h)_{i\in I},\pi(h))$, where $\pi$ is the actual row action. Projection of the answer to its common local value gives exactly the matches, including their full subgroup. Lift the inputs from a section as in [wreath](#2_groups/3_services::def::wreath) and [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). All operations are polynomial in the explicit data, including the supplied row-image list when used. $\blacksquare$
 
 ---
 
 <a id="2_groups/3_services::lem::paired"></a>`lem::paired` << [def::wreath](#2_groups/3_services::def::wreath), [2_groups/1_presentations::def::intersection](1_presentations.md#2_groups/1_presentations::def::intersection)
 
 **Lemma (Keeping the two projections coupled).**
-An intersection in any section of $(H_1\times H_2)\wr S_q$ reduces to one intersection in $H_1\wr S_q$ and one intersection in $(H_2\wr S_q)^2$, with polynomial preparation. For the second call it suffices to handle a diagonal test.
+An intersection in any section of $(H_1\times H_2)\wr W$ reduces to one intersection in $H_1\wr W$ and one intersection in $(H_2\wr W)^2$, with polynomial preparation. For the second call it suffices to handle a diagonal test.
 
 **Proof.**
 

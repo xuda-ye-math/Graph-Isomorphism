@@ -1,0 +1,226 @@
+\chapter{Cyclic spaces under a change of group}\label{ch:cyclic-spaces}
+\ifoutline\else
+Two commuting involutions can have lifts that anticommute. Over a field of odd characteristic take
+\begin{equation}\label{eq:two-involutions}
+           X=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+           Z=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+Their projective classes generate a group of order four. The class of $X$ is central, yet $X$ exchanges the lines of $(1,1)$ and $(1,-1)$. If we forget this class when projecting the group onto the other factor, we lose an actual motion of the lines. Over the same field $Z$ interchanges the two eigenspaces of $X$.
+
+We will make several changes to the group of labels. At each change we must explain why the action required for the next comparison is defined on the new group. We will also need to know how many comparisons the change produces. Splitting the space into smaller pieces can control this number, provided we keep track of their dimensions over the prime field.
+\fi
+
+\section{Labels and correcting units}\label{sec:named-comparison}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::def::named
+\begin{definition}\label{def:named-comparison}
+Let $P$ be a solvable permutation group and $G_1,\ldots,G_s$ individually listed groups on their regular domains. Give by joint generators a group
+\begin{equation}\label{eq:named-product}
+                          H\Le P\times\prod_{i=1}^sG_i .
+\end{equation}
+An element of $H$ is a \emph{label}. Give $H$ a projective right action on a vector space $V$ over a finite field $F$ of characteristic $p$, with lifts $\rho$ as in \eqref{eq:projective}. Let a unital $F$-algebra $C\Le\End_F(V)$ commute with the lifts. For $x,y\in V$ the \emph{cyclic comparison} asks for the entire set
+\begin{equation}\label{eq:named-task}
+                \{g\in H:(xC)\rho(g)=yC\}.
+\end{equation}
+Return emptiness or a full coset on the joint domains. For a successful representative $g$ also give a \emph{correcting unit} $c\in C^\times$ with $x\rho(g)c=y$.
+\end{definition}
+
+The action is given on $H$ alone. For instance, two equal coordinates might together record the only copy of a simple group in $H$. There need be no prescribed action for changing just one of them. Scalar discrepancies in the lifts can always be absorbed in $C^\times$. If $x=y=0$ every label works and if exactly one vector is zero none works. This includes the zero space by the first rule.
+
+Let $N\Ge16$ bound the explicit lengths, permutation degrees, dimensions, field degrees and $p$ by value. We keep track of three kinds of comparison. For a space of dimension $n$ over a field $K$ of characteristic $p$, put $m=n[K:\F_p]$. Assign a \emph{charge} to each comparison by
+\begin{equation}\label{eq:prime-charges}
+\begin{array}{c|c|c}
+   \text{cyclic comparison}&\text{ordinary subspaces of rank }k&
+                           \text{genuine affine vector comparison}\\ \hline
+                m & km & m .
+\end{array}
+\end{equation}
+A zero charge requires no further request. In an ordinary comparison we ask only that the projective action take one specified subspace to the other. We will use the word charge for this dimension count. The time to process a comparison will depend also on its group.
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::lem::operations
+\begin{lemma}\label{lem:named-operations}
+In \eqref{eq:named-product} one can intersect cosets of subgroups, impose a coset condition on any product projection, test a prescribed label in \eqref{eq:named-task} and recover a correcting unit on success in deterministic polynomial time. The last two operations also apply on invariant subquotients with the indicated actions.
+\end{lemma}
+\begin{proof}
+Use independent labels in the two cosets. At each listed coordinate project the current paired coset to $G_i^2$ and keep the pairs with equal entries. The image has at most $|G_i|^2$ elements. Its intersection with the diagonal is a coset or empty. Take the full preimage in the current paired coset, including its projection kernel. After the last listed coordinate, project to $P^2$. Equality of the permutations means that the pair preserves the diagonal on the Cartesian square of the permutation domain. Use Proposition~\ref{prop:solvable-transport} on its binary characteristic vector under the actual solvable image. Pull back and project onto either label. Lemmas~\ref{lem:presentations-sift} and~\ref{lem:presentations-maps} implement the group operations. The same procedure on the projection, followed by full preimage, imposes a condition there.
+
+For a given $g$ evaluate a lift by a membership program and put $v=x\rho(g)$. Compare $vC$ and $yC$ by ranks. By \eqref{eq:cyclic-units} equality is equivalent to having a unit. Indeed, the solutions of $va=y$ are $a+I$ with $I=\{b\in C:vb=0\}$. Equality of the cyclic spaces gives $aC+I=C$. The column operations of Lemma~\ref{lem:unit-lift} produce a unit modulo the radical in the image of this coset. Lift the adjustment in $I$ by linear equations. Invertibility follows by nilpotence. On a quotient module use the same algebra $C$.
+
+Throughout a sequence of restrictions we translate the target back by a successful representative and work in the source stabilizer. To combine pieces known to form the entire solution coset use Lemma~\ref{lem:presentations-cosets}. We can recover the final unit afresh. We do not need a simultaneous choice of compatible lifts for all the labels.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::lem::stack
+\begin{lemma}\label{lem:named-stack}
+An ordinary comparison of subspaces of rank $k$ reduces to a single cyclic comparison of the same charge and with the same label group.
+\end{lemma}
+\begin{proof}
+Check ranks and handle zero directly. Stack a basis of each subspace on $k$ copies of $V$. Use the same lift on all copies and the full matrix algebra on the copies for $C$. The cyclic space of a stacked basis of $U$ is $U^{\oplus k}$, since each output row can be any linear combination of the basis rows. Thus equality of the two cyclic spaces after acting is exactly the desired comparison. A unit changes only the basis, as on the left of \eqref{eq:two-bases}. The new prime dimension is $km$.
+\end{proof}
+\fi
+
+\section{Sections of a subspace}\label{sec:ordinary-sections}
+\ifoutline\else
+To pass through a kernel it is helpful to work on irreducible spaces. We begin with a genuine affine equation. The advantage of keeping the full labels in \eqref{eq:named-product} is that the same calculation will apply after every restriction.
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::lem::affine
+\begin{lemma}\label{lem:named-affine}
+A genuine affine comparison of charge $m$ reduces to ordinary line comparisons for genuine simple linear actions of total charge at most $m$, with polynomial other work.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:affine-descent} to pass through simple prime-field quotients. At a current quotient compute the kernel of the linear part by Proposition~\ref{prop:quotient-algorithms} and apply Lemma~\ref{lem:translation-kernel} there. This either solves the equation or leaves a cocycle on the faithful linear image. Test by linear equations on generators whether it is principal. In the nonprincipal case Lemma~\ref{lem:listed-affine-image} solves the problem by a calculation within a single listed coordinate. The current group is still a subgroup of \eqref{eq:named-product}.
+
+For a principal cocycle $f(g)=v\bar g-v$ the equation $f(g)=w$ asks that the linear action take $v$ to $v+w$. Check zeros separately, compare the lines, then impose the scalar by Lemma~\ref{lem:line-vector}. Pull back with every kernel and use \eqref{eq:affine-descent} for the next space. The charge used at this quotient is at most its prime dimension. These dimensions telescope even if restriction splits the remaining module.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::lem::projection
+\begin{lemma}\label{lem:named-sections}
+An ordinary comparison of charge $km$ reduces to ordinary comparisons on irreducible projective modules of total charge at most $km$, with polynomial other work. Each request is on a subquotient over the current field or comes from Lemma~\ref{lem:named-affine}.
+\end{lemma}
+\begin{proof}
+Work over $K$ in dimension $n$. Test ranks first. In the irreducible case submit the given comparison. Otherwise take a proper nonzero invariant subspace $B$ of dimension $\ell$ by applying Proposition~\ref{prop:module-factors} to the algebra generated by the lifts. For the source subspace $X$ let $k_2=\dim(X\cap B)$ and $k_1=k-k_2$. Check the same ranks for the target. First compare the images in $V/B$, then the intersections with $B$, translating the target back after each success.
+
+Let $A$ be the common image and $T$ the common intersection. In the preimage of $A$ modulo $T$ the two subspaces are sections of the projection onto $A$, with kernel space $B/T$. Choose one splitting. The sections then form an affine space over $\Hom_K(A,B/T)$. To transport a section, first apply the inverse of the lift on $A$, then the section, then the lift on the middle space. On differences this is inverse on the input and direct on the output. The translation is the change of the chosen splitting. The two scalar factors cancel, so composition gives a genuine affine action on the sections. Matching these two points is equivalent to the remaining comparison.
+
+In units of $[K:\F_p]$ the three charges add to
+\begin{equation}\label{eq:section-charge}
+  k_1(n-\ell)+k_2\ell+k_1(\ell-k_2)
+      = k_1n+k_2(\ell-k_1)\Le(k_1+k_2)n .
+\end{equation}
+Use Lemma~\ref{lem:named-affine} for the last term. In the first two comparisons the ambient dimensions split additively. There are at most $n$ direct leaves, and each affine calculation sends only simple line comparisons. This also bounds the number of intermediate calculations, including tests of rank zero.
+\end{proof}
+\fi
+
+\section{A layer of the correcting algebra}\label{sec:named-fiber}
+\ifoutline\else
+The passage to irreducible comparisons for a cyclic space requires more care. Applying Lemma~\ref{lem:named-sections} directly to $xC$ would introduce the rank of that space as an extra multiplier in \eqref{eq:prime-charges}. We want to pay for just one generating vector. The freedom to choose a unit will give exactly the missing dimensions.
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::def::fiber
+\begin{definition}\label{def:named-fiber}
+Put $J=\rad C$ and $V_i=VJ^i$, starting with $V_0=V$. Suppose we have solved \eqref{eq:named-task} modulo $V_i$. Keep the group $H_0$ of labels preserving $x$ up to a unit modulo $V_i$ and translate the target back by the preceding representative and its correcting unit. In $V/V_{i+1}$ the source and target now lie in the \emph{aligned fiber}
+\begin{equation}\label{eq:named-fiber}
+                x+B,\qquad B=V_i/V_{i+1},\qquad BJ=0 .
+\end{equation}
+A \emph{corrected action} over $g\in H_0$ is a matrix $\rho(g)c_g$ with $c_g\in C^\times$ and $x\rho(g)c_g\equiv x\bmod V_i$. Retain its label $g$. The corrected actions over the identity are the \emph{pure corrections}.
+\end{definition}
+
+The pairs of labels and corrected matrices form a group, since the units absorb the projective scalars and commute with the lifts. The pure corrections are precisely the units in $1+I$ for the right ideal
+\begin{equation}\label{eq:fiber-ideal}
+                            I=\{a\in C:xa\in V_i\}.
+\end{equation}
+Over a given label all corrections result from one by postcomposing with a pure correction. Lemma~\ref{lem:named-operations} produces a choice over each generator when needed.
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::lem::offset
+\begin{lemma}\label{lem:named-offset}
+Let $W_0$ be the image of $x(I\cap J)$ in $B$ and put
+$\bar B=B/W_0$, $\bar C=C/J$ and $\bar I=(I+J)/J$. It suffices to match in the quotient by $W_0$. There are affine coordinates on this quotient in which pure corrections act by the units of $\bar C$ in $1+\bar I$, and the offset of every corrected action is fixed by all pure corrections.
+\end{lemma}
+\begin{proof}
+For $a\in I$ we have $x\rho(g)c_ga\in V_i$ by \eqref{eq:fiber-ideal}. The lift commutes with $C$ and preserves each $V_i$. Thus $xc_ga\in V_i$, giving $c_g I=I$ by dimension. The space $W_0$ is a right submodule. For $a\in I\cap J$ the unit $1+a$ acts on \eqref{eq:named-fiber} by translation by $xa$, since $BJ=0$. This supplies all translations by $W_0$. Moreover,
+\begin{equation*}
+               xa\rho(g)=(x\rho(g)c_g)c_g^{-1}a
+                           \equiv xc_g^{-1}a\pmod {V_{i+1}} .
+\end{equation*}
+Here $c_g^{-1}a\in I\cap J$, so even the uncorrected lift preserves $W_0$. Any discrepancy in $W_0$ after lifting a solution can be removed by a pure translation.
+
+The rule sending $\bar a\in\bar I$ to the image of $xa$ in $\bar B$, for $a\in I$, is a well-defined right $\bar C$-module map. A change of representative in $I\cap J$ gives exactly a change in $W_0$. Since $\bar C$ is semisimple the map extends to the regular module $\bar C$. Find such an extension by linear equations and let $u$ be its value at $1$. Represent $x+b$ by
+\begin{equation*}
+                             z=(b+W_0)+u .
+\end{equation*}
+The pure correction $1+a$ now acts by $z\mapsto z(1+\bar a)$ because the old offset was $u\bar a$. Every such residue unit lifts, since invertibility modulo $J$ implies invertibility. The linear part over $g$ is induced by $\rho(g)$ followed by $\bar c_g$. The pure group is the kernel on labels and hence normal. As it fixes the new zero, it fixes every image of zero. These images are the offsets.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::lem::columns
+\begin{lemma}\label{lem:named-columns}
+In a block $\Mat_e(K)$ of $\bar C$, write the corresponding part of $\bar B$ as $z$ by $e$ arrays over $K$. The comparison there reduces to an ordinary subspace comparison and a genuine affine comparison with combined charge at most $ze[K:\F_p]$. Either one may be absent.
+\end{lemma}
+\begin{proof}
+By matrix units, the corresponding right ideal of $\bar I$ consists of the matrices with columns in a fixed subspace, as in Lemma~\ref{lem:unit-lift}. Take this to be the first $k$ coordinates. Matrix units also transport a basis in the first column of the module to give the asserted array coordinates. The pure units on the block are
+\begin{equation}\label{eq:pure-columns}
+        \begin{pmatrix}A&D\\0&1\end{pmatrix},
+        \qquad A\in\GL_k(K),\qquad D\in\Mat_{k,e-k}(K).
+\end{equation}
+The condition $c_g I=I$ makes $\bar c_g$ upper block triangular with invertible lower-right block $E_g$. The commuting lift acts by left multiplication by a $K$-linear matrix $L_g$, since it commutes with the center and all matrix units. The matrices on the left multiply in reverse order for a right action, up to scalars.
+
+Write an array as $[U,V']$ with $k$ columns in $U$. Except when $k=e=1$ and $|K|=2$, the common pure fixed space consists of $[0,V']$. For $0<k<e$ vary $D$ in \eqref{eq:pure-columns}. For $k=e\Ge2$ use elementary column additions, and for a single column over a larger field use a nonidentity scalar. At $k=0$ the description gives the whole space. In the binary exception the pure image is trivial. The corrected action therefore gives a genuine affine comparison on one column at charge $z$.
+
+Otherwise the offset is $[0,f_g]$ by Lemma~\ref{lem:named-offset}. Pure units give all outputs over $g$
+\begin{equation}\label{eq:named-column-image}
+               [\,L_g U A',\quad L_g V'E_g+L_g U D'+f_g\,],
+\end{equation}
+with $A',D'$ varying freely as in \eqref{eq:pure-columns}. In fact the original top-left block of $\bar c_g$ is invertible, so varying the pure top-right block supplies every $D'$ independently of $A'$.
+
+First compare the spans of the columns in $U$ by the projective action on $K^z$. Two matrices with the same column span and number of columns differ by invertible column operations, as is seen by matching bases of the kernels and complements of the maps they define. After alignment let $S$ be the common span and $j=\dim S$. The remaining labels preserve $S$. The free $D'$ adds exactly the arrays with all columns in $S$. It remains to compare in $(K^z/S)^{e-k}$ by
+\begin{equation*}
+                         [V']\longmapsto [L_g V'E_g+f_g].
+\end{equation*}
+This rule is independent of the correction over $g$ and composes exactly. Indeed these classes parametrize the pure orbits with first span $S$ by \eqref{eq:named-column-image}. The action is affine. In units of $[K:\F_p]$ the combined charge is
+\begin{equation}\label{eq:named-column-charge}
+                         zj+(z-j)(e-k)\Le ze ,
+\end{equation}
+since $j\Le k$. This includes the empty parts and rank zero.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/9_named.md#5_positions/9_named::thm::dimension
+\begin{proposition}\label{prop:prime-dimension}
+A cyclic comparison of prime dimension $m$ reduces to ordinary comparisons on irreducible projective modules under subgroups of the same label group. Their charges sum to at most $m$. All other work and each intermediate representation have polynomial size and cost in the explicit data.
+\end{proposition}
+\begin{proof}
+Compute the radical, blocks and flags by Proposition~\ref{prop:algebra-cost}. Begin modulo $V_0$ with every label. In \eqref{eq:named-fiber} apply Lemma~\ref{lem:named-offset} and process the blocks of Lemma~\ref{lem:named-columns} successively. After each success translate the target by a corrected inverse and keep the source stabilizer on labels. Central idempotents separate pure choices across blocks. Thus a solution in the quotient by $W_0$ lifts through the whole layer. Recompute units modulo $V_{i+1}$ for the source generators and the representative by Lemma~\ref{lem:named-operations}. This also handles $\bar B=0$.
+
+Apply Lemmas~\ref{lem:named-sections} and~\ref{lem:named-affine} to the two tests in each block. By \eqref{eq:section-charge} and \eqref{eq:named-column-charge} the sum of the charges in a layer is at most $\dim_{\F_p}\bar B\Le\dim_{\F_p} B$. The layers total $m$. The flags and lists of blocks have polynomial length, and zero charges require no requests. Compress the group on the original domains and evaluate the next actions on the new generators. At the end compute the unit on the original module.
+\end{proof}
+\fi
+
+\section{Passing through a central kernel}\label{sec:central-kernel}
+\ifoutline\else
+% PP Pseudo-Proofs/5_positions/10_kernels.md#5_positions/10_kernels::def::image
+Suppose we are given a surjection $\pi:H\to H'$ with kernel $N_1$ and a normal $p$-subgroup $D$ of $H$ such that
+\begin{equation}\label{eq:central-kernel}
+              D\Le N_1,\qquad N_1/D\Le Z(H/D),\qquad |N_1/D|\Le M .
+\end{equation}
+The maps, kernels and lifts are available on the permutation presentations. A request on a subgroup of $H'$ may equally be made on its full preimage under a supplied surjection from a new group. Inflate the action and project the answer. In this direction there is no further comparison to make. It is the passage from $H$ to $H'$ that requires work.
+
+% PP Pseudo-Proofs/5_positions/10_kernels.md#5_positions/10_kernels::lem::commutators
+\begin{lemma}\label{lem:central-commutators}
+In an irreducible projective comparison over $K$ under $L\Le H$, the group $D\cap L$ acts projectively trivially. One can compute $L_0\trianglelefteq L$ of index at most $M$ such that the lifts of $N_1\cap L_0$ commute with all lifts of $L_0$. The cost including a transversal is polynomial in $M$ and the data.
+\end{lemma}
+\begin{proof}
+For the proof take the finite group of pairs of labels and all their lifts over $K$. The preimage of $D\cap L$ is an extension of a $p$-group by central scalars of order prime to $p$. A Sylow $p$-subgroup maps isomorphically onto $D\cap L$ and generates the preimage together with the scalars. Thus it is the unique such Sylow subgroup. It is normalized by the whole lift group. Its fixed vectors include a nonzero one by counting orbits modulo $p$. The fixed space is invariant under all lifts, so it is the whole module.
+
+Put $A=(N_1\cap L)/(D\cap L)$. For $g\in L$ and $a\in A$, commute a lift of $g$ with a lift of a representative of $a$. This gives a scalar by \eqref{eq:central-kernel} and the first assertion. It is independent of choices and multiplicative in both arguments because the commutators are central. We obtain a homomorphism
+\begin{equation}\label{eq:central-pairing}
+                       L\longrightarrow\Hom(A,K^\times).
+\end{equation}
+There are at most $|A|$ such characters. Distinct characters are linearly independent as functions on $A$, by translating a shortest dependence by an element separating two characters and subtracting a multiple. Evaluate \eqref{eq:central-pairing} on generators of $A$ and traverse the image, lifting its generators from $L$. Its kernel $L_0$ has the required properties. This construction never lists the scalar group.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/10_kernels.md#5_positions/10_kernels::lem::eigenvalues
+\begin{lemma}\label{lem:central-splitting}
+One extension of $K$ of degree at most $M^2$ splits the eigenvalues of all the lifts of $N_1\cap L_0$. It can be constructed in time polynomial in $M$ and the data.
+\end{lemma}
+\begin{proof}
+Put $\ell=|(N_1\cap L_0)/(D\cap L_0)|$ and write $\ell_0$ for its prime-to-$p$ part. The $\ell$-th power of each kernel lift is scalar. Its eigenvalues therefore satisfy $X^{\ell_0}=c$ for a nonzero $c\in K$, using inverse Frobenius in $K$. For $q=|K|$ choose $1\Le u\Le\ell_0$ with $q^u\equiv1\bmod\ell_0$, taking $u=1$ if $\ell_0=1$. In the degree $u$ extension all $\ell_0$-th roots of unity are present. On the roots of each such equation the $q^u$-power map multiplies by a fixed $\ell_0$-th root of unity. Its $\ell_0$-th iterate fixes every root. Thus one extension of degree $u\ell_0\Le M^2$ works for all the scalars $c$. Construct it by Lemma~\ref{lem:field-extension}. There is no need for diagonalizability.
+\end{proof}
+
+% PP Pseudo-Proofs/5_positions/10_kernels.md#5_positions/10_kernels::thm::kernel
+\begin{proposition}\label{prop:kernel-dimension}
+Under \eqref{eq:central-kernel}, a cyclic comparison of prime dimension $m$ reduces to cyclic comparisons on subgroups of $H'$ whose prime dimensions $m_j$ satisfy
+\begin{equation}\label{eq:kernel-charge}
+                              \sum_j m_j\Le M^3m .
+\end{equation}
+This includes all translates. The remaining work is polynomial in $M$ and the data. The answer in $H$ consists of the full coset and a unit on success.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{prop:prime-dimension} once. In each irreducible comparison under $L$ take the at most $M$ right cosets of $L_0$ in Lemma~\ref{lem:central-commutators}. Translate the target back by the representative of each coset. Extend the two subspaces by Lemma~\ref{lem:central-splitting}. Equality before extension is equivalent to equality afterwards by ranks. The subspace rank over the extended field stays the same. Only the prime dimension increases, by a factor at most $M^2$.
+
+Apply Lemma~\ref{lem:named-sections} on each extended problem. Along the direct subspace and quotient branches the surviving kernel lifts still commute with the current lifts and have split eigenvalues. Both properties pass to invariant subspaces and quotients. At an irreducible endpoint each such kernel lift has a nonzero eigenspace invariant under the whole group. It therefore acts by a scalar. The projective action descends to the image under $\pi$. Compute it by lifting generators, use Lemma~\ref{lem:named-stack} there and take the full preimage of the answer.
+
+The affine branches need a separate argument because Lemma~\ref{lem:named-affine} can bring us back to the prime field. The translation and nonprincipal cases are solved on the original labels. A remaining problem is genuine linear transport of vectors in a simple module under some $L_1\Le L_0$. The normal $p$-subgroup $D\cap L_1$ acts trivially by the fixed-vector argument. The rest of $N_1\cap L_1$ acts by elements of the endomorphism field, by centrality modulo $D\cap L_1$. Use this field as scalars by Proposition~\ref{prop:module-factors}. Its degree times the new dimension is the old prime dimension. No extension of the vector set has taken place here.
+
+After the zero tests compare the two lines over this field in the image using Lemma~\ref{lem:named-stack}. Lift the answer to $L_1$, including its kernel. The original action in the new coordinates is genuine, so we can impose the scalar by Lemma~\ref{lem:line-vector}. Testing the scalar on the image alone could lose valid adjustments.
+
+The two uses of the dimension estimates preserve total charge. The only increases were the index $M$ and the extension degree $M^2$, giving \eqref{eq:kernel-charge}. Combine the successful cosets, restore every preceding representative and compute the final correcting unit by Lemma~\ref{lem:named-operations}.
+\end{proof}
+
+In \eqref{eq:two-involutions} take $L=\langle[X],[Z]\rangle$, $D=1$ and $N_1=\langle[X]\rangle$. The pairing \eqref{eq:central-pairing} sends $[Z]$ to the character taking $[X]$ to $-1$, so $L_0=N_1$. Restricting to the kernel of the pairing separates the two eigenspaces of $X$ as invariant lines. The proof above allows the same restriction and splitting even when there are many central elements. It leaves open how to make a useful change of group without incurring a large $M$. We first address the related problem of comparing several named positions at once.
+\fi

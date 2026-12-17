@@ -4,7 +4,8 @@ imports:
   - ../2_groups/1_presentations.md
   - ../2_groups/2_sections.md
   - ../2_groups/4_mass.md
-  - ../4_tables/2_wreath.md
+  - ../2_groups/5_compact.md
+  - ../4_tables/4_match.md
   - ../8_height/1_prices.md
   - ../8_height/2_linear.md
   - ../8_height/3_closure.md
@@ -44,9 +45,9 @@ At a nontrivial $J=C_D$ from an original parent $i$, exactly one of the followin
 
 **Proof.**
 
-1. **Absence of support.** The position permutation image of $J$ has height at most $j_i-\omega(A_t)$ by [rows](2_layers.md#9_structure/2_layers::lem::rows). Its kernel modulo $R_D$ is contained in a product of sign groups. If a coordinate projection of that kernel contained a large $A_X$, perfection would put $A_X$ in the corresponding projection of $R_D$. Thus each image of the position kernel has height at most $\omega(A_t)-1$ by [proper_alt](../8_height/2_linear.md#8_height/2_linear::lem::proper_alt). Apply [height](../8_height/3_closure.md#8_height/3_closure::thm::height).
+1. **Absence of support.** The position permutation image of $J$ has height at most $j_i-\varpi(A_t)$ by [rows](2_layers.md#9_structure/2_layers::lem::rows). Its kernel modulo $R_D$ is contained in a product of sign groups. If a coordinate projection of that kernel contained a large $A_X$, perfection would put $A_X$ in the corresponding projection of $R_D$. Thus each image of the position kernel has height at most $\varpi(A_t)-1$ by [proper_alt](../8_height/2_linear.md#8_height/2_linear::lem::proper_alt). Apply [height](../8_height/3_closure.md#8_height/3_closure::thm::height).
 
-   To see the implication about perfection, let $K$ be that position kernel. The map taking signs in every coordinate has kernel $R_D$. The quotient of any coordinate image of $K$ by the image of $R_D$ there is therefore abelian. A supported $A_X$ with $|X|>\alpha t$ is perfect, so it would be contained in the image of $R_D$. This contradicts case 1. The coordinate images have the stated height bound and $K$ is a subgroup of their product. Adding the position height gives $(\omega(A_t)-1)+(j_i-\omega(A_t))=j_i-1$.
+   To see the implication about perfection, let $K$ be that position kernel. The map taking signs in every coordinate has kernel $R_D$. The quotient of any coordinate image of $K$ by the image of $R_D$ there is therefore abelian. A supported $A_X$ with $|X|>\alpha t$ is perfect, so it would be contained in the image of $R_D$. This contradicts case 1. The coordinate images have the stated height bound and $K$ is a subgroup of their product. Adding the position height gives $(\varpi(A_t)-1)+(j_i-\varpi(A_t))=j_i-1$.
 
 2. **Linked supports within a row.** By normality of $R_D$ and transitivity on $D$, existence at one coordinate gives the maximal supports at every coordinate, of common size by [maximal](../8_height/2_linear.md#8_height/2_linear::lem::maximal). The group $J$ normalizes $Y$. The quotient $R_D/(R_D\cap Y)$ embeds in a product of groups $S_{t-s}\times C_2$, using complementary letters and signs. No subgroup of this product has $A_s$ as a composition factor, by order at each coordinate.
 
@@ -64,7 +65,7 @@ At a nontrivial $J=C_D$ from an original parent $i$, exactly one of the followin
 
 3. **Independent supports.** Here $M$ is the induced action on the support letters. This follows by conjugation, since an element acting trivially on $Y$ fixes every support letter and every position. The centralizer intersects $Y$ trivially. The group $M$ contains the inner product and acts transitively on its simple factors, so uniqueness follows as in [rows](2_layers.md#9_structure/2_layers::lem::rows).
 
-   Record the positions, the complementary-letter maps and the signs on the support letters. The kernel of these records is $Y$. The position height has the bound used in part 1. The complementary actions and signs have height at most $\omega(A_t)-1$ by [crossing](../8_height/1_prices.md#8_height/1_prices::lem::crossing) with $t-s\le\lambda_2t$, or by small size. This proves the height bound for $D_0$.
+   Record the positions, the complementary-letter maps and the signs on the support letters. The kernel of these records is $Y$. The position height has the bound used in part 1. The complementary actions and signs have height at most $\varpi(A_t)-1$ by [crossing](../8_height/1_prices.md#8_height/1_prices::lem::crossing) with $t-s\le\lambda_2t$, or by small size. This proves the height bound for $D_0$.
 
    The position cost is at most $10|D|$, and the local residual cost at most $10(t-s)+1$ at each position. Also $\tau(M)\ge |D|\tau(A_s)$ and $\tau(A_s)=10s-13$ here. Joint faithfulness gives
 
@@ -119,7 +120,7 @@ At a fixed top enlarge $A$ to $\widehat A$ by requiring each full row map to com
 
    At top identity on a selected class, an element with all $D_O$-coordinates trivial lies in $Y_O$ at each row, so it is supported only on the main sets. The main tuple must come from one original lift. At one row its value in $Y_O$ determines every other main value in that class by [links](#9_structure/3_alignment::lem::links). Conversely every such diagonal value belongs to the original subgroup. Taking all selected classes and fixing the unselected rows therefore gives exactly $Y_A$.
 
-2. **Independent copies.** Adjoin independent copies of the indicated kernel factors over the top. A concrete cover keeps the top domain and uses the original letters for each row with independent lifts of the $A_O$ and the simultaneous top lifts. The top lifts normalize this product, permuting the individual factors, since they conjugate their original row projections to one another. Their top kernel already lies in the product.
+2. **Independent copies.** Adjoin independent copies of the indicated kernel factors over the top. On these alternating rows $Y(A_t)$ is the original set of natural letters by [compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact). A concrete cover keeps the top domain and uses these same letters for each row with independent lifts of the $A_O$ and the simultaneous top lifts. The top lifts normalize this product, permuting the individual factors, since they conjugate their original row projections to one another. Their top kernel already lies in the product.
 
    On selected rows divide out the individual $Y_O$ by the denominator. The intersection of this denominator with $\widehat A$, viewed in the row action before quotienting, is precisely $Y_A$ by the common main maps. The action on the original letters therefore suffices even if the residual quotient has no such faithful action. A trivial-top lift fixing the letters of one row has trivial image there.
 
@@ -162,9 +163,9 @@ The full coset on an expanded side subject to individual constraints can be comp
 
    After alignment let $\psi_i$ send a root parameter at the specified row image to its induced top and main value. Let $S_{ij}$ be the allowed pairs after the same projection. Both images lie in $Q_0\times M_i^+$. Intersect $\operatorname{im}\psi_i$ with $S_{ij}$ by [top](1_matching.md#9_structure/1_matching::lem::top) and pull the intersection back along $\psi_i$, using the homogeneous homomorphism and coset translates. For three compatible parameters the lifts in $A z$ composed around a middle inverse give the required root lift. The three permissible full maps at $i$ compose in the same way, giving ternary closure.
 
-   Align the target class by a representative. Apply [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) in the parameter subgroup to all its rows together. The parameter group stays in the top times one local group throughout. At every surviving parameter, independently lift each main map to an allowed full row map, retaining the root value itself. These lifts meet the expansion conditions exactly. Include the kernel at fixed top and main value of each independent lift.
+   Align the target class by a representative. Apply [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) in the parameter subgroup to all its rows together. The parameter group stays in the top times one local group throughout. At every surviving parameter, independently lift each main map to an allowed full row map, retaining the root value itself. These lifts meet the expansion conditions exactly. Include the kernel at fixed top and main value of each independent lift.
 
-4. **Assembly.** For a prescribed class image take the union of successful root branches after projecting to the top. These entries are compatible cosets by the composition argument of [partial](1_matching.md#9_structure/1_matching::lem::partial) applied on one side with the individual constraints. Use [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets) for unions and [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) for the class matching. Recover an assignment for a representative and each source generator times it. Take differences and adjoin the local kernels.
+4. **Assembly.** For a prescribed class image take the union of successful root branches after projecting to the top. These entries are compatible cosets by the composition argument of [partial](1_matching.md#9_structure/1_matching::lem::partial) applied on one side with the individual constraints. Use [cosets](../2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets) for unions and [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) for the class matching. Recover an assignment for a representative and each source generator times it. Take differences and adjoin the local kernels.
 
    At top identity every homogeneous choice fixes the root index, hence it carries a branch representative to another member of the same branch. Thus one successful branch in each class gives its entire kernel by taking differences of lifts at fixed top. Independence at fixed top supplies the full global kernel. The computations have included the translate at every movement. $\blacksquare$
 

@@ -1,6 +1,8 @@
 \chapter{A height for finite groups}\label{ch:height}
 \ifoutline\else
 The cost of treating one layer tells us little about how often the same calculation will be needed. A graph can have many vertices of the same degree, and the associated group can have many copies of the same simple factor. We seek a measure that lets us handle independent copies together and still records the cost of the action permuting them. This measure will guide the choice of layers in an intersection.
+
+The distinction is already visible for a product of $k$ copies of $S_5$. Its order grows as $120^k$. In a single characteristic subgroup we can expose all $k$ copies of $A_5$, leaving an abelian quotient. We will return to this example at the end of the chapter. The issue for general groups is to preserve such simultaneous choices under subgroups, quotients and the maps between the two sides of an intersection.
 \fi
 
 \section{Products and sections}\label{sec:products-and-sections}
@@ -84,7 +86,7 @@ For $T=A_t$, $t\Ge5$, use
 
 These are positive integers bounded by integral mass. A group is treated as alternating whenever it is isomorphic to $A_t$, including the coincidences of \eqref{eq:overlaps}. For an alternating group equality of price and integral mass alone does not decide type I. A type II action records only positions. If a smaller alternating support has type I, we must add the signs of the induced bijections on those supports. The three units in \eqref{eq:price-alternating} reserve room both for this change and for a strict decrease of height.
 
-All comparisons are exact. In \eqref{eq:price-nonalt} the bit length of the order minus one gives $u$. Find the largest integer $z$ with $z^2\Le C_*^2u$ by binary search and compare it with $u$. For $A_t$, cap the corresponding integer for $t!/2$ at $10t-13$ to obtain $\tau_0(A_t)$. In \eqref{eq:binary-scale} the leading bit of $t$ gives $k$ and the remaining bits give $w$. Thus
+All comparisons are exact. In \eqref{eq:price-nonalt} subtract one from the binary length of $|T|$ to obtain $u$. Find the largest integer $z$ with $z^2\Le C_*^2u$ by binary search and compare it with $u$. For $A_t$, cap the corresponding integer for $t!/2$ at $10t-13$ to obtain $\tau_0(A_t)$. In \eqref{eq:binary-scale} the leading bit of $t$ gives $k$ and the rest give $w$. Thus
 \begin{equation*}
                   B(t)=2^{44}k-2^{43}+\biggl\lfloor\frac{2^{44}w}{2^k}\biggr\rfloor .
 \end{equation*}
@@ -137,7 +139,7 @@ For the same type II group $A_t$, if $5\Le s<t$ and either $A_s$ is of type I or
 \begin{proof}
 Both terms of the minimum in \eqref{eq:price-alternating} are nondecreasing. For type II,
 \begin{equation*}
-          10(t-1)\Ge\tau_0(A_t)+3>B(t)\Ge3C_{\rm alt}/2
+          10(t-1)\Ge\tau_0(A_t)+3>B(t)\Ge3C_{\rm alt}/2,
 \end{equation*}
 since $\chi(t)\Ge2$. This gives the degree bound and, by integrality, $\tau_0(A_t)\Ge B(t)-2$. For $s>\lambda t$ we have $s>2^{40}$. The largest $\lfloor s/2\rfloor$ factors of $s!$ give $\log(s!/2)\Ge\lfloor s/2\rfloor(\log s-1)-1>10s$, proving the mass formula.
 
@@ -377,7 +379,7 @@ For alternating type II identify $\Aut(A_t)$ with $S_t$ on the natural letters b
 
 If $U$ itself has a large support, take the maximal support $X$ of $U$. The group $B$ preserves it by Lemma~\ref{lem:large-support}. Keep the action on the complement and the sign on $X$. An element of $U$ in the kernel now lies in $A_X$. In both support cases the complement has size $s<(1-\lambda)t$. For $s\Ge5$,
 \begin{equation*}
-                   h(S_s)\Le1+\varpi(A_s)\Le\varpi(T)-2
+                   h(S_s)\Le1+\varpi(A_s)\Le\varpi(T)-2,
 \end{equation*}
 by \eqref{eq:price-gap} and the earlier extension bound. For $s<5$ use integral mass at most $\log(4!)$. A sign costs at most one additional abelian level. These rules are compatible with movements of the coordinates by Lemma~\ref{lem:large-support}. Choose an ordering of the letters in each support. The sign of a transition is that of the bijection in the two orderings, and the intermediate ordering cancels on composition. Thus the data, including the position permutations, are images under homomorphisms. Their kernel on positions again has height at most $\varpi(T)-1$.
 
@@ -398,7 +400,7 @@ Consider one new type $S$. For each contributing old type $T$ we have $\varpi(S)
 
 The remaining possibility for a type I target is $S=A_X$ on a proper support from a type II alternating $T$. To the old coordinate permutations add the signs of the maps on the contributing supports. The kernel on positions in this additional image is abelian. Thus the height needed is at most
 \begin{equation*}
-                         j-\varpi(T)+1\Le j-\varpi(S)
+                         j-\varpi(T)+1\Le j-\varpi(S),
 \end{equation*}
 by \eqref{eq:price-gap}. An element in the kernel acts evenly on $X$ and hence by an inner map on $A_X$. Taking the product of these data over all contributing old types still suffices for a diagonal meeting several types. The new recorded action is a section of this product, whose height is at most $j-\varpi(S)\Le j-1$. This verifies the second condition in \eqref{eq:height-budgets} for $F_0$. Together with \eqref{eq:retained-height} and \eqref{eq:new-witness} it proves $A\in\cC_j$, as desired.
 \end{proof}
@@ -444,9 +446,9 @@ The intersection in \eqref{eq:height-residual} might be very long if evaluated a
 Let $i\Ge1$ and $R=D_{i-1}(G)$. Among kernels $L$ of surjections $R\to T$ onto nonabelian simple groups, retain those satisfying
 \begin{equation}\label{eq:residual-test}
          \varpi(T)\Le i,\qquad
-         D_{i-\varpi(T)}(G)\Le N_G(L)
+         D_{i-\varpi(T)}(G)\Le N_G(L).
 \end{equation}
-and, for type I, the additional condition that $D_{i-\varpi(T)}(G)$ act on $R/L$ by inner automorphisms. Then
+For type I require in addition that $D_{i-\varpi(T)}(G)$ act on $R/L$ by inner automorphisms. Then
 \begin{equation}\label{eq:residual-formula}
                      D_i(G)=R'\cap\bigcap_{L\ \mathrm{retained}} L .
 \end{equation}
@@ -470,20 +472,20 @@ Conversely, for a nonabelian simple chief layer use this centralizer if its inde
 
 For each candidate $L$, determine the price and type by the integer comparisons following Definition~\ref{def:height-prices}. Test normalization in \eqref{eq:residual-test} by conjugating generators. A generator $g$ of the indicated residual need not stabilize the layer used in \eqref{eq:chief-kernel}. Once $L^g=L$ is known, compute the automorphism on $R/L$ itself. Identify $R/L$ with the inner image, lift its generators to $R$, conjugate by $g$ and project back. Changing a lift contributes only an element of $L$ and so has no effect. Use Proposition~\ref{prop:effective-letters}. For $A_t$, $t\Ge7$, innerness is the sign test on the inducing permutation. For $A_5,A_6$ and all nonalternating groups compare with conjugations by the elements of the group on its full table. The table size is $\mathfrak{q}_d^{O(1)}$ by Lemma~\ref{lem:small-letters}.
 
-All groups intersected in \eqref{eq:residual-formula} are normal in $R$, so Lemma~\ref{lem:presentations-maps} suffices. The first trivial residual gives the height by Proposition~\ref{prop:height}. There are at most $\tau_0(Q)\Le\log|Q|$ updates. At positive height the preceding residual is the desired witness. Its center gives the abelian part, and its derived group is a direct product of nonabelian simple groups. Find its factors and their generator actions by Propositions~\ref{prop:quotient-algorithms} and~\ref{prop:effective-letters}. Each update uses polynomially many operations on the same covers and domains. Compress generators after each update. This gives the stated bounds with exponents independent of the number of levels.
+All groups intersected in \eqref{eq:residual-formula} are normal in $R$, so Lemma~\ref{lem:presentations-maps} suffices. The first trivial residual gives the height by Proposition~\ref{prop:height}. There are at most $\tau_0(Q)\Le\log|Q|$ updates. At positive height the preceding residual is the desired witness. Its center gives the abelian part, and its derived group is a direct product of nonabelian simple groups. Find its factors and their generator actions by Propositions~\ref{prop:quotient-algorithms} and~\ref{prop:effective-letters}. For a cover on $v$ letters we have $\log|Q|\Le\log(v!)$. Thus even the number of pairs consisting of an update and a chief factor to test is at most $(1+\log(v!))^2$. Listing the inner permutations of one of the smaller simple groups is entirely local. There is no intersection request for an individual automorphism. Each update uses polynomially many operations on the same covers and domains. Compress generators after each update. This gives the stated bounds with exponents independent of the number of levels.
 \end{proof}
 
 \subsection*{The first drop for a product of symmetric groups}
 
 Take $G=S_5$. By \eqref{eq:price-alternating} the group $A_5$ has type I and price $\lfloor\log 60\rfloor=5$. Thus $h(A_5)=5$. The quotient of $G$ by $A_5$ has height one, as does the outer action of $G$ on $A_5$. Indeed an odd permutation cannot induce an inner automorphism, since a permutation centralizing $A_5$ preserves each triple and is therefore the identity. These two heights allow $A_5$ as a witness at level six by \eqref{eq:height-budgets}.
 
-At level five the recorded action on a factor of price five would have to be trivial. We check that no other nontrivial witness is available. A nontrivial normal subgroup of $S_5$ meets $A_5$ nontrivially, since otherwise it centralizes $A_5$. It therefore contains $A_5$ by simplicity. The whole $S_5$ cannot have the form \eqref{eq:height-layer}, since its center is trivial and it is not perfect. This proves $h(S_5)=6$.
+If five were the least level, a witness there would be nontrivial. At level five the recorded action on a factor of price five would have to be trivial. We check that no other nontrivial witness is available. A nontrivial normal subgroup of $S_5$ meets $A_5$ nontrivially, since otherwise it centralizes $A_5$. It therefore contains $A_5$ by simplicity. The whole $S_5$ cannot have the form \eqref{eq:height-layer}, since its center is trivial and it is not perfect. This proves $h(S_5)=6$.
 
 Now put $G_k=S_5^k$ for $k\Ge1$. The product law of Proposition~\ref{prop:height} and the residual definition give
 \begin{equation*}
                 h(G_k)=6,\qquad D_5(G_k)=A_5^k,\qquad D_6(G_k)=1 .
 \end{equation*}
-Indeed the quotient by $A_5^k$ is abelian. Conversely, if a quotient of height at most five retained a faithful copy of even one coordinate $S_5$, section monotonicity would fail. The kernel must therefore meet every coordinate nontrivially and must contain every $A_5$. These are the same $k$ copies that an additive count would have charged separately. A single characteristic subgroup removes them together.
+Indeed the quotient by $A_5^k$ is abelian. Conversely, if a quotient of height at most five retained a faithful copy of even one coordinate $S_5$, section monotonicity would fail. The kernel must therefore meet every coordinate nontrivially and must contain every $A_5$. The number of rows in a description of this subgroup may still grow with $k$. In fact $D_1(G_k)=\cdots=D_5(G_k)=A_5^k$, since the abelian quotient already has height one. The residual changes twice despite the height six. These are the same $k$ copies that an additive count would have charged separately. A single characteristic subgroup removes them together.
 
 The construction of Proposition~\ref{prop:effective-height} works simultaneously on isomorphic kernel groups as well. An isomorphism of two such groups carries the residual at every level to the residual at the same level. Thus we can choose the layers before we know which coordinates an intersection will identify. To use this freedom we must keep track of the group above the kernel and of the original constraints between its coordinates.
 \fi

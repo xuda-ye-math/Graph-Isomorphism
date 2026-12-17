@@ -7,21 +7,21 @@
   \markboth{Formal verification}{}
   \chapter*{Formal verification}\label{note:verification}
 \fi
-The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M2}{second Lean milestone (M2)} quantifies the dependence on the maximum degree under the classification of finite simple groups. The theorem \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/OfCFSG.lean\#L109}{\texttt{GI.quartic\_joint\_of\_cfsg}} gives one deterministic program and absolute integers $a,b\Ge0$ for which
+The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M2}{second Lean milestone (M2)} quantifies the dependence on the maximum degree under the classification of finite simple groups. The theorem \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/Isomorphism/Quartic/OfCFSG.lean\#L109}{\texttt{GI.quartic\_joint\_of\_cfsg}} proves the existence of one deterministic program and absolute integers $a,b\Ge0$ for which
 \begin{equation*}
-  T(n,d)\Le 2^{a d^4}(n+2)^b.
+  T_{\mathrm{M2}}(n,d)\Le 2^{a d^4}(n+2)^b.
 \end{equation*}
-The program and the two constants are fixed before the graphs, their order $n$, the common degree bound $d$ and the ordering of the adjacency lists are chosen. Only the two graph presentations enter the program.
+Here $T_{\mathrm{M2}}$ counts the computation with the witness output specified below. The program and the two constants are fixed before the graphs, their order $n$, the common degree bound $d$ and the ordering of the adjacency lists are chosen. Only the two graph presentations enter the program.
 
 The sole mathematical hypothesis, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M2/GITheory/FPT/Classification.lean\#L20}{\texttt{GI.CFSG}}, is the covering direction of the classification. Every finite simple group must be isomorphic to a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six sporadic presentations. The list may have overlaps. The hypothesis makes no separate assertion that every presentation defines a finite simple group.
 
-The two clauses of the theorem describe the same computation. The first applies to every valid encoding \eqref{eq:input-word} and every common degree bound. The second runs the interpreter on the two lists and takes $d$ to be the largest row length $\delta$ in \eqref{eq:working-degree}. The bound covers the input length, the cost of execution and the output length as in Definition~\ref{def:bit-model}. On a positive instance the output includes a vertex bijection preserving adjacency in both directions. On a negative instance the program returns a single zero bit.
+The two clauses describe the same computation. The first applies to every valid encoding \eqref{eq:input-word} and every common degree bound. The second runs the interpreter on the two lists with $d$ equal to the largest row length $\delta$ in \eqref{eq:working-degree}. The bound includes the input length, transition cost and output length. The formal output is the initial part of \eqref{eq:graph-output}, ending before the two lists of generators. On a positive instance it is $1\,P(\sigma)$ for a vertex bijection preserving adjacency in both directions. On a negative instance it is the single bit $0$.
 
-This proves fixed-parameter tractability under the stated hypothesis. The stronger single-exponential estimate \eqref{eq:main-bound} proved in Part~V remains to be formalized.
+This establishes fixed-parameter tractability in Lean under the stated classification hypothesis. The recovery of the two full automorphism groups and the three sharper time bounds in Table~\ref{tab:stages} remain outside this verification.
 
 \ifpartialcopy\else
   \phantomsection
   \addcontentsline{toc}{part}{Declaration of AI use}
 \fi
 \section*{Declaration of AI use}
-The authors used GPT-6.3~Astra to develop the algorithm and its proof, prepare this manuscript and write Lean~4 code. The authors take full responsibility for the paper.
+The authors used GPT-6.3~Astra to develop the algorithm and its proof, prepare this manuscript and write Lean~4 code. The proof draws on the Pharos research material \emph{Classical graph isomorphism} of 16 December 2026, in particular its arguments on compact actions, affine displacements, changes of the acting group and rational coordinates in different characteristics. The authors take full responsibility for the paper.

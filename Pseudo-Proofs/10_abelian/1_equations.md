@@ -5,8 +5,10 @@ imports:
   - ../2_groups/2_sections.md
   - ../2_groups/3_services.md
   - ../2_groups/4_mass.md
+  - ../2_groups/5_compact.md
   - ../3_algebra/1_fields.md
-  - ../4_tables/2_wreath.md
+  - ../3_algebra/4_affine.md
+  - ../4_tables/4_match.md
   - ../7_vectors/6_affine.md
   - ../8_height/3_closure.md
   - ../9_structure/1_matching.md
@@ -19,7 +21,7 @@ For a pair agreeing modulo an abelian layer, its discrepancy is a cocycle. A tab
 
 ## Independent affine corrections
 
-<a id="10_abelian/1_equations::def::parts"></a>`def::parts` << [7_vectors/6_affine::def::affine_action](../7_vectors/6_affine.md#7_vectors/6_affine::def::affine_action), [9_structure/1_matching::def::available](../9_structure/1_matching.md#9_structure/1_matching::def::available)
+<a id="10_abelian/1_equations::def::parts"></a>`def::parts` << [3_algebra/4_affine::def::affine_action](../3_algebra/4_affine.md#3_algebra/4_affine::def::affine_action), [9_structure/1_matching::def::available](../9_structure/1_matching.md#9_structure/1_matching::def::available)
 
 **Definition (Affine summands).**
 Let $D$ map onto an available top $Q_0$ with kernel $\Gamma$. Suppose $D$ acts affinely on $V=\bigoplus_\alpha V_\alpha$ over $\mathbb F_p$, and its linear maps permute the summands through $Q_0$. Use the block from $V_\alpha$ to $V_{\alpha^g}$ and the component of the translation at the target to define the component map $x_\alpha\mapsto x_\alpha^g$. These component maps compose by the affine law. Put
@@ -64,7 +66,7 @@ Given all entries $T_{\alpha\delta}$ as cosets, compute vector transport in $D$ 
 
 **Proof.**
 
-1. **Projecting the table.** Project the entries to $Q_0$. Lifting three compatible choices separately and composing with the middle inverse proves the ternary rule, even with translations since each translation is read on the target. Use [tables](../4_tables/2_wreath.md#4_tables/2_wreath::thm::tables) with [top](../9_structure/1_matching.md#9_structure/1_matching::lem::top). An empty table answer precludes a solution.
+1. **Projecting the table.** Project the entries to $Q_0$. Lifting three compatible choices separately and composing with the middle inverse proves the ternary rule, even with translations since each translation is read on the target. Use [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) with [top](../9_structure/1_matching.md#9_structure/1_matching::lem::top). An empty table answer precludes a solution.
 
 2. **Independent copies.** The independent product is normalized by $D^\circ$ and contains its top kernel. It is therefore the full top kernel of $\mathcal E$. Given a passing top $q$, choose a common lift $g\in D$ and lifts $g_\alpha\in T_{\alpha,\alpha^q}$ above $q$. The corrections $g_\alpha g^{-1}\in\Gamma$ act on the source summands. Apply their separate component images before the joint image of $g$. This gives a transporter in $\mathcal E$.
 
@@ -95,7 +97,7 @@ For instance, for one invariant orbit on a primary part $Z_{(p)}$ in additive no
 
 ---
 
-<a id="10_abelian/1_equations::prop::equation"></a>`prop::equation` << [def::layer](#10_abelian/1_equations::def::layer), [7_vectors/6_affine::def::affine_action](../7_vectors/6_affine.md#7_vectors/6_affine::def::affine_action), [9_structure/1_matching::def::available](../9_structure/1_matching.md#9_structure/1_matching::def::available)
+<a id="10_abelian/1_equations::prop::equation"></a>`prop::equation` << [def::layer](#10_abelian/1_equations::def::layer), [3_algebra/4_affine::def::affine_action](../3_algebra/4_affine.md#3_algebra/4_affine::def::affine_action), [9_structure/1_matching::def::available](../9_structure/1_matching.md#9_structure/1_matching::def::available)
 
 **Proposition (Simple affine conditions for the pair coset).**
 Given the coset of pairs agreeing modulo a product as in [layer](#10_abelian/1_equations::def::layer), equality reduces to successive equations $f(g)=v$ on simple prime-field modules $V$. Their total charge $\sum_V \dim V\log p$ is at most $\sum_i\log|Z_i|$. Each equation can be solved by additive corrections or transport in an available top, or reduces to one of the following two situations.
@@ -112,11 +114,11 @@ Given the coset of pairs agreeing modulo a product as in [layer](#10_abelian/1_e
     f(gz)=0\quad\Longleftrightarrow\quad f(g)=-f(z)^{z_1^{-1}} .
    $$
 
-   Indeed for $g=(a,b)$ and $h=(c,d)$ the defect of $gh$ is $c^{-1}(a^{-1}b)c\,(c^{-1}d)$. Apply [simple_quotients](../7_vectors/6_affine.md#7_vectors/6_affine::lem::simple_quotients) successively with the restricted source group after each answer. Dimensions spent telescope even when the next simple quotient changes. This proves the charge bound.
+   Indeed for $g=(a,b)$ and $h=(c,d)$ the defect of $gh$ is $c^{-1}(a^{-1}b)c\,(c^{-1}d)$. Apply [simple_quotients](../3_algebra/4_affine.md#3_algebra/4_affine::lem::simple_quotients) successively with the restricted source group after each answer. Dimensions spent telescope even when the next simple quotient changes. This proves the charge bound.
 
    More explicitly $f(gz)=f(g)^{z_1}+f(z)$ uses the first coordinate of the chosen pair representative. The solution for $g$ belongs to the subgroup $L$. If its answer there is $L_1 r$, the new pair coset is $L_1(r z)$, whose members agree modulo $E'$. This explains both the inverse action on $f(z)$ and the order in which the representatives are restored.
 
-2. **Linear kernel.** Retain $f,L$ for the current cocycle and group on $V$. Write $D$ for the first projection of $L$, $Q_0$ for its top and $\Gamma=D\cap S_H$. Write $R$ for the linear image on $V$ and $J$ for the linear kernel in $L$. By [translation_kernel](../7_vectors/6_affine.md#7_vectors/6_affine::lem::translation_kernel), either additive corrections solve the equation, or $f$ descends through $R$ and hence through $D$. All linear kernels here are obtained by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic).
+2. **Linear kernel.** Retain $f,L$ for the current cocycle and group on $V$. Write $D$ for the first projection of $L$, $Q_0$ for its top and $\Gamma=D\cap S_H$. Write $R$ for the linear image on $V$ and $J$ for the linear kernel in $L$. By [translation_kernel](../3_algebra/4_affine.md#3_algebra/4_affine::lem::translation_kernel), either additive corrections solve the equation, or $f$ descends through $R$ and hence through $D$. All linear kernels here are obtained by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic).
 
    The linear map on $L$ depends only on its first coordinate. Thus the kernel of $L\to D$ lies in $J$. In the case $f(J)=0$ the value of $f$ is constant on fibers of $L\to R$, so it is also constant on fibers of $L\to D$. In particular, if $\Gamma$ has trivial linear image, the descended affine action on $D$ factors through its top without any hidden translations.
 
@@ -126,10 +128,10 @@ Given the coset of pairs agreeing modulo a product as in [layer](#10_abelian/1_e
 
 ## Nonprincipal equations
 
-<a id="10_abelian/1_equations::def::data"></a>`def::data` << [def::layer](#10_abelian/1_equations::def::layer), [def::parts](#10_abelian/1_equations::def::parts), [7_vectors/6_affine::def::affine_action](../7_vectors/6_affine.md#7_vectors/6_affine::def::affine_action)
+<a id="10_abelian/1_equations::def::data"></a>`def::data` << [def::layer](#10_abelian/1_equations::def::layer), [def::parts](#10_abelian/1_equations::def::parts), [3_algebra/4_affine::def::affine_action](../3_algebra/4_affine.md#3_algebra/4_affine::def::affine_action)
 
 **Definition (Orbit sums).**
-Use the nonprincipal case of [equation](#10_abelian/1_equations::prop::equation). Thus $R$ acts faithfully and simply on $V$, $K$ is its nontrivial normal subgroup induced by $\Gamma$, and the cocycle $f$ descends to $R$. By [unique_minimal](../7_vectors/6_affine.md#7_vectors/6_affine::lem::unique_minimal) the unique minimal normal subgroup
+Use the nonprincipal case of [equation](#10_abelian/1_equations::prop::equation). Thus $R$ acts faithfully and simply on $V$, $K$ is its nontrivial normal subgroup induced by $\Gamma$, and the cocycle $f$ descends to $R$. By [unique_minimal](../3_algebra/4_affine.md#3_algebra/4_affine::lem::unique_minimal) the unique minimal normal subgroup
 $$
                        U=T_1\times\cdots\times T_r
 $$
@@ -166,7 +168,7 @@ $$
 
    Let $\pi_i$ be projection of $\Gamma$ to $P_i/F_i$ and let $\kappa_O$ be its action map to $K_O$. Since $\ker\pi_i$ acts trivially on $M_i'$, it acts trivially on $X$. The kernel computation in step 2 gives $\ker\pi_i\le\ker\kappa_O$. To evaluate $\pi_i(\Gamma)\to K_O$, lift to $\Gamma$ and apply $\kappa_O$. This is well defined and onto. Thus the section and its supporting parent are supplied explicitly even if the choice of supporter is not unique.
 
-   The image $K_O$ contains all inner maps on $U_O$ and is transitive on the positions. So is $B_O$, a section of $R$ with parameter at most $\eta$. Its local action uses the disjoint union of their domains $\Delta(T_j)$ by [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic). The first size estimates follow from the inner maps and the section claim. For the sum, [primitive](../2_groups/2_sections.md#2_groups/2_sections::lem::primitive) bounds the position log order by $14\eta |O|$. Two-generation<sup>[GK](../references.md#references::ref::GK)</sup> bounds the individual automorphism costs by $2\eta$ each, and $r\le\dim V$. $\blacksquare$
+   The image $K_O$ contains all inner maps on $U_O$ and is transitive on the positions. So is $B_O$, a section of $R$ with parameter at most $\eta$. Use the faithful action of [local](../9_structure/1_matching.md#9_structure/1_matching::def::local) on the disjoint union of their domains $Y(T_j)$, of degree at most $3|O|d\log d$ by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action). The affine maps on the summands are evaluated separately from this action on the simple factors. The first size estimates follow from the inner maps and the section claim. For the sum, [primitive](../2_groups/2_sections.md#2_groups/2_sections::lem::primitive) bounds the position log order by $14\eta |O|$. Two-generation<sup>[GK](../references.md#references::ref::GK)</sup> bounds the individual automorphism costs by $2\eta$ each, and $r\le\dim V$. $\blacksquare$
 
 ---
 

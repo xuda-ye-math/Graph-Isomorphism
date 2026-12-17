@@ -2,8 +2,10 @@
 namespace: 10_abelian/3_preliminary
 imports:
   - ../2_groups/1_presentations.md
+  - ../2_groups/2_sections.md
   - ../2_groups/3_services.md
   - ../2_groups/4_mass.md
+  - ../2_groups/5_compact.md
   - ../3_algebra/1_fields.md
   - ../8_height/2_linear.md
   - ../8_height/3_closure.md
@@ -80,6 +82,22 @@ $$
 
 ---
 
+<a id="10_abelian/3_preliminary::lem::dominant"></a>`lem::dominant` << [def::heavy](#10_abelian/3_preliminary::def::heavy), [2_groups/4_mass::def::mass](../2_groups/4_mass.md#2_groups/4_mass::def::mass)
+
+**Lemma (An intrinsic choice on group pairs).**
+If $E$ passes [heavy](#10_abelian/3_preliminary::def::heavy) in $K$, then $\tau(E)>\tau(K)/2$, and every $N\trianglelefteq K$ with $\tau(N)>\tau(K)/2$ contains $E$. Thus the successful $E$ is unique. Every isomorphism of pairs $(K,R_0)\to(K',R'_0)$ transports the outcome of the test in $K$, including $E\cap R_0$ and the decision $E\le R_0$.
+
+**Proof.**
+By [size](../2_groups/4_mass.md#2_groups/4_mass::lem::size),
+$$
+            \tau(K)=\tau(E/Z(E))+\log|Z(E)|+\tau(K/E).
+$$
+The strict test gives $\tau(E/Z(E))>2\tau(K)/3$. The image of $E\cap N$ in the central quotient is a $K$-normal subgroup there, hence trivial or full by [diagonals](../2_groups/2_sections.md#2_groups/2_sections::lem::diagonals) and transitivity. In the trivial case $\tau(K/N)\ge\tau(E/(E\cap N))\ge\tau(E/Z(E))>\tau(K)/2$, impossible. In the full case $E=(E\cap N)Z(E)$ and perfection gives $E\le N$.
+
+Two successes therefore contain one another. Isomorphisms preserve the radical, the list of minimal normal subgroups in the quotient, terminal derived groups, centers and the mass test. Applying uniqueness after transport identifies the two choices. Intersecting with the distinguished subgroup gives the assertion about pairs. No comparison of selected matrix realizations is needed. $\blacksquare$
+
+---
+
 <a id="10_abelian/3_preliminary::thm::heavy"></a>`thm::heavy` << [def::heavy](#10_abelian/3_preliminary::def::heavy), [2_groups/4_mass::def::mass](../2_groups/4_mass.md#2_groups/4_mass::def::mass), [2_groups/1_presentations::def::parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters)
 
 **Theorem (Invariant alternative with coefficient 512).**
@@ -112,11 +130,7 @@ For a permutation quotient in $\widehat\Gamma_d$ the choice is computable by gro
 
    To check the equality, $M/N\simeq E/Z(E)$, so $\tau(M)-\tau(N)=\tau(E)-\log|Z(E)|$. Subtract from $\tau(K)$ and rearrange. Now $\tau(E/Z(E))>464w$ while twice the right side of the display is at most $96w$. This proves the strict test, including the required margin.
 
-2. **Uniqueness.** The group $K/R$ has trivial solvable radical. Each of its minimal normal subgroups is a direct product of nonabelian simple groups. For a preimage $P$, its terminal derived subgroup $E$ maps onto $P/R$ by perfection. For an accepted candidate $E\cap R=Z(E)$ as above. Thus $\tau(E/Z(E))$ is exactly the mass of this minimal normal subgroup.
-
-   Distinct minimal normal subgroups in $K/R$ commute and intersect trivially. Two candidates cannot each have mass greater than twice the complementary mass. The test is intrinsic, so its unique success is characteristic. When $\tau(K)\le512w$ the asserted bound on the complement of any success follows immediately from additivity.
-
-   More explicitly if $E_1,E_2$ both passed and had distinct images in $K/R$, the second minimal normal group would inject into $K/(E_1 R)$. Its mass would therefore be at most $\tau(K/E_1)$. The test for $E_1$ makes this less than half the mass of the first minimal normal group. Reversing the roles gives the opposite strict inequality. A given minimal normal group has just one preimage and one terminal derived group, so ambiguity within one image is excluded as well.
+2. **Uniqueness.** Apply [dominant](#10_abelian/3_preliminary::lem::dominant), also to automorphisms of $K$. The result is characteristic. If $\tau(K)\le512w$, additivity gives the complementary bound immediately. Otherwise step 1 proves it for the unique success.
 
 3. **Computation.** Use [basic](../2_groups/3_services.md#2_groups/3_services::lem::basic) to obtain $R$ and to list the minimal normal subgroups of the radical-free quotient $K/R$. Take their full preimages in $K$. Compute terminal derived groups and centers, test the actions and compare masses by integer arithmetic as in [second](../9_structure/4_common.md#9_structure/4_common::thm::second). All comparisons in the invariant test use only the abstract groups. $\blacksquare$
 
@@ -144,14 +158,14 @@ $$
 
 **Proof.**
 
-1. **Testing and removing the centers.** Use [heavy](#10_abelian/3_preliminary::thm::heavy) with its invariant choice. The result is uniform over coordinates. The failed case and the numerical bounds follow immediately from that theorem and the strict test. In the successful case quotient by $Z_*=\prod_i Z_i$. Keep $A,Bz,\Delta$ for the resulting images and put
+1. **Testing and removing the centers.** Apply [heavy](#10_abelian/3_preliminary::thm::heavy) to each $K_i$. By [dominant](#10_abelian/3_preliminary::lem::dominant) the choices correspond under every original coordinate isomorphism, even if a restriction of the top has separated two coordinates. The failed case and the numerical bounds follow immediately from that theorem and the strict test. In the successful case quotient by $Z_*=\prod_i Z_i$. Keep $A,Bz,\Delta$ for the resulting images and put
 
    $$
        D_i^*=K_i/Z_i,\qquad F_i^*=E_i/Z_i=T^r,\qquad
        P_i^*=\operatorname{im}(D_i^*\to\operatorname{Aut}(F_i^*)).
    $$
 
-   The $P_i^*$ are isomorphic with unique minimal normal subgroup $F_i^*$ by transitivity and the faithful inner action as in [rows](../9_structure/2_layers.md#9_structure/2_layers::lem::rows). Their position number satisfies $r\le\log |K_i|\le M_0$.
+   The $P_i^*$ are isomorphic with unique minimal normal subgroup $F_i^*$ by transitivity and the faithful inner action as in [rows](../9_structure/2_layers.md#9_structure/2_layers::lem::rows). Their position number satisfies $r\le\log |K_i|\le M_0$. Use [local](../9_structure/1_matching.md#9_structure/1_matching::def::local) on $r$ copies of $Y(T)$ in each individual row.
 
 2. **Independent diagonals.** Take the maps of $\Delta$ to all $P_i^*$ and all $D_i^*/F_i^*$. These are jointly faithful since the inner action on $F_i^*$ has trivial kernel. Partition the $P_i^*$ by equality of projection kernels. Distinct kernels on that list are incomparable by equality of the indices. A projection kernel for $D_j^*/F_j^*$ cannot be contained in one for $P_i^*$, since otherwise $P_i^*$ would be a quotient of the smaller-mass group $D_j^*/F_j^*$. Indeed
 
@@ -202,7 +216,7 @@ The reduction uses intersection in a product of the top and one local group on $
                 \tau(R_j)\le\tau(J_j/E_j)+\log|Z_j|\le512v_j .
    $$
 
-   In the full case $E_j=(R_j\cap E_j)Z_j$, so perfection gives $E_j\le R_j$. The asserted estimates then follow from the strict test for $J_j$ and section monotonicity. Transport of pairs and invariant choices make these alternatives uniform. The actual groups $R_j$ need not be transitive on the factors of $E_j/Z_j$.
+   In the full case $E_j=(R_j\cap E_j)Z_j$, so perfection gives $E_j\le R_j$. The asserted estimates then follow from the strict test for $J_j$ and section monotonicity. By [dominant](#10_abelian/3_preliminary::lem::dominant) applied to the isomorphisms of pairs $(J_j,R_j)$ from [split](2_homogeneous.md#10_abelian/2_homogeneous::prop::split), the same alternative occurs on every block. The actual groups $R_j$ need not be transitive on the factors of $E_j/Z_j$.
 
    Indeed $R_j\le J_j$ and $E_j\le R_j$ in this branch. Thus $R_j/E_j$ is a subgroup of $J_j/E_j$. The strict test gives
 
@@ -213,13 +227,15 @@ The reduction uses intersection in a product of the top and one local group on $
 
    Since $\tau(R_j)=\tau(R_j/E_j)+\log|Z_j|+\tau(E_j/Z_j)$, this even gives a strict one-third bound for the quotient mass. Only the one-half estimate is used.
 
-2. **One local action.** Quotient $H$ by $Z_*=\prod_j Z_j$ and write $\bar H=H/Z_*$. Put $F=\prod_j E_j/Z_j$ and let $B$ be the conjugation image of $\bar H$ on $F$. This group contains all inner maps. The lifts of $K$ are transitive on the blocks, and its block stabilizers induce the groups $J_j$ on the respective blocks. Thus $B$ is transitive on all $br$ factors. It is a quotient image of the ambient group, so it has parameter at most $\eta$.
+2. **One local action.** Quotient $H$ by $Z_*=\prod_j Z_j$ and write $\bar H=H/Z_*$. Put $F=\prod_j E_j/Z_j$ and let $B$ be the conjugation image of $\bar H$ on $F$. This group contains all inner maps. The lifts of $K$ are transitive on the blocks, and its block stabilizers induce the groups $J_j$ on the respective blocks. Thus $B$ is transitive on all $br$ factors.
+
+   It is an image of the ambient group in $\widehat\Gamma_d$, so $B$ belongs to that class. Use [local](../9_structure/1_matching.md#9_structure/1_matching::def::local) on $br$ copies of $Y(T)$ with the common model of [compact](../2_groups/5_compact.md#2_groups/5_compact::def::compact).
 
    The transitivity argument uses the full ambient simultaneous action. First take an element of $K$ sending the source block to the desired block. Then use the stabilizer of that block in $K$, whose image is the containing group $J_j$, to choose the required simple factor. Both elements lift through $L$ in the ambient action. A restriction of the top cosets being compared has no effect on the availability of these ambient maps.
 
    Restrict the faithful simple type for $J_j$ to $E_j$. The restriction is semisimple. After extension to an algebraic closure, its constituents together are faithful. The $r$ commuting perfect lifts supplied by [perfect_lifts](../8_height/2_linear.md#8_height/2_linear::lem::perfect_lifts) must each act nontrivially on at least one constituent. On a constituent where $s$ of them act nontrivially the dimension is at least $2^s$, by the tensor argument of [tensor_degree](../8_height/2_linear.md#8_height/2_linear::lem::tensor_degree) applied to their images. Summing over the constituents with multiplicity gives $r\le\sum s\le u/b$ since each lift is counted at least once and $2^s\ge s$.
 
-   The initial homogeneous task came from one supported type with $u\log p\le M_0$ by [support](2_homogeneous.md#10_abelian/2_homogeneous::lem::support). Subsequent vector edges only decrease $u$. This proves the slot bound. The same reasoning applies when the originating layer was a center inside a preliminary task.
+   The initial homogeneous task came from one supported type with $u\log p\le M_0$ by [support](2_homogeneous.md#10_abelian/2_homogeneous::lem::support). Subsequent vector edges only decrease $u$. Thus $br\le u\le M_0$, and the compact degree is at most $3M_0d\log d$. This counts the $r$ factors of one block against its own dimension $u/b$. The same reasoning applies when the originating layer was a center inside a preliminary task.
 
 3. **Paired intersection.** For the two cosets modulo $Z_*$ require equality in the joint image $\rho$ on $P'\times B$. Compute this intersection by [top](../9_structure/1_matching.md#9_structure/1_matching::lem::top) and lift all matching pairs by [pair](../9_structure/1_matching.md#9_structure/1_matching::lem::pair). Impose equality also in the quotient by $F$ by intersecting their image with the diagonal in
 

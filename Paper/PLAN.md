@@ -2,6 +2,8 @@
 
 ## Writing plan for the long paper
 
+The [current manuscript](README.md) follows the [squared-logarithm plan](PLAN-LOG-SQUARED.md). This earlier five-part plan and the [first six-part plan](PLAN-QUASIPOLYNOMIAL.md) record the two preceding drafts.
+
 **Xuda Ye · Deming Chu · Guang Lin**
 
 Editorial proposal, 15 December 2026. Based on [the revised Pseudo-Proofs](../Pseudo-Proofs/README.md) at [`e5e22f8`](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e5e22f8846e2c98253f6b46fa2ad9e8fb2e75838/Pseudo-Proofs). The migration notes refer to the [previous manuscript](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e5e22f8846e2c98253f6b46fa2ad9e8fb2e75838/Paper) and its [171-page PDF](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/e5e22f8846e2c98253f6b46fa2ad9e8fb2e75838/Paper/main.pdf). The [new template](main.tex) and [contents](main.pdf) follow the chapter plan below.

@@ -1,37 +1,38 @@
 \documentclass[oneside,openany]{report}
 
-% Default: the five parts, appendices, references and three indexes.
+% Default: the six parts, appendices, references and three indexes.
 % Use \outlinetrue for the compact contents of the entire volume.
-% Set one of the four stopping flags below to true for an earlier reading copy.
-% Set \partialcopytrue to read all five parts without the supplements.
+% Set one of the five stopping flags below to true for an earlier reading copy.
+% Set \partialcopytrue to read all six parts without the supplements.
 \newif\ifoutline
 \newif\ifpartialcopy
 \newif\ifpartone
 \newif\ifparttwo
 \newif\ifpartthree
 \newif\ifpartfour
+\newif\ifpartfive
 \outlinefalse
 \partialcopyfalse
 \partonefalse
 \parttwofalse
 \partthreefalse
 \partfourfalse
+\partfivefalse
 \ifpartone\parttwotrue\fi
 \ifparttwo\partthreetrue\fi
 \ifpartthree\partfourtrue\fi
-\ifpartfour\partialcopytrue\fi
+\ifpartfour\partfivetrue\fi
+\ifpartfive\partialcopytrue\fi
 \ifoutline\partialcopyfalse\fi
 \ifpartialcopy\else
-  \partonefalse\parttwofalse\partthreefalse\partfourfalse
+  \partonefalse\parttwofalse\partthreefalse\partfourfalse\partfivefalse
 \fi
 \input{preamble}
 \ifoutline\input{outline}\fi
 
-% PP base revision e5e22f8846e2c98253f6b46fa2ad9e8fb2e75838
-% Chapters 3, 4 and 6 include the joint revision of 2_groups/1_presentations
-% and 12_graph/1_main dated 15 December 2026.
-% Part V includes the corresponding clarifications in 6_auxiliary on the
-% invariant span, arrow dimensions, failed comparisons and local requests.
+% Paths in the chapters refer to the degree-sensitive proof and its two earlier bounds.
+% The graph transfer is in Chapter 12. The three applications end Chapters 12, 16 and 24.
+
 % Source comments use repository-relative paths. No source notes are loaded.
 \title{Graph Isomorphism at\\Bounded Maximum Degree is FPT}
 \author[1]{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
@@ -101,6 +102,25 @@
 \input{chapters/14-projective-actions}
 \input{chapters/15-synchronization}
 \input{chapters/16-radical-lifting}
+\fi
+
+\ifpartfive\else
+\ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+\part{Quasipolynomial dependence on the degree}\label{part:degree}
+\input{chapters/17-simple-factors}
+\input{chapters/18-movement}
+\input{chapters/19-cyclic-spaces}
+\input{chapters/20-batches}
+\ifoutline
+  \clearpage
+  \OutlineHeading{Part VI (continued)}{Quasipolynomial dependence on the degree}
+\else
+  \addtocontents{toc}{\protect\NextContentsPage}
+\fi
+\input{chapters/21-small-sections}
+\input{chapters/22-two-representations}
+\input{chapters/23-rational-coordinates}
+\input{chapters/24-degree}
 \fi
 
 \ifpartialcopy\else
