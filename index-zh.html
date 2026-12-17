@@ -69,7 +69,7 @@ window.MathJax = {
   <h2 class="label" id="statement">论文主定理 <span><a href="Paper/main.pdf#page=13">定理 1 · 第 2 页</a> <a href="Paper/main.pdf#page=328">证明 · 第 317 页</a></span></h2>
   <p>给定两个各有 $n$ 个顶点、最大度数均不超过 $d$ 的简单无向图，确定性算法判定它们是否同构。无论结果如何，算法都为每张图给出<strong>完整自同构群的生成元</strong>。若两图同构，还给出一个同构映射。当 $n\ge 2$ 且 $d\ge 1$ 时，最坏情形下的比特操作次数满足</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
-  <p>这里 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log_2 n}}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成计算。算法也适用于非连通图。</p>
+  <p>这里 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log n}}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成计算。算法也适用于非连通图。</p>
 </section>
 
 <section class="status" aria-labelledby="formal">
@@ -123,7 +123,7 @@ window.MathJax = {
 </nav>
 
 <h2 id="compare">与已有时间界的比较</h2>
-<p>取 $d=\lceil(\log_2 n)^2\rceil$。此时本文的度数因子为 $n^{o(1)}$，总时间是关于 $n$ 的多项式。形如 $n^{O(\log d)}$ 的估计仍允许指数随 $\log\log n$ 增长。下表摘自论文<a href="Paper/main.pdf#page=16">表 1.2</a> 中关于最大度数的部分，其中 $n,d\ge 2$。</p>
+<p>取 $d=\lceil(\log n)^2\rceil$。此时本文的度数因子为 $n^{o(1)}$，总时间是关于 $n$ 的多项式。形如 $n^{O(\log d)}$ 的估计仍允许指数随 $\log\log n$ 增长。下表摘自论文<a href="Paper/main.pdf#page=16">表 1.2</a> 中关于最大度数的部分，其中 $n,d\ge 2$。</p>
 <table class="bounds" aria-labelledby="compare">
   <thead><tr><th scope="col">来源</th><th scope="col">时间</th></tr></thead>
   <tbody>

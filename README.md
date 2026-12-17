@@ -18,7 +18,7 @@ $$
 T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
 $$
 
-The exponent of $n$ is independent of $d$. For each fixed $C>0$, the condition $d\le 2^{C\sqrt{\log_2 n}}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
+The exponent of $n$ is independent of $d$. For each fixed $C>0$, the condition $d\le 2^{C\sqrt{\log n}}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
 
 ### Reading the proof
 
@@ -59,7 +59,7 @@ $$
 T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
 $$
 
-其中 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log_2 n}}$，算法就能在关于 $n$ 的[多项式时间](Paper/main.pdf#page=15)内完成计算。算法从输入中自行计算度数，也适用于非连通图。
+其中 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log n}}$，算法就能在关于 $n$ 的[多项式时间](Paper/main.pdf#page=15)内完成计算。算法从输入中自行计算度数，也适用于非连通图。
 
 ### 阅读路线
 
