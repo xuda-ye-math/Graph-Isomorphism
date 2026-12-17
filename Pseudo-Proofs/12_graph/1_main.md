@@ -127,7 +127,7 @@ string stabilizations in groups in $\widehat\Gamma_D$. Each call returns compres
 <a id="12_graph/1_main::lem::service"></a>`lem::service` << [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [def::frontier](#12_graph/1_main::def::frontier), [2_groups/1_presentations::def::table](../2_groups/1_presentations.md#2_groups/1_presentations::def::table), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
 **Lemma (A flag stabilizer from a compatible table).**
-Given an implementation of [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), every question in [flags](#12_graph/1_main::thm::flags) can be answered in $2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)}$ bit operations.
+Given an implementation of [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), each request in [flags](#12_graph/1_main::thm::flags) returns generators of the full stabilizer on the old vertices and flags in $2^{O(\mathsf F(D))}(n+2)^{O(1)}$ charged operations.
 
 **Proof.**
 
@@ -137,7 +137,7 @@ By [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift), s
 $$
  O\bigl((t(v+1)^3+t^2(v+1)+(v+1)^2(v+t+1))\log(n+2)\bigr)
 $$
-bits. Here $v=O((n+2)^2)$ and $t=O((n+2)^4)$, so this is $O((n+2)^{10}\log(n+2))$. Even expanding shared row lists takes polynomial time. Apply [quotient](../11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient) with parameter $D$. Since the identity is a solution, the returned coset is the stabilizer subgroup. Its source generators are exactly the data needed in [extension](#12_graph/1_main::lem::extension). $\blacksquare$
+bits. Here $v=O((n+2)^2)$ and $t=O((n+2)^4)$, giving $O((n+2)^{10}\log(n+2))$ bits. Expanding shared row lists still takes polynomial time. The group $W$ belongs to $\widehat\Gamma_D$ by [extension](#12_graph/1_main::lem::extension). Apply [quotient](../11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient) with trivial denominator and $D\le n+5$. The identity solves the table, so the returned coset is the stabilizer subgroup itself. $\blacksquare$
 
 ---
 
@@ -150,9 +150,9 @@ $$
 $$
 
 **Proof.**
-Read both adjacency lists, validate the words and use the working labels of [padding](../1_model/1_target.md#1_model/1_target::lem::padding). All later choices, including $D$, are computed from these words. Use [flags](#12_graph/1_main::thm::flags) and substitute [service](#12_graph/1_main::lem::service) for every question, including those in unsuccessful rooted trials. Its input size includes $D\le n+5$. The count is at most $4n^2$ and all returned lists are compressed. Thus [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) gives the displayed estimate, including the cost of combining the component maps.
+By [padding](../1_model/1_target.md#1_model/1_target::lem::padding) the input determines $D$ and the working labels. Use this same $D$ for every table in [service](#12_graph/1_main::lem::service). The at most $4n^2$ requests of [flags](#12_graph/1_main::thm::flags) include failed comparisons. By [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) their costs add, giving $2^{O(\mathsf F(D))}(n+2)^{O(1)}$ including recovery of both compressed group lists on either outcome.
 
-Write the decision bit, the vertex bijection if present and both compressed generator lists on the original labels. By [padding](../1_model/1_target.md#1_model/1_target::lem::padding) the input and output lengths are polynomial. All group, field and search computations now run on explicit data with every request resolved. Apply [realization](../1_model/2_machine.md#1_model/2_machine::lem::realization) once to the complete execution. Its fixed polynomial overhead preserves the displayed bound. $\blacksquare$
+Apply [realization](../1_model/2_machine.md#1_model/2_machine::lem::realization) once to the complete calculation. Its fixed polynomial overhead multiplies the exponent by at most a constant. For the three choices in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes) the degree factor also has a nondecreasing integer majorant of the same order in the exponent. $\blacksquare$
 
 ---
 
@@ -206,9 +206,9 @@ $$
 The program reads no degree promise. The graphs may be disconnected and need not be regular.
 
 **Proof.**
-Apply [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary) with the coordinate algorithm of [mixed](../7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed) and use the result in [transfer](#12_graph/1_main::thm::transfer). Now $\mathsf F(D)=r_D^2$. Use $\nu=2$ in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). This is where the stronger string estimate of [HJ](../references.md#references::ref::HJ) in [square_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings) is required. The source bound must hold wherever [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) is called. In a structural reduction this follows from [origin](../11_bounds/2_reduction.md#11_bounds/2_reduction::prop::origin). In the terminal small-order calculation the two-copy section in [small](../11_bounds/3_small.md#11_bounds/3_small::thm::small) supplies the source independently.
+Use [mixed](../7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed) in [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary) with $\mathsf F(D)=r_D^2$ and $\nu=2$ from [square_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings). The [transfer](#12_graph/1_main::thm::transfer) theorem gives the full answer in $2^{O(r_D^2)}(n+2)^{O(1)}$ bit operations. The [padding](../1_model/1_target.md#1_model/1_target::lem::padding) estimate gives the stated bound for every $d\ge\delta$.
 
-The charged bound becomes $2^{O(r_D^2)}(n+2)^{O(1)}$. Use [padding](../1_model/1_target.md#1_model/1_target::lem::padding) to replace the measured parameter by the promised upper bound. For $d\ge2$, $\lceil\log(d+2)\rceil=O(\log d)$, and $2^{a'(\log d)^2}=d^{a'\log d}$. For $n\ge2$ absorb all constant factors by increasing the power of $n$. This works also for $d=1$ with degree factor one. At degree zero the graphs have no edges. The empty permutation at order zero and the unique permutation at order one are covered by [flags](#12_graph/1_main::thm::flags). $\blacksquare$
+For $d\ge2$ use $\lceil\log(d+2)\rceil=O(\log d)$ and $2^{\log d}=d$. For $n\ge2$ absorb fixed factors and the shift in $n+2$ into the power of $n$, also when $d=1$ and the degree factor is one. The reduction in [flags](#12_graph/1_main::thm::flags) includes isolated vertices and the empty pair. $\blacksquare$
 
 ---
 
@@ -227,3 +227,24 @@ In the stated range $\lceil\log(d+2)\rceil^2\le(c+1)^2\log(n+2)$. Insert this in
 For comparison write $x=\log(n+2)$. The bounds of [first](#12_graph/1_main::thm::first) and [linear](#12_graph/1_main::thm::linear) already give polynomial time for $d=O(x/\log(x+2))$ and $d=O(x)$, respectively. In the new range $d+2$ can be as large as $2^{c x^{1/2}}$ for any fixed $c>0$. The program is independent of the choice of $c$.
 
 For comparison with [HJ](../references.md#references::ref::HJ) write $L=\log(\delta+2)$ for the measured degree. Then $1\le L\le x$, so $L^2+x\le2Lx$. The ratio $(L^2+x)/(Lx)=L/x+1/L$ tends to zero when $L$ tends to infinity and $L=o(x)$. This compares upper bounds on logarithmic time. $\blacksquare$
+
+---
+
+## From decisions to all maps
+
+<a id="12_graph/1_main::lem::recovery"></a>`lem::recovery` << [1_model/1_target::def::instance](../1_model/1_target.md#1_model/1_target::def::instance), [1_model/1_target::def::words](../1_model/1_target.md#1_model/1_target::def::words)
+
+**Lemma (Recovering all maps from uncolored decisions).**
+For graphs of order $n$ and maximum degree at most $d$, the full answer requires only polynomial work and $O((n+2)^4)$ uncolored isomorphism decisions on graphs of order $O((n+2)^2)$ and maximum degree at most $d+3$.
+
+**Proof.**
+
+1. **Prescribing images.** A partial bijection prescribes distinct targets for distinct source vertices. Give each prescribed pair its own color, shared by the two copies, and give the remaining vertices one common color. Number the colors from zero. At every vertex of color $i$ attach two new leaves and a path of $i+2$ edges starting at that vertex. All new vertices are private. The old vertices now have degree at least three and at most $d+3$. All new vertices have degree at most two.
+
+   The subgraph on the old vertices is the input graph. Removing these vertices leaves at each attachment two singletons and a path on $i+2$ vertices, so its color can be read back. Each color-preserving isomorphism extends by matching the paths and the leaves. Hence an uncolored decision tests exactly whether the partial bijection extends. Both graphs have the same number of vertices in each color and at most $n+1$ colors. Their new orders agree and are $O((n+2)^2)$.
+
+2. **Completing a map.** Test the original graphs. After any positive test, choose an unpaired source vertex and try the unused targets successively, retaining the first pair for which the enlarged partial bijection still extends. There is at least one such target. At most $n^2$ further tests complete a feasible partial map.
+
+3. **Both groups.** On two copies of one input, fix the first $i-1$ vertices pointwise and test every unused image of vertex $i$. Complete one automorphism $g_y$ for each successful image $y$. If $g$ is another such automorphism, then $gg_y^{-1}$ fixes the first $i$ vertices. Thus the chosen maps represent all right cosets of the next stabilizer in the preceding one. The last stabilizer is trivial. Induction back up the chain gives generators of the whole group.
+
+   For each graph there are at most $n^2$ trials, each using at most $1+n^2$ decisions. The list has at most $n^2$ elements. Run both self comparisons even after a negative cross comparison. For $n=0$ return the empty bijection and empty lists directly. All graph words and the output have polynomial length by [padding](../1_model/1_target.md#1_model/1_target::lem::padding). $\blacksquare$

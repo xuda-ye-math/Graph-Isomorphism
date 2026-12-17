@@ -82,14 +82,20 @@ The search takes polynomially many group and linear operations in the generator 
 <a id="7_vectors/2_alternating::cor::quotients"></a>`cor::quotients` << [5_positions/3_batches::def::projective](../5_positions/3_batches.md#5_positions/3_batches::def::projective)
 
 **Corollary (Equivariant family of quotient maps).**
-Suppose the action of the proposition extends projectively to $A_j\le J\le S_j$. With the same choice of $u$ there are surjections $\pi_B:X\to W_B$, indexed by all $u$-subsets, whose sum map into $\bigoplus_B W_B$ is injective. The kernels are transported by $J$. The projective action of $J_B$ on $W_B$ factors through its permutations on $B$ and at most one sign on the complement. All maps are obtainable by orbit searches and linear algebra on at most $h^{32}$ labels.
+Suppose the action of the proposition extends projectively to $A_j\le J\le S_j$. With the same choice of $u$ there are surjections $\pi_B:X\to W_B$, indexed by all $u$-subsets, whose joint map into $\bigoplus_B W_B$ is injective. The kernels are transported by $J$. The projective action of $J_B$ on $W_B$ factors through its permutations on $B$ and at most one sign on the complement. All maps are obtainable by linear algebra on at most $h^{32}$ labels.
 
 **Proof.**
 
-1. **One subset.** At one $B$ take the span $W_B^*\subseteq X^*$ of the orbit under $J_B$ of a line from [short](#7_vectors/2_alternating::prop::short). Compute it by closure under generators. All translated lines are invariant under the same complementary alternating subgroup by normality. The commutator matrices used in the proposition fix all these lines pointwise, so this subgroup acts projectively trivially on the span. This includes the empty complement.
-2. **Other subsets.** Translate the span to the other subsets, which form a single orbit under $A_j$. Two transporters from $B$ to the same subset differ on the left by $J_B$, so the translated span is well defined. The sum of the translated spans is a nonzero invariant subspace of the simple dual. It is therefore the whole dual.
+1. **The full solution space.** Let $K_B$ be the alternating group on the complement of $B$. For every three-cycle $s$ in $K_B$ take a dual commutator lift $C_s$ as in [short](#7_vectors/2_alternating::prop::short). Keep the space
+   $$
+                W_B^*=\{\lambda\in X^*:\lambda C_s=\lambda
+                                \text{ for every such }s\}.
+   $$
+   This is $X^*$ for an empty complement. Otherwise it is nonzero, and a nonzero $\lambda$ belongs to it exactly when its line is $K_B$-invariant. Indeed the two lifts in each commutator act by scalars on every such line, and the three-cycles generate $K_B$. This description is independent of all choices of inverters and lifts. Since $g^{-1}K_Bg=K_{B^g}$, every lift of $g\in J$ takes $W_B^*$ to $W_{B^g}^*$ on the dual.
 
-   The map to $W_B$ is evaluation against the functionals in $W_B^*$. Its kernel is their common annihilator, so the intersection of the translated kernels is zero. This proves injectivity of the joint map. The letter action on $B$ and the sign on its complement have joint kernel the complementary alternating subgroup in $J_B$. Step 1 makes this kernel projectively trivial on the quotient. The number of labels is bounded by [short](#7_vectors/2_alternating::prop::short). All quotient maps induced by one lift on $X$ inherit its same scalar choice. $\blacksquare$
+2. **Evaluation.** The sum of the $W_B^*$ is a nonzero invariant subspace of the simple dual and hence equals $X^*$. Evaluation $X\to (W_B^*)^*=W_B$ is surjective since a functional on a subspace extends to the whole space. The kernels are the corresponding annihilators, so they move with $B$ and have zero intersection.
+
+   The joint kernel of restriction to $B$ and the complementary sign in $J_B$ is $K_B$. Each $C_s$ fixes the entire solution space pointwise. Thus $K_B$ acts projectively trivially on $W_B$. Rescaling a lift on $X$ by $c$ multiplies every induced quotient map by $c$. By [short](#7_vectors/2_alternating::prop::short) there are at most $h^{32}$ linear systems, each of polynomial size. $\blacksquare$
 
 ---
 

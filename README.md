@@ -22,19 +22,19 @@ The exponent of $n$ is independent of $d$. For each fixed $C>0$, the condition $
 
 ### Reading the proof
 
-The [361-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=329) describing all 120 isomorphisms. The table uses printed page numbers.
+The [360-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=328) describing all 120 isomorphisms. The table uses printed page numbers.
 
 | Where to start | What to look for |
 | --- | --- |
 | [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–7 | [Theorem 1](Paper/main.pdf#page=13) gives the full output and bit cost. [Table 1.2](Paper/main.pdf#page=16) compares the time bounds. |
 | [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 17–33 | At most $4n^2$ string stabilizations suffice to compare the components and recover both groups. |
-| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 183–192 | [Theorem 12.10](Paper/main.pdf#page=202) separates the number of calls from the cost of one local comparison. [Theorem 12.11](Paper/main.pdf#page=203) gives the first degree factor $2^{O(d\log(d+2))}$. |
-| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 246–254 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=265). |
-| [Part VI](Paper/main.pdf#page=266), Chapters 17–24, pp. 255–319 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=328) concludes on p. 317. |
+| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 183–191 | [Theorem 12.10](Paper/main.pdf#page=202) separates the number of calls from the cost of one local comparison. [Theorem 12.11](Paper/main.pdf#page=202) gives the first degree factor $2^{O(d\log(d+2))}$. |
+| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 245–253 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=264). |
+| [Part VI](Paper/main.pdf#page=265), Chapters 17–24, pp. 254–318 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=327) concludes on p. 316. |
 
 The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=55) specifies the inputs and outputs used in the paper.
 
-The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in twelve chapters. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites. The [offline reader](Pseudo-Proofs/dependencies.html) links 488 mathematical entries and 35 references to the paper. To use it locally, keep `Paper/` and `Pseudo-Proofs/` side by side.
+The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in twelve chapters. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites. The [offline reader](Pseudo-Proofs/dependencies.html) links 489 mathematical entries and 35 references to the paper. To use it locally, keep `Paper/` and `Pseudo-Proofs/` side by side.
 
 ### Lean milestones
 
@@ -46,7 +46,7 @@ All three milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lea
 | [M2 · Explicit degree dependence](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives $2^{a d^4}(n+2)^b$ with the same program and absolute constants $a,b$ for the graph specification and the bit RAM interpreter. |
 | [M3 · Enumeration bound](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) gives $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ with a binary logarithm and absolute constants $a,b$. The bound includes input, execution and output. |
 
-M3 reaches the degree dependence of [Theorem 12.11](Paper/main.pdf#page=203) for decision and a witness. The [clean build](Lean-M3/Logs/M3-Build.log) covered 9,788 modules. All [477 audits](Lean-M3/Logs/M3-Check.log) passed, and [kernel replay](Lean-M3/Logs/M3-Replay.log) checked all 113,603 theorem bodies across the eight libraries.
+M3 reaches the degree dependence of [Theorem 12.11](Paper/main.pdf#page=202) for decision and a witness. The [clean build](Lean-M3/Logs/M3-Build.log) covered 9,788 modules. All [477 audits](Lean-M3/Logs/M3-Check.log) passed, and [kernel replay](Lean-M3/Logs/M3-Replay.log) checked all 113,603 theorem bodies across the eight libraries.
 
 **The paper is not yet fully formalized in Lean.** The sharper $2^{O(d)}$ and $d^{O(\log d)}$ degree factors and the recovery of both full automorphism groups remain to be formalized.
 
@@ -66,19 +66,19 @@ $$
 
 ### 阅读路线
 
-[论文](Paper/main.pdf)共 361 页，分为六部分、24 章，另有三个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=329)表示全部 120 个同构映射。下表采用正文印刷页码。
+[论文](Paper/main.pdf)共 360 页，分为六部分、24 章，另有三个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=328)表示全部 120 个同构映射。下表采用正文印刷页码。
 
 | 阅读起点 | 主要内容 |
 | --- | --- |
 | [第 1 章](Paper/chapters/01-introduction.tex)，第 1–7 页 | [定理 1](Paper/main.pdf#page=13)给出完整输出和比特复杂度。[表 1.2](Paper/main.pdf#page=16)比较各项时间上界。 |
 | [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 17–33 页 | 如何用至多 $4n^2$ 次字符串稳定子计算比较连通分支，并恢复两个自同构群。 |
-| [第 12 章](Paper/chapters/12-intersection.tex)，第 183–192 页 | [定理 12.10](Paper/main.pdf#page=202)将调用次数和单次局部比较的代价分开估计。[定理 12.11](Paper/main.pdf#page=203)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
-| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 246–254 页 | [定理 16.14](Paper/main.pdf#page=265)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
-| [第六部分](Paper/main.pdf#page=266)，第 17–24 章，第 255–319 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 317 页完成[定理 1 的证明](Paper/main.pdf#page=328)。 |
+| [第 12 章](Paper/chapters/12-intersection.tex)，第 183–191 页 | [定理 12.10](Paper/main.pdf#page=202)将调用次数和单次局部比较的代价分开估计。[定理 12.11](Paper/main.pdf#page=202)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
+| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 245–253 页 | [定理 16.14](Paper/main.pdf#page=264)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
+| [第六部分](Paper/main.pdf#page=265)，第 17–24 章，第 254–318 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 316 页完成[定理 1 的证明](Paper/main.pdf#page=327)。 |
 
 最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=55)列出调用该算法时所需的输入与输出。
 
-[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序编为十二章，共 76 个编号文件。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。[离线阅读器](Pseudo-Proofs/dependencies.html)将 488 个数学条目和 35 条文献链接到论文中的相应位置。在本地使用时，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列即可。
+[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序编为十二章，共 76 个编号文件。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。[离线阅读器](Pseudo-Proofs/dependencies.html)将 489 个数学条目和 35 条文献链接到论文中的相应位置。在本地使用时，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列即可。
 
 ### Lean 形式化里程碑
 
@@ -90,7 +90,7 @@ $$
 | [M2 · 显式的度数依赖](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) 给出时间界 $2^{a d^4}(n+2)^b$。图问题的规格与比特 RAM 解释器的实际运行使用同一程序和同一组绝对常数 $a,b$。 |
 | [M3 · 枚举界](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) 给出时间界 $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$，其中对数以 2 为底，$a,b$ 为绝对常数。该界计入读取输入、执行计算和写出答案的全部开销。 |
 
-M3 在同构判定和同构映射构造上达到了[定理 12.11](Paper/main.pdf#page=203) 的度数依赖。[清空项目缓存后的全量编译](Lean-M3/Logs/M3-Build.log)覆盖 9,788 个模块，[477 项检查](Lean-M3/Logs/M3-Check.log)全部通过。[内核重放](Lean-M3/Logs/M3-Replay.log)核验了八个库中的全部 113,603 个定理证明体。
+M3 在同构判定和同构映射构造上达到了[定理 12.11](Paper/main.pdf#page=202) 的度数依赖。[清空项目缓存后的全量编译](Lean-M3/Logs/M3-Build.log)覆盖 9,788 个模块，[477 项检查](Lean-M3/Logs/M3-Check.log)全部通过。[内核重放](Lean-M3/Logs/M3-Replay.log)核验了八个库中的全部 113,603 个定理证明体。
 
 **论文尚未完全通过 Lean 形式化验证。** 更强的 $2^{O(d)}$ 和 $d^{O(\log d)}$ 两个度数因子，以及两个完整自同构群的恢复，仍有待形式化。
 

@@ -306,14 +306,14 @@ For a table apply Proposition~\ref{prop:short-tables} once. Its short wreath req
 
 \section{Returning to the graph}\label{sec:the-witness-algorithm}
 \ifoutline\else
-Return to Figure~\ref{fig:common-neighbor}. The identity survives every test on two copies. Learning this one fact at the last radius would tell us little about the other symmetries. The preceding proposition gives generators of the whole group. From these we recover the possible exchanges of the roots and the stabilizer of a root.
+In Figure~\ref{fig:common-neighbor} the identity survives every test on the two copies. To recover both automorphism groups we must retain even the permutations of old vertices that fix every flag.
 
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::service
 \begin{lemma}\label{lem:flag-service}
-With ordinary transport of local exponent $\mathsf F$ and $D$ as in \eqref{eq:working-degree}, each flag stabilization of Proposition~\ref{prop:flags} takes $2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)}$ deterministic operations, returning generators on the original vertices and flags.
+Given ordinary transport with exponent $\mathsf F$ and $D$ as in \eqref{eq:working-degree}, each stabilization in Proposition~\ref{prop:flags} returns generators on the old vertices and flags in $2^{O(\mathsf F(D))}(n+2)^{O(1)}$ charged operations.
 \end{lemma}
 \begin{proof}
-Use the table \eqref{eq:flag-table} of Lemma~\ref{lem:flag-table} in the group $W$ of the extension. Its length bound \eqref{eq:graph-record} is polynomial in $n+2$, and $W\in\widehat\Gamma_D$. Apply \eqref{eq:all-quotients} with parameter $D$. The answer contains the identity, so it equals the source subgroup. This subgroup contains the kernel on the string positions. The action on the flag classes can now be computed by Lemma~\ref{lem:flag-extension}.
+Apply Proposition~\ref{prop:all-quotients} to the table \eqref{eq:flag-table} in $W\in\widehat\Gamma_D$ with trivial denominator. Its size is polynomial in $n+2$ by \eqref{eq:graph-record}. Since the identity solves the table, the returned coset is the full stabilizer in $W$, with the kernel on the flag pairs intact.
 \end{proof}
 
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::transfer
@@ -323,18 +323,11 @@ Suppose a uniform deterministic implementation of ordinary transport meets Defin
                      2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)} .
 \end{equation}
 The constants are independent of the input and of $D$.
-
 \end{theorem}
 \begin{proof}
-Read the row lengths and use $D=\max(5,\delta)$ from Lemma~\ref{lem:padding}. Install Lemma~\ref{lem:flag-service} at the requests of Proposition~\ref{prop:flags}. For each rooted trial this returns generators of the whole group at the last radius. Test the generators individually on the roots. If every generator fixes them, the entire group does. Otherwise restrict an exchanging generator to the first component. This gives the required rooted map because the image of a path from its root starts at the other root. Conversely any such map together with its inverse exchanges the roots. This includes the trial with two isolated vertices, where the initial exchange already suffices.
+Proposition~\ref{prop:all-quotients} supplies the table algorithm required by Proposition~\ref{prop:graph-transfer}. In particular Lemma~\ref{lem:flag-service} gives the full subgroup at each radius. Thus the same calculation recovers both automorphism groups even when a component multiplicity differs.
 
-For a comparison with a second copy of the same rooted component, take the pointwise stabilizer of both roots before restricting, as in Lemma~\ref{lem:root-trial}. Complete the orbit calculation \eqref{eq:root-cosets} and the common classification of Proposition~\ref{prop:flags}. Conjugate internal generators and add the exchanges of copies on each side by Lemma~\ref{lem:equal-copies}. If the multiplicities agree, compose the two stored maps through the representative for each paired occurrence. Restore the original labels and write the decision, the vertex bijection when present and both compressed lists. A discrepancy in multiplicities leaves both lists in the answer. The empty pair has empty lists and the empty bijection.
-
-By \eqref{eq:filter-count} there are at most $4n^2$ stabilizations. Substitution in \eqref{eq:solved-requests} bounds the cost on the working data, including preparation and recovery, by
-\begin{equation*}
-                 (n+2)^{O(1)}+4n^2\,2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)} .
-\end{equation*}
-All procedures are now implemented. As in Proposition~\ref{prop:graph-transfer}, apply Lemma~\ref{lem:realization} once to the entire calculation. The fixed power in \eqref{eq:graph-transfer} preserves the asserted form. The conversions in \eqref{eq:lengths} have polynomial cost. The degree parameter itself is at most $n+5$, so its storage and the reading of its binary digits also fit this estimate. This proves \eqref{eq:transfer-time} with the same program for every promised degree bound.
+For each choice in \eqref{eq:three-exponents} take a nondecreasing integer majorant $f(D)=2^{O(\mathsf F(D))}$ for the degree factor in \eqref{eq:all-quotients}. Apply \eqref{eq:graph-transfer} with the actual degree $\delta$. The fixed power of $f(D)$ there includes the simulation of the complete calculation and only multiplies the exponent by a constant. This gives \eqref{eq:transfer-time}.
 \end{proof}
 
 \Needspace{19\baselineskip}

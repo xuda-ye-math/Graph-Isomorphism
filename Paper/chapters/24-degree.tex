@@ -66,13 +66,13 @@ A permutation interchanging two summands moves entire spaces. Inside a fixed sum
 
 % PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::marks
 \begin{definition}\label{def:moving-marks}
-For a nonempty batch $B$ take the source span $U_B$ of \eqref{eq:batch-spans} and $P_B,s,A_B$ of \eqref{eq:batch-algebra}. Here $A_B=F\,1_{U_B}$. A \emph{marked row} $\xi$ consists of three successive lists in $B$.
+For a nonempty batch $B$ take $U_B$ from \eqref{eq:batch-spans} and $P_B,s,A_B$ from \eqref{eq:batch-algebra}. Here $A_B=F\,1_{U_B}$. A \emph{marked row} $\xi$ consists of three ordered lists in $B$. Allow all lengths and values subject to the following rules.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item Choose distinct positions $I$ in order, with $\sum_{i\in I}n_i\Le8\mathfrak r$. At each record one point of the regular fiber, or the letter itself.
-\item Outside $I$ record at most $4\mathfrak r$ vectors or linear forms, each with its position and the choice of space or dual. Positions in this list may repeat. A zero still records its position.
-\item Append an empty test, a list of at most $1+\lfloor\log|B|\rfloor$ plain position names, or one regular point with its position.
+\item Choose distinct positions $I$ with $\sum_{i\in I}n_i\Le8\mathfrak r$. For each $i\in I$ mark one point in its regular fiber, or the letter itself if $i$ is a letter.
+\item Outside $I$ mark at most $4\mathfrak r$ vectors or linear forms. Record the position and the choice of space or dual even for a zero entry. Positions in this list may repeat.
+\item Append nothing, at most $1+\lfloor\log|B|\rfloor$ plain position names, or one regular point with its position. Positions used in either earlier list may be used again.
 \end{enumerate}
-Use every allowed length and value. The \emph{row stabilizer} $L_\xi\Le P_B$ fixes each recorded position and each value. Regular points move by the regular arrows, vectors by the local matrices and linear forms by their duals.
+The \emph{row stabilizer} $L_\xi\Le P_B$ fixes every recorded position and value. Regular points move by the regular arrows, vectors by the local matrices and linear forms by their duals.
 \end{definition}
 
 Use these stabilizers in place of the tests in \eqref{eq:batch-intersection}, retaining \eqref{eq:relaxed-entry} for the outer table. Types preserve the costs, the variances and the exclusion in the second list. A map of spans from one batch to another, induced by an allowed group element, consequently identifies the row stabilizers by conjugation. It identifies the row algebras as well, by the lift law \eqref{eq:lift-law}. Thus the composition and inverse argument of Lemma~\ref{lem:relaxation} applies. In particular every exact line transport passes the relaxed tests.
@@ -326,16 +326,12 @@ A permutation of the old vertices can fix every new flag. Corollary~\ref{cor:exp
 % PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main
 \phantomsection\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Read the pair of graph words \eqref{eq:input-word} and take $D=\max(5,\delta)$ for the larger of their measured maximum degrees $\delta$. Use the ordinary algorithm of Theorem~\ref{thm:sharp-ordinary} with $d=D$, as in Corollary~\ref{cor:explicit-transport}.
-
-Choose $\nu=2$ in Proposition~\ref{prop:string-exponents}, using the string transporter of \citet[version~2, Proposition~7.2]{HJ26}. The resulting short-domain tests of Lemma~\ref{lem:small-domain} fit the last pair in \eqref{eq:three-exponents}. The child count in \eqref{eq:faithful-recurrence} is polynomial, as is the total visit count by Proposition~\ref{prop:degree-tree}. At each visit we charge these tests to the local work. Theorem~\ref{thm:transfer} now gives the whole word \eqref{eq:graph-output}, since \eqref{eq:transfer-time} becomes
+Take $D$ from \eqref{eq:working-degree}. With $\mathsf F(D)=r_D^2$ from Theorem~\ref{thm:sharp-ordinary} and $\nu=2$ from Proposition~\ref{prop:string-exponents}, Theorem~\ref{thm:transfer} gives the full output \eqref{eq:graph-output} from the graph words alone. This includes both generating sets even on a negative instance. The cost in \eqref{eq:transfer-time} becomes
 \begin{equation*}
             2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)}
-                  =2^{O(r_D^2)}(n+2)^{O(1)} .
+               =2^{O(r_D^2)}(n+2)^{O(1)} .
 \end{equation*}
-In particular the pointwise stabilizer in Lemma~\ref{lem:root-trial} and the permutations of equal components in Lemma~\ref{lem:equal-copies} give generators on each side even when a multiplicity differs. A positive answer also supplies the map obtained by joining the selected component maps.
-
-For every promised $d\Ge\delta$, \eqref{eq:padding-square} gives \eqref{eq:main-bound} after increasing the absolute constants. The program used only the two graph words. For $d\Ge2$ we have $\lceil\log(d+2)\rceil=O(\log d)$ and $2^{\log d}=d$, which gives the equivalent form in the statement. For $n\Ge2$ we can absorb fixed factors and the shift in $n+2$ into the exponent of $n$. This includes $d=1$ with degree factor one. At degree zero every vertex is isolated and the full groups are symmetric. Orders zero and one have the empty and the unique one-element bijection, respectively.
+For $d\Ge\delta$, \eqref{eq:padding-square} gives \eqref{eq:main-bound} after increasing the absolute constant. For $d\Ge2$ we have $\lceil\log(d+2)\rceil=O(\log d)$ and $2^{\log d}=d$. For $n\Ge2$ the power of $n$ absorbs all constants and the shift in $n+2$, even at $d=1$ where the degree factor is one. Proposition~\ref{prop:flags} covers isolated vertices and the empty pair.
 \end{proof}
 \fi
 
@@ -386,18 +382,22 @@ Compare the upper bounds in \eqref{eq:comparison-scales} for the measured degree
 
 \subsection*{From decisions to all maps}
 
-A polynomial in $d+2$ and $n+2$ would suffice for general graphs since $\delta\Le n-1$ for $n\Ge1$. Conversely a polynomial decision algorithm for uncolored graphs would suffice for our entire output. We need a way to prescribe a few vertex images.
+A polynomial in $d+2$ and $n+2$ suffices for general graphs since $\delta\Le n-1$ for $n\Ge1$. Conversely, even a decision algorithm suffices to recover the full output. Prescribing vertex images costs only three extra neighbors per vertex.
 
-For $n\Ge1$ give each prescribed pair its own color, shared across the two drawings. Give all unpaired vertices one further color. Number colors from zero and attach $n+1+i$ leaves to each vertex of color $i$. The old vertices now have degree at least two, and their numbers of leaf neighbors recover the colors. Every color-preserving match extends by pairing leaves. The new graphs have $O((n+2)^2)$ vertices.
+% PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::lem::recovery
+\begin{lemma}\label{lem:degree-recovery}
+The output \eqref{eq:graph-output} can be computed with polynomial work and $O((n+2)^4)$ uncolored isomorphism decisions on graphs of order $O((n+2)^2)$ and maximum degree at most $d+3$.
+\end{lemma}
+\begin{proof}
+Color each prescribed pair separately and all unpaired vertices alike. Number the at most $n+1$ colors from zero. At each vertex of color $i$ attach two leaves and start a private path of $i+2$ edges. The old vertices are exactly those of degree at least three. Deleting them leaves two singletons and a path on $i+2$ vertices at each attachment. Thus every isomorphism restricts to a color-preserving isomorphism, and each such isomorphism extends.
 
-After a positive decision, try the unused targets of one unpaired vertex in order. Test each pair together with those already accepted and keep the first that admits an extension. Some target succeeds since the accepted pairs extend to a match. At most $n^2$ decisions complete any feasible partial match.
-
-On two copies of either input graph, fix an ordering of its vertices. At stage $i$ prescribe that the first $i-1$ vertices are fixed. Test each possible image of vertex $i$ and construct one automorphism for each successful image by the preceding search. Within the pointwise stabilizer of the first $i-1$ vertices these representatives cover the cosets of the next stabilizer, by the same calculation as in \eqref{eq:root-cosets}. The last stabilizer is trivial. Thus the union of the lists generates the full group, with at most $n^2$ representatives for each graph. This works also on a negative pair. The empty pair can be handled directly.
+After a positive decision, try unused images of each successive vertex, keeping the first that admits an extension. At most $n^2$ further decisions complete any feasible partial match. On two copies of either graph, fix the first $i-1$ vertices and test each possible image of vertex $i$. Complete one automorphism $g_y$ for each successful image $y$. As in \eqref{eq:root-cosets}, any other such automorphism $g$ has $gg_y^{-1}$ fixing the first $i$ vertices. The last stabilizer is trivial, so these representatives generate the full group. On either outcome each graph requires at most $n^2$ trials of at most $1+n^2$ decisions each. The empty pair needs no queries.
+\end{proof}
 
 \Needspace{22\baselineskip}
 \subsection*{Where the square remains}
 
-In the example opening Chapter~\ref{ch:simple-factors}, the group on $r$ named rows has log order at least $r^2(r-1)/2$. We learned to compare its subspaces within \eqref{eq:named-time}, at a price exponential in $r^2$. Even one local group can require a list of that length. One $\GL_r(2)$ contains $2^{r(r-1)/2}$ upper unitriangular matrices. Just listing that group as in Proposition~\ref{prop:coordinate-cover} can cost the full square. Specifying $r$ vectors of $r$ bits each in Definition~\ref{def:moving-marks} likewise allows $2^{r^2}$ choices.
+In the example opening Chapter~\ref{ch:simple-factors}, the group on $r$ named rows has log order at least $r^2(r-1)/2$. We learned to compare its subspaces within \eqref{eq:named-time}, at a price exponential in $r^2$. Even one local group can require a list of that length. Since $\GL_r(2)$ contains $2^{r(r-1)/2}$ upper unitriangular matrices, listing it as in Proposition~\ref{prop:coordinate-cover} can cost the full square. Marking $r$ vectors of $r$ bits each in Definition~\ref{def:moving-marks} likewise allows $2^{r^2}$ choices.
 
 There is a separate use of the square in \eqref{eq:binary-cost}. For a short action on a number of points polynomial in $d+2$, the string estimate gives $2^{O(\log^2(d+2))}$. A saving in a matrix calculation alone would leave this allowance unchanged. To obtain a polynomial by this route one would have to control both the size of the local descriptions and the cost of the comparisons made with them, including the short permutation actions. These observations impose no lower bound on other algorithms.
 

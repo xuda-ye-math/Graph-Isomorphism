@@ -54,13 +54,15 @@ since $\ell_i\le n_i w_i\le w_i^2$ and $\lambda_u^4=O(u)$. Pull the target span 
 <a id="6_auxiliary/20_scalar::def::marks"></a>`def::marks` << [def::linear_mixed](#6_auxiliary/20_scalar::def::linear_mixed), [5_positions/3_batches::def::entry](../5_positions/3_batches.md#5_positions/3_batches::def::entry), [5_positions/5_frames::def::frames](../5_positions/5_frames.md#5_positions/5_frames::def::frames), [5_positions/5_frames::def::induced](../5_positions/5_frames.md#5_positions/5_frames::def::induced)
 
 **Definition (Whole positions and vectors on one row).**
-For a nonempty batch $B$ use $P_B,U_B,s,A_B$ of [entry](../5_positions/3_batches.md#5_positions/3_batches::def::entry). Here $A_B$ consists of scalars on $U_B$. Replace the test triples in that definition by the following ordered marks, including all values and all permitted lengths.
+For a nonempty batch $B$ use $P_B,U_B,s,A_B$ of [entry](../5_positions/3_batches.md#5_positions/3_batches::def::entry). Here $A_B$ consists of scalars on $U_B$. Replace the test triples by a marked row $\xi$ consisting of three ordered lists in $B$. Allow all lengths and values subject to the following rules.
 
-1. Choose distinct positions $I$ in order, with $\sum_{i\in I}n_i\le8\mathfrak r$. Mark one point of the regular fiber at each of them. At a letter this is the letter itself.
-2. Outside $I$ mark at most $4\mathfrak r$ vectors or covectors, each carrying its position and variance. A marked zero still records the position.
-3. Append either the empty test, up to $1+\lfloor\log|B|\rfloor$ plain position names, or one regular point with its name.
+1. Choose distinct positions $I$ with $\sum_{i\in I}n_i\le8\mathfrak r$. For each $i\in I$ mark one point in its regular fiber, or the letter itself if $i$ is a letter.
+2. Outside $I$ mark at most $4\mathfrak r$ vectors or covectors. Record the position and the choice of space or dual even for a zero entry. Positions in this list may repeat.
+3. Append nothing, at most $1+\lfloor\log|B|\rfloor$ plain position names, or one regular point with its position. Positions used in either earlier list may be used again.
 
-A row $\xi$ has group $L_\xi$, its pointwise stabilizer in $P_B$ including fixation of each recorded name. Form $D_{L_\xi}$ and $D_{*,B}$ as in [entry](../5_positions/3_batches.md#5_positions/3_batches::def::entry). Use these algebras in the relaxed entries. Under a group element, regular points move by their regular arrows and the vectors and covectors move by the given local matrices and their duals. The position budgets are preserved within types. Consequently conjugating a stabilizer by any allowed span map gives the corresponding target stabilizer. The lift rules, composition and exact-solution inclusion of [compatible](../5_positions/3_batches.md#5_positions/3_batches::lem::compatible) apply to this family.
+The row stabilizer $L_\xi\le P_B$ fixes every recorded position and value. Regular points move by the regular arrows, vectors by the local matrices and covectors by their duals. Form $D_{L_\xi}$ and $D_{*,B}$ as in [entry](../5_positions/3_batches.md#5_positions/3_batches::def::entry) and use them in the relaxed entries.
+
+Types preserve the position budgets, the variances and the exclusion of $I$ in the second list. Thus every allowed span map conjugates the row stabilizer to the corresponding target stabilizer. The lift rules, composition and exact-solution inclusion of [compatible](../5_positions/3_batches.md#5_positions/3_batches::lem::compatible) apply to this family.
 
 ---
 
