@@ -1,0 +1,3 @@
+'GI.AtomAudit.arbitrary_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.AtomAudit.simple_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.AtomAudit.search_price' depends on axioms: [propext, Classical.choice, Quot.sound]

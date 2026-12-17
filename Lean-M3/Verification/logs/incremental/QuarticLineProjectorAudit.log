@@ -1,0 +1,47 @@
+'GI.Vector.Coordinates.Decompose.Diagonal.double_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.fourth_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.interchange_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.double_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.fourth_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.partial_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.same_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.native_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Diagonal.native_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.fourthExtension_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.fourthRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.localBlock_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.diagonal_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.diagonal_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.localMatrix_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.localMatrix_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.diagonalMatrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.Quartic.Spectral.Table.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.fourthLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.localMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.matrixAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.diagonalMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.diagonalEntry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.fourthExtension_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.fourthExtension_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.power_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.fourthActionMatrix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.powerEntry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.fourthActionMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,70 @@
+@Parsed.lifts : ∀ {α : Type} {Γ : GI.RAM.Formula.Context α} {d : α → ℕ} {z : (i : α) → Point (d i)}
+  [inst : ∀ (i : α), Nontrivial (z i).M.V] {r : (i : α) → (z i).Row},
+  Parsed Γ z r →
+    (GI.RAM.First.Image.PermList Γ fun i => List.map (⇑((z i).rowAct (r i))) ((z i).atom (r i)).gens) →
+      ∀ (g : (i : α) → ↥((z i).atom (r i)).group)
+        (h :
+          (x : (i : α) × (z i).Index (r i) (g i)) →
+            ((z x.fst).atom (r x.fst)).Routing ((z x.fst).termAt (r x.fst) (g x.fst) x.snd)),
+        VisibleRouting (Γ.bindFin fun i => ((z i).evalCell (r i) (g i)).D.ambient.length) (fun i => z i.fst)
+            (fun i => r i.fst) (fun x => (z x.fst).termAt (r x.fst) (g x.fst) x.snd) h →
+          GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Lifts Γ fun i => (z i).evalCell (r i) (g i)
+@fixed_visible : FixedVisible
+GI.enumeration_of_cfsg : GI.CFSG → GI.UniformEnumerationGI
+GI.fpt_of_cfsg : GI.CFSG → GI.UniformFPTGI
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.MixedMatrix.witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.MixedMatrix.family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.MixedMatrix.induced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Point.indexed_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Point.projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.fromAmbient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Point.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.liftsOfAgreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.restoreVisible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.fixedWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.indexed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.routing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.allRoutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.prices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Parsed.withLifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.branch_visible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.fixed_visible_of_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.fixed_visible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Chief.AtomRow.Routing.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.enumeration_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.fpt_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]

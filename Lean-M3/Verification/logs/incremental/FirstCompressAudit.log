@@ -1,0 +1,3 @@
+'GI.Verification.FirstCompressAudit.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstCompressAudit.numbered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstCompressAudit.accumulator' depends on axioms: [propext, Classical.choice, Quot.sound]

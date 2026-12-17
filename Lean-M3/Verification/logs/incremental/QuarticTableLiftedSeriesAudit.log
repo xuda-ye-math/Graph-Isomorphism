@@ -1,0 +1,47 @@
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Limits.generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Limits.reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Limits.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Limits.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.parents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.slots_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.jobs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.replies_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.packet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.slot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.batch_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.upper_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.trial_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.continuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Round.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.fits_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.prefix_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Start.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Start.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.Start.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.space_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Traversal.run' depends on axioms: [propext, Classical.choice, Quot.sound]

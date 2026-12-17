@@ -1,0 +1,27 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Seen.playStamped' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Origin.observations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Origin.queries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Origin.delivery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Installed.channels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Origin.compact_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Origin.paid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Session.complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.principal_program' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

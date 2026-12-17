@@ -1,0 +1,15 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Batch.calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.descendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Hit.responses_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Positioned.outgoing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Positioned.receive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Batch.merged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.entries' depends on axioms: [propext, Classical.choice, Quot.sound]

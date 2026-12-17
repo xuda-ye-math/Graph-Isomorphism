@@ -1,0 +1,26 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Rendered.display' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.Leaf.play' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.Visit.terminal_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.Visit.settled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.Visit.showLeaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.Visit.handles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.principal_of_render' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External.top_of_render' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

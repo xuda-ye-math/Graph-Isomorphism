@@ -1,0 +1,3 @@
+'GI.CutAudit.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.terminalUnits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Recheck existing library roots and selected audits, or explicitly expand the roots.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+logs=.lake/verification
+mkdir -p "$logs"
+# Keep concurrent suites from mixing results in the same log directory.
+exec 9< "$logs"
+flock --nonblock 9 || { echo 'Another Verification/check is running.' >&2; exit 1; }
+scope=()
+case "$*" in
+    --active) scope=(--active) ;;
+    ""|--ready) Verification/entrypoints "$@" ;;
+    *) echo "Usage: Verification/check [--active | --ready]" >&2; exit 2 ;;
+esac
+# An interrupted run must leave no old smoke or audit reports.
+: > "$logs/reports.txt"
+: > "$logs/checks.tsv"
+: > "$logs/CatalogueSmoke.log"
+python3 -B Verification/premises.py
+Verification/graphiso-check
+Verification/tauceti-check
+Verification/cfsg-check
+python3 Verification/lean_source.py GIModel GITheory GIReduce GIMachine Isomorphism External/graph-iso-lean External/tau-ceti External/cfsg
+Verification/check_inputs "${scope[@]}" > "$logs/inputs.sha256"
+GI_GIB="${GI_GIB:-12}" Verification/guard env LEAN_NUM_THREADS=3 lake --wfail build \
+    GIModel GITheory GIReduce GIMachine Isomorphism GraphIso TauCeti CFSG \
+    Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.GroupTheory.IsPerfect \
+    Mathlib.LinearAlgebra.Matrix.FiniteDimensional Mathlib.LinearAlgebra.Projectivization.PSL.PSL2 > "$logs/libraries.log" 2>&1 || {
+    tail -30 "$logs/libraries.log" >&2
+    exit 1
+}
+tail -1 "$logs/libraries.log"
+python3 Verification/build_record.py "$logs/inputs.sha256" "$logs/libraries.log"
+python3 -B Integration/CFSG/prepare.py 2>&1 | tee "$logs/CatalogueSmoke.log"
+GI_GIB="${GI_GIB:-12}" Verification/guard lake env lean -j2 -DwarningAsError=true \
+    Integration/CFSG/Smoke.lean 2>&1 | tee -a "$logs/CatalogueSmoke.log"
+python3 -B Verification/audit_log.py "$logs/CatalogueSmoke.log"
+GI_GIB="${GI_GIB:-12}" Verification/guard lake env python3 -B Verification/audit_batch "$logs"
+awk '$2 ~ /^Lean\/Verification\/.*\.lean$/ {sub(/^Lean\//,"",$2); print "Checked " $2}' \
+    "$logs/inputs.sha256" | diff -u - "$logs/reports.txt"
+Verification/check_inputs "${scope[@]}" | diff -u "$logs/inputs.sha256" -
+cat "$logs/AxiomAudit.log" "$logs/UpstreamAudit.log" "$logs/Inventory.log" \
+    "$logs/BlueprintAudit.log" "$logs/QuarticOfCFSGAudit.log" \
+    "$logs/QuarticCatalogueAudit.log" "$logs/JointCatalogueAudit.log" \
+    "$logs/EnumerationOfCFSGAudit.log" "$logs/EnumerationCatalogueAudit.log" \
+    "$logs/EnumerationJointCatalogueAudit.log"
+echo "Verification complete. Reports are in $logs. Run Verification/status to refresh the local graph."

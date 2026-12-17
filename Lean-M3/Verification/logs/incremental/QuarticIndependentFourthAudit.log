@@ -1,0 +1,12 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.nativeOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.fourthOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.fourthEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.Shown.independentFourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+'GI.Verification.QuarticVectorCoreAudit.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticVectorCoreAudit.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticVectorCoreAudit.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

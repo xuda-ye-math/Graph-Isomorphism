@@ -1,0 +1,6 @@
+'GI.Verification.QuarticVectorRoundAudit.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticVectorRoundAudit.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Input.relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.QuarticVectorRoundAudit.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

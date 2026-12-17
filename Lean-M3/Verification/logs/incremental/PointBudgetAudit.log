@@ -1,0 +1,5 @@
+'GI.Splitting.point_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PointBudgetAudit.cubic' depends on axioms: [propext, Quot.sound]
+'GI.Verification.PointBudgetAudit.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PointBudgetAudit.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PointBudgetAudit.layer' depends on axioms: [propext, Classical.choice, Quot.sound]

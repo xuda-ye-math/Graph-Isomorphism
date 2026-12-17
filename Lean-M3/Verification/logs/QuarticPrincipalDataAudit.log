@@ -1,0 +1,19 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Live.point_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.gamma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verify.QuarticPrincipalData.readProjectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Source.NextWide.compileBounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Source.NextWide.compileRun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

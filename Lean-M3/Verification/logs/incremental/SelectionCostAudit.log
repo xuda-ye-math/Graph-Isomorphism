@@ -1,0 +1,5 @@
+'GI.Verification.SelectionCostAudit.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Realize.Delta.natural_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Realize.Delta.screen_bound' depends on axioms: [propext, Quot.sound]
+'GI.Abelian.Realize.Delta.supplement_bound' depends on axioms: [propext, Quot.sound]
+'GI.Abelian.Realize.Delta.charged' depends on axioms: [propext, Quot.sound]

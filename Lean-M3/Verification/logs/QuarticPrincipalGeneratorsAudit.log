@@ -1,0 +1,19 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.tags' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.oldPoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Signal.permutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Signal.labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.owners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verify.QuarticPrincipalGenerators.generators' depends on axioms: [propext, Classical.choice, Quot.sound]

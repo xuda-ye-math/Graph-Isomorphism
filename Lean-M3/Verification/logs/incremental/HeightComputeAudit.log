@@ -1,0 +1,5 @@
+'GI.Height.Compute.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.HeightCompute.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.HeightCompute.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.HeightCompute.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.HeightCompute.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

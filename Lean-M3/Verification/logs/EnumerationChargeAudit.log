@@ -1,0 +1,19 @@
+'GI.Enumeration.Exact.projection_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Exact.projection_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Exact.topProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Paid.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Paid.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Paid.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Model.ordinary_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Model.ordinary_priced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Abelian.enumerationTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.enumerationDirect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.Point.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.Cover.FixedRow.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Lifted.computes' depends on axioms: [propext, Classical.choice, Quot.sound]

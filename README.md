@@ -6,7 +6,7 @@
 
 [Paper (PDF)](Paper/main.pdf) · [Poster (PDF)](Poster/poster.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html)
 
-[Lean M2](Lean-M2/README.md) · [Joint theorem](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M2/dependencies.html#quartic/QuarticMain) · [Verification](Lean-M2/README.md#verification) · [M1 archive](Lean-M1/README.md)
+[Lean M3](Lean-M3/README.md) · [Joint theorem](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M3/dependencies.html#proof/Main) · [Verification](Lean-M3/README.md#verification) · [Logs](Lean-M3/Logs/README.md) · [Milestones](#lean-milestones)
 
 ## English
 
@@ -38,14 +38,17 @@ The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in 
 
 ### Lean milestones
 
-Both milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean-M2/GITheory/FPT/Classification.lean#L20). It states that every finite simple group is isomorphic to a group in the specified list. In both results, a single deterministic program works for every input and returns a vertex bijection on positive instances.
+All three milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean-M3/GITheory/FPT/Classification.lean#L20). It states that every finite simple group is isomorphic to a group on the specified list. Each milestone gives a single deterministic program that decides isomorphism for all valid inputs and returns a vertex bijection whenever the graphs are isomorphic.
 
 | Milestone | Completed | Verified statement |
 | --- | --- | --- |
 | [M1 · Uniform FPT](Lean-M1/README.md) | [2026-12-15](Lean-M1/Logs/M1-Summary.log) | [`GI.fpt_of_cfsg`](Lean-M1/Isomorphism/FPT.lean#L18) gives $f(d)(n+2)^c$ for a positive computable function $f$ and an absolute constant $c$. |
 | [M2 · Explicit degree dependence](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives $2^{a d^4}(n+2)^b$ with the same program and absolute constants $a,b$ for the graph specification and the bit RAM interpreter. |
+| [M3 · Enumeration bound](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) gives $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ with a binary logarithm and absolute constants $a,b$. The bound includes input, execution and output. |
 
-**The paper is not yet fully formalized in Lean.** The [M2 verification record](Lean-M2/Verification/M2/README.md) covers the decision and a witness under the classification hypothesis. The sharper $d^{O(\log d)}n^{O(1)}$ bound and the recovery of both automorphism groups remain to be formalized.
+M3 reaches the degree dependence of [Theorem 12.11](Paper/main.pdf#page=203) for decision and a witness. The [clean build](Lean-M3/Logs/M3-Build.log) covered 9,788 modules. All [477 audits](Lean-M3/Logs/M3-Check.log) passed, and [kernel replay](Lean-M3/Logs/M3-Replay.log) checked all 113,603 theorem bodies across the eight libraries.
+
+**The paper is not yet fully formalized in Lean.** The sharper $2^{O(d)}$ and $d^{O(\log d)}$ degree factors and the recovery of both full automorphism groups remain to be formalized.
 
 Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.edu) (Xuda Ye).
 
@@ -79,13 +82,16 @@ $$
 
 ### Lean 形式化里程碑
 
-两个里程碑均已完成，唯一的显式数学前提是 [`GI.CFSG`](Lean-M2/GITheory/FPT/Classification.lean#L20)，即每个有限单群都同构于指定清单中的某个群。两项定理各自给出一个适用于所有输入的确定性程序，在两图同构时还会输出顶点间的同构映射。
+三个里程碑均已完成，唯一的显式数学前提是 [`GI.CFSG`](Lean-M3/GITheory/FPT/Classification.lean#L20)，即每个有限单群都同构于指定清单中的某个群。每个里程碑都给出一个适用于所有合法输入的确定性程序，判定两图是否同构，并在同构时返回一个同构映射。
 
 | 里程碑 | 完成日期 | 已验证的结论 |
 | --- | --- | --- |
 | [M1 · 统一的 FPT 界](Lean-M1/README.md) | [2026-12-15](Lean-M1/Logs/M1-Summary.log) | [`GI.fpt_of_cfsg`](Lean-M1/Isomorphism/FPT.lean#L18) 给出时间界 $f(d)(n+2)^c$，其中 $f$ 是正值可计算函数，$c$ 是绝对常数。 |
 | [M2 · 显式的度数依赖](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) 给出时间界 $2^{a d^4}(n+2)^b$。图问题的规格与比特 RAM 解释器的实际运行使用同一程序和同一组绝对常数 $a,b$。 |
+| [M3 · 枚举界](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) 给出时间界 $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$，其中对数以 2 为底，$a,b$ 为绝对常数。该界计入读取输入、执行计算和写出答案的全部开销。 |
 
-**论文尚未完全通过 Lean 形式化验证。** [M2 验证记录](Lean-M2/Verification/M2/README.md)覆盖有限单群分类前提下的同构判定与同构映射构造。更强的 $d^{O(\log d)}n^{O(1)}$ 时间界和两个完整自同构群的恢复仍有待形式化。
+M3 在同构判定和同构映射构造上达到了[定理 12.11](Paper/main.pdf#page=203) 的度数依赖。[清空项目缓存后的全量编译](Lean-M3/Logs/M3-Build.log)覆盖 9,788 个模块，[477 项检查](Lean-M3/Logs/M3-Check.log)全部通过。[内核重放](Lean-M3/Logs/M3-Replay.log)核验了八个库中的全部 113,603 个定理证明体。
+
+**论文尚未完全通过 Lean 形式化验证。** 更强的 $2^{O(d)}$ 和 $d^{O(\log d)}$ 两个度数因子，以及两个完整自同构群的恢复，仍有待形式化。
 
 如果您对本项目感兴趣或有修正建议，请联系 Xuda Ye（[ye481@purdue.edu](mailto:ye481@purdue.edu)）。

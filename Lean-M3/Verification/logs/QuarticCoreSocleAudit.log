@@ -1,0 +1,9 @@
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Visible.Socle.Input.chosen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Visible.Socle.Input.lifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Ready.residualRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

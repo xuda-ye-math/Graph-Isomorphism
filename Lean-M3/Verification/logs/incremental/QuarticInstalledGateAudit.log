@@ -1,0 +1,5 @@
+'GI.Quartic.Model.Reduced.Installed.vectorPower_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Reduced.Installed.gate_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Reduced.Installed.gated_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Reduced.Installed.remaining_of_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Reduced.Installed.enumeration_of_live' depends on axioms: [propext, Classical.choice, Quot.sound]

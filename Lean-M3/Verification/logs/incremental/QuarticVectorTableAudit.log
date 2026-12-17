@@ -1,0 +1,10 @@
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.run' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.computes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.QuarticVectorTableAudit.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

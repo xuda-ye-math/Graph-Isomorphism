@@ -1,0 +1,14 @@
+'GI.Vector.Affine.Frame.Images.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Images.original_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.lifts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Merged.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticAffineMerged.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticAffineMerged.enumerated' depends on axioms: [propext, Classical.choice, Quot.sound]

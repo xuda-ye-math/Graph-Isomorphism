@@ -1,0 +1,19 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.Upper.transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.Residual.transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.Restore.transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.Root.zero_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.Positive.trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.Effective.compile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Descent.exists_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticAffineDescent.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticAffineDescent.linked' depends on axioms: [propext, Classical.choice, Quot.sound]

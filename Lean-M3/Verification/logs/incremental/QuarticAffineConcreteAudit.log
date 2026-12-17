@@ -1,0 +1,5 @@
+'GI.RAM.First.Quartic.Inflation.Solvable.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticAffineConcreteAudit.routines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.QuarticProjection.Inflation.Affine.simple_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticAffineConcreteAudit.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.QuarticProjection.Inflation.Affine.concrete_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]

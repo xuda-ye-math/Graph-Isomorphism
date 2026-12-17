@@ -1,0 +1,3 @@
+'GI.Verification.QuarticOrdinaryRowDialogueAudit.scripts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticOrdinaryRowDialogueAudit.arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Rows.Weight.total' depends on axioms: [propext, Classical.choice, Quot.sound]

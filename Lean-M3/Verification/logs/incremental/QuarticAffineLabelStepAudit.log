@@ -1,0 +1,23 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.same' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.stabilizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.image_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.LabelStep.part_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Principal.labelStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticAffineLabelStepAudit.inspection' depends on axioms: [propext, Classical.choice, Quot.sound]

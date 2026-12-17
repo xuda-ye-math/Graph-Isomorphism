@@ -1,0 +1,3 @@
+The three catalogue results lead to the normalized bound and to the same evaluator.
+'GI.enumeration_explicit_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.enumeration_run_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]

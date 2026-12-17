@@ -1,0 +1,2 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Mail.limit_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Mail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

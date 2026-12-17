@@ -1,0 +1,26 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.climb_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.byTranslations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.charge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.order_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.smallEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.Backend.solve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.nonprincipal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Nonprincipal.Semantic.solve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verify.QuarticAffineNonprincipal.exact_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticAffineNonprincipal.linked' depends on axioms: [propext, Classical.choice, Quot.sound]

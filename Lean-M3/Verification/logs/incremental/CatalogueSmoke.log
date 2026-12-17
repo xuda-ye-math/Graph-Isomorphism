@@ -1,0 +1,5 @@
+Matched the three application statements and argument lists.
+Verified three conditional applications and their enumeration bounds.
+'GI.CatalogueSmoke.enumeration_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CatalogueSmoke.enumeration_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CatalogueSmoke.enumeration_run' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+GI.CFSG.primitive_alt {X : Type} [Fintype X] [DecidableEq X] {t : ℕ} (main : CFSG) (ht : 5 ≤ t)
+  (h : ¬Alternating.TypeI t) (D : Subgroup (Perm X)) (hp : (RightAction.ofPerm D.subtype).Primitive)
+  (hn : ¬alternatingGroup X ≤ D) (hs : Nat.card X ≤ t) : height ↥D + 3 ≤ Alternating.price t
+GI.CFSG.proper_nonalt {T : Type} [Group T] [Finite T] [IsSimpleGroup T] [Group.IsPerfect T] (main : CFSG)
+  (ho : ¬5 ≤ letters T) (ht : ¬TypeI T) (H : Subgroup (MulAut T)) (hm : ¬Simple.inner T ≤ H) : height ↥H < price T
+'GI.CFSG.primitive_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.proper_nonalt' depends on axioms: [propext, Classical.choice, Quot.sound]

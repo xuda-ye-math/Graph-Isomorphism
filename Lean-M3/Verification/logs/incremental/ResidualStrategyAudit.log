@@ -1,0 +1,3 @@
+'GI.Verification.ResidualStrategyAudit.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ResidualStrategyAudit.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ResidualStrategyAudit.result' depends on axioms: [propext, Classical.choice, Quot.sound]

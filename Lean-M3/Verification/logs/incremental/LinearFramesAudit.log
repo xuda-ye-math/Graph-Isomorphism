@@ -1,0 +1,7 @@
+'GI.Faithful.Internal.solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.send_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.send_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Hard.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Residual.lower_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Residual.lower_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.payload_of_linearFrames' depends on axioms: [propext, Classical.choice, Quot.sound]

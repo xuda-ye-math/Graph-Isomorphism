@@ -1,0 +1,6 @@
+'GI.Graph.FirstPlans.Frame.Orbits.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Orbits.Meet.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Orbits.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.levelsProgram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.main_of_models_and_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstLevelsAudit.fixed_program' depends on axioms: [propext, Classical.choice, Quot.sound]

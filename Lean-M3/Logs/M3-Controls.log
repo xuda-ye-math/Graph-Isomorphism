@@ -1,0 +1,23 @@
+ACCEPT GI.enumeration_joint_of_cfsg
+REJECT (type mismatch) extra premise
+REJECT (type mismatch) old quartic price on encodings
+REJECT (type mismatch) old quartic price on rows
+REJECT (type mismatch) removed classification
+REJECT (type mismatch) factor assumption substituted
+REJECT (type mismatch) second degree promise ignored
+REJECT (type mismatch) floor logarithm on encodings
+REJECT (type mismatch) unshifted logarithm on rows
+REJECT (type mismatch) degree-dependent polynomial
+REJECT (type mismatch) separate program for rows
+REJECT (type mismatch) second degree ignored
+REJECT (type mismatch) wrong program
+REJECT (type mismatch) wrong input register
+REJECT (type mismatch) short fuel
+REJECT (type mismatch) unpriced input
+REJECT (type mismatch) unpriced transitions
+REJECT (type mismatch) unpriced output
+REJECT (type mismatch) wrong output register
+REJECT (type mismatch) negative polarity
+REJECT (type mismatch) wrong positive target
+REJECT (type mismatch) swapped answer bits
+Positive control passed. All 21 incompatible specifications were rejected.

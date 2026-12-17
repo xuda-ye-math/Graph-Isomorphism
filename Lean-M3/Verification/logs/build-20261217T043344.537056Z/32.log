@@ -1,0 +1,5 @@
+Verification/guard env LEAN_NUM_THREADS=2 lake --wfail build GIModel GITheory GIReduce GIMachine Isomorphism GraphIso TauCeti CFSG
+ℹ [9959/11467] Replayed GITheory.Group.Height.Outer.Geck.Mixed.Paths
+info: GITheory/Group/Height/Outer/Geck/Mixed/Paths.lean:35:8: Try this:
+  [apply] abel_nf
+Build completed successfully (26979 jobs).

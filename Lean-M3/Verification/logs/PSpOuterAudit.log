@@ -1,0 +1,7 @@
+'GI.Verify.PSpOuter.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSpOuter.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSpOuter.local_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Symp.outer_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.ProjectiveSymplectic.outer_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Low.of_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Estimates.of_non_symplectic' depends on axioms: [propext, Classical.choice, Quot.sound]

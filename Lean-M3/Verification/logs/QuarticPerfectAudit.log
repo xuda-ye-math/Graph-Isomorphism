@@ -1,0 +1,4 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect.orbit_program' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.QuarticPerfectAudit.active' depends on axioms: [propext, Classical.choice, Quot.sound]

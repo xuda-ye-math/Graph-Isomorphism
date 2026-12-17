@@ -1,0 +1,3 @@
+'GI.Verification.LetterSupportAudit.short_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.LetterSupportAudit.scalar_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Letters.extract_visits' depends on axioms: [propext, Classical.choice, Quot.sound]

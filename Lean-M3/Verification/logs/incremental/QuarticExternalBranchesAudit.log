@@ -1,0 +1,9 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Surface.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Surface.ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Surface.branches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

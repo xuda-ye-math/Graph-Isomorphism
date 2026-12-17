@@ -1,0 +1,18 @@
+GI.strategyOfPrimitive (p : GI.Faithful.Parameters) (r : GI.Tables.Rates) (multiplicity imageExponent : ℕ)
+  (primitive : (d : ℕ) → 5 ≤ d → GI.Tables.PrimitiveService r d imageExponent)
+  (services : (d : ℕ) → 5 ≤ d → GI.Faithful.Services p d)
+  (primitiveCorrect : ∀ (d : ℕ) (hd : 5 ≤ d), (primitive d hd).Correct)
+  (primitivePriced : ∀ (d : ℕ) (hd : 5 ≤ d), (primitive d hd).Priced)
+  (serviceCorrect : ∀ (d : ℕ) (hd : 5 ≤ d), (services d hd).Correct)
+  (servicePriced : ∀ (d : ℕ) (hd : 5 ≤ d), (services d hd).Priced) : GI.Graph.Strategy
+'GI.Verification.PrimitiveTableAudit.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PrimitiveTableAudit.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PrimitiveTableAudit.only_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Tables.PrimitiveService.reduction_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Tables.PrimitiveService.reduction_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.payload_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PrimitiveTableAudit.automatic_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PrimitiveTableAudit.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.Payload.automatic_pGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.Payload.automatic_solvable_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Tables.Residual.solvable_normal_bot' depends on axioms: [propext, Classical.choice, Quot.sound]

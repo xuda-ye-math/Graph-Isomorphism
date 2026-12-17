@@ -1,0 +1,8 @@
+Fresh foundation of 5411 external modules.
+Replaying 172717 declarations from 9788 modules, including 113603 theorems.
+Repeated theorem bodies assigned fresh names: 842.
+Verified 172067 declarations, including all 113603 theorem bodies.
+Standard replay omitted 650 unsafe or partial non-theorems.
+Checked four enumeration theorems under GI.CFSG and four under the catalogue inputs.
+In each joint enumeration conclusion both clauses use the same program and exponents.
+Checked four quartic theorems under GI.CFSG and three under the catalogue inputs.

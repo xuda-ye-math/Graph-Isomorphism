@@ -1,0 +1,13 @@
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Known.grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Board.submit_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.linear_of_render' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.QuarticVectorPrincipalAudit.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

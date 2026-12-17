@@ -1,0 +1,21 @@
+'GI.Vector.Affine.Frame.FourthPower.onFourth_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.FourthPower.onFourth_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Effective.Spectrum.profile_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Coordinates.Decompose.Effective.Spectrum.familyEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Coordinates.Decompose.Effective.Spectrum.chief_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Coordinates.ChiefSection.Action.intertwines_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.ChiefSection.Action.has_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.ChiefSection.Action.projected_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Coordinates.ChiefSection.Action.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.ChiefSection.Action.selected_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Decompose.Effective.Spectrum.ordered_lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

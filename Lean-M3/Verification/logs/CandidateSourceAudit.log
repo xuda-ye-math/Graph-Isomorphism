@@ -1,0 +1,17 @@
+'GI.Verification.CandidateSourceAudit.Example.suspension' depends on axioms: [propext, Quot.sound]
+'GI.Verification.CandidateSourceAudit.Example.resumption' depends on axioms: [propext, Quot.sound]
+'GI.Verification.CandidateSourceAudit.overhead' depends on axioms: [propext, Quot.sound]
+'GI.Graph.FirstPlans.Alternative.Candidate.Source.retain_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Alternative.Candidate.Source.suspend_run' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Graph.FirstPlans.Alternative.Candidate.Source.restart_run' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Graph.FirstPlans.Alternative.Candidate.Source.dialogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Alternative.Candidate.Source.Algorithm.expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.CandidateSourceAudit.source_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.blocksProgram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.main_of_models_and_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

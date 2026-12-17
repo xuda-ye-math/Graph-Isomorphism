@@ -1,0 +1,8 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Intertwiner.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Intertwiner.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Intertwiner.solve_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Chief.independentMatrix_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.independentMatrix_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.independentMatrix_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]

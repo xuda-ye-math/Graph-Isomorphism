@@ -1,0 +1,3 @@
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.adjusted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.ordinaryBranchProgram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.main_of_models_and_ordinaryBranches' depends on axioms: [propext, Classical.choice, Quot.sound]

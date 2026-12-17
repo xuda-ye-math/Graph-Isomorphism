@@ -1,0 +1,60 @@
+[ '36 steps · 53 arrows', 'Graph isomorphism', '55%', 1440, 1440 ] {
+  wrong: [],
+  hits: [],
+  clipped: [],
+  states: [
+    'Machine:closed',
+    'Answer:closed',
+    'Price:closed',
+    'Classification:hypothesis',
+    'Factors:conditional',
+    'Automorphisms:conditional',
+    'Outer:conditional',
+    'String:closed',
+    'Scale:closed',
+    'Window:closed',
+    'Inflation:conditional',
+    'Tables:conditional',
+    'Vectors:conditional',
+    'Ordinary:conditional',
+    'Descent:closed',
+    'Intersection:conditional',
+    'Graph:conditional',
+    'Evaluator:closed',
+    'Normalize:closed',
+    'Main:conditional',
+    'Nonprincipal:conditional',
+    'Kernel:conditional',
+    'Source:conditional',
+    'Inheritance:conditional',
+    'Entry:conditional',
+    'Billing:conditional',
+    'Assembly:conditional',
+    'Cells:conditional',
+    'Lifted:conditional',
+    'Labels:conditional',
+    'Width:conditional',
+    'Effective:closed',
+    'Columns:conditional',
+    'Rows:conditional',
+    'Routes:conditional',
+    'Lifts:conditional'
+  ]
+}
+source [ '285 modules · 284 arrows', 'FPT.Classification', '29%', 1440, 1440 ]
+search [ '36 steps · 53 arrows', 'Enumeration budget', '95%', 1440, 1440 ]
+mobile [ '36 steps · 53 arrows', 'Graph isomorphism', '25%', 390, 390 ]
+all [
+  '9,067 modules · 15,695 arrows',
+  'Enumeration.OfCFSG',
+  '1%',
+  1280,
+  1280
+]
+center [
+  '9,067 modules · 15,695 arrows',
+  'Enumeration.OfCFSG',
+  '95%',
+  1280,
+  1280
+]

@@ -1,0 +1,6 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.RouteData.weaken' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Terminal.RouteData.read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

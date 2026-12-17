@@ -1,0 +1,18 @@
+'GI.Verification.PrincipalTypesAudit.actual_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PrincipalTypesAudit.actual_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.principal_direct_lengths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.stamped_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.stamped_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.principalFee_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.linearController' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.raisedController' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.principal_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Equation.linearFragment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Equation.raisedContinuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Equation.linear_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Equation.linear_copy_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.LinearSolver.trackedPorts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.LinearSolver.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.LinearSolver.activeCopy' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route.tops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route.immediate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route.restricted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route.consume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticLayerRoute.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.QuarticLayerRoute.unchecked' depends on axioms: [propext, Classical.choice, Quot.sound]

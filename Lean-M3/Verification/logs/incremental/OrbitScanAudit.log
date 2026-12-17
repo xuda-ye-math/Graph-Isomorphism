@@ -1,0 +1,2 @@
+'GI.OrbitScanAudit.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Tables.Fixed.Represented.AffineScan.priced' depends on axioms: [propext, Classical.choice, Quot.sound]

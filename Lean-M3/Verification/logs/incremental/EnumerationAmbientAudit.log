@@ -1,0 +1,33 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Access.rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Access.cycleRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Access.cycleBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Access.cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.weaken' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.outerGenerators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.roster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Header.Indexed.motion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

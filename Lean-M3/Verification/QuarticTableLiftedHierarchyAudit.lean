@@ -1,0 +1,30 @@
+import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Lifted.Cells
+
+#print axioms GI.Quartic.TableRAM.Lifted.Instance.step
+#print axioms GI.Quartic.TableRAM.Lifted.Instance.last
+#print axioms GI.Quartic.TableRAM.Lifted.Data.weaken
+#print axioms GI.Quartic.TableRAM.Lifted.Data.reindex
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.requests
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.inside
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.good
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.after
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.decrease
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.returned
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.log
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.value
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.subset
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.included
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.height
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.endHeight
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.finalCell
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.history
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.full
+#print axioms GI.Quartic.TableRAM.Lifted.Stages.tick
+#print axioms GI.Quartic.TableRAM.Lifted.Stages.transitive
+#print axioms GI.Quartic.TableRAM.Lifted.Stages.computes
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.job_inside
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.scripts
+#print axioms GI.Quartic.TableRAM.Lifted.Progress.encoded
+#print axioms GI.Quartic.TableRAM.Lifted.Given.weaken
+#print axioms GI.Quartic.TableRAM.Lifted.Given.reindex
+#print axioms GI.Quartic.TableRAM.Lifted.Pairs.stages

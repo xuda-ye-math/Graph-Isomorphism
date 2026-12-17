@@ -1,0 +1,13 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.directions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.localTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verify.QuarticPrincipalSupport.compare' depends on axioms: [propext, Classical.choice, Quot.sound]

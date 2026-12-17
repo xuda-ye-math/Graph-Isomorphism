@@ -1,0 +1,2 @@
+'GI.LinearRootAudit.arbitrary_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.OuterDegree.of_non_linear' depends on axioms: [propext, Classical.choice, Quot.sound]

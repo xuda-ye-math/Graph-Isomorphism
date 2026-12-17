@@ -1,0 +1,9 @@
+{"archive": "/data/backup/Isomorphism/M3/Before-clean-20261217T042651Z", "bytes": 30654984309, "cached_files": 81328, "confirmed": "2026-12-17T04:30:01.255919+00:00", "source_count": 9788}
+Source tree, proof outline, logs and generated cache were backed up. Archive comparison, archive SHA-256 and per-file hashes passed before deletion.
+Absent after removal .lake/build
+Absent after removal .lake/config
+Absent after removal .lake/gi-build-record.json
+Absent after removal .lake/gi-current-proof.json
+2026-12-17T04:30:20Z  PROJECT CACHE EMPTY. Package checkouts and the pinned toolchain retained.
+The initial attempt with four Lake workers hit the task limit in the first external batch. All of its generated files and logs were isolated, without deletion, in .work/m3/Cold-start-20261217T043027Z. No objects from that attempt are used.
+2026-12-17T04:33:42Z  PROJECT CACHE EMPTY. Starting the complete run with two workers and 12 GiB per batch.

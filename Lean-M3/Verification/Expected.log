@@ -1,0 +1,32 @@
+GI.enumeration_joint_of_cfsg (h : GI.CFSG) :
+  ∃ p a b,
+    (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : GI.Bits),
+        GI.DegreeBound G d →
+          GI.DegreeBound H d →
+            GI.GraphEncoding G H input → GI.Answers p G H input (2 ^ (a * (d * Nat.clog 2 (d + 2))) * (n + 2) ^ b)) ∧
+      ∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+        (∀ (i : Fin n), (r i).Nodup ∧ ∀ (j : Fin n), j ∈ r i ↔ G.Adj i j) →
+          (∀ (i : Fin n), (s i).Nodup ∧ ∀ (j : Fin n), j ∈ s i ↔ H.Adj i j) →
+            have w := GI.EnumerationEvaluator.wire r s;
+            have d := max (Finset.univ.sup fun i => (r i).length) (Finset.univ.sup fun i => (s i).length);
+            have limit := 2 ^ (a * (d * Nat.clog 2 (d + 2))) * (n + 2) ^ b;
+            ∃ c final,
+              GI.RAM.run limit
+                    { todo := [p], state := { reg := fun i => if i = 0 then w else [], mem := fun x => false } } =
+                  some (c, final) ∧
+                w.length + c + List.length (final.reg 1) ≤ limit ∧
+                  ((final.reg 1 = [false] ∧
+                      ∀ (σ : Equiv.Perm (Fin n)), ¬∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j)) ∨
+                    ∃ σ,
+                      final.reg 1 = true :: GI.EnumerationEvaluator.labels (List.ofFn ⇑σ) ∧
+                        ∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j))
+def GI.CFSG : Prop :=
+∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T],
+  (∃ p, Nat.Prime p ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n, 5 ≤ n ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin n)))) ∨
+      GI.Simple.ClassicalFamily T ∨
+        GI.Simple.SuzukiFamily T ∨
+          GI.Simple.SmallRee T ∨
+            GI.Simple.LargeRee T ∨
+              GI.Simple.SplitExceptional T ∨ GI.Simple.DiagramExceptional T ∨ ∃ i, Nonempty (T ≃* i.Group)
+'GI.enumeration_joint_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]

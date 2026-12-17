@@ -1,0 +1,10 @@
+2026-12-17T06:39:00.921736+00:00 /data/backup/Isomorphism/M3/Before-clean-20261217T042651Z/GI-Lean-M3-before-clean.tar.zst
+Verified archive and sidecar checksums.
+Read 20000 files.
+Read 40000 files.
+Read 60000 files.
+Read 80000 files.
+Read 96009 entries and 92789 regular files without extracting into the project.
+Verified 81328 cached files containing 30654984309 bytes and 10428 input files against their pre-deletion SHA-256 manifests.
+Verified 40 retired files against their separate manifest.
+2026-12-17T06:39:24.485598+00:00 Verified the original cache archive after the clean build.

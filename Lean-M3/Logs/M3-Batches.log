@@ -1,0 +1,36 @@
+2026-12-17T04:33:44Z GI_GIB=12 Verification/build --size 320 --threads 2
+9439 project modules in 30 batches, plus external libraries and a final root check.
+Logs in Verification/logs/build-20261217T043344.537056Z
+01 (   0) GraphIso TauCeti CFSG
+02 ( 320) GITheory.Group.Height.Primitive.Projection
+03 ( 320) GIReduce.Bound.Ordinary.Order
+04 ( 320) Isomorphism.First.Caller.Restrict.Program
+05 ( 320) Isomorphism.Enumeration.Tables.Listed
+06 ( 320) GIReduce.Auxiliary.Residue.Kernels
+07 ( 320) Isomorphism.First.Quartic.Ordinary.Layers.Batch.Vector
+08 ( 320) Isomorphism.First.Quartic.Ordinary.Elementary.External.Scalar.Line
+09 ( 320) Isomorphism.First.Quartic.Tables.Sweep
+10 ( 320) GIReduce.Bound.Ordinary.Enlarge.Paths.Promotion
+11 ( 320) GIReduce.Bound.Ordinary.Enlarge.Solver.Mixed.Vector.Copy
+12 ( 320) Isomorphism.First.Quartic.First.Linear.Jobs.Pointwise.Layout
+13 ( 320) GIReduce.Abelian.Preliminary.Quartic.GeneralCenters.Action
+14 ( 320) GIReduce.Vector.Homogeneous.Quartic.Terminal.Chief.EvaluationPlan
+15 ( 320) GIReduce.Bound.Enumeration.Ordinary.Controller GITheory.Group.Height.Outer.Geck.Mixed.Paths
+16 ( 320) Isomorphism.First.Quartic.Ordinary.RowControl.Split
+17 ( 320) Isomorphism.First.Quartic.Projection.Inflation.Walk.Policy GITheory.Group.Cartan.Length
+18 ( 320) Isomorphism.First.Quartic.Projection.Inflation.Affine.Concrete
+19 ( 320) Isomorphism.First.Enumeration.Table.Installed GITheory.Group.Height.Outer.Geck.Bruhat.Cells
+20 ( 320) GITheory.Group.Height.Outer.Geck.Diagram.Final
+21 ( 320) GIReduce.Bound.Ordinary.Enlarge.Quartic.Installed GITheory.Auxiliary.Radical.Diagonal.Product
+22 ( 320) Isomorphism.First.Quartic.Ordinary.Provenance.Step GIModel
+23 ( 320) Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Program GITheory.Group.Classification.Bridge.Classical.Radical
+24 ( 320) Isomorphism.First.Quartic.Ordinary.Residual.LayerProgram
+25 ( 320) Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Principal.Board
+26 ( 320) Isomorphism.First.Quartic.Ordinary.Elementary.External.Mixed.Evaluation.Solve GITheory.Auxiliary.Common.Constraints
+27 ( 320) Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Order.Enumeration.Branch GITheory.Auxiliary.Radical.Obstruction
+28 ( 320) Isomorphism.First.Quartic.First.Linear.Jobs.AttachRAM.Installed Isomorphism.First.Quartic.Ordinary.RowLast.Tail
+29 ( 320) Isomorphism.Quartic.Catalogue GIReduce.Auxiliary.Radical.Conjugation GIReduce.Auxiliary.Common.State
+30 ( 320) GIReduce GITheory GIMachine.First.Quartic.Radical.Compiler
+31 ( 159) Isomorphism GIMachine
+32 (   0) GIModel GITheory GIReduce GIMachine Isomorphism GraphIso TauCeti CFSG
+All library builds succeeded. Run Verification/check --active for the audits.

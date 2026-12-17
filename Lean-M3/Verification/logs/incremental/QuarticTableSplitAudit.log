@@ -1,0 +1,3 @@
+'GI.Quartic.OrdinaryRAM.TableLocal.Visible.question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.TableLocal.Visible.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.split' depends on axioms: [propext, Classical.choice, Quot.sound]

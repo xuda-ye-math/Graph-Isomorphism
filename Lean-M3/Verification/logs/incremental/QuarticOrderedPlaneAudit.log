@@ -1,0 +1,38 @@
+GI.Vector.Coordinates.Decompose.Effective.Spectrum.ordered_plane {K G U X R : Type} [Field K] [Finite K] [Group G]
+  [AddCommGroup U] [Module K U] [AddCommGroup X] [Module K X] [FiniteDimensional K X] {L H : Subgroup G} [L.Normal]
+  [H.Normal] [Fintype ↥(GI.ChiefStep.sectionGroup L H)] {ρ : GI.FiniteAlgebra.LinearRight K G U}
+  {f : Module.End K X →ₐ[K] Module.End K U} (A : GI.Vector.Coordinates.ChiefSection.Action ρ L H f)
+  (h : GI.ChiefStep L H) {r : ℕ} [Fact (Nat.Prime r)] (B : GI.Vector.Coordinates.Isotropic.Chief A.τ r) [Fintype R]
+  [DecidableEq R] (a : Module.Basis R K X) (M : ↥(GI.ChiefStep.sectionGroup L H) → Matrix R R K)
+  (hM :
+    ∀ (i : ↥(GI.ChiefStep.sectionGroup L H)),
+      M i = (LinearMap.toMatrixAlgEquiv a) (GI.Vector.Coordinates.Isotropic.lift A.τ i))
+  (xs : List ↥(GI.ChiefStep.sectionGroup L H)) (hx : Listing xs) (rs : List R) (hs : Listing rs) [DecidableEq K] {p : ℕ}
+  [Fact (Nat.Prime p)] [Algebra (ZMod p) K] (fields : GI.FiniteAlgebra.Coordinates (ZMod p) K) :
+  ∃ (span : GI.FiniteAlgebra.rowSpan K (List.map (Spectrum.item (Spectrum.family rs r M)) (xs ×ˢ xs)) = ⊤) (comm :
+    (Set.range (Spectrum.family rs r M)).Pairwise Commute),
+    have q := Spectrum.split (Spectrum.family rs r M) (xs ×ˢ xs) ((rs ×ˢ rs) ×ˢ rs ×ˢ rs) ⋯ span fields comm;
+    have ans := GI.Query.run GI.FiniteAlgebra.RowProgram.service q;
+    ans.Nodup ∧
+      (∃ D e,
+          ∀ (i : Fin ans.length),
+            ans.get i =
+              (LinearMap.toMatrixAlgEquiv (fourBasis a))
+                (GI.Vector.Coordinates.Decompose.Units.matrix D.b (e i) (e i))) ∧
+        GI.FiniteAlgebra.RowProgram.units q ≤
+          GI.FiniteAlgebra.RowProgram.projectionUnits p (Module.finrank K X ^ 4 * fields.gens.length)
+            (Module.finrank K X ^ 8 * fields.tests.length)
+'GI.Vector.Coordinates.Decompose.Effective.Spectrum.plane_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Coordinates.Decompose.Effective.Spectrum.ordered_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.reordered_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.reordered_mover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.reorderedLocal_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.LocalTable.reordered_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

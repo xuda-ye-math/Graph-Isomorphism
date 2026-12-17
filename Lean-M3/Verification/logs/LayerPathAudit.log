@@ -1,0 +1,7 @@
+'GI.Faithful.Ordinary.Plain.recover_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Perfect.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Layers.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Layers.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Layers.Blocked.whole_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Layers.Residual.lower_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Layers.Residual.lower_priced' depends on axioms: [propext, Classical.choice, Quot.sound]

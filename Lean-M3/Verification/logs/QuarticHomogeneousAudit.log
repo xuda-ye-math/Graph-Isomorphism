@@ -1,0 +1,28 @@
+'GI.Faithful.Ordinary.Frame.Quartic.Prepared.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Prepared.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.request_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Threshold.fromTables_large' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.FullAttachment.copies_at_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Model.effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Principal.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Principal.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Principal.grid_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Principal.checked_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Principal.grid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Principal.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.AffineSolve.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.AffineSolve.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Homogeneous.Terminal.Stage.converted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Model.tableActions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Model.tableCapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticHomogeneousAudit.transcript' depends on axioms: [propext, Classical.choice, Quot.sound]

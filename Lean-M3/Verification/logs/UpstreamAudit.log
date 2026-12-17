@@ -1,0 +1,3 @@
+Audited 19198 theorem declarations in 299 imported GraphIso modules.
+'GraphIso.Wielandt.mainSolve_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphIso.TM.main_tm' depends on axioms: [propext, Classical.choice, Quot.sound]

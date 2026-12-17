@@ -1,0 +1,8 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Seen.read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Data.typeAlign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Transport.Columns.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Seen.comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

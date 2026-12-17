@@ -1,0 +1,6 @@
+'GI.Quartic.Model.Installed.Audit.hard_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.Audit.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.Audit.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.actions_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Model.capped' depends on axioms: [propext, Classical.choice, Quot.sound]

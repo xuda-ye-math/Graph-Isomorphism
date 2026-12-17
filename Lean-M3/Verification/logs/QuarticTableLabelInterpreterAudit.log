@@ -1,0 +1,195 @@
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Access.weaken' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Ready.effective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.ready_rule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.ready_prepare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Ready.choose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Ready.finish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.queued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.ready_waiting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.ready_returning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Ready.scan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Grouping.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Grouping.Resume.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Gather.log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Gather.output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Gather.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.productBase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.directAccess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.conjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Scoped.send_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Scoped.send' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Scoped.log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Scoped.out' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Scoped.operands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Access.scopeStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Access.operands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Access.impose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Frames.flat' depends on axioms: [propext, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Frames.member' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Frames.plays' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.expose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.ready_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.visible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.output' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.batch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.Selected.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Leaf.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.point_enter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Grouping.begin_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Grouping.high_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Grouping.high_batch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.first_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.empty_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Refining.live_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.gather_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.table_requests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.entry_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.reply_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Covers.point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Covers.group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Covers.refine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.reserve_num' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.begin_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.width_num' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.Root.runs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.TableRAM.Primitive.Labelled.Interpreter.direct_of_leaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

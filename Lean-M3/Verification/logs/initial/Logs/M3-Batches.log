@@ -1,0 +1,20 @@
+2026-12-17T04:30:27Z GI_GIB=12 Verification/build --size 400 --threads 4
+9439 project modules in 24 batches, plus external libraries and a final root check.
+Logs in Verification/logs/build-20261217T043027.927743Z
+01 (   0) GraphIso TauCeti CFSG
+✔ [3842/4123] Built GraphIso.Pyber.CompA (587ms)
+✔ [3843/4125] Built GraphIso.Luks.Correctness (1.7s)
+✔ [3844/4125] Built GraphIso.Graph.IndProg (2.3s)
+✔ [3845/4125] Built GraphIso.Align.AlignProg (2.4s)
+✔ [3850/4125] Built GraphIso.SoJTree.Frame (2.5s)
+✔ [3852/4125] Built GraphIso.Recursion.Pullback (806ms)
+✔ [3854/4125] Built GraphIso.Recursion.Primitive (680ms)
+✖ [3862/4125] Building GraphIso.Main.HInst (90s)
+trace: .> LEAN_PATH=/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/Cli/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/batteries/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/Qq/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/aesop/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/importGraph/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/plausible/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/mathlib/.lake/build/lib/lean:/data/projects/Graph-Isomorphism-Lean/Lean/.lake/build/lib/lean /home/xuda/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /data/projects/Graph-Isomorphism-Lean/Lean/External/graph-iso-lean/GraphIso/Main/HInst.lean -o /data/projects/Graph-Isomorphism-Lean/Lean/.lake/build/lib/lean/GraphIso/Main/HInst.olean -i /data/projects/Graph-Isomorphism-Lean/Lean/.lake/build/lib/lean/GraphIso/Main/HInst.ilean -c /data/projects/Graph-Isomorphism-Lean/Lean/.lake/build/ir/GraphIso/Main/HInst.c --setup /data/projects/Graph-Isomorphism-Lean/Lean/.lake/build/ir/GraphIso/Main/HInst.setup.json --json
+info: stderr:
+libc++abi: terminating due to uncaught exception of type lean::exception: failed to create thread: Resource temporarily unavailable
+error: Lean exited with code 134
+✔ [3863/4125] Built GraphIso.Solver.Compose (750ms)
+✔ [3864/4125] Built GraphIso.Solver.Checked (1.9s)
+✔ [3865/4125] Built GraphIso.Pyber.Residual (624ms)
+Build did not finish. Inspect Verification/logs/build-20261217T043027.927743Z/01.log and rerun to resume from the Lake cache.

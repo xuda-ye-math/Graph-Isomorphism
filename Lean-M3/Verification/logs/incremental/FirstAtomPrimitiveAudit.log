@@ -1,0 +1,6 @@
+'GI.Verification.FirstAtomPrimitiveAudit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstAtomPrimitiveAudit.programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Atom.Route.Primitive.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Atom.Route.Primitive.stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Atom.Route.Primitive.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Atom.Route.Primitive.miss' depends on axioms: [propext, Classical.choice, Quot.sound]

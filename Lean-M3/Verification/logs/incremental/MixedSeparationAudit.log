@@ -1,0 +1,4 @@
+'GI.Verification.MixedSeparationAudit.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.BudgetTest.orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.BudgetTest.slot_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Splitting.small_base' depends on axioms: [propext, Classical.choice, Quot.sound]

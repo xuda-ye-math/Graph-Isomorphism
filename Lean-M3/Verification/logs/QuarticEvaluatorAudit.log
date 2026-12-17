@@ -1,0 +1,5 @@
+Verified the two sides of the quartic evaluator equivalence.
+'GI.QuarticEvaluator.pointwise_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.QuarticEvaluator.evaluator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.quartic_run_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticEvaluator.evaluator_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]

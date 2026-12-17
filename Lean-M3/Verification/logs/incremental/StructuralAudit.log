@@ -1,0 +1,3 @@
+'GI.Verification.StructuralAudit.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.StructuralAudit.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.main_of_models_and_structural' depends on axioms: [propext, Classical.choice, Quot.sound]

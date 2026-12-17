@@ -1,0 +1,11 @@
+'GI.Verification.EnumerationAssembly.of_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Enumeration.of_fixed : CFSG.Factors → FixedVisible → UniformEnumerationGI
+of_branch : CFSG → BranchVisible → UniformEnumerationGI
+'GI.Enumeration.uniform_of_payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Table.fixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.Table.uniform_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.of_implementations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.of_chief_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Enumeration.of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Reduced.Installed.enumeration_of_execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.UniformEnumerationGI.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
