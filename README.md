@@ -15,7 +15,7 @@ Graph isomorphism is **fixed-parameter tractable in the maximum degree**. Given 
 For $n\ge 2$ and $d\ge 1$, the worst-case number of bit operations satisfies
 
 $$
-T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
+T(n,d) \le d^{O(\log d)}n^{O(1)}.
 $$
 
 The exponent of $n$ is independent of $d$. For each fixed $C>0$, the condition $d\le 2^{C\sqrt{\log n}}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
