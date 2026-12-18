@@ -2996,6 +2996,7 @@ import Isomorphism.SingleExponential.Auxiliary.SmallTable.Packet
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Port
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Rows
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Sheet
+import Isomorphism.SingleExponential.Auxiliary.SmallTable.Solver
 import Isomorphism.SingleExponential.Auxiliary.Task
 import Isomorphism.SingleExponential.Auxiliary.Tests
 import Isomorphism.SingleExponential.Auxiliary.Transversal
