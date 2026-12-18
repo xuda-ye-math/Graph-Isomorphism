@@ -86,18 +86,57 @@ variable {q : α → Problem} (V : Visible Γ q) (hs : ∀ a, 0 < (q a).s)
 
 include V
 
+/-- The packet of the orbit of a visible row. -/
+theorem Visible.part (j : ∀ a, (q a).Index) (hj : Num Γ (fun a => (j a).val)) :
+    Word Γ (fun a => (sheet ((q a).place (hs a)) ((q a).rowProblem (hs a) (j a)).τ
+      ((q a).rowProblem (hs a) (j a)).c).encode) :=
+  sheet_slice (z := fun a => (q a).place (hs a)) (τ := fun a => (q a).t.action)
+    (c := fun a => shrunk (q a).numbered (q a).t) (V.packet hs) j hj
+
+theorem Visible.orbit (j : ∀ a, (q a).Index) (hj : Num Γ (fun a => (j a).val)) :
+    Num Γ (fun a => ((q a).rowProblem (hs a) (j a)).k) :=
+  sheet_rows (z := fun a => (q a).place (hs a))
+    (τ := fun a => ((q a).rowProblem (hs a) (j a)).τ)
+    (c := fun a => ((q a).rowProblem (hs a) (j a)).c) (V.part hs j hj)
+
+theorem Visible.motion (j : ∀ a, (q a).Index) (hj : Num Γ (fun a => (j a).val)) :
+    Scan.Batch Γ (fun a => ((q a).rowProblem (hs a) (j a)).base.gens.map
+      (((q a).rowProblem (hs a) (j a)).base.action.prod
+        ((q a).rowProblem (hs a) (j a)).τ.toPerm)) :=
+  sheet_motion (z := fun a => (q a).place (hs a))
+    (τ := fun a => ((q a).rowProblem (hs a) (j a)).τ)
+    (c := fun a => ((q a).rowProblem (hs a) (j a)).c) (V.part hs j hj)
+
+omit V in
+theorem Visible.all (V : Visible Γ q) (j : ∀ a, (q a).Index) :
+    Word Γ (fun a => List.ofFn fun i => decide (i ∈ ((q a).rowProblem (hs a) (j a)).A)) :=
+  First.Direct.Mask.bits (v := fun a => ((q a).rowProblem (hs a) (j a)).n)
+    (p := fun a i => i ∈ ((q a).rowProblem (hs a) (j a)).A)
+    ((V.degree.add (Num.const Γ 1)).mul V.degree)
+    ((Num.const _ 1).congr (fun z => (bit_true (Finset.mem_univ z.2)).symm))
+
 /-- The physical data of the orbit problem of a visible row. -/
 theorem Visible.access (j : ∀ a, (q a).Index) (hj : Num Γ (fun a => (j a).val)) :
-    Labelled.Interpreter.Access Γ (fun a => (q a).rowProblem (hs a) (j a)) := by
-  have part := sheet_slice (V.packet hs) j hj
-  have copies := (V.degree.add (Num.const Γ 1)).mul V.degree
-  refine ⟨⟨V.degree, V.degree, copies, V.degree, sheet_rows part, Num.const Γ 0, Num.const Γ 0,
-    Num.const Γ 0, V.budget.mul (V.budget.mul V.budget), V.parents, ?_, V.points,
-    sheet_motion part, ?_⟩, (V.home hs).ambient⟩
-  · exact First.Direct.Mask.bits (p := fun a i => i ∈ ((q a).rowProblem (hs a) (j a)).A) copies
-      ((Num.const _ 1).congr (fun z => (bit_true (Finset.mem_univ z.2)).symm))
-  · intro β Δ e inc a b ha hb
-    exact sheet_cell (Word.weaken part inc) ha hb
+    Labelled.Interpreter.Access Γ (fun a => (q a).rowProblem (hs a) (j a)) where
+  degree := V.degree
+  size := V.degree
+  n := (V.degree.add (Num.const Γ 1)).mul V.degree
+  m := V.degree
+  k := V.orbit hs j hj
+  start := Num.const Γ 0
+  mode := Num.const Γ 0
+  width := Num.const Γ 0
+  cap := V.budget.mul (V.budget.mul V.budget)
+  parent := V.parents
+  mask := V.all hs j
+  points := V.points
+  motion := V.motion hs j hj
+  cell := fun e inc _ _ hx hy =>
+    sheet_cell (z := fun b => (q (e b)).place (hs (e b)))
+      (τ := fun b => ((q (e b)).rowProblem (hs (e b)) (j (e b))).τ)
+      (c := fun b => ((q (e b)).rowProblem (hs (e b)) (j (e b))).c)
+      (Word.weaken (V.part hs j hj) inc) hx hy
+  ambient := (V.home hs).ambient
 
 /-- All orbit programs and their conjunction are executed. -/
 theorem Visible.joined :
