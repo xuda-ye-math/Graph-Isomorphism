@@ -46,7 +46,7 @@ def rowProblem (j : q.Index) : Labelled.Problem where
   i := Label.Orbit.first (Scope.self q.numbered) q.t.action j
   A := Finset.univ
   z := whole (d := q.s) (Label.Orbit.roster (Scope.self q.numbered) q.t.action j).action
-    (Label.Orbit.first (Scope.self q.numbered) q.t.action j) (copyPoints_pos q.numbered hs)
+    (Label.Orbit.first (Scope.self q.numbered) q.t.action j) (copyPoints_pos hs)
     (rowMode q.numbered)
     ((copyPoints_kernel q.numbered q.t.action).trans (Label.Orbit.kernel_roster q.t.action _))
   c := Label.Orbit.cells (Scope.self q.numbered) q.t.action (shrunk q.numbered q.t) j
