@@ -99,8 +99,10 @@ theorem diagonal : Word Γ (fun a => Solvable.reply (q a).u (q a).diagonal) := b
   apply Solvable.assemble (fun a => (q a).u) (fun a => (q a).diagonal)
   · exact (bit_not h.full).congr fun a => congrArg bit (propext (q a).diagonal_eq_none.symm)
   · exact Word.congr (PermList.empty fun a => (q a).s) fun a => by
+      dsimp only
       rw [(q a).diagonal_generators, List.map_nil]
   · exact Word.congr (Scan.Table.identity h.degree) fun a => by
+      dsimp only
       rw [(q a).diagonal_representative, map_one]
 
 end Visible

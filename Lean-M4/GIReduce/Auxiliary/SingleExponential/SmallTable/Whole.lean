@@ -36,7 +36,7 @@ theorem whole_solve (c : Cells H k) :
 /-- One row of the induced program is the restriction on its orbit roster. -/
 theorem whole_one (c : Cells H k) :
     (whole (d := d) (Label.Orbit.roster S τ i).action (Label.Orbit.first S τ i) hn mode
-        (hk.trans (kernel_roster τ _))).solve S r t hd (Label.Orbit.cells S τ c i) =
+        (hk.trans (Label.Orbit.kernel_roster τ _))).solve S r t hd (Label.Orbit.cells S τ c i) =
       Label.Orbit.one S r t hd τ hn mode hk c i := rfl
 
 end GI.Auxiliary.SingleExponential.SmallTable
