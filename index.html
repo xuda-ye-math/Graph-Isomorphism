@@ -82,6 +82,7 @@ window.MathJax = {
     <a href="Lean-M3/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M3 proof</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
+  <p class="fine">Related paper · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/">Graph Isomorphism with an Excluded Topological Minor</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude">Repository</a></p>
 </header>
 
 <main>
@@ -89,7 +90,7 @@ window.MathJax = {
   <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=13">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=327">Proof · p. 316</a></span></h2>
   <p>Given two simple undirected graphs on $n$ vertices each, with maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns generators of <strong>both automorphism groups</strong>. If the graphs are isomorphic, it also returns one isomorphism. For $n\ge 2$ and $d\ge 1$, the worst-case bit cost satisfies</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
-  <p>The exponent of $n$ is independent of $d$. For every fixed $C>0$, the algorithm runs in <a href="Paper/main.pdf#page=15">polynomial time</a> whenever $d\le 2^{C\sqrt{\log n}}$. It also works for disconnected graphs.</p>
+  <p>The exponent of $n$ is independent of $d$. The algorithm runs in <a href="Paper/main.pdf#page=15">polynomial time</a> whenever $d\le 2^{O(\sqrt{\log n})}$. It also works for disconnected graphs.</p>
 </section>
 
 <section class="status" aria-labelledby="formal">

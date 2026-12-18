@@ -8,6 +8,8 @@
 
 [Lean M3](Lean-M3/README.md) · [Joint theorem](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M3/dependencies.html#proof/Main) · [Verification](Lean-M3/README.md#verification) · [Logs](Lean-M3/Logs/README.md) · [Milestones](#lean-milestones)
 
+**Related project** · [Graph Isomorphism with an Excluded Topological Minor](https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude) · [English site](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html)
+
 ## English
 
 Graph isomorphism is **fixed-parameter tractable in the maximum degree**. Given two simple undirected graphs on $n$ vertices each, of maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns generators of **both full automorphism groups**, even if the graphs are nonisomorphic. When a match exists, the algorithm also returns one isomorphism. Composing it with the automorphisms of the first graph gives every match.
@@ -18,7 +20,7 @@ $$
 T(n,d) \le d^{O(\log d)}n^{O(1)}.
 $$
 
-The exponent of $n$ is independent of $d$. For each fixed $C>0$, the condition $d\le 2^{C\sqrt{\log n}}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
+The exponent of $n$ is independent of $d$. The condition $d\le 2^{O(\sqrt{\log n})}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
 
 ### Reading the proof
 
@@ -59,10 +61,10 @@ Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.
 对 $n\ge 2$、$d\ge 1$，最坏情形下的比特操作次数满足
 
 $$
-T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
+T(n,d) \le d^{O(\log d)}n^{O(1)}.
 $$
 
-其中 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log n}}$，算法就能在关于 $n$ 的[多项式时间](Paper/main.pdf#page=15)内完成计算。算法从输入中自行计算度数，也适用于非连通图。
+其中 $n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在关于 $n$ 的[多项式时间](Paper/main.pdf#page=15)内完成计算。算法从输入中自行计算度数，也适用于非连通图。
 
 ### 阅读路线
 

@@ -62,6 +62,7 @@ window.MathJax = {
     <a href="Lean-M3/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M3 证明</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
+  <p class="fine">相关论文 · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">排除拓扑子式的图同构问题</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude">项目仓库</a></p>
 </header>
 
 <main>
@@ -69,7 +70,7 @@ window.MathJax = {
   <h2 class="label" id="statement">论文主定理 <span><a href="Paper/main.pdf#page=13">定理 1 · 第 2 页</a> <a href="Paper/main.pdf#page=327">证明 · 第 316 页</a></span></h2>
   <p>给定两个各有 $n$ 个顶点、最大度数均不超过 $d$ 的简单无向图，确定性算法判定它们是否同构。无论结果如何，算法都为每张图给出<strong>完整自同构群的生成元</strong>。若两图同构，还给出一个同构映射。当 $n\ge 2$ 且 $d\ge 1$ 时，最坏情形下的比特操作次数满足</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
-  <p>这里 $n$ 的指数与 $d$ 无关。对任意固定的 $C>0$，只要 $d\le 2^{C\sqrt{\log n}}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成计算。算法也适用于非连通图。</p>
+  <p>这里 $n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成计算。算法也适用于非连通图。</p>
 </section>
 
 <section class="status" aria-labelledby="formal">
