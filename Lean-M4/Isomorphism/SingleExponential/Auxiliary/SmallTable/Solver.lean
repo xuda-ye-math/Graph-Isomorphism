@@ -132,10 +132,10 @@ theorem Visible.access (j : ∀ a, (q a).Index) (hj : Num Γ (fun a => (j a).val
   points := V.points
   motion := V.motion hs j hj
   cell := fun e inc _ _ hx hy =>
+    have part := (V.part hs j hj).pull e inc.port inc.value
     sheet_cell (z := fun b => (q (e b)).place (hs (e b)))
       (τ := fun b => ((q (e b)).rowProblem (hs (e b)) (j (e b))).τ)
-      (c := fun b => ((q (e b)).rowProblem (hs (e b)) (j (e b))).c)
-      (Word.weaken (V.part hs j hj) inc) hx hy
+      (c := fun b => ((q (e b)).rowProblem (hs (e b)) (j (e b))).c) part hx hy
   ambient := (V.home hs).ambient
 
 /-- All orbit programs and their conjunction are executed. -/
