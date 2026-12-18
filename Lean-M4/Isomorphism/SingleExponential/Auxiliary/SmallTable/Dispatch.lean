@@ -29,10 +29,10 @@ variable (p : Positive)
 def answer (q : Problem) : Tables.Answer q.G :=
   if h : q.s = 0 then q.diagonal else p.run q (Nat.pos_of_ne_zero h)
 
-theorem answer_zero (q : Problem) (h : q.s = 0) : p.answer q = q.diagonal := dif_pos h
+theorem answer_zero (q : Problem) (h : q.s = 0) : p.answer q = q.diagonal := dite_eq_left h
 
 theorem answer_pos (q : Problem) (h : q.s ≠ 0) :
-    p.answer q = p.run q (Nat.pos_of_ne_zero h) := dif_neg h
+    p.answer q = p.run q (Nat.pos_of_ne_zero h) := dite_eq_right h
 
 theorem answer_good (q : Problem) : q.t.Good q.s (p.answer q) := by
   by_cases h : q.s = 0
