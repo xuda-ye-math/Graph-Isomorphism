@@ -1,0 +1,257 @@
+{
+  "revision": "b74053fde8c09f763d5537cedc5270ef8a8676b0",
+  "imports": {
+    "CFSG/Assembly/LowTwoRankDefs.lean": {
+      "original": [
+        [
+          2,
+          "public import CFSG.Assembly.InCatalog\n"
+        ],
+        [
+          3,
+          "public import CFSG.Open.StatedDefs\n"
+        ]
+      ],
+      "local": [
+        [
+          2,
+          "public import CFSG.Open.StatedDefs\n"
+        ]
+      ]
+    },
+    "CFSG/Blueprint/Catalog.lean": {
+      "original": [
+        [
+          2,
+          "public import CFSG.Blueprint.Chevalley\n"
+        ],
+        [
+          3,
+          "public import CFSG.Blueprint.NativeSporadic\n"
+        ],
+        [
+          4,
+          "public import CFSG.Milestones.FAM_classical_model_membership\n"
+        ],
+        [
+          5,
+          "public import CFSG.Open.StatedAPI\n"
+        ]
+      ],
+      "local": [
+        [
+          1,
+          "public import Mathlib.GroupTheory.SpecificGroups.Alternating\n"
+        ],
+        [
+          2,
+          "public import Mathlib.LinearAlgebra.Matrix.Notation\n"
+        ],
+        [
+          4,
+          "public import CFSG.Blueprint.Chevalley\n"
+        ],
+        [
+          5,
+          "public import CFSG.Blueprint.NativeSporadic\n"
+        ],
+        [
+          6,
+          "public import CFSG.Milestones.FAM_classical_model_membership\n"
+        ],
+        [
+          7,
+          "public import CFSG.Open.StatedAPI\n"
+        ]
+      ]
+    },
+    "CFSG/Blueprint/Chevalley.lean": {
+      "original": [
+        [
+          2,
+          "public import Mathlib\n"
+        ]
+      ],
+      "local": [
+        [
+          2,
+          "public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic\n"
+        ],
+        [
+          3,
+          "public import Mathlib.LinearAlgebra.Finsupp.LinearCombination\n"
+        ],
+        [
+          4,
+          "public import Mathlib.LinearAlgebra.Finsupp.LSum\n"
+        ],
+        [
+          5,
+          "public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic\n"
+        ],
+        [
+          6,
+          "public import Mathlib.Order.PiLex\n"
+        ],
+        [
+          7,
+          "public import Mathlib.Algebra.Group.Subgroup.Basic\n"
+        ]
+      ]
+    },
+    "CFSG/Blueprint/NativeSporadic.lean": {
+      "original": [
+        [
+          2,
+          "public import Mathlib\n"
+        ],
+        [
+          3,
+          "public import TauCeti.GroupTheory.SpecificGroups.CFSG.Index\n"
+        ],
+        [
+          4,
+          "public import CFSG.Blueprint.NativeSporadicData.BRows1\n"
+        ],
+        [
+          5,
+          "public import CFSG.Blueprint.NativeSporadicData.BRows2\n"
+        ]
+      ],
+      "local": [
+        [
+          2,
+          "public import Mathlib.GroupTheory.Perm.List\n"
+        ],
+        [
+          3,
+          "public import Mathlib.GroupTheory.PresentedGroup\n"
+        ],
+        [
+          4,
+          "public import Mathlib.GroupTheory.Commutator.Basic\n"
+        ],
+        [
+          5,
+          "public import Mathlib.Algebra.Group.Submonoid.Units\n"
+        ],
+        [
+          6,
+          "public import Mathlib.Data.ZMod.Basic\n"
+        ],
+        [
+          7,
+          "public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic\n"
+        ],
+        [
+          8,
+          "public import TauCeti.GroupTheory.SpecificGroups.CFSG.Index\n"
+        ],
+        [
+          9,
+          "public import CFSG.Blueprint.NativeSporadicData.BRows1\n"
+        ],
+        [
+          10,
+          "public import CFSG.Blueprint.NativeSporadicData.BRows2\n"
+        ]
+      ]
+    },
+    "CFSG/Milestones/FAM_classical_model_membership.lean": {
+      "original": [
+        [
+          2,
+          "public import CFSG.Assembly.LowTwoRankDefs\n"
+        ],
+        [
+          3,
+          "public import CFSG.Models\n"
+        ]
+      ],
+      "local": [
+        [
+          2,
+          "public import CFSG.Assembly.LowTwoRankDefs\n"
+        ]
+      ]
+    },
+    "CFSG/Open/MatrixModelCore.lean": {
+      "original": [
+        [
+          2,
+          "public import Mathlib\n"
+        ]
+      ],
+      "local": [
+        [
+          2,
+          "public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic\n"
+        ]
+      ]
+    },
+    "CFSG/Open/StatedAPI.lean": {
+      "original": [
+        [
+          2,
+          "public import CFSG.Open.StatedDefs\n"
+        ]
+      ],
+      "local": [
+        [
+          1,
+          "public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card\n"
+        ],
+        [
+          2,
+          "public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective\n"
+        ],
+        [
+          3,
+          "public import Mathlib.Algebra.Field.ZMod\n"
+        ],
+        [
+          5,
+          "public import CFSG.Open.StatedDefs\n"
+        ]
+      ]
+    },
+    "CFSG/Open/StatedDefs.lean": {
+      "original": [
+        [
+          2,
+          "public import Mathlib\n"
+        ],
+        [
+          3,
+          "public import CFSG.Blueprint.NativeSporadic\n"
+        ],
+        [
+          4,
+          "public import CFSG.Open.MatrixModelCore\n"
+        ]
+      ],
+      "local": [
+        [
+          2,
+          "public import Mathlib.GroupTheory.QuotientGroup.Basic\n"
+        ],
+        [
+          3,
+          "public import Mathlib.GroupTheory.Commutator.Basic\n"
+        ],
+        [
+          4,
+          "public import Mathlib.Data.Matrix.Block\n"
+        ],
+        [
+          5,
+          "public import CFSG.Blueprint.NativeSporadic\n"
+        ],
+        [
+          6,
+          "public import CFSG.Open.MatrixModelCore\n"
+        ]
+      ]
+    }
+  }
+}

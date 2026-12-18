@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lean 4"
+  short_description: "Check Lean proofs locally and delegate bounded goals to Neon"
+  default_prompt: "Use $lean to formalize this result, verify each proof locally, and take over unresolved goals after two failed Neon attempts."

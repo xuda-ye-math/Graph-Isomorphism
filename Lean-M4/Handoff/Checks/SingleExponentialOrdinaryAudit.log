@@ -1,0 +1,3 @@
+'_private.Verification.SingleExponentialOrdinaryAudit.0.GI.Verification.SingleExponentialOrdinary.originalList' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

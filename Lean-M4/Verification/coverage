@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Maintain the local PP inventory and optionally compare a second outline.
+
+A shared path or label identifies a place to compare, never a proof of equivalence.
+"""
+import argparse
+import csv
+import io
+from pathlib import Path
+import re
+
+root = Path(__file__).resolve().parents[1]
+pp = root / 'Pseudo-Proofs'
+table = root / 'Verification/pp.tsv'
+keys = ['PP file', 'anchor', 'Lean file', 'declaration', 'mathematics', 'construction',
+        'bit cost', 'open obligations', 'audit', 'original anchors']
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check', action='store_true', help='Check without updating pp.tsv.')
+parser.add_argument('--compare', type=Path, metavar='PEER', help='Compare with a peer Pseudo-Proofs directory without updating files.')
+args = parser.parse_args()
+
+
+def inventory(folder):
+    def order(path):
+        return tuple(int(p.split('_')[0]) for p in path.parts)
+    files = [p.relative_to(folder) for p in folder.rglob('*.md')
+             if p.relative_to(folder).as_posix() not in {'README.md', 'references.md'}]
+    if not files:
+        raise SystemExit(f'No chapters in {folder}')
+    for f in files:
+        if not re.fullmatch(r'[1-9]\d*_[a-z]+/[1-9]\d*_[a-z]+\.md', f.as_posix()):
+            raise SystemExit(f'Unexpected chapter path {f} in {folder}')
+    if len(set(map(order, files))) != len(files):
+        raise SystemExit(f'Repeated chapter or file number in {folder}')
+    result = {}
+    for f in sorted(files, key=order):
+        anchors = re.findall(r'^<a id="([^"]+)"></a>', (folder / f).read_text(), re.M)
+        if not anchors or len(set(anchors)) != len(anchors):
+            raise SystemExit(f'Missing or duplicate anchors in {f}')
+        if not all(x.startswith(f.with_suffix('').as_posix() + '::') for x in anchors):
+            raise SystemExit(f'Invalid anchor namespace in {f}')
+        result[f] = [x for x in anchors if x.split('::')[1] not in ('eq', 'ineq')]
+    return result
+
+
+def read_rows(path):
+    with path.open(newline='') as source:
+        return list(csv.DictReader(source, delimiter='\t'))
+
+
+current = inventory(pp)
+records = read_rows(table) if table.exists() else []
+old = {r['anchor']: r for r in records}
+if len(old) != len(records):
+    raise SystemExit('Duplicate PP inventory row')
+rows = []
+for f, names in current.items():
+    for name in names:
+        path = 'Pseudo-Proofs/' + f.as_posix()
+        row = old.pop(name, dict(zip(keys, [path, name, '', '', 'open', 'open', 'open', '', '', ''])))
+        row['PP file'] = path
+        if bool(row['declaration']) != bool(row['Lean file']):
+            raise SystemExit(f'Incomplete Lean reference for {name}')
+        if row['Lean file'] and not (root / row['Lean file']).is_file():
+            raise SystemExit(f'Missing Lean source for {name}')
+        for audit in filter(None, row['audit'].split(',')):
+            if not (root / 'Verification' / (audit + '.lean')).is_file():
+                raise SystemExit(f'Missing audit {audit} for {name}')
+        rows.append(row)
+if old:
+    raise SystemExit('Reconcile changed PP anchors before continuing: ' + repr(list(old)))
+
+tags = {r['anchor'] for r in rows}
+paths = {f.with_suffix('').as_posix() for f in current}
+for rel, field, valid in [('services.tsv', 'PP anchor', tags), ('explorer/current.tsv', 'pp', paths)]:
+    missing = {r[field] for r in read_rows(table.parent / rel)} - valid
+    if missing:
+        raise SystemExit(f'Stale references in {rel}: {sorted(missing)}')
+
+if args.compare:
+    peer = inventory(args.compare)
+    if current.keys() != peer.keys():
+        raise SystemExit(f'Local only: {sorted(map(str, current.keys() - peer.keys()))}\n'
+                         f'Peer only: {sorted(map(str, peer.keys() - current.keys()))}')
+    common = sum(len(set(current[f]) & set(peer[f])) for f in current)
+    identical = sum((pp / f).read_bytes() == (args.compare / f).read_bytes() for f in current)
+    print(f'{len(current)} corresponding modules, {identical} identical files, {common} common labels.')
+    print(f'{len(tags)-common} local-only and {sum(map(len, peer.values()))-common} peer-only labels.')
+    print('Matching labels locate statements. Check hypotheses, outputs and costs separately.')
+
+out = io.StringIO()
+writer = csv.DictWriter(out, keys, delimiter='\t', lineterminator='\n')
+writer.writeheader()
+writer.writerows(rows)
+if args.check or args.compare:
+    if not table.exists() or table.read_bytes() != out.getvalue().encode():
+        raise SystemExit('Stale pp.tsv. Run Verification/coverage and review the changes.')
+else:
+    table.write_text(out.getvalue())
+print(len(rows), 'top-level PP anchors,', sum(bool(r['declaration']) for r in rows), 'mapped to Lean.')
+

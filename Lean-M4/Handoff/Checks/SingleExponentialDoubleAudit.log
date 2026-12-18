@@ -1,0 +1,6 @@
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.auxiliary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

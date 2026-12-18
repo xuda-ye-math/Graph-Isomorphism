@@ -1,0 +1,4 @@
+'_private.Verification.SingleExponentialCentralAudit.0.GI.Verification.SingleExponentialCentral.peel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Auxiliary.SingleExponential.Central.unique_section' depends on axioms: [propext, Classical.choice, Quot.sound]

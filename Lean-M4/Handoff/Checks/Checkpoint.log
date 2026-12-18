@@ -1,0 +1,37 @@
+GI.RAM.Auxiliary.SingleExponential.SmallTable.Solver.mk (run : (q : SmallTable.Problem) → Tables.Answer q.G)
+  (good : ∀ (q : SmallTable.Problem), q.t.Good q.s (run q))
+  (physical :
+    ∀ {α : Type} {Γ : RAM.Formula.Context α} {q : α → SmallTable.Problem},
+      SmallTable.Visible Γ q →
+        RAM.Formula.Word Γ fun a => RAM.First.Quartic.Inflation.Solvable.reply (q a).u (run (q a))) :
+  SmallTable.Solver
+GI.RAM.Auxiliary.SingleExponential.Components.Pending.handles {c : ℕ} {α : Type} {Γ : RAM.Formula.Context α}
+  {steps : Components.entries.Steps c} (q : α → Components.Pending) (x : (i : α) → (q i).Frame)
+  (a : (i : α) → Auxiliary.SingleExponential.Forest.Displayed (x i))
+  (v : Adaptive.Visible (Components.entries.encoding steps) Γ fun i => (q i).node (x i))
+  (masks : RAM.Formula.Word Γ fun i => Adaptive.DomainWire.encode (a i))
+  (u : Double.Read Γ fun i => (q i).ordinary (x i) (a i)) :
+  Adaptive.HandlesInstruction (Components.entries.encoding steps) Γ (fun i => (q i).node (x i)) fun i =>
+    (q i).delegate (x i) (a i)
+GI.RAM.Auxiliary.SingleExponential.Components.Read.next {α : Type} {Γ : RAM.Formula.Context α}
+  {p : α → Components.Pending} (f : (i : α) → (p i).Frame) (h : Components.Read Γ fun i => (p i).e)
+  (hd : RAM.Formula.Num Γ fun i => (p i).e.degree)
+  (hf :
+    RAM.Formula.Word Γ fun i =>
+      RAM.First.Quartic.Inflation.Solvable.reply (p i).e.u (some { generators := (f i).l, rep := (f i).z })) :
+  Components.Read Γ fun i => (p i).next (f i)
+GI.RAM.Auxiliary.SingleExponential.Components.Read.job {α : Type} {Γ : RAM.Formula.Context α} {e : α → Components.Entry}
+  (h : Components.Read Γ e) (hd : RAM.Formula.Num Γ fun i => (e i).degree)
+  (hs : ∀ (i : α), Auxiliary.SingleExponential.Forest.Series (e i).G) : Double.Read Γ fun i => (e i).job ⋯
+GI.RAM.Auxiliary.SingleExponential.Double.Realizes.physical {s : Double.Procedure} (u : Double.Realizes s) :
+  Physical (Double.reduction s)
+GI.SingleExponential.of_ordinary_auxiliary {k : ℕ} {c : Rules} (main : CFSG.Factors)
+  (aux : RAM.Auxiliary.SingleExponential.Solver) (physical : Physical aux) (hk : 42 ≤ k) (A : Solvers c)
+  (Q : Entry.Replay k A) (ha : ∀ (d : ℕ) (hd : 5 ≤ d), (A d hd).Correct)
+  (work : ∀ (d : ℕ) (hd : 5 ≤ d), SingleExponential.Exact.Priced (A d hd)) : UniformSingleExponentialGI
+GI.M4Checkpoint.frontier (h : CFSG) {c k : ℕ} {rules : Rules} (steps : Components.entries.Steps c)
+  (preserves : (Components.entries.contract steps).Preserves Components.entries.space)
+  (replay : Adaptive.Restrictor (Components.entries.encoding steps)) (hk : 42 ≤ k) (ordinary : Solvers rules)
+  (machine : Entry.Replay k ordinary) (correct : ∀ (d : ℕ) (hd : 5 ≤ d), (ordinary d hd).Correct)
+  (priced : ∀ (d : ℕ) (hd : 5 ≤ d), SingleExponential.Exact.Priced (ordinary d hd)) : Conclusion
+'GI.M4Checkpoint.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]

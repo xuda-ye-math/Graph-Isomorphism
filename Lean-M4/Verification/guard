@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Admit up to four jobs while reserving every running job's full memory cap."""
+import errno
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import signal
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+slots = ROOT / '.lake' / 'gi-slots'
+slots.mkdir(exist_ok=True, parents=True)
+
+# Small kernel and data-only jobs use the same queue and the same host reserve.
+# Even a short reader must have a real cgroup limit when another build is active.
+LIMITS = (1, 2, 4, 6, 8, 12)
+CAPS = {str(k): k for k in LIMITS}
+
+def available():
+    with open('/proc/meminfo') as f:
+        return next(int(l.split()[1]) for l in f if l.startswith('MemAvailable:')) / 2**20
+
+def acquire(limit):
+    # Serialize the check and the publication of a new reservation. A dead
+    # worker releases its flock automatically. Never trust stale file contents
+    # on an unlocked slot. Count older workers with no recorded cap as 12 GiB.
+    with (slots / 'admission').open('a') as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        reserved = 0
+        occupied = 0
+        vacancy = None
+        for i in range(6):
+            lock = (slots / str(i)).open('a+')
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                lock.seek(0)
+                cap = lock.read().strip()
+                occupied += 1
+                reserved += CAPS.get(cap, 12)
+                lock.close()
+            else:
+                if vacancy is None:
+                    vacancy = lock
+                else:
+                    lock.close()
+        free = available()
+        # MemAvailable already discounts allocated private pages. Counting
+        # full caps again is conservative, including during concurrent startup.
+        if vacancy is not None:
+            if occupied < 4 and reserved + limit <= min(48, free - 12):
+                vacancy.truncate(0)
+                vacancy.write(str(limit))
+                vacancy.flush()
+                return vacancy
+            vacancy.close()
+        if free < 12 or (reserved == 0 and free < 12 + limit):
+            sys.exit('Memory guard: insufficient headroom above the 12 GiB reserve. Pause compilation.')
+    return None
+
+if len(sys.argv) < 2:
+    sys.exit('Usage: Verification/guard COMMAND [ARG...]')
+limit = int(os.environ.get('GI_GIB', '6'))
+if limit not in LIMITS:
+    sys.exit('GI_GIB must be 1, 2, 4, 6, 8 or 12.')
+# Queue admission attempts, not execution. Otherwise a continuous stream
+# of small builds can indefinitely preempt a waiting full-library audit.
+# On process exit the kernel releases both this lock and any reservation.
+with (slots / 'next').open('a') as queue:
+    fcntl.flock(queue, fcntl.LOCK_EX)
+    deadline = time.monotonic() + 120
+    while (lock := acquire(limit)) is None:
+        if time.monotonic() >= deadline:
+            sys.exit('Build slots or memory reservations occupied. Retry after another job finishes.')
+        time.sleep(.20)
+unit = f'gi-check-{os.getpid()}'
+# Do not round the pressure threshold down to zero on a one-GiB job.
+high_mib = limit * 840 if limit < 4 else (limit * 5 // 6) * 1024
+args = ['systemd-run','--user','--quiet','--collect','--wait','--pipe',
+        '--unit='+unit, '--working-directory='+str(ROOT),
+        '-p',f'MemoryMax={limit}G','-p',f'MemoryHigh={high_mib}M','-p','MemorySwapMax=0',
+        '-p','RuntimeMaxSec=1200','-p','TasksMax=128','-p','TimeoutStopSec=3',
+        '--setenv=PATH='+os.environ['PATH'], '--setenv=LEAN_NUM_THREADS=2',
+        '--setenv=MALLOC_ARENA_MAX=2','--', *sys.argv[1:]]
+start = time.monotonic()
+local = Path(f'/sys/fs/cgroup/user.slice/user-{os.getuid()}.slice/user@{os.getuid()}.service')
+cg = local / 'app.slice' / (unit + '.service')
+peak = 0
+private_peak = 0
+p = subprocess.Popen(args)
+def stop():
+    subprocess.run(['systemctl','--user','stop',unit+'.service'],check=False)
+def terminate(sig, _):
+    raise SystemExit(128 + sig)
+
+for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+    signal.signal(sig, terminate)
+
+try:
+    while p.poll() is None:
+        if available() < 12:
+            print('Memory guard: less than 12 GiB available, stopping '+unit,file=sys.stderr)
+            stop()
+            sys.exit(125)
+        try:
+            peak = max(peak, int((cg / 'memory.peak').read_text()))
+            stat = dict(line.split() for line in (cg / 'memory.stat').read_text().splitlines())
+            private = sum(int(stat.get(k, 0)) for k in ('anon', 'kernel', 'shmem'))
+            private_peak = max(private_peak, private)
+            if private * 10 >= 9 * limit * 2**30:
+                print('Memory guard: high private usage, stopping '+unit,file=sys.stderr)
+                stop()
+                sys.exit(125)
+        except OSError as exc:
+            # systemd can release the transient cgroup between open and read.
+            # Keep enforcing the host reserve and the process exit status.
+            if exc.errno not in (errno.ENOENT, errno.ENODEV):
+                raise
+        time.sleep(.12)
+finally:
+    if p.poll() is None:
+        stop()
+    with (slots / 'peaks.tsv').open('a') as f:
+        f.write(f'{unit}\t{limit}\t{peak}\t{private_peak}\t{time.monotonic()-start:.2f}\t{p.poll()}\n')
+sys.exit(p.returncode)

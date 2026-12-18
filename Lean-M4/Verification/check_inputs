@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Freeze the scope of a root build, including the selected audit files."""
+from hashlib import sha256
+from pathlib import Path
+from lean_source import code_only
+import os
+import sys
+import re
+
+os.chdir(Path(__file__).resolve().parents[1])
+roots = ['GIModel', 'GITheory', 'GIReduce', 'GIMachine', 'Isomorphism']
+if sys.argv[1:] not in ([], ['--active']):
+    sys.exit('Usage: Verification/check_inputs [--active]')
+selection = Path('Verification/active-audits.txt')
+active = [Path(x) for x in selection.read_text().splitlines()]
+if len(active) < 470 or len(set(active)) != len(active):
+    sys.exit('The conditional enumeration suite requires at least 470 distinct active audits.')
+if any(p.parent != Path('Verification') or p.suffix != '.lean' or not p.is_file() for p in active):
+    sys.exit('An active audit path was missing or malformed.')
+audits = active if sys.argv[1:] else sorted(Path('Verification').glob('*.lean'))
+for required in ['SingleExponentialCentralAudit',
+                 'SingleExponentialOrdinaryAudit',
+                 'SingleExponentialDoubleAudit',
+                 'SingleExponentialAdaptiveAudit',
+                 'SingleExponentialMixedAudit',
+                 'SingleExponentialForestAudit',
+                 'SingleExponentialTableAudit', 'SingleExponentialRecursionAudit',
+                 'SingleExponentialSpanAudit',
+                 'SingleExponentialAssemblyAudit',
+                 'SingleExponentialBudgetAudit', 'SingleExponentialEvaluatorAudit',
+                 'EnumerationOfCFSGAudit', 'EnumerationBudgetAudit', 'EnumerationTreeAudit',
+                 'EnumerationNonprincipalAudit', 'EnumerationSourcesAudit', 'EnumerationChargeAudit',
+                 'EnumerationProjectorAudit', 'EnumerationLabelsAudit', 'EnumerationReplyAudit',
+                 'EnumerationAssemblyAudit', 'EnumerationCatalogueAudit', 'EnumerationEvaluatorAudit',
+                 'EnumerationJointCatalogueAudit', 'AxiomAudit', 'UpstreamAudit', 'Inventory', 'CFSGAudit', 'FPTAudit', 'CFSGEstimatesAudit', 'CFSGHeightAudit', 'CFSGPrimitiveAudit', 'CFSGTableIdentityAudit',
+                 'FactorAudit', 'BlueprintAudit', 'QuarticCatalogueAudit', 'JointCatalogueAudit', 'FiniteRAMAudit', 'ControlRAMAudit', 'QuarticEvaluatorAudit',
+                 'CFSGCostAudit', 'QuarticOfCFSGAudit', 'QuarticReducedInstalledAudit', 'QuarticLayerAffineAudit',
+                 'QuarticRemainingAudit', 'QuarticInstalledLayerAudit', 'QuarticAuxiliaryPointwiseAudit',
+                 'QuarticAuxiliaryHistoryAudit', 'QuarticInstalledGateAudit', 'QuarticPrincipalDataAudit']:
+    if Path(f'Verification/{required}.lean') not in active:
+        sys.exit('Missing required audit ' + required)
+todo = [Path(r + '.lean') for r in roots] + audits
+paths = {Path(f) for f in ['lakefile.toml', 'lake-manifest.json', 'lean-toolchain',
+         'Integration/CFSG/Main.lean', 'Integration/CFSG/Smoke.lean', 'Integration/CFSG/Signature.lean',
+         'Integration/CFSG/prepare.py', 'Integration/CFSG/interfaces.sha256',
+         'Verification/build', 'Verification/check',
+         'Verification/graphiso-check', 'Verification/tauceti-check', 'Verification/cfsg-check', 'Verification/check_inputs', 'Verification/entrypoints',
+         'Verification/coverage', 'Verification/pp.tsv', 'Verification/active-audits.txt',
+         'Verification/audit_batch', 'Verification/audit_log.py', 'Verification/build_record.py',
+         'Verification/guard', 'Verification/lean_source.py',
+         'Verification/premises.tsv', 'Verification/premises.py', 'Verification/status',
+         'Verification/services.tsv', 'Verification/milestones.tsv']}
+paths.update(p for p in Path('Verification/explorer').iterdir() if p.is_file())
+paths.update(p for p in Path('External').rglob('*') if p.is_file())
+while todo:
+    p = todo.pop()
+    if p in paths:
+        continue
+    paths.add(p)
+    for m in re.findall(r'^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?([\w.]+)', code_only(p.read_text()), re.M):
+        if m.split('.')[0] in roots:
+            todo.append(Path(m.replace('.', '/') + '.lean'))
+for p in sorted(paths):
+    print(sha256(p.read_bytes()).hexdigest() + '  Lean/' + p.as_posix())
+
+for p in sorted(Path('Pseudo-Proofs').rglob('*.md')):
+    print(sha256(p.read_bytes()).hexdigest() + '  ' + p.as_posix())

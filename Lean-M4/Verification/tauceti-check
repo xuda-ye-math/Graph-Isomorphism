@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Check the unmodified Tau Ceti source closure against the pinned SHA-256 manifest."""
+from hashlib import sha256
+from pathlib import Path
+import re
+
+base = Path(__file__).resolve().parents[1] / 'External' / 'tau-ceti'
+manifest = base / 'UPSTREAM.sha256'
+
+
+def digest(p):
+    return sha256(p.read_bytes()).hexdigest()
+
+
+if digest(manifest) != '7ee118d3ae2ac8947138aeeb21051d4edae4be2bb3e39d8c6509ba350d007177':
+    raise SystemExit('The pinned Tau Ceti source manifest has changed.')
+if digest(base / 'LICENSE') != 'b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1':
+    raise SystemExit('The Tau Ceti license file has changed.')
+
+files = {}
+for line in manifest.read_text().splitlines():
+    expected, name = line.split('  ', 1)
+    p = base / name
+    if not p.is_file() or p.is_symlink() or digest(p) != expected:
+        raise SystemExit(f'Missing or modified Tau Ceti source {name}.')
+    files[name] = p
+if len(files) != 38 or set(files.values()) != set(base.rglob('*.lean')):
+    raise SystemExit('Review the Tau Ceti module inventory.')
+
+root = 'TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation'
+pending = [root]
+seen = set()
+imports = re.compile(r'^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?(TauCeti[.\w]*)', re.M)
+while pending:
+    name = pending.pop().replace('.', '/') + '.lean'
+    if name in seen:
+        continue
+    if name not in files:
+        raise SystemExit(f'Missing imported source {name}.')
+    seen.add(name)
+    pending.extend(imports.findall(files[name].read_text()))
+if seen != set(files):
+    raise SystemExit('The Tau Ceti files no longer match the sporadic import closure.')
+print(f'Verified {len(seen)} Tau Ceti source digests, license and import closure.')
+

@@ -1,0 +1,4 @@
+ℹ [10278/10904] Replayed GITheory.Group.Height.Outer.Geck.Mixed.Paths
+info: GITheory/Group/Height/Outer/Geck/Mixed/Paths.lean:35:8: Try this:
+  [apply] abel_nf
+Build completed successfully (28272 jobs).
