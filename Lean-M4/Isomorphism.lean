@@ -2992,6 +2992,7 @@ import Isomorphism.SingleExponential.Auxiliary.Small
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Diagonal
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Dispatch
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Meet
+import Isomorphism.SingleExponential.Auxiliary.SmallTable.Port
 import Isomorphism.SingleExponential.Auxiliary.SmallTable.Rows
 import Isomorphism.SingleExponential.Auxiliary.Task
 import Isomorphism.SingleExponential.Auxiliary.Tests
