@@ -2989,6 +2989,8 @@ import Isomorphism.SingleExponential.Auxiliary.Service
 import Isomorphism.SingleExponential.Auxiliary.Sheet
 import Isomorphism.SingleExponential.Auxiliary.Slice
 import Isomorphism.SingleExponential.Auxiliary.Small
+import Isomorphism.SingleExponential.Auxiliary.SmallTable.Diagonal
+import Isomorphism.SingleExponential.Auxiliary.SmallTable.Dispatch
 import Isomorphism.SingleExponential.Auxiliary.Task
 import Isomorphism.SingleExponential.Auxiliary.Tests
 import Isomorphism.SingleExponential.Auxiliary.Transversal
