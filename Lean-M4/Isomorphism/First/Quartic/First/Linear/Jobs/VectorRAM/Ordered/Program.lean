@@ -16,6 +16,8 @@ branch uses the complete verified transcript, including the probe.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM
@@ -53,12 +55,12 @@ private theorem presentations {s : Layers.Source} (h : Used T s) :
 
 private theorem ready {α : Type} {Γ : Context α}
     {s : α → Layers.Source} (hs : ∀ i, Used T (s i))
-    (dd : Num Γ (fun i => (s i).d)) (scale : Num Γ (fun i => GI.Enumeration.workScale (s i).d))
+    (dd : Num Γ (fun i => (s i).d)) (scale : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (s i).d))
     (word : Word Γ (fun i => (s i).v)) (q : α → Jobs.Transport.Query)
     (hd : ∀ i, (s i).d = (q i).d) (hv : ∀ i, (s i).v = (q i).word)
     (hl : ∀ i, ¬(q i).trivial) : Core.Ready Γ q := by
   refine ⟨⟨fun i => hd i ▸ (s i).hd,hl,dd.congr hd,
-    scale.congr (fun i => congrArg GI.Enumeration.workScale (hd i)),
+    scale.congr (fun i => congrArg GI.Quartic.OrdinaryRAM.Timing.work (hd i)),
     Jobs.Transport.Data.of_word (word.congr hv)⟩,?_⟩
   intro i
   apply Packet.nodup (q := q i)

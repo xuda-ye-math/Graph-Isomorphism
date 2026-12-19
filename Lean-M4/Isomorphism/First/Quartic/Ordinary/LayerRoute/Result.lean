@@ -9,6 +9,8 @@ The cap comparison, top-kernel test and ordered lift are supplied by
 the verified algorithms on affine packets.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route
 
 open GI.RAM.First.Quartic.Inflation.Affine

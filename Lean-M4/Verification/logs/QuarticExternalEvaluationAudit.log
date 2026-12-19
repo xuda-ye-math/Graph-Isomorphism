@@ -1,0 +1,21 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Cell.faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Cell.genuine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Cell.ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Cell.acted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Dimensions.inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Feed.generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Feed.answer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

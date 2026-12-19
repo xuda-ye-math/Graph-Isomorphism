@@ -20,15 +20,13 @@ def Input.sample (x : Input) : Engine.Sample := ⟨x.d,x.hd,x.j⟩
 
 variable {α : Type} {Γ : Formula.Context α} {x : α → Input}
 
-theorem Given.engine (h : Given Γ x) (scale : Num Γ (fun i => (Scales.mk (x i).d).F)) :
-    Engine.Given Γ (fun i => (x i).sample) := by
+theorem Given.engine (h : Given Γ x) (scale : Num Γ (fun i => (Scales.mk (x i).d).W)) :
+    Engine.Given Γ (fun i => (x i).sample) .frame := by
   have hw := h.frame
   unfold packet FrameTable.Promotion.wrap at hw
   have hp : Word Γ (fun i => (x i).sample.j.payload.encode) :=
     (Fields.split (Fields.split hw).2).2
-  have hs := Engine.single_packet (x := fun i => (x i).sample) hp
-  have hn : Num Γ (fun i => (x i).sample.t.measure) := (Num.const _ 16).add hs.length
-  exact ⟨h.degree,hp,scale,scale.mul (First.Cap.fixed_power hn 26)⟩
+  exact Engine.Given.ofWork h.degree hp scale
 
 theorem Input.single_answer (x : Input) (z : PairedAnswer x.j) :
     x.answer z = x.sample.pairs (singlePairs x.j x.hd z) := by

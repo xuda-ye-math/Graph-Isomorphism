@@ -13,6 +13,8 @@ case of an inactive letter at the end of the row.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -89,7 +91,7 @@ theorem mark_value (g : ∀ i, (x i).X.H) (hg : Scan.Table Γ (fun i => (x i).X.
   have hp : Heavy.PassData Γ (fun i => (x i).X.onKernel (h.mask i))
       (fun i => (x i).board (a i)) (fun i => (x i).board (b i))
       (fun i => (x i).pass (g i) (a i)) (fun i => (x i).X.cover (g i))
-      (fun i => GI.Enumeration.workScale (x i).d) :=
+      (fun i => (x i).d) :=
     ⟨h.ready a ha,h.ready b hb,hg,fun i => (x i).conjugate (g i) (h.mask i) (a i)⟩
   have hz := hp.stretch (w := fun i => (x i).width)
     (fun i => (x i).valid.mark_le (x i).accepted (b i)) (fun i => (k i).modNat) hr

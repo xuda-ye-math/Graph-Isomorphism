@@ -15,6 +15,8 @@ prices. The program is fixed before the degree and all replies.
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming GI.Quartic.OrdinaryRAM.Timing
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM
@@ -56,7 +58,7 @@ variable (main : GI.CFSG.Factors)
     (get : Sources (tariff base k find w r c) k)
     (B : Components) (W : Large.Linear.Engine.Traversal) (m : ℕ)
 
-def Implements : Prop :=
+def Implements {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime] : Prop :=
   ∀ d (hd : 5 ≤ d), B.Serves W m (Invocation.exitPower (plan base k))
     (install main get d hd)
 

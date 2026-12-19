@@ -10,6 +10,8 @@ the existing loop uses the saved register internally. The two moves have
 cost linear in the caller's saved word, irrespective of the result size.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Source
 
 open GI.RAM GI.RAM.Formula GI.Quartic.Large.Replay

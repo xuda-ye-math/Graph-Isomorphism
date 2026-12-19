@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Selected
 import Isomorphism.First.Enumeration.Nonprincipal
 import Isomorphism.First.Enumeration.Table.Computes
 import GITheory.Bound.Enumeration.Scale
@@ -12,6 +13,8 @@ goes through the all-local split of that numbering.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
@@ -42,7 +45,7 @@ variable {α : Type} {Γ : Formula.Context α} {u : α → Source} (h : Fields �
 
 include h
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
     (a b : ∀ i, (u i).Orbit) (ha : Num Γ (fun i => (a i).val))
     (hb : Num Γ (fun i => (b i).val))
 
@@ -55,19 +58,19 @@ variable (z : ∀ i, ((u i).equation (a i) (b i)).Seed)
 include hz
 
 set_option maxHeartbeats 530000 in
-theorem table_input :
+theorem table_input (hd : Num Γ (fun i => (u i).s.a.d)) :
     Word Γ (fun i => ((u i).call (a i) (b i) (f i) (z i)).session.input) := by
   by_cases hα : Nonempty α
   case neg => exact (Word.const Γ []).congr fun i => (hα ⟨i⟩).elim
-  have q := (h.follow hw a b ha hb z hz).enumerationPacket (h.frame hw a b ha hb)
+  have q := (h.follow hw a b ha hb z hz).selectedPacket (h.frame hw a b ha hb)
     (fun i => (u i).simple (a i)) (fun i => (u i).nonprincipal (a i) (b i))
-    (u hα.some).s.a.S.models hw (fun i => (u i).classBound (a i))
+    (u hα.some).s.a.S.models hd (fun i => (u i).s.a.hd) hw (fun i => (u i).classBound (a i))
   apply q.congr
   intro i
   rfl
 
 variable {r : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
-    (good : TableRAM.EnumerationComputes T)
+    (good : TableRAM.EnumerationComputes T Timing.work)
     (rate : ∀ i, (u i).s.a.t.rates = r)
     (actual : ∀ i, HEq (u i).s.a.S.tables (T (u i).s.a.d (u i).s.a.hd))
     (hd : Num Γ (fun i => (u i).s.a.d))
@@ -82,7 +85,7 @@ theorem table_given : TableLocal.Given Γ
 
 include good rate actual hd
 
-set_option maxHeartbeats 420000 in
+set_option maxHeartbeats 820000 in
 theorem call_play
     (hf : ∀ i, ((u i).call (a i) (b i) (f i) (z i)).valid) :
     Plays Γ (fun i => ((u i).call (a i) (b i) (f i) (z i)).log)
@@ -92,7 +95,7 @@ theorem call_play
     (Word.bit Γ false).append h.basic.measure.put
   have split := h.table_given hw a b ha hb f z hz
   exact good.split x (fun i => (u i).s.a.hd) rate actual hd hw
-    (h.table_input hw a b ha hb f z hz) hf header
+    (h.table_input hw a b ha hb f z hz hd) hf header
     (fun i => OrbitSolver.split ((u i).classBound (a i))) (fun _ => rfl) split
 
 set_option maxHeartbeats 420000 in

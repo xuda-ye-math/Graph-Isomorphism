@@ -16,6 +16,8 @@ packet has several semantic descriptions.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM
@@ -62,7 +64,7 @@ theorem terminal_play (walk : Core.Computes) (stop : Endgame.Plays T) :
   have h : Core.Input Γ (fun i => (x i).parent) :=
     ⟨fun i => (x i).hd,fun i => Visible.recursive_live (x i).y,
       dd.congr (fun i => congrArg Layers.Source.d (eq i)),
-      scale.congr (fun i => congrArg (fun z : Layers.Source => GI.Enumeration.workScale z.d) (eq i)),
+      scale.congr (fun i => congrArg (fun z : Layers.Source => GI.Quartic.OrdinaryRAM.Timing.work z.d) (eq i)),
       Jobs.Transport.Data.of_word (word.congr (fun i => congrArg Layers.Source.v (eq i)))⟩
   have lift := walk.lifts h (fun i => (x i).s) (fun i => (x i).selected)
   exact (stop x ⟨h,lift⟩).congr (fun i => congrArg Layers.Source.log (eq i).symm)
@@ -75,7 +77,7 @@ theorem split_play (walk : Core.Computes) (divide : Division) :
   have h : Core.Input Γ (fun i => (x i).parent) :=
     ⟨fun i => (x i).hd,fun i => Visible.recursive_live (x i).c.job,
       dd.congr (fun i => congrArg Layers.Source.d (eq i)),
-      scale.congr (fun i => congrArg (fun z : Layers.Source => GI.Enumeration.workScale z.d) (eq i)),
+      scale.congr (fun i => congrArg (fun z : Layers.Source => GI.Quartic.OrdinaryRAM.Timing.work z.d) (eq i)),
       Jobs.Transport.Data.of_word (word.congr (fun i => congrArg Layers.Source.v (eq i)))⟩
   have cuts := walk.cuts h (fun i => (x i).r) (fun i => (x i).selected)
   exact (divide x ⟨h.data,cuts⟩).congr (fun i => congrArg Layers.Source.log (eq i).symm)
@@ -87,7 +89,7 @@ theorem union_play (walk : Core.Computes) (stop : Endgame.Plays T) (divide : Div
   choose q hd hv hl split single using fun i => classify (hs i)
   have h : Core.Input Γ q :=
     ⟨fun i => hd i ▸ (s i).hd,hl,dd.congr hd,
-      scale.congr (fun i => congrArg GI.Enumeration.workScale (hd i)),
+      scale.congr (fun i => congrArg GI.Quartic.OrdinaryRAM.Timing.work (hd i)),
       Jobs.Transport.Data.of_word (word.congr hv)⟩
   let P := fun i => Core.Divides (q i)
   refine Layers.Plays.cases (P := P) (walk.which h) ?_ ?_

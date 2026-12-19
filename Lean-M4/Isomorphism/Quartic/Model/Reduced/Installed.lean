@@ -36,10 +36,12 @@ abbrev index := scope.index
 
 variable (main : GI.CFSG.Factors) (solve : Solvable.Solver)
 
-abbrev Ready (B : Components) :=
+abbrev Ready {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime] (B : Components) :=
   Components.Implements base 0 Relative.corePrice (work 0) (rates 0)
     (calls 0) main (sources base 0 main 0) B (Large.Linear.Engine.traversal solve)
     GI.Enumeration.Table.reserve
+
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
 
 variable (B : Components) (ok : Ready main solve B)
 

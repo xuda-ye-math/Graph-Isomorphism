@@ -13,6 +13,10 @@ theorem provides the quadratic generator bound. Its serialized length
 is polynomial in the common raised exit bound, including copied exits.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

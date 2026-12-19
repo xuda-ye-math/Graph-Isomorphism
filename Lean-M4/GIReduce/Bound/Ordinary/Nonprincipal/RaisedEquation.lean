@@ -30,6 +30,8 @@ variable {d k a : ℕ} {j u : Internal d} {hd : 5 ≤ d} {F : Ordinary.Frame j}
 
 variable (A : x.SeedPorts w hn 𝔅 z) (ht : T.Correct) (hp : T.Priced)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def raisedBody :
     x.Part go ((OrbitSolver.combinedWork r a).eval (Scales.mk d).F j.measure)
       ((OrbitSolver.combinedCalls r a).eval (Scales.mk d).P j.measure) :=

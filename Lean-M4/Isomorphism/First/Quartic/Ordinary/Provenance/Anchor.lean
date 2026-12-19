@@ -13,6 +13,8 @@ sorts of nodes are checked only on the children in their trace.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM

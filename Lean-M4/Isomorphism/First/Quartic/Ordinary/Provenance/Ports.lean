@@ -14,6 +14,8 @@ answer adaptation do not change the port or its trace.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular

@@ -67,7 +67,7 @@ theorem Next.compile (next : Next ok) (m : ℕ) :
     ∃ r : Routine, ∀ x : Source, ok x → ∀ {X : Type*} (l : List X) (u v : X → Bits),
       l.map (fun q => (u q,v q)) = x.log →
       ∃ n, Eval (schedule m x.d u v) r.code (slot x.v) (slot x.answer) l n ∧
-        n ≤ r.fee (2+x.d+(Scales.mk x.d).F+x.v.length+x.log.length+(tape x.log).length) := by
+        n ≤ r.fee (2+x.d+(Scales.mk x.d).W+x.v.length+x.log.length+(tape x.log).length) := by
   obtain ⟨R⟩ := machine (3+m) next
   refine ⟨R.routine,?_⟩
   intro x hx X l u v h

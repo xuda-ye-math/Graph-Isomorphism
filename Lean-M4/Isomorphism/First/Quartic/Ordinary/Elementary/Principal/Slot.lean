@@ -11,6 +11,8 @@ the relations of the cover. The remaining first components are the
 lifts, in their original order and with all repetitions retained.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.Transport.Cursor
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Restrict

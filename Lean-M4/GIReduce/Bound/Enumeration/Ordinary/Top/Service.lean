@@ -35,6 +35,8 @@ open scoped IsMulCommutative GI.Faithful.Layer.Slice
 variable {d a k : ℕ} {j : Internal d} {F : Frame j} {hd : 5 ≤ d}
     {q : Rules} {r : Rates} {u v : Monomial}
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 section Simple
 
 variable {p : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]
@@ -132,6 +134,8 @@ theorem support (r : Rates) (j : Internal d) :
 
 variable (he : F.Exact) (T : Tables.Reduction r d) (hT : T.Correct) (hp : T.Priced)
     (main : GI.CFSG.Factors)
+
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
 
 noncomputable def equations :
     EquationTop F hd k (rules r) (rules r).prices.work (rules r).prices.calls :=

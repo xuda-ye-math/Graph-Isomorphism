@@ -9,6 +9,8 @@ counts are discarded when the blocks are concatenated. The output is
 the exact list of directions used in the support test.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.RAM.Quartic.Elimination
 
 open Formula GI.RAM.First

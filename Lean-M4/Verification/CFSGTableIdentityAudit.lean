@@ -28,6 +28,8 @@ The pricing tests fix one common tariff before the degree is chosen.
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.Catalog.TablesAtSite
 
 open GI.Faithful.Ordinary GI.Tables GI.Quartic.OrdinaryRAM
@@ -201,7 +203,8 @@ run_cmd do
       `GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.computes,
       `GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.linear_of_render,
       `GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.seed,
-      `GI.RAM.First.Quartic.Inflation.Affine.Terminal.Renders.relative,
+      `GI.RAM.First.Quartic.Inflation.Affine.Terminal.Renders.atDirect,
+       `GI.RAM.First.Quartic.Inflation.Affine.Terminal.RendersAt.relative,
       `GI.Vector.Affine.Frame.Chief.mixedCells,
       `GI.Vector.Affine.Frame.Chief.orderedPlan,
       `GI.Vector.Affine.Frame.Chief.mixedPlan,

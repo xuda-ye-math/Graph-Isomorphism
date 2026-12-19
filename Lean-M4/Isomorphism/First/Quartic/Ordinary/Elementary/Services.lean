@@ -16,6 +16,8 @@ without any interval, pricing or branch-dispatch wrappers.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl
 
 open GI.RAM GI.Tasks GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame

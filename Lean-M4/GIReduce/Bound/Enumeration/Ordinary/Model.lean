@@ -28,7 +28,7 @@ namespace Core
 variable (S : Core t hd k) (h : Bounds t e (lateTable t) (Top.rules t.rates))
     (A : Active t e hd k)
 
-def top : ConfinedEquations hd k (Top.rules t.rates) :=
+def top [method : GI.Vector.Affine.Job.Seed.Policy d] : ConfinedEquations hd k (Top.rules t.rates) :=
   fun _ he => ⟨Top.equations he S.tables S.correct S.priced S.models,
     Top.confined he S.tables S.correct S.priced S.models⟩
 
@@ -36,6 +36,8 @@ def dispatch : Dispatch S e (lateTable t) :=
   fun R he hm => {
     toAddresses := A.atRoot R he hm
     compare := supplier S h.paths (h.late _) }
+
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
 
 def solver : Ordinary.Exact.Solver (t.rules.aggregate.withLinear t.rates.operation) d :=
   Enumeration.solver S h (Core.top S) (Core.dispatch S h A)

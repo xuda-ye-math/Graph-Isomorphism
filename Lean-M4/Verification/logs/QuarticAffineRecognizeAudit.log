@@ -1,0 +1,42 @@
+'GI.RAM.First.Affine.Chart.Locate.Subgroup.maximalComputer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Chart.Locate.Branch.factorial_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Chart.Locate.Branch.find_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Chart.Locate.Branch.limit_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Chart.Locate.branchComputer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Chart.Locate.candidatesComputer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Recognition.generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Recognition.kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Recognition.turn_project' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Recognition.turn_act' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognition_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognition_decode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognition_ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognize_size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognize_loop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognize_loops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Input.recognize_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Seed.Recognition.Audit.natural_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

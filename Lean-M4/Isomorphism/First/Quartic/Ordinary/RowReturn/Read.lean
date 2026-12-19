@@ -8,6 +8,8 @@ import Isomorphism.First.Quartic.Ordinary.RowSource.Result
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -17,7 +19,7 @@ namespace Measured
 
 variable {α : Type} {Γ : Formula.Context α} {b : Bool} {x : α → Instance b}
 
-theorem read (hd : Num Γ (fun i => (x i).d)) (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+theorem read (hd : Num Γ (fun i => (x i).d)) (hw : Num Γ (fun i => Timing.work (x i).d))
     (h : Word Γ (fun i => (x i).visible))
     (hm : ∀ i, 0 < (x i).F.m) (hp : ∀ i, FrameTable.Pointwise (x i).F)
     (o : First.Quartic.Inflation.Affine.Height.Operations) : Measured Γ x := by

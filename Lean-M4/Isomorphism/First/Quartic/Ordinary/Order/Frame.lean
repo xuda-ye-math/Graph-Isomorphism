@@ -13,8 +13,8 @@ namespace GI.Quartic.Large.Linear.Engine.Order
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.Faithful GI.Faithful.Ordinary
 
-variable {α : Type} {Γ : Context α} {x : α → Sample}
-    (hx : Given Γ x) (F : ∀ i, Frame (x i).j)
+variable {phase : Phase} {α : Type} {Γ : Context α} {x : α → Sample}
+    (hx : Given Γ x phase) (F : ∀ i, Frame (x i).j)
     (hgoal : At Γ x (fun i => (F i).goal (x i).hd))
 
 include hx hgoal in

@@ -5,6 +5,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Ordered.Installed
 # The vector replay consumes no external point-order or index promise
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticVectorOrderAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -31,4 +33,3 @@ theorem remaining (main : GI.CFSG.Factors)
 #print axioms remaining
 
 end GI.Verification.QuarticVectorOrderAudit
-

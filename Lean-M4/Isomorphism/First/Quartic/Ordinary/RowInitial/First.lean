@@ -14,6 +14,8 @@ replies. The compiled routine preserves the caller's saved record.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Initial
@@ -31,13 +33,13 @@ variable {t : Raised.Plan} {T : ∀ d, 5 ≤ d → Tables.Reduction t.rates d}
 def domain (T : ∀ d, 5 ≤ d → Tables.Reduction t.rates d) (z : Layers.Source) :=
   ∃ v : Visit t, v.U.S.tables = T v.d v.hd ∧ v.recorded = z
 
-theorem next (compute : TableRAM.EnumerationComputes T) :
+theorem next (compute : TableRAM.EnumerationComputes T Timing.work) :
     Source.NextWide (domain (t := t) T) := by
   intro α Γ x pre rem real split hd _ hw hv saved
   choose v actual eq using fun i => real i
   have h : Rows.Measured Γ (fun i => (v i).x) := Rows.Measured.read
     (hd.congr (fun i => congrArg Layers.Source.d (eq i).symm))
-    (hw.congr (fun i => congrArg (fun u : Layers.Source => GI.Enumeration.workScale u.d) (eq i).symm))
+    (hw.congr (fun i => congrArg (fun u : Layers.Source => Timing.work u.d) (eq i).symm))
     (hv.congr (fun i => (congrArg Layers.Source.v (eq i).symm).trans (v i).payload))
     (fun i => (v i).entry.positive) (fun i => (v i).hp) heightOperations
   have run := Visit.play heightOperations compute v actual h
@@ -45,7 +47,7 @@ theorem next (compute : TableRAM.EnumerationComputes T) :
   exact (run.next pre rem log saved).congr fun i =>
     congrArg (fun u : Layers.Source => event u.answer (rem i)) (eq i)
 
-theorem first (compute : TableRAM.EnumerationComputes T) (m : ℕ) (layer : Routine) :
+theorem first (compute : TableRAM.EnumerationComputes T Timing.work) (m : ℕ) (layer : Routine) :
     ∃ r : Routine, ∀ {d e k N : ℕ} {hd : 5 ≤ d} {U : Installation t e hd k}
       (a : Invocation U) (y : Mixed.Ticket a.R e) (c : Controller),
       U.S.tables = T d hd → c.layers = layer → a.credit ≤ N → FrameTable.Pointwise y.frame →

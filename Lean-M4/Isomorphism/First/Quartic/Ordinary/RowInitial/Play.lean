@@ -14,6 +14,8 @@ request sequence with its actual correlated answer.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Initial
@@ -31,7 +33,7 @@ variable {t : Raised.Plan} {T : ∀ d, 5 ≤ d → Tables.Reduction t.rates d}
 namespace Visit
 
 variable {α : Type} {Γ : Formula.Context α} (o : Affine.Height.Operations)
-    (compute : TableRAM.EnumerationComputes T) (v : α → Visit t)
+    (compute : TableRAM.EnumerationComputes T Timing.work) (v : α → Visit t)
     (actual : ∀ i, (v i).U.S.tables = T (v i).d (v i).hd)
     (h : Rows.Measured Γ (fun i => (v i).x))
 include compute actual h

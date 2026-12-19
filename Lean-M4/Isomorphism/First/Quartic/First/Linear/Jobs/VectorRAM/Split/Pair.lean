@@ -14,6 +14,8 @@ on the parent before the resulting cell is inserted into the table.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Split

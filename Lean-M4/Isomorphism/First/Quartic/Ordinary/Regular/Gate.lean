@@ -15,6 +15,8 @@ noncomputable section
 
 namespace GI.Quartic.Large.Linear.Engine.Gate
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
 open GI.RAM.First GI.RAM.Quartic.Aligned.Common
 
@@ -30,12 +32,12 @@ theorem measure {m : α → ℕ} {v : α → Bits}
     (h : Word Γ (fun i => Codec.nat.put (m i) ++ v i)) : Num Γ m :=
   h.headField.congr fun _ => field_zero _ _
 
-variable (W : Traversal) (hx : Given Γ x) {F : ∀ i, Frame (x i).j}
+variable (W : Traversal) (hx : Given Γ x phase) {F : ∀ i, Frame (x i).j}
     (goal : At Γ x (fun i => (F i).goal (x i).hd))
 
 include W hx goal in
 theorem last : At Γ x (fun i => ((F i).route (x i).hd).last) :=
-  W.endpoint (fun i => (F i).route (x i).hd) hx (Primitive.start hx) goal
+  W.endpoint (phase := .frame) (fun i => (F i).route (x i).hd) hx.frame (Primitive.start hx) goal
     (fun i => ⟨(F i).full,rfl⟩)
 
 include W hx goal in
@@ -85,7 +87,7 @@ theorem finish (e : ℕ) (r : ∀ i, ((F i).question (x i).hd).pureTop.Reply)
   have read := Pairs.readTop hx hl h r hr good
   have ready := Pairs.recover_word hx hl h y read
   have short := Pairs.recover_short x (fun i => (p i).last) h y hy
-  have ret := Primitive.carry W hx goal p (fun i => ⟨(F i).full,rfl⟩) _ ready short
+  have ret := Primitive.carry W hx.frame goal p (fun i => ⟨(F i).full,rfl⟩) _ ready short
     (fun i => ⟨⟨(x i).t.initial _ (h i) (hy i).1,fun _ => 0,Nat.zero_le _⟩,rfl⟩)
   exact Pairs.finish hx _ ret
 

@@ -17,6 +17,8 @@ input graphs and their maximum degree. They share one register reserve.
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Paid

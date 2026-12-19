@@ -1,0 +1,6 @@
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Rebase.hintQuestion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Rebase.hintResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

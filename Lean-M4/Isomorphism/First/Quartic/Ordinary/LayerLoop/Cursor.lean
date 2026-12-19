@@ -17,7 +17,7 @@ open GI.RAM GI.RAM.Formula GI.Quartic.Large.Replay
 
 variable {ok : Source → Prop} (x : Source)
 
-abbrev scale := (Scales.mk x.d).F
+abbrev scale := (Scales.mk x.d).W
 
 def total := 2 + x.d + x.scale + x.v.length + x.log.length + (tape x.log).length
 

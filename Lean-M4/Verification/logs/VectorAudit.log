@@ -1,0 +1,18 @@
+'GI.Verification.VectorAudit.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Mixed.effective_letter_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Mixed.effective_local_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Ordinary.Letters.Input.effective_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.VectorAudit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.VectorAudit.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Mixed.Vector.State.span_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Auxiliary.Input.successes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Selection.Family.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Selection.letter_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Mixed.Vector.State.execute_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Mixed.Vector.State.calls_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Mixed.Vector.State.expense_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Context.Corrections.jobBasis_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Position.Batches.Context.Corrections.jobRows_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.FiniteAlgebra.Products.workspace' depends on axioms: [propext, Classical.choice, Quot.sound]

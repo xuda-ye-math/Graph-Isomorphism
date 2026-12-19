@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Cost.Arms
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal

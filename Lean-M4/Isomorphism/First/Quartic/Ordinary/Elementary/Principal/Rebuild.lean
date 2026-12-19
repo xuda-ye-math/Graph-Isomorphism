@@ -6,6 +6,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Ready
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Response
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.RAM.First GI.RAM.First.Image

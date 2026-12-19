@@ -11,6 +11,8 @@ call over the same table rates.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.RowTrial
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image GI.RAM.First.Quartic.Inflation
@@ -45,7 +47,7 @@ abbrev output (y : s.Reply) := QuarticJoined.reply s.x.target
   (s.x.restore s.q.ready (s.x.merged s.q.ready s.q.value y))
 
 variable {α : Type} {Γ : Formula.Context α} {b : α → Slot r}
-    (hd : Num Γ (fun i => (b i).d)) (hw : Num Γ (fun i => GI.Enumeration.workScale (b i).d))
+    (hd : Num Γ (fun i => (b i).d)) (hw : Num Γ (fun i => Timing.work (b i).d))
     (ht : Word Γ (fun i => (b i).input))
 include hd hw ht
 

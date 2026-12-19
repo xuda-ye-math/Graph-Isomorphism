@@ -12,6 +12,8 @@ validity lemma only needs answers for the path exercised by this service.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM
@@ -97,7 +99,7 @@ theorem ports (h : Given Γ y) (hz : ∀ i, (z i).Installed) :
   exact (h.pull e addr he).projected w
     (fun i => (z (e i)).allowed (hz (e i)) (w i) (active i)) word
 
-theorem run (compute : TableRAM.Lifted.Computes) (h : Given Γ y)
+theorem run (compute : TableRAM.Lifted.ComputesAt GI.Quartic.OrdinaryRAM.Timing.work) (h : Given Γ y)
     (hz : ∀ i, (z i).Installed) (packet : Word Γ (fun i => (z i).packet)) :
     Layers.Plays Γ (fun i => (z i).log) (fun i => (z i).reply) :=
   (Link.run (x := fun i => (z i).link) compute h.ambient.core.degree
@@ -106,7 +108,7 @@ theorem run (compute : TableRAM.Lifted.Computes) (h : Given Γ y)
     (fun i => (z i).log_eq (hz i)) (fun i => (z i).reply_eq (hz i))
 
 theorem computes (main : GI.CFSG.Factors)
-    (compute : TableRAM.Lifted.Computes) : Computes (Scene.setup (main := main)) := by
+    (compute : TableRAM.Lifted.ComputesAt GI.Quartic.OrdinaryRAM.Timing.work) : Computes (Scene.setup (main := main)) := by
   intro α Γ y h z packet
   exact run compute h (fun i => (z i).installed) packet
 

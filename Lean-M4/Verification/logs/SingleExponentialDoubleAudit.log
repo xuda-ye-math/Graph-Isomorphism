@@ -1,0 +1,28 @@
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.auxiliary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.scheduled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.history' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.branches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.engine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.Auxiliary.SingleExponential.SmallTable.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Verification.SingleExponentialDoubleAudit.0.GI.Verification.SingleExponentialDouble.components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

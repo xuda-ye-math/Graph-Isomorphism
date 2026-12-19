@@ -1,0 +1,10 @@
+GI.strategyOfPresentations (p : GI.Faithful.Parameters) (r : GI.Tables.Rates) (multiplicity a b : ℕ)
+  (small : ∀ (d : ℕ), 5 ≤ d → GI.Simple.SmallPresentations d { d := d }.P a b)
+  (services : (d : ℕ) → 5 ≤ d → GI.Faithful.Services p d)
+  (serviceCorrect : ∀ (d : ℕ) (hd : 5 ≤ d), (services d hd).Correct)
+  (servicePriced : ∀ (d : ℕ) (hd : 5 ≤ d), (services d hd).Priced) : GI.Graph.Strategy
+'GI.strategyOfPresentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.payload_of_presentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PresentationsAudit.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.PresentationsAudit.finder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Tables.Fixed.Recognition.Work.priced' depends on axioms: [propext, Classical.choice, Quot.sound]

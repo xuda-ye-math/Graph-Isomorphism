@@ -9,6 +9,8 @@ nonprincipal call by its ordinary dialogue and at most one question
 on the normalized synchronized chart of the same call.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Completion

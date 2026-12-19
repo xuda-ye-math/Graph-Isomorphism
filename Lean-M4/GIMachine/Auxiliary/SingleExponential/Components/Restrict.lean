@@ -73,7 +73,7 @@ structure Pending where
   orbit : ℕ
   ht : 2 ≤ orbit
   small : orbit * e.dimension^2 ≤ parent^2
-  room : e.ambient.1 ≤ parent^4
+  room : e.ambient.1 ≤ parent^12
 
 namespace Pending
 

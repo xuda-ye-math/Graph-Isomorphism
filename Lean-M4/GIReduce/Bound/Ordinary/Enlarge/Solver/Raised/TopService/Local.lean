@@ -8,6 +8,8 @@ engine. Both compatible tables use their own packet bound. The
 nonprincipal branch uses just the smaller of these two allowances.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 namespace GI.Faithful.Ordinary.Frame.Raised.TopService
 
 open GI.Bound GI.Tables GI.Faithful.Ordinary.Elementary

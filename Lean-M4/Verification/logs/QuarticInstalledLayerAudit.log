@@ -1,0 +1,2 @@
+'GI.Quartic.Model.Installed.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.layer' depends on axioms: [propext, Classical.choice, Quot.sound]

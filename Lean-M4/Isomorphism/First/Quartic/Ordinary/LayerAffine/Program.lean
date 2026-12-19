@@ -10,6 +10,8 @@ The pairing, interval searches, tape split and pair restoration all
 run on the visible words.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary.Frame

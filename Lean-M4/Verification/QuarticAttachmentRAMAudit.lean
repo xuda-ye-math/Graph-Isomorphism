@@ -3,6 +3,8 @@ import GITheory.FPT.Classification
 import GITheory.FPT.Estimates
 import Isomorphism.First.Quartic.First.Linear.Jobs.AttachRAM.Installed
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticAttachmentRAMAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

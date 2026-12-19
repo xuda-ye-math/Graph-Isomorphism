@@ -16,6 +16,8 @@ only when the containment test has failed.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.AttachRAM
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -113,7 +115,7 @@ def setting (hn : ¬ x.blank) : ChartRAM.Setting where
 
 structure Input {α : Type} (Γ : Formula.Context α) (x : α → Trial) : Prop where
   degree : Num Γ (fun i => (x i).d)
-  work : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  work : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).d)
   data : ChartRAM.Data Γ (fun i => (x i).X)
 
 theorem displayed : (x.X.cover : x.H →* Perm x.n) = x.H.subtype := x.action

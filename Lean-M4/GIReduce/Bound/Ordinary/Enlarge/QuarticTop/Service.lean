@@ -12,6 +12,8 @@ A single table algorithm serves the nonprincipal branch, the final
 homogeneous coordinates and the grid on the original module.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 namespace GI.Faithful.Ordinary.Frame.Quartic.Top
 
 open GI.Bound GI.Tables GI.Faithful.Ordinary.Elementary

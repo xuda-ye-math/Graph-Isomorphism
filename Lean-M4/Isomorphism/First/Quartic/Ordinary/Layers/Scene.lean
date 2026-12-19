@@ -13,6 +13,8 @@ copies retain the root measure and the initial degree scale.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers
 
 open GI.RAM GI.RAM.Formula GI.RAM.Quartic.Aligned.Common
@@ -25,8 +27,8 @@ def Input.visible (x : Input) := Codec.nat.put x.m ++ visiblePacket x.F
 structure Scene (Γ : Formula.Context α) (x : α → Input) : Prop where
   data : Given Γ x
   top : TopData Γ (fun i => (x i).F)
-  scale : Num Γ (fun i => (Scales.mk (x i).d).F)
-  work : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  scale : Num Γ (fun i => (Scales.mk (x i).d).W)
+  work : Num Γ (fun i => Timing.work (x i).d)
 
 theorem Scene.reindex (h : Scene Γ x) (f : β → α) :
     Scene (Γ.reindex f) (fun i => x (f i)) :=

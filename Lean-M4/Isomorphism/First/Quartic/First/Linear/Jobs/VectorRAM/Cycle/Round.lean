@@ -15,6 +15,8 @@ and emits the exact result of the semantic core search.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM

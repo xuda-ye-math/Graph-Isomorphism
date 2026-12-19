@@ -6,6 +6,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Terminal.Relations
 # Checking the two independent remaining vector procedures
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticVectorRoundAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -29,4 +31,3 @@ theorem remaining (main : GI.CFSG.Factors)
 #print axioms remaining
 
 end GI.Verification.QuarticVectorRoundAudit
-

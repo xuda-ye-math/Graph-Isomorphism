@@ -13,6 +13,8 @@ keeps its result frame and the unused suffix unchanged.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -37,8 +39,8 @@ private theorem tag (x : Input) (f : Answers x k) (l : List (Job x k)) (out : Bi
 variable {α : Type} {Γ : Formula.Context α} {x : α → Input}
 
 theorem toStage (replay : Replay A ha) (hx : Given Γ x)
-    (scale : Num Γ (fun i => (Scales.mk (x i).d).F))
-    (work : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+    (scale : Num Γ (fun i => (Scales.mk (x i).d).W))
+    (work : Num Γ (fun i => Timing.work (x i).d))
     (top : TopData Γ (fun i => (x i).F))
     (lower : Word Γ (fun i => ((x i).F.partSlice (some false)).generatorBits))
     (upper : Word Γ (fun i => (x i).F.leftover.generatorBits))

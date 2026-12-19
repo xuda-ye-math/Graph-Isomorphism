@@ -11,6 +11,8 @@ It changes neither the projected generators nor any serialized row.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

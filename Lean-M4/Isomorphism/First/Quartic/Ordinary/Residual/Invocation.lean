@@ -15,6 +15,10 @@ and the same mathematical program. In particular the log at either
 side uses the actual child continuations of this program.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -44,7 +48,7 @@ structure Invocation (U : Installation t e hd k) where
   he : R.Exact
   entry : Large.Entry R
   compact : j.Compact
-  hard : R.Hard hd t.rules.aggregate
+  unfinished : ¬ R.Reached hd
   f : R.ShortAnswers t.rules
   hf : ∀ z : R.Request t.rules, z.val.Good (f z)
 
@@ -52,7 +56,7 @@ namespace Invocation
 
 variable {U : Installation t e hd k} (a : Invocation U)
 
-abbrev hm := a.R.unfinished_mass hd a.hard.unfinished
+abbrev hm := a.R.unfinished_mass hd a.unfinished
 abbrev I := U.roots a.R a.he a.hm
 abbrev X := Jobs.extraJobs a.R t e hd k
 abbrev compare (y : Mixed.Ticket a.R e) (go : Mixed.Respond a.R t e a.X (.inl y)) :

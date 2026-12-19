@@ -1,0 +1,36 @@
+GI.Height.Alignment.supplement {P T I H : Type} [Group P] [Finite P] [Group T] [Finite T] [IsSimpleGroup T]
+  [Group.IsPerfect T] [Finite I] [Group H] [Finite H] {F A : Subgroup P} [F.Normal] {j : ℕ} {p : I → ↥F →* T}
+  (main : CFSG.Factors) (estimates : OuterBudget.EstimatesAt CFSG.Scale.floor) (ht : 5 ≤ letters T) (hII : ¬TypeI T)
+  (r : Proper.Row p) (ha : A ⊔ F = ⊤) (hc : centralizer ↑F = ⊥) (hu : At j (P ⧸ F)) (hp : ∀ (i : I), Paid (j + 1) (p i))
+  (hn : Nontrivial ↥A) (hj : j + 1 ≤ height H) (hm : mass P ≤ mass H) :
+  potential ↥A + 1 / 32 ≤ potential H ∨
+    ∃ e, ∃ (hw : Height.residual j ↥A ≤ comap A.subtype F), ∃ s u, Independent p e hw s u
+GI.Height.Alignment.common {H : Type} [Group H] [Finite H] {j : ℕ} {Φ : ℝ} {P T I : Type} [Group P] [Finite P] [Group T]
+  [Finite I] {F A : Subgroup P} {t o : ℕ} {p : I → ↥F →* T} [Finite T] [IsSimpleGroup T] [Group.IsPerfect T] [F.Normal]
+  (main : CFSG.Factors) (estimates : OuterBudget.EstimatesAt CFSG.Scale.floor) (ht : 5 ≤ t) (hII : ¬Alternating.TypeI t)
+  (e : T ≃* ↥(alternatingGroup (Fin t))) (r : Proper.Row p) (ha : Transitive A p) (hc : centralizer ↑F = ⊥)
+  (hu : At j (P ⧸ F)) (hp : ∀ (i : I), Paid (j + 1) (p i)) (hn : Nontrivial ↥A) (hj : j + 1 ≤ height H)
+  (hm : mass P ≤ mass H) (hΦ : potential H ≤ Φ) (hd : Nat.card I ≤ o) (ho : o * Alternating.massAt t ≤ mass H) :
+  potential ↥A + 1 / 2 ^ 15 ≤ Φ ∨ ∃ (hw : Height.residual j ↥A ≤ comap A.subtype F), ∃ s u, Distinguished p e hw s u o Φ
+'GI.Verify.AlignmentBudget.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.AlignmentBudget.surviving_supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.AlignmentBudget.common_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.proper_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.absence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.failed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.missing_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Supports.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.selected_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.main_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.proper_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.action_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.transfer_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.unselected_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.common_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.Independent.pure_assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.passes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Alignment.weight_bits' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -8,6 +8,8 @@ All growth, interval and scope proofs are built here. The caller
 supplies only the continuation on nonzero linear transport.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.OrbitSolver

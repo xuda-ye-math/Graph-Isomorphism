@@ -10,6 +10,8 @@ answer tape. A stopped request has exactly the bits of the first missing
 question. A completed plan returns the clipped solution and the unused tail.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Build
 
 open GI.RAM GI.RAM.Formula

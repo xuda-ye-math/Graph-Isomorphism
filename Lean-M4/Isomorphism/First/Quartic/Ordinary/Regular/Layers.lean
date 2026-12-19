@@ -10,6 +10,10 @@ Correctness of its reply follows from the recursively executed mixed
 program on the actual child list.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular

@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GITheory.Bound.Enumeration.Scale
 import GITheory.Bound.Quartic.Scale
 import Isomorphism.First.Quartic.Ordinary.Layers.Data
@@ -13,6 +14,8 @@ without computing a local trace length in advance.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine
 
@@ -50,8 +53,8 @@ variable {α : Type}
 
 structure Visible (Γ : Formula.Context α) (v : α → Site) : Prop where
   data : Given Γ (fun i => (v i).x)
-  scale : Num Γ (fun i => (Scales.mk (v i).x.d).F)
-  work : Num Γ (fun i => GI.Enumeration.workScale (v i).x.d)
+  scale : Num Γ (fun i => (Scales.mk (v i).x.d).W)
+  work : Num Γ (fun i => Timing.work (v i).x.d)
   topDegree : Num Γ (fun i => (v i).x.F.degree)
   top : First.Image.PermList Γ (fun i =>
     (v i).x.j.cover.generators.map (v i).x.F.top)

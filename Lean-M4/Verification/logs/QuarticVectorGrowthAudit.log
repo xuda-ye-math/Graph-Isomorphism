@@ -1,0 +1,6 @@
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Visible.stabilize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Ready.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Ready.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Ready.advance' depends on axioms: [propext, Classical.choice, Quot.sound]

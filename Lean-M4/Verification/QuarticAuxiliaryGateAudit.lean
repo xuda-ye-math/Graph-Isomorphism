@@ -8,6 +8,8 @@ discharges zero comparisons and ensures the dispatch and its cost do
 not introduce degree-dependent choices of code or exponent.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticAuxiliaryGateAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

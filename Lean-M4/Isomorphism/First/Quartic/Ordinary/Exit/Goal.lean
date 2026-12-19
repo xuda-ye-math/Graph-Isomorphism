@@ -13,12 +13,14 @@ list need not be empty in this case.
 
 namespace GI.Quartic.Large.Linear.Engine.Slices
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful GI.RAM.FrameTable
 open GI.Quartic.OrdinaryRAM.Regular.Layers.Pair (firstBatch prefixSecond)
 
 variable {α : Type} {Γ : Context α} {x : α → Sample}
 
-theorem ordinary_roots (hx : Given Γ x) {F : ∀ i, Ordinary.Frame (x i).j}
+theorem ordinary_roots (hx : Given Γ x phase) {F : ∀ i, Ordinary.Frame (x i).j}
     (he : ∀ i, 0 < (F i).m) (hF : Word Γ (fun i => shortWord (F i))) :
     First.Image.PermList Γ (fun i => roots (F i)) := by
   have row := firstBatch hx.n he (fun i => lookupList (F i)) (fields hF).2
@@ -28,10 +30,10 @@ theorem ordinary_roots (hx : Given Γ x) {F : ∀ i, Ordinary.Frame (x i).j}
   intro i
   exact congrArg (Codec.permutation _).list.put (column_eq (F i) ⟨0,he i⟩)
 
-theorem ordinary_goal (hx : Given Γ x) {F : ∀ i, Ordinary.Frame (x i).j}
+theorem ordinary_goal (hx : Given Γ x phase) {F : ∀ i, Ordinary.Frame (x i).j}
     (he : ∀ i, 0 < (F i).m) (hF : Word Γ (fun i => shortWord (F i))) :
     At Γ x (fun i => (F i).goal (x i).hd) :=
-  @ofList α Γ x hx (fun i => (F i).kernel) (fun i => (F i).normal)
+  @ofList phase α Γ x hx (fun i => (F i).kernel) (fun i => (F i).normal)
     (fun i => (F i).generators) (fun i => (F i).generated) (ordinary_roots hx he hF)
 
 theorem zero_gens {d : ℕ} {j : Internal d} (F : Ordinary.Frame j)
@@ -51,7 +53,7 @@ theorem zero_kernel {d : ℕ} {j : Internal d} (F : Ordinary.Frame j)
   rw [← (F.goal hd).generated,zero_gens F hd h]
   simp [listGroup]
 
-theorem ordinary_goal_all (hx : Given Γ x) {F : ∀ i, Ordinary.Frame (x i).j}
+theorem ordinary_goal_all (hx : Given Γ x phase) {F : ∀ i, Ordinary.Frame (x i).j}
     (hF : Word Γ (fun i => shortWord (F i))) :
     At Γ x (fun i => (F i).goal (x i).hd) := by
   refine First.Image.cases_word (First.Image.bit_isZero (count hF)) ?_ ?_

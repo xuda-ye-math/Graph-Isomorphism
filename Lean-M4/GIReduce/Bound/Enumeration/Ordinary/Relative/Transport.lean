@@ -23,6 +23,8 @@ def work (w : Monomial) := Descent.Enumeration.directWork (Principal.Enumeration
 
 def time (r₀ : Rates) (w₀ c₀ : Monomial) := work (Lift.uniformWork r₀ Principal.Enumeration.size w₀ c₀)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def run (hd : 5 ≤ d) (main : GI.CFSG.Factors)
     (hn : N.Bounds n) (h : μ.ker ≤ N.action.left.ker)
     (l : Descent.Denominator N μ)

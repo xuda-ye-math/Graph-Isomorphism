@@ -20,6 +20,8 @@ replies, including those which fail the promised correctness test.
 
 noncomputable section
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 namespace GI.Verification.NonprincipalOrbitAudit
 
 open GI.Faithful GI.Vector.Affine GI.FiniteAlgebra GI.FiniteAlgebra.Transport

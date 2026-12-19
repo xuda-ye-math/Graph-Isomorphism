@@ -13,6 +13,8 @@ large vector space still uses all the module cuts, routed leaf calls
 and chronological reply segments of the general traversal.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Components

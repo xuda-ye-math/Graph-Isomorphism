@@ -38,6 +38,10 @@ structure StartRoutines where
 
 variable (main : GI.CFSG.Factors) (B : StartRoutines)
 
+section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 def rowPrograms (t : Frame.Raised.Plan) :=
   Comparison.programs GI.Enumeration.Table.reserve t (Engine.traversal solver)
     (layerRoutine main) B.first B.last
@@ -80,9 +84,17 @@ structure StartsReady : Prop where
     a.credit ≤ N → Jobs.Visible.ActiveCases a GI.Enumeration.Table.reserve B.extra
       (B.coefficient * N ^ B.exponent)
 
-theorem enumeration_of_starts (h : StartsReady main B) : UniformEnumerationGI :=
-  enumeration_of_live main (rowRoutines main B)
+theorem remaining_of_starts (h : StartsReady main B) : ∃ C : Routines, Remaining main C :=
+  remaining_of_live main (rowRoutines main B)
     (fun d hd a N hN y hy => rows_of_starts main B a N hN y hy (h.starts d hd a N hN y hy))
     h.active h.extra
+
+end
+
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
+theorem enumeration_of_starts (h : StartsReady main B) : UniformEnumerationGI := by
+  obtain ⟨C,hc⟩ := remaining_of_starts main B h
+  exact enumeration_of_remaining main C hc
 
 end GI.Quartic.Model.Reduced.Installed

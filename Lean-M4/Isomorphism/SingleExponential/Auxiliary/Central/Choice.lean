@@ -1,4 +1,4 @@
-import Isomorphism.SingleExponential.Auxiliary.Central.Canonical
+import Isomorphism.SingleExponential.Auxiliary.Central.Coordinates
 import GIMachine.Auxiliary.SingleExponential.Central.Problem
 
 /-!

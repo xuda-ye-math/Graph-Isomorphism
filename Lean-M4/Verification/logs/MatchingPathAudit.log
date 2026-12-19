@@ -1,0 +1,8 @@
+'GI.Faithful.Ordinary.Rows.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Rows.positions_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Matching.Problem.restore_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Matching.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Matching.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Matching.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Matching.Residual.lower_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Matching.Residual.lower_priced' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -5,6 +5,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Cycle.Installed
 # Verifying the executable core and its installed use
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticVectorCoreAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -24,4 +26,3 @@ theorem remaining (main : GI.CFSG.Factors)
 #print axioms remaining
 
 end GI.Verification.QuarticVectorCoreAudit
-

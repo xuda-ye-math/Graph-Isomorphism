@@ -31,6 +31,8 @@ lifted table computation on the given cover.
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -49,7 +51,7 @@ theorem equations_of_execution (table : TableRAM.EnumerationComputes (activeTabl
     (render : Terminal.Renders) :
     ActiveRoutineExists main :=
   active_of_tables main table
-    (External.top_of_render _ _ table ChiefScan.refine render _ _)
+    (External.top_of_render _ _ table ChiefScan.refine render.atDirect _ _)
     (Principal.principal_program _ _ table _ _)
 
 include main in
@@ -62,7 +64,7 @@ theorem enumeration_of_execution
   enumeration_of_implementations main (initializers main table)
     (equations_of_execution main table render)
     (auxiliary_of_scripts main (trace_price main) (vector_of_render main compute
-      (Terminal.Renders.relative render))
+      (Terminal.RendersAt.relative render.atDirect))
       (chart_of_tables main table) (attachment_of_tables main table))
 
 end GI.Quartic.Model.Reduced.Installed

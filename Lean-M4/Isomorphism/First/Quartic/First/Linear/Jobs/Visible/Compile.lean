@@ -17,6 +17,8 @@ open GI.Faithful.Ordinary.Frame.Enumeration GI.Tasks
 
 variable {d e k : ℕ} {j : Internal d} {R : Frame j} {t : Raised.Plan} {hd : 5 ≤ d}
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 open GI.RAM GI.Quartic.OrdinaryRAM
 open GI.Graph.FirstPlans.Alternative.Candidate.Source (Eval)
 

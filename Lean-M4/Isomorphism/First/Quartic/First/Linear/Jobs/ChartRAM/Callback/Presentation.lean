@@ -16,6 +16,8 @@ inside the original, unsaturated left coset.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -79,7 +81,7 @@ end FrameJob
 
 structure Presentation {α : Type} (Γ : Context α) (x : α → FrameJob) : Prop where
   degree : Num Γ (fun i => (x i).d)
-  work : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  work : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).d)
   measure : Num Γ (fun i => (x i).measure)
   size : Num Γ (fun i => (x i).n)
   topDegree : Num Γ (fun i => (x i).s)

@@ -59,12 +59,14 @@ variable {p : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]
     {x : GI.Vector.Affine.Job N} (hs : N.action.Simple)
     (hn : ¬ GI.Vector.Affine.Principal N.action x.f)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 theorem solve_only : Only Covered (solve hg hz hl H T hs hn) := by
   simp only [solve,Only]
   cases (x.first hs hn).out with
   | inl => trivial
   | inr w =>
-    exact local_only T (limits hg hz hl H (direct_size hs hn w hz))
+    exact local_only T (limits hg hz hl H (w.selected_small hs hn hz))
       (Table.Local.Split.allLocal_log _ _ _ _)
 
 theorem fill_only {Q I α : Type} [DecidableEq I] {A : Q → Type} (initial : α)

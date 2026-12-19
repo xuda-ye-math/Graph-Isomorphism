@@ -12,6 +12,8 @@ outer tape. The result is the next request or the framed final pair.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -26,8 +28,8 @@ def Replay : Prop :=
     (z : ∀ i, PairedAnswer (x i).j) (f : ∀ i, Answers (x i) k)
     (pre rem : ∀ i, List (Job (x i) k)) (tail : α → Bits),
     Given Γ x →
-    Num Γ (fun i => (Scales.mk (x i).d).F) →
-    Num Γ (fun i => GI.Enumeration.workScale (x i).d) →
+    Num Γ (fun i => (Scales.mk (x i).d).W) →
+    Num Γ (fun i => Timing.work (x i).d) →
     Num Γ (fun i => (x i).F.degree) →
     First.Image.PermList Γ (fun i => (x i).j.cover.generators.map (x i).F.top) →
     Word Γ (fun i => ((x i).F.partSlice (some false)).generatorBits) →

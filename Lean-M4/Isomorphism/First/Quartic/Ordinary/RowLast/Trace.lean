@@ -12,6 +12,8 @@ precisely that order.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Last
@@ -38,6 +40,7 @@ abbrev after (z : Option v.x.Ready) :=
     v.visit.entry v.visit.scope (v.U.h.late v.a.j).permit v.hd v.send
     v.U.S.tables v.U.S.correct v.U.S.priced v.x.fee z
 
+set_option maxHeartbeats 480000 in
 theorem final_eq (l : v.x.Ready) :
     v.view (v.finalCall l) = (v.view (v.restore l (v.x.localValue l))).prepend
       ((v.x.process l).requests v.a.f) := by

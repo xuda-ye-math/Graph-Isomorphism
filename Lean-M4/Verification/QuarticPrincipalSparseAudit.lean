@@ -8,6 +8,8 @@ links each comparison to its component reply and its exact message.
 No shortening or column-selection algorithm is supplied separately.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalSparse
 
 open GI.RAM GI.RAM.Formula GI.Quartic.OrdinaryRAM.Regular

@@ -60,7 +60,7 @@ def source_map(nodes, files, imports, checked):
     """
     roots = {n['module'] for n in nodes.values() if n['module']}
     if nodes['Main']['s'] not in {'closed', 'conditional'}:
-        roots.update(k for k in files if 'Enumeration' in k.split('.'))
+        roots.update(k for k in files if 'SingleExponential' in k.split('.'))
     sources = {}
     todo = list(roots)
     while todo:

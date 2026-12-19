@@ -17,6 +17,10 @@ Only the visit count, never a chain of substituted polynomials,
 multiplies the local mathematical work.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -32,7 +36,9 @@ set_option exponentiation.threshold 1024
 variable {d e k N : ℕ} {hd : 5 ≤ d} {t : Raised.Plan} {U : Installation t e hd k}
     (a : Invocation U)
 
-abbrev credit := Kernels.credit a.P a.f a.he a.hm
+/-- This physical bound depends on the input, even when a simulated local
+algorithm has a larger structural allowance in the mixed dialogue. -/
+abbrev credit := 2 + d + a.j.measure + max (Scales.mk d).P (Timing.work d)
 
 def exitPower (t : Raised.Plan) :=
   1 + (Stage.ticketMeasure t.a).param +
@@ -42,25 +48,25 @@ variable (hN : a.credit ≤ N)
 
 include hN
 
-theorem limit_bound : a.limit ≤ N := (Nat.le_add_right _ _).trans hN
+theorem limit_bound : 2 + d + a.j.measure ≤ N := (Nat.le_add_right _ _).trans hN
 
 theorem degree_bound : d ≤ N := by
   have h := a.limit_bound hN
-  unfold limit Kernels.limit at h
   omega
 
-theorem measure_bound : a.j.measure ≤ N := a.measure.trans (a.limit_bound hN)
+theorem measure_bound : a.j.measure ≤ N := (Nat.le_add_left _ _).trans (a.limit_bound hN)
 
 theorem min_bound : 16 ≤ N := a.j.min_measure.trans (a.measure_bound hN)
 
 theorem two : 2 ≤ N := (by decide : 2 ≤ 16).trans (a.min_bound hN)
 
-theorem work_bound : GI.Enumeration.workScale d ≤ N := (Nat.le_add_left _ _).trans hN
+theorem work_bound : Timing.work d ≤ N :=
+  (le_max_right _ _).trans ((Nat.le_add_left _ _).trans hN)
 
-theorem scale_bound : (Scales.mk d).F ≤ N := (GI.Enumeration.old_work_le hd).trans (a.work_bound hN)
+theorem scale_bound : (Scales.mk d).W ≤ N := (Timing.lower hd).trans (a.work_bound hN)
 
 theorem param_bound : (Scales.mk d).P ≤ N :=
-  (GI.Enumeration.request_le_work hd).trans (a.work_bound hN)
+  (le_max_left _ _).trans ((Nat.le_add_left _ _).trans hN)
 
 omit hN in
 theorem ticket_bound (y : Mixed.Ticket a.R e) (hN : a.credit ≤ N) :
@@ -106,13 +112,13 @@ theorem path_bound (y : Mixed.Ticket a.R e) (hN : a.credit ≤ N) :
 
 omit hN in
 theorem node_cost (x : (Jobs.family a.R t e hd k).Node)
-    (hx : Reach a.P a.f a.root x) (hN : a.credit ≤ N) :
+    (hx : Reach a.P a.f a.root x) (hN : a.credit ≤ N) (hw : GI.Enumeration.workScale d ≤ N) :
     (a.P.execute x).localCost a.f ≤
       N ^ (GI.Bound.HeightScale.visitExponent + (t.rules.prices.work.param + t.rules.prices.work.size)) := by
   have h := a.P.localCost x a.f (program_priced U.S U.h (GI.Faithful.Ordinary.Frame.Enumeration.Core.top U.S) a.L)
   rw [Nat.pow_add, Nat.pow_add N t.rules.prices.work.param]
   exact h.trans (Nat.mul_le_mul
     ((a.count x hx).trans (Nat.pow_le_pow_left (a.measure_bound hN) _))
-    (t.rules.prices.work.monotone (a.work_bound hN) (a.measure_bound hN)))
+    (t.rules.prices.work.monotone hw (a.measure_bound hN)))
 
 end GI.Quartic.OrdinaryRAM.Invocation

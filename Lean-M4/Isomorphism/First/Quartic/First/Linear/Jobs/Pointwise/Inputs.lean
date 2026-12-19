@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GIReduce.Bound.Enumeration.Ordinary.Uniform
 import GIReduce.Bound.Enumeration.Ordinary.Actions
 import Isomorphism.First.Quartic.First.Linear.Jobs.Pointwise.Vector
@@ -13,6 +14,10 @@ callback. It is independent of which threshold solver is supplied,
 provided that its terminal answer is a short program. Thus the
 installation only has to expose its actual attachment procedure.
 -/
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
 
 noncomputable section
 

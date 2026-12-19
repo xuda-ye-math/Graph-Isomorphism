@@ -12,6 +12,8 @@ the displayed ordered generators of the leaf group.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

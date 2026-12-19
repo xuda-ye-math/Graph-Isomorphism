@@ -12,13 +12,15 @@ The whole traversal runs on a single pair of correlated cosets.
 
 namespace GI.Quartic.Large.Linear.Engine.Listed
 
+variable {phase : Phase}
+
 open GI.Faithful GI.RAM GI.RAM.Formula GI.RAM.ShortRead
 open GI.RAM.QuarticProjection.Inflation.Marked
 open GI.RAM.QuarticProjection.Listed.Anchor
 
 variable {α : Type} {Γ : Context α} {x : α → Sample} {B U : ∀ i, (x i).Slice}
-    (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U)
-    (h : ∀ i, (B i).group ≤ (U i).group) (hw : ∀ i, (B i).width (U i) ≤ (x i).cap)
+    (hx : Given Γ x phase) (hb : At Γ x B) (hu : At Γ x U)
+    (h : ∀ i, (B i).group ≤ (U i).group) (hw : ∀ i, (B i).width (U i) ≤ ((x i).threshold phase))
 
 include hx hb hu hw
 
@@ -32,7 +34,10 @@ theorem compare_word (p : ∀ i, (M (x i) (B i) (U i) (h i)).Pair)
   let := fun i => equality (t i) (B i) (U i) (h i)
   let R := fun i => marks (t i) (B i) (U i) (h i)
   have n := Pairs.points x hx.n
-  have deg := card_num (N := fun i => (t i).measure) t B U h n (Num.const Γ 1) hx.n hb hu hx.cap hw
+  have width := First.Quartic.Inflation.Plan.width_num
+    (J := fun i => (t i).J) hx.n hb hu h hx.cap hw
+  have deg := ((n.add n).add ((Num.const Γ 1).mul width)).congr
+    (fun i => (card (t i) (B i) (U i) (h i)).symm)
   have input := QuarticProjection.Listed.Merge.compact m p (n.add n) hp
   exact QuarticProjection.Cyclic.single
     (Y := fun i => points (t i) (B i) (U i) (h i))

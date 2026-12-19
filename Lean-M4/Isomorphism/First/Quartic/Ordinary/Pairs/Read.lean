@@ -11,6 +11,8 @@ truncation for a valid reply permits compression of the entire list.
 
 namespace GI.Quartic.Large.Linear.Engine.Pairs
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.Faithful GI.RAM.ShortRead
 open GI.Tables GI.RAM.QuarticProjection
 
@@ -52,7 +54,7 @@ theorem top {d : α → ℕ} (t : ∀ i, TopQuestion (d i))
   rw [(t i).truncate_exact _ (good i)]
   rfl
 
-theorem readTop (hx : Given Γ x) (_hb : At Γ x B)
+theorem readTop (hx : Given Γ x phase) (_hb : At Γ x B)
     (h : ∀ i, (x i).j.cover.denominator ≤ (B i).group)
     (r : ∀ i, ((x i).t.segment (B i) (h i)).pureTop.Reply)
     (hr : Word Γ (fun i => ((x i).t.segment (B i) (h i)).pureTop.wireReply (r i)))

@@ -10,6 +10,8 @@ intermediate theorem. Both affine routines and the solvable solver
 are the particular programs compiled in their own modules.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticReducedInstalledAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

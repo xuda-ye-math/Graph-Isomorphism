@@ -1,0 +1,18 @@
+'GI.Vector.Affine.Frame.Selection.Presentation.fixedLift_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.fixed_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.fixed_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.imageAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.image_stationary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.extension_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Selection.Presentation.plain_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Normalized.perfect_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SlotProjection.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SlotProjection.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SlotProjection.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]

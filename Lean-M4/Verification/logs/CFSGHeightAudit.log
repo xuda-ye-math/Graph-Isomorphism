@@ -1,0 +1,32 @@
+GI.CFSG.central_quotient.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Group K] [Group T] [IsSimpleGroup T]
+  (hn : ¬IsMulCommutative T) (p : K →* T) (hp : Function.Surjective ⇑p) (hk : p.ker ≤ Subgroup.center K) :
+  p.ker = Subgroup.center K ∧ ∃ e, ∀ (x : K), e ↑x = p x
+GI.CFSG.central_quotient_iff.{u_1, u_2} {K : Type u_1} {T : Type u_2} [Group K] [Group T] [IsSimpleGroup T]
+  (hn : ¬IsMulCommutative T) :
+  (∃ p, Function.Surjective ⇑p ∧ p.ker ≤ Subgroup.center K) ↔ Nonempty (K ⧸ Subgroup.center K ≃* T)
+GI.CFSG.section_height {G H : Type} [Group G] [Finite G] [Group H] [Finite H] (main : CFSG) (hs : IsSection G H) :
+  Height.height H ≤ Height.height G
+GI.CFSG.permutation_height {H X : Type} [Group H] [Finite H] [Finite X] (main : CFSG)
+  (hs : IsSection (Equiv.Perm X) H) : Height.height H ≤ 2 ^ 564 * CFSG.Scale.cube * (Nat.log 2 (Nat.card X) + 1)
+GI.Height.Proper.classified_outer (main : CFSG.Factors) (T : Type) [Group T] [Finite T] [IsSimpleGroup T]
+  [Group.IsPerfect T] : Height.mass (Simple.Outer T) ≤ 20282 * Height.mass T
+'GI.CFSG.central_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.central_quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.section_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.permutation_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.Proper.classified_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.RAM.First.Quartic.Inflation.Affine.Height.Price.capped {α : Type} {Γ : RAM.Formula.Context α} {n : α → ℕ}
+  (hn : RAM.Formula.Num Γ n) : RAM.Formula.Num Γ fun a => Height.cap (n a)
+GI.RAM.First.Quartic.Inflation.Affine.Height.Price.cutoff_test {α : Type} {Γ : RAM.Formula.Context α} {n : α → ℕ}
+  (hn : RAM.Formula.Num Γ n) : RAM.Formula.Num Γ fun a => RAM.First.Image.bit (n a < Height.cutoff)
+GI.RAM.First.Quartic.Inflation.Affine.Height.Price.alternating {α : Type} {Γ : RAM.Formula.Context α} {n : α → ℕ}
+  (hn : RAM.Formula.Num Γ n) :
+  (RAM.Formula.Num Γ fun a => Height.Alternating.price (n a)) ∧
+    RAM.Formula.Num Γ fun a => RAM.First.Image.bit (Height.Alternating.TypeI (n a))
+'GI.RAM.First.Quartic.Inflation.Affine.Height.Price.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Height.Price.cutoff_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Height.Price.alternating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -8,6 +8,8 @@ import GIMachine.First.Labels.Transform
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -43,7 +45,8 @@ end Problem
 structure Input {α : Type} (Γ : Context α) (p : α → Problem) : Prop where
   degree : Num Γ (fun i => (p i).v.n)
   parameter : Num Γ (fun i => (p i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (p i).d)
+  scale : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (p i).d)
+  large : ∀ i, 5 ≤ (p i).d
   roots : PermList Γ (fun i => (p i).s.map (p i).v.act)
   kernel : KernelTest Γ (fun i => (p i).v) (fun i => (p i).π)
 
@@ -59,7 +62,7 @@ theorem pull {Δ : Context β} (e : β → α) (r : Γ.Key → Δ.Key)
     (he : ∀ k i, Δ.val (r k) i = Γ.val k (e i)) :
     Input Δ (fun i => p (e i)) := by
   refine ⟨h.degree.pull e r he,h.parameter.pull e r he,h.scale.pull e r he,
-    Word.pull h.roots e r he,?_⟩
+    fun i => h.large (e i),Word.pull h.roots e r he,?_⟩
   intro γ Θ f t hf g hg
   exact h.kernel (Δ := Θ) (fun j => e (f j)) (fun k => t (r k))
     (fun k j => (hf (r k) j).trans (he k (f j))) g hg

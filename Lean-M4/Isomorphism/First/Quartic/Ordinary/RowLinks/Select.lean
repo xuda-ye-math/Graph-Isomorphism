@@ -11,6 +11,8 @@ last filtering step is by selection, not by the initial marking bit.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows.LateSide.Given
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image

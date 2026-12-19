@@ -4,12 +4,14 @@ import Isomorphism.First.Quartic.Ordinary.RowMarks.Images
 /-!
 # Transport between independently numbered local alphabets
 
-Conjugate source generators and read the image of each source element
+Conjugate source generators and read the image of each sampled source element
 by paired lifting. Both catalogues retain their own numbering, even
 when their generator orders are unrelated.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows.RowMarks
 
@@ -20,7 +22,7 @@ open GI.RAM.First.Quartic.Inflation.Affine.Height
 variable {α : Type} {Γ : Formula.Context α} {x : α → Layers.Input}
     (h : Layers.Given Γ x) (hp : ∀ i, FrameTable.Pointwise (x i).F)
     (o : First.Quartic.Inflation.Affine.Height.Operations)
-    (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+    (hw : Num Γ (fun i => Timing.work (x i).d))
     (g : ∀ i, (x i).j.cover.group) (hg : Scan.Table Γ (fun i => (g i).val))
 
 include h hp o hg
@@ -38,8 +40,8 @@ variable (a : ∀ i, (x i).F.Axis)
 
 include hw hk ht hy hl
 
-theorem transported_roster :
-    PermList Γ (fun i => (catalogue (x i).F (a i)).roster.map
+theorem transported_samples :
+    PermList Γ (fun i => (catalogue (x i).F (a i)).samples.map
       (fun t => (model (x i).F ((x i).F.axisMove (g i) (a i))).act
         ((x i).F.axisIso (g i) (a i) t))) := by
   let F := fun i => (x i).F
@@ -53,13 +55,13 @@ theorem transported_roster :
   exact Atom.Lift.transfer (G := fun i => (F i).Atom (a i))
     (fun i => (model (F i) (a i)).act) (fun i => moved_action (F i) (a i) (g i))
     (fun i => (model (F i) (a i)).faithful) (fun i => image_roots (F i) (a i))
-    (fun i => (catalogue (F i) (a i)).roster) (fun i => image_generated (F i) (a i))
+    (fun i => (catalogue (F i) (a i)).samples) (fun i => image_generated (F i) (a i))
     e.degree e'.degree
     (Word.congr e.images (fun i =>
       congrArg (Codec.permutation _).list.put (source_map (F i) (a i)).symm))
     (Word.congr ht' (fun i =>
       congrArg (Codec.permutation _).list.put (moved_map (F i) (a i) (g i)).symm))
-    (catalogue_data h hp o hw a hk ht).roster
+    (catalogue_data h hp o hw a hk ht).samples
 
 theorem transport_letter (u : ∀ i, ((x i).F.alphabet (a i)).Index)
     (hu : Num Γ (fun i => (u i).val)) :
@@ -68,6 +70,6 @@ theorem transport_letter (u : ∀ i, ((x i).F.alphabet (a i)).Index)
   (catalogue_data h hp o hw a hk ht).transport
     (catalogue_data h hp o hw (fun i => (x i).F.axisMove (g i) (a i)) hy hl)
     (fun i => (x i).F.axisIso (g i) (a i))
-    (transported_roster h hp o hw g hg a hk ht hy hl) u hu
+    (transported_samples h hp o hw g hg a hk ht hy hl) u hu
 
 end GI.Quartic.OrdinaryRAM.Regular.Rows.RowMarks

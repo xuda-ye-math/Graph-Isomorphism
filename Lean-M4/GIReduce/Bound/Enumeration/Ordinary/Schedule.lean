@@ -10,6 +10,8 @@ requests. Each individual packet retains its original limit.
 Both linear exits use the same short scale as their source.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Frame.Enumeration

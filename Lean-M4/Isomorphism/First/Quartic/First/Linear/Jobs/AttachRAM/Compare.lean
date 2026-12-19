@@ -11,6 +11,8 @@ scripts to execute. No test for the proof of an empty clip is made.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.AttachRAM
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -50,7 +52,7 @@ theorem realized (he : y.x.C.EmptyClip) :
 theorem plays {α : Type} {Γ : Formula.Context α} {y : α → Comparison}
     (h : Trial.Input Γ (fun i => (y i).x)) (W : Traversal)
     {r : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
-    (good : TableRAM.EnumerationComputes T) (rates : ∀ i, (y i).t.rates = r)
+    (good : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work) (rates : ∀ i, (y i).t.rates = r)
     (actual : ∀ i, HEq (y i).S.tables (T (y i).x.d (y i).x.hd))
     (l : α → Script) (ok : ∀ i, (y i).Certificate (l i)) :
     Plays Γ l (fun i => reply (y i).x.H.subtype ((y i).answer (y i).program)) := by

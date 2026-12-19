@@ -23,7 +23,13 @@ variable {d : ℕ} {j : Internal d} (F : Frame j) (hd : 5 ≤ d)
 def goal (hd : 5 ≤ d) : Slice (j.single hd).J :=
   @Slice.ofList d j.base F.kernel F.normal F.generators F.generated
 
-abbrev allowance (hd : 5 ≤ d) := Layer.allowance d (j.single hd).measure
+/-- Only the prescribed kernel pass uses the shorter list threshold.
+The cost proof can still use the reserve for the full linear probe. -/
+abbrev allowance (hd : 5 ≤ d) := (Scales.mk d).W * (j.single hd).measure ^ 26
+
+theorem allowance_le (hd : 5 ≤ d) :
+    allowance (j := j) hd ≤ Layer.allowance d (j.single hd).measure :=
+  Nat.mul_le_mul_right _ (Scales.mk d).W_le_F
 
 def route (hd : 5 ≤ d) :
     Stairs (allowance (j := j) hd) (F.goal hd) (Slice.start (j.single hd).J) :=

@@ -14,32 +14,34 @@ namespace GI.Quartic.Large.Linear.Engine
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Image GI.Faithful
 
-def Position := Σ x : Sample, Σ T : x.Slice, Cursor x.t x.cap T × x.t.Pairs
+def Position (phase : Phase) := Σ x : Sample, Σ T : x.Slice, Cursor x.t (x.threshold phase) T × x.t.Pairs
 
 namespace Position
 
-def make (x : Sample) (T : x.Slice) (q : Cursor x.t x.cap T) (z : x.t.Pairs) : Position :=
+variable {phase : Phase}
+
+def make (x : Sample) (T : x.Slice) (q : Cursor x.t (x.threshold phase) T) (z : x.t.Pairs) : Position phase :=
   ⟨x,T,q,z⟩
 
-abbrev x (p : Position) := p.1
-abbrev target (p : Position) := p.2.1
-abbrev q (p : Position) := p.2.2.1
-abbrev z (p : Position) := p.2.2.2
-abbrev here (p : Position) := p.q.here
-abbrev next (p : Position) := p.q.next.here
-abbrev after (p : Position) := p.q.retreat p.z
+abbrev x (p : Position phase) := p.1
+abbrev target (p : Position phase) := p.2.1
+abbrev q (p : Position phase) := p.2.2.1
+abbrev z (p : Position phase) := p.2.2.2
+abbrev here (p : Position phase) := p.q.here
+abbrev next (p : Position phase) := p.q.next.here
+abbrev after (p : Position phase) := p.q.retreat p.z
 
-variable {α β : Type} {Γ : Context α} {p : α → Position}
+variable {α β : Type} {Γ : Context α} {p : α → Position phase}
 
-structure Ready (Γ : Context α) (p : α → Position) : Prop where
-  sample : Given Γ (fun i => (p i).x)
+structure Ready (Γ : Context α) (p : α → Position phase) : Prop where
+  sample : Given Γ (fun i => (p i).x) phase
   here : At Γ (fun i => (p i).x) (fun i => (p i).here)
   target : At Γ (fun i => (p i).x) (fun i => (p i).target)
   reply : AtPairs Γ (fun i => (p i).x) (fun i => (p i).z)
   built : ∀ i, (p i).q.Built
   agrees : ∀ i a, (p i).z.answer = some a → (p i).x.t.agrees (p i).next a
 
-structure Output (Γ : Context α) (p : α → Position) : Prop where
+structure Output (Γ : Context α) (p : α → Position phase) : Prop where
   layer : At Γ (fun i => (p i).x) (fun i => (p i).next)
   reply : AtPairs Γ (fun i => (p i).x) (fun i => (p i).after)
 

@@ -9,6 +9,8 @@ the original image group, so the same clipped inverse with its full
 kernel produces the required cell. The extra cost is local work only.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.OrbitSolver

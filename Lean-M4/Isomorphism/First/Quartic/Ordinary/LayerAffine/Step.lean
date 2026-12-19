@@ -12,6 +12,8 @@ returns immediately without consuming any part of the tape.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Section
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Image GI.RAM.Quartic.Aligned.Common
@@ -47,7 +49,7 @@ theorem entered (p : ∀ i, GeneratorCoset ((r i).x.sample.t.Source × (r i).x.s
     intro i
     rw [Engine.Sample.pairs,he]
     rfl
-  obtain ⟨request,pair,_⟩ := @Engine.entries α Γ (fun i => (r i).x.sample)
+  obtain ⟨request,pair,_⟩ := @Engine.entriesAt .frame α Γ (fun i => (r i).x.sample)
     (fun i => (r i).B) (fun i => (r i).U) (fun i => (r i).vector) p
     src.engine lower upper (fun i => (r i).above) hp ok
   have vis : Visible Γ v := ⟨src.data,src.scale,src.work,src.topDegree,src.top,src.size,
@@ -63,7 +65,7 @@ theorem entered (p : ∀ i, GeneratorCoset ((r i).x.sample.t.Source × (r i).x.s
       (questions (r i).x (rem i))) := by
     apply finish out
     intro β g h
-    obtain ⟨_,_,restore⟩ := @Engine.entries β (Γ.reindex g) (fun i => (r (g i)).x.sample)
+    obtain ⟨_,_,restore⟩ := @Engine.entriesAt .frame β (Γ.reindex g) (fun i => (r (g i)).x.sample)
       (fun i => (r (g i)).B) (fun i => (r (g i)).U) (fun i => (r (g i)).vector)
       (fun i => p (g i)) (src.engine.reindex g) (lower.reindex g) (upper.reindex g)
       (fun i => (r (g i)).above) (Word.reindex hp g) (fun i => ok (g i))

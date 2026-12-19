@@ -12,6 +12,8 @@ use the respective direct or duplicated row frame carried in the root.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison
 
 open GI.RAM GI.Faithful GI.Faithful.Ordinary

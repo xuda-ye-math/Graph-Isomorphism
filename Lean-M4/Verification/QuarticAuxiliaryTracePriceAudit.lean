@@ -5,6 +5,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.Visible.Limits.Installed
 # The billing constants precede the graph degree and the invocation
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticAuxiliaryTracePriceAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -21,4 +23,3 @@ theorem uniform (main : GI.CFSG.Factors) :
 #print axioms uniform
 
 end GI.Verification.QuarticAuxiliaryTracePriceAudit
-

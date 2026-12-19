@@ -11,6 +11,10 @@ while a recursive vector port already has its own induction hypothesis.
 All other addresses return only to ordinary tickets.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

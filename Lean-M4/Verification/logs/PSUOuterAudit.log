@@ -1,0 +1,7 @@
+'GI.Verify.PSUOuter.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSUOuter.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSUOuter.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSUOuter.local_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.ProjectiveUnitary.outer_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Low.of_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Estimates.of_non_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]

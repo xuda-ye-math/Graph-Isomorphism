@@ -1,0 +1,7 @@
+'GI.Vector.Coordinates.Family.Sections.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Family.Sections.move_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Coordinates.Join.Quartic.sections_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.projector_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.projector_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.projector_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.projector_read' depends on axioms: [propext, Classical.choice, Quot.sound]

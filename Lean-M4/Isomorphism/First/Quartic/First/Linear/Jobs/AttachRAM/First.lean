@@ -12,6 +12,8 @@ final compression is performed even on a short answer.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.AttachRAM
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -65,7 +67,7 @@ theorem reindex {β : Type} (e : β → α) :
   ⟨h.degree.reindex e,h.scale.reindex e,h.data.pull e id (fun _ _ => rfl)⟩
 
 variable {ρ : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction ρ d}
-    (good : TableRAM.EnumerationComputes T) (rate : ∀ i, (x i).q.t.rates = ρ)
+    (good : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work) (rate : ∀ i, (x i).q.t.rates = ρ)
     (actual : ∀ i, HEq (x i).S.tables (T (x i).q.d (x i).hd))
 
 include good rate actual

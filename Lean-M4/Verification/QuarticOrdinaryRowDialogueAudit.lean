@@ -9,6 +9,8 @@ external probe, pullback, decoder or polynomial estimate for those
 operations appears as an input to the construction.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticOrdinaryRowDialogueAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -36,4 +38,3 @@ theorem arms (m : ℕ) (t : Raised.Plan) (W : Traversal) (layer first last : Rou
 #print axioms GI.Quartic.OrdinaryRAM.Regular.Rows.Weight.total
 
 end GI.Verification.QuarticOrdinaryRowDialogueAudit
-

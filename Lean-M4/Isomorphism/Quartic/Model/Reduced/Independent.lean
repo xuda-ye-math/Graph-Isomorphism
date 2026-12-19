@@ -20,6 +20,10 @@ open GI.Quartic.OrdinaryRAM GI.Quartic.OrdinaryRAM.Regular GI.Quartic.Large.Line
 
 variable (main : GI.CFSG.Factors)
 
+section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 def InitializersExist : Prop :=
   ∃ first last : Routine, ∀ d (hd : 5 ≤ d) (a : Invocation (installedAt main d hd)) (N : ℕ),
     a.credit ≤ N → ∀ y, a.visited y →
@@ -64,6 +68,10 @@ theorem implementations_iff :
     intro d hd a N hN y hy
     have t := k d hd a N hN y hy
     exact ⟨t.direct, t.copy⟩
+
+end
+
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
 
 theorem enumeration_of_implementations (rows : InitializersExist main)
     (active : ActiveRoutineExists main) (extra : AuxiliaryBlocksExist main) : UniformEnumerationGI := by

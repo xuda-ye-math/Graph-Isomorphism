@@ -13,6 +13,8 @@ result back to the full ambient group, with no assumption on the reply.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -35,7 +37,7 @@ variable {α : Type} {Γ : Formula.Context α} {u : α → Source} (h : Fields �
 
 include h
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
     (a b : ∀ i, (u i).Orbit) (ha : Num Γ (fun i => (a i).val))
     (hb : Num Γ (fun i => (b i).val))
 

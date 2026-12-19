@@ -10,6 +10,8 @@ preserved in the suffix when the leaf completes.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

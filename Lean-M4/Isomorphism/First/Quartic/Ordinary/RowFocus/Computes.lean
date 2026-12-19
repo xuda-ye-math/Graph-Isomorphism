@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import Isomorphism.First.Enumeration.Table.Computes
 import GITheory.Bound.Enumeration.Scale
 import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Computes
@@ -13,6 +14,8 @@ provides validity, including when a question occurs repeatedly.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.RowFocus
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image GI.RAM.First.Quartic.Inflation
@@ -22,9 +25,9 @@ open Layers
 variable {α : Type} {Γ : Formula.Context α} {r : Tables.Rates} {x : α → Port r}
 
 theorem TablesAt.ofComputes {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
-    (run : TableRAM.EnumerationComputes T) (hd : ∀ i, 5 ≤ (x i).d)
+    (run : TableRAM.EnumerationComputes T Timing.work) (hd : ∀ i, 5 ≤ (x i).d)
     (ht : ∀ i, (x i).T = T (x i).d (hd i))
-    (degree : Num Γ (fun i => (x i).d)) (scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+    (degree : Num Γ (fun i => (x i).d)) (scale : Num Γ (fun i => Timing.work (x i).d))
     (header : Word Γ (fun i => (x i).header))
     (ok : ∀ i (q : (x i).Task), q.val.Good ((x i).f q)) :
     TablesAt Γ x := by

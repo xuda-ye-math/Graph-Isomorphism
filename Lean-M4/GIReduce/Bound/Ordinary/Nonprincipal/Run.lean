@@ -55,6 +55,8 @@ def orbitOld (u : F.Request c) : u.val.Reply := g (.ordinary u)
 
 def orbitNew (y : q.OrbitQuestion F w) : y.Reply := g (.preliminary y)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def orbitAfter :=
   (q.orbitFirst F w hn ha hu he H T h).run (q.orbitOld F w g)
 

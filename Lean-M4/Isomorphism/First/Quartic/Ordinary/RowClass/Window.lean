@@ -10,6 +10,8 @@ point action in order to compute the new action on names.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows.Panel
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image

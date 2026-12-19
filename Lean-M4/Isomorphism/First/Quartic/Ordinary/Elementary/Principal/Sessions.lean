@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Estimate
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
@@ -66,7 +68,7 @@ variable {ρ : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction ρ d}
 abbrev sample (u : Session T) := u.origin.sample
 
 set_option maxHeartbeats 500000 in
-theorem plays (good : TableRAM.EnumerationComputes T) : Cost.PlaysOn (@sample ρ T) := by
+theorem plays (good : TableRAM.EnumerationComputes T Timing.work) : Cost.PlaysOn (@sample _ _ ρ T) := by
   intro α Γ v hd _ hw input
   dsimp only [sample,Origin.sample,Cost.source] at hd hw input ⊢
   let z := fun i => (v i).origin

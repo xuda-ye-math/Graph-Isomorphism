@@ -29,7 +29,7 @@ def classify : q.leaf.job.Reply ⊕ {r : Request F B U k // r.task = q} := by
     else
       exact .inr ⟨⟨q,h.down,.active z ht⟩,rfl⟩
 
-def fee := q.leaf.frame.orbitFee (cap j hd) + q.leaf.frame.originFee +
+def fee := q.leaf.frame.orbitFee (scanAllowance j hd) + q.leaf.frame.originFee +
   (q.screen.rounds + q.screen.sections) + q.leaf.frame.liftFee F.degree
 
 def route : Dialogue F B U k q.Reply :=
@@ -62,21 +62,21 @@ theorem route_cost : (q.route F he).localCost f = q.fee F := by
   rw [route,Query.localCost]
   cases q.classify F he <;> exact Nat.add_zero _
 
-theorem fee_bound : q.fee F ≤ cap j hd ^ 31 := by
+theorem fee_bound : q.fee F ≤ scanAllowance j hd ^ 31 := by
   let s := (j.single hd).measure
   have hm : F.degree ≤ s^6 := by
     apply le_trans F.degree_le
     have h := (j.single hd).degree_le
     change j.degree + 1 + 2 ≤ s at h
     exact (by omega : j.degree ≤ s).trans (Nat.le_self_pow (by decide) _)
-  have hx : s ≤ cap j hd := Nat.le_mul_of_pos_left _ (Scales.mk d).F_pos
+  have hx : s ≤ scanAllowance j hd := Nat.le_mul_of_pos_left _ (Scales.mk d).F_pos
   have hs : 16 ≤ s := q.leaf.size.large
-  have h₂ : 2 ≤ cap j hd := by omega
+  have h₂ : 2 ≤ scanAllowance j hd := by omega
   have hP := Nat.pow_le_pow_left (q.leaf.size.degree.trans (Nat.pow_le_pow_left hx 6)) 2
   rw [← pow_mul] at hP
   have hr := q.screen.length.trans hP
   have ht := q.screen.bound.trans (Size.mul hr
-    (Size.plus h₂ hP (Size.one (by omega : 1 ≤ cap j hd))))
+    (Size.plus h₂ hP (Size.one (by omega : 1 ≤ scanAllowance j hd))))
   exact Size.plus h₂ (Size.plus h₂
     (Size.plus h₂ (Vector.Affine.Frame.orbit_fee q.leaf.size)
       (Vector.Affine.Frame.origin_fee q.leaf.size))

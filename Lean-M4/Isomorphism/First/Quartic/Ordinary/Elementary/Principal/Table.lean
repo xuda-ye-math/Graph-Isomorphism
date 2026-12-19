@@ -8,6 +8,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Computes
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

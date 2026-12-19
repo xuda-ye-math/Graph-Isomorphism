@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import Isomorphism.First.Quartic.Ordinary.Elementary.External.Wide
 import GIReduce.Bound.Ordinary.Elementary.Simple
 
@@ -8,6 +9,10 @@ Each equation below preserves the outer charge and identifies the
 whole query. In particular it fixes the ordered list of requests even
 when some answer values are arbitrary.
 -/
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
 
 noncomputable section
 

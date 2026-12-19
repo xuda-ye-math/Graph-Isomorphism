@@ -14,6 +14,8 @@ actions would erase the root records used to identify the subsequent
 calls and their payloads.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -36,7 +38,7 @@ abbrev rates := AffineSolve.Enumeration.rates (Row.Enumeration.base op)
 abbrev calls := tableCalls (Row.Enumeration.publicFamily op)
 abbrev localPlan := tariff base k Relative.corePrice (work op) (rates op) (calls op)
 
-def sources : Sources (localPlan base k op) k := by
+def sources {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime] : Sources (localPlan base k op) k := by
   intro d hd j R _ _
   let b := localPlan base k op d
   let S := core b k main hd
@@ -44,6 +46,8 @@ def sources : Sources (localPlan base k op) k := by
   exact Prepared.inputs S (bounds b k) (enough b k) g
     (Prepared.withTables S (bounds b k) (enough b k) g (Row.Enumeration.provider main op hd)
       (Row.Enumeration.uniform op hd))
+
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
 
 /-- The active actions are precisely those of the original solver. -/
 theorem actions_eq :

@@ -13,6 +13,8 @@ rates and at the graph program's actual register budget.
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed

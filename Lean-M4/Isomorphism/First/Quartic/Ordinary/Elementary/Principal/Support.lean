@@ -12,6 +12,8 @@ zero test applies the requested projector on the leaf.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.RAM.First.Quartic.Inflation.Affine.Data
 
 open Formula Image GI.Faithful GI.Vector.Affine GI.RAM.Quartic GI.FiniteAlgebra

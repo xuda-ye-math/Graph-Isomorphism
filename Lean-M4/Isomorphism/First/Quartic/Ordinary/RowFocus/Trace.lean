@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GITheory.Bound.Enumeration.Scale
 import Isomorphism.First.Quartic.Ordinary.Regular.Visible.Packets
 import Isomorphism.First.Quartic.Ordinary.Elementary.Confined
@@ -12,6 +13,8 @@ enumeration reserve, the initial word and the actual incoming replies.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.RowFocus
 
@@ -30,7 +33,7 @@ abbrev channel (k : ℕ) (a : Site) :=
 def mass (a : Site) (l : Log a) := (l.map (fun q => (answer a q).length + 1)).sum
 
 def budget (a : Site) (x : Bits) (l : Log a) :=
-  2 + a.d + a.j.measure + GI.Enumeration.workScale a.d + x.length + mass a l
+  2 + a.d + a.j.measure + Timing.work a.d + x.length + mass a l
 
 def Executes (k : ℕ) (a : Site) (p : Block) (u v : Bits) (l : Log a) (n : ℕ) : Prop :=
   ∀ w : Bits, ∃ m, Eval (channel k a) p (held u w) (held v w) l m ∧ m ≤ n

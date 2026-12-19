@@ -1,0 +1,6 @@
+'GI.Graph.FirstPlans.Frame.Layers.ListedBlock.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.ListedBlock.segment_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.ListedBlock.outer_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.ListedBlock.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstListedAudit.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstListedAudit.order' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -11,6 +11,8 @@ or after restricting to one of the two possible reply tags.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -19,7 +21,7 @@ open GI.Faithful GI.Faithful.Ordinary
 structure Measured {α : Type} (Γ : Formula.Context α) {b : Bool} (x : α → Instance b) : Prop where
   data : Data Γ x
   top : Layers.TopData Γ (fun i => (x i).F)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  scale : Num Γ (fun i => Timing.work (x i).d)
   pointwise : ∀ i, FrameTable.Pointwise (x i).F
 
 namespace Measured

@@ -13,6 +13,8 @@ the ordinary child. Its answer carries the root only on success.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Last
@@ -69,10 +71,10 @@ variable {r : Tables.Rates} {U : ∀ d, 5 ≤ d → Tables.Reduction r d}
 def domain (U : ∀ d, 5 ≤ d → Tables.Reduction r d) (z : Layers.Source) :=
   ∃ a : Sample r, a.v.U.S.tables = U a.v.d a.v.hd ∧ a.v.recorded = z
 
-theorem play {α : Type} {Γ : Formula.Context α} (b : α → Sample r) (compute : TableRAM.EnumerationComputes U)
+theorem play {α : Type} {Γ : Formula.Context α} (b : α → Sample r) (compute : TableRAM.EnumerationComputes U Timing.work)
     (actual : ∀ i, (b i).v.U.S.tables = U (b i).v.d (b i).v.hd)
     (hd : Num Γ (fun i => (b i).v.recorded.d))
-    (hw : Num Γ (fun i => GI.Enumeration.workScale (b i).v.recorded.d))
+    (hw : Num Γ (fun i => Timing.work (b i).v.recorded.d))
     (hv : Word Γ (fun i => (b i).v.recorded.v)) :
     Plays Γ (fun i => (b i).v.recorded.log) (fun i => (b i).v.recorded.answer) := by
   dsimp only [Visit.recorded] at hd hw hv ⊢
@@ -86,12 +88,12 @@ theorem play {α : Type} {Γ : Formula.Context α} (b : α → Sample r) (comput
       h.scale,h.data.measure.put,fun i => (b i).v.a.hf⟩
   exact RowTrial.deposit (x := fun i => (b i).v.x) ports h root
 
-theorem replay (compute : TableRAM.EnumerationComputes U) : Layers.Source.NextWide (domain U) := by
+theorem replay (compute : TableRAM.EnumerationComputes U Timing.work) : Layers.Source.NextWide (domain U) := by
   intro α Γ x pre rem real split hd _ hw hv saved
   choose a actual eq using fun i => real i
   have run := play a compute actual
     (hd.congr (fun i => congrArg Layers.Source.d (eq i).symm))
-    (hw.congr (fun i => congrArg (fun u : Layers.Source => GI.Enumeration.workScale u.d) (eq i).symm))
+    (hw.congr (fun i => congrArg (fun u : Layers.Source => Timing.work u.d) (eq i).symm))
     (hv.congr (fun i => congrArg Layers.Source.v (eq i).symm))
   have log := fun i => (split i).trans (congrArg Layers.Source.log (eq i).symm)
   exact (run.next pre rem log saved).congr fun i =>

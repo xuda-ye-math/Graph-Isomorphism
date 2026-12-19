@@ -8,6 +8,8 @@ The external arms and their physical programs are arbitrary here.
 Only the structural layer field of the controller is prescribed.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Source.NextWide
 
 variable {ok : Source → Prop} (h : NextWide ok) (m : ℕ)

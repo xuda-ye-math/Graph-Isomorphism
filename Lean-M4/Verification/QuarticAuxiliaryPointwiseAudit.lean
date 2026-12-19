@@ -10,6 +10,8 @@ specialization. The only logical input beyond the invocation itself
 is the statement about simple factors used by the installed solver.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticAuxiliaryPointwiseAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Selected
 import Isomorphism.First.Enumeration.Nonprincipal
 import Isomorphism.First.Enumeration.Table.Computes
 import Isomorphism.First.Quartic.Ordinary.Elementary.External.Problem
@@ -9,6 +10,8 @@ import Isomorphism.First.Quartic.Ordinary.Layers.Compose
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
 
@@ -58,11 +61,11 @@ theorem visible :
   have a := h.data.firstSeed (fun i => ((b i).first (hn i)).out) (h.first hn)
     (fun i => (b i).view) w hw
   by_cases hα : Nonempty α
-  · exact a.enumerationPacket h.data (fun i => (b i).hs) (fun i => (b i).x.origin_none (hn i))
-      (b hα.some).main h.ready.scale (fun i => (b i).hg)
+  · exact a.selectedPacket h.data (fun i => (b i).hs) (fun i => (b i).x.origin_none (hn i))
+      (b hα.some).main h.ready.degree (fun i => (b i).s.hd) h.ready.scale (fun i => (b i).hg)
   · exact (Word.const Γ []).congr fun i => (hα ⟨i⟩).elim
 
-theorem playSeed (good : TableRAM.EnumerationComputes T) :
+theorem playSeed (good : TableRAM.EnumerationComputes T Timing.work) :
     Plays Γ (fun i => (b i).log) (fun i => (b i).reply) := by
   have valid : ∀ i, (b i).s.valid (Table.run (b i).s.T ((b i).limits (hn i) (w i))) := by
     intro i z hz

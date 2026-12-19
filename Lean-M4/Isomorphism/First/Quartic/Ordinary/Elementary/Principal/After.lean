@@ -8,6 +8,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Pending
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -89,10 +91,10 @@ theorem playSmall (hm : ∀ i, ¬ 2 ≤ (u i).roster.length) :
     rfl
 
 variable {r : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
-    (good : TableRAM.EnumerationComputes T)
+    (good : TableRAM.EnumerationComputes T Timing.work)
     (rate : ∀ i, (u i).a.t.rates = r)
     (actual : ∀ i, HEq (u i).a.S.tables (T (u i).a.d (u i).a.hd))
-    (hd : Num Γ (fun i => (u i).a.d)) (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).a.d))
+    (hd : Num Γ (fun i => (u i).a.d)) (hw : Num Γ (fun i => Timing.work (u i).a.d))
     (hf : ∀ i, (u i).ShortValid)
 
 include good rate actual hd hw hf

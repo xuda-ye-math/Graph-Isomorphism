@@ -3,6 +3,7 @@ namespace: 6_auxiliary/14_components
 imports:
   - 10_paths.md
   - 11_batches.md
+  - 12_subfields.md
   - 13_synchronization.md
   - 1_forest.md
   - 2_tables.md
@@ -48,6 +49,40 @@ With $s$ letters, group $H$, base field $F$ and dimension budget $m$, allow at m
 - **Fewer letters.** At most $2^{O(s)}$ requests on groups on at most $3s/4$ letters in dimension at most $2^{O(s)}m$. In this comparison these requests are exact.
 
 Only rejection or a proper containing coset can require recursion. A single request may reach dimension $m$ here. Its use in the final restriction procedure will be inside a space that has already undergone a strict decrease.
+
+---
+
+<a id="6_auxiliary/14_components::lem::padded"></a>`lem::padded` << [def::requests](#6_auxiliary/14_components::def::requests)
+
+**Lemma (Charging the pair expansion directly).**
+
+Let $s\ge1$. Suppose an input of dimension allowance $m$ gives $v$ original leaves of common cost $w_0$, then $v'$ leaves after pairing. At a failed level with $b$ parents, let $d'$ be the dimension of any request. Assume
+$
+ \begin{aligned}
+   v w_0^2&\le 2^{3s+1}m^2,& v'&\le v^2,& b^7&\le (v')^8,\\
+   d'&\le 2^{18990s+9}w_0,& b&\ge 2^{121607s}.
+ \end{aligned}
+$
+Even if each ordered parent pair reserves $2^{2s}$ slots, the family meets the count and dimension bounds for many smaller spaces. More precisely, for $t=\lfloor b^{1/8}\rfloor$,
+$
+ 2^{2s}b^2\le b^3,\qquad b(d')^{16}\le m^{16},\qquad
+ 2^{2s}b^2\le t^{32},\qquad t(d')^2\le m^2 .
+$
+
+**Proof.**
+
+The square in the leaf count permits the direct [pair_closure](12_subfields.md#6_auxiliary/12_subfields::lem::pair_closure) test. The counting argument of [tree](13_synchronization.md#6_auxiliary/13_synchronization::lem::tree) gives $b\le u(v'/u)^{8/7}\le(v')^{8/7}$, where $u$ is the number of centers. We can charge both expansions to $m$ in one calculation. Write $D=18990$, $D_0=9$ and $C=121607$. Then
+$
+ \begin{aligned}
+ b^7(d')^{32}
+ &\le v^{16}(2^{Ds+D_0}w_0)^{32}\\
+ &\le 2^{(32D+48)s+32D_0+16}m^{32}
+ \le b^5 m^{32}.
+ \end{aligned}
+$
+Indeed $32D+48+32D_0+16\le5C$ and $s\ge1$. Cancel $b^5$ and take square roots. This proves the required dimension bound directly on the input allowance. It avoids assigning a separate fraction of the savings to an intermediate allowance.
+
+Clearly $2^{2s}\le b$. For the integer parameter, $t\ge4$ and $(t+1)^2\le2t^2$, so $b<(t+1)^8\le16t^8\le t^{12}$. Also $2^{4s}\le b\le t^{16}$, whence $2^{2s}b^2\le t^8(t^{12})^2=t^{32}$. Finally $(t(d')^2)^8\le b(d')^{16}\le m^{16}$. This treatment includes every unused slot in the count. $\blacksquare$
 
 ---
 

@@ -14,6 +14,8 @@ noncomputable section
 
 namespace GI.Quartic.Large.Linear.Engine.Order
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.Quartic.Binary
   GI.Faithful
 open GI.RAM.First.Quartic.Inflation.Plan (view view_act)
@@ -65,10 +67,10 @@ theorem top_test (hn : Num Γ (fun a => (J a).degree))
 
 variable {x : α → Sample} {B U : ∀ i, (x i).Slice}
 
-theorem width (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U)
+theorem width (hx : Given Γ x phase) (hb : At Γ x B) (hu : At Γ x U)
     (h : ∀ i, (B i).group ≤ (U i).group) :
     Num Γ (fun i => Nat.clog 2 ((B i).width (U i))) ∧
-      Num Γ (fun i => Image.bit ((B i).width (U i) ≤ (x i).cap)) := by
+      Num Γ (fun i => Image.bit ((B i).width (U i) ≤ ((x i).threshold phase))) := by
   let K := fun i => (x i).t.J
   let v := fun i => view (K i)
   let b := fun i => (B i).gens
@@ -82,7 +84,7 @@ theorem width (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U)
   exact ⟨threshold v b s hx.n hg hlo hhi,
     scaled v b s hg (GI.RAM.Quartic.Binary.scale hx.cap hlo) hhi⟩
 
-theorem logOrder (hx : Given Γ x) (hb : At Γ x B)
+theorem logOrder (hx : Given Γ x phase) (hb : At Γ x B)
     (h : ∀ i, (x i).j.cover.denominator ≤ (B i).group) :
     Num Γ (fun i => Nat.clog 2 ((B i).enlarge (h i)).order) :=
   top (fun i => (B i).enlarge (h i)) hx.n hx.generators hb

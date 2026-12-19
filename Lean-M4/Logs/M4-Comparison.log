@@ -1,0 +1,33 @@
+M4 object comparison with the verified pre-clean archive.
+Archive SHA-256 493aa078f25d55430834b5e053a833880f469f4f38177862f2988383885245c9
+Original cache manifest SHA-256 9c04b92a94a6a389ea98ff49ccaa784d880cf04a3cf9cbd8c06d30d9d8689747
+Original source manifest SHA-256 0054ddd8b682afde134cc6f5d99a9b5949c7c8dec2a469285749d270d0d5dab3
+Active source and audit inputs matching the protected archive: 12028
+Archived object parts: 12077
+Object parts required by the active sources: 12068
+SHA-256 of the original active object manifest with Lean-relative paths: 1afa0c72b518a26b3853fd13dd7ee7359edbc664dc14d77e91ad5f9bc8848468
+Archived objects with no current source: 9
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Components/Synchronization/Arrows/Batch/Audit.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Components/Synchronization/Arrows/Batch/BlocksAudit.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Components/Synchronization/Arrows/Batch/RuleAudit.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Components/Synchronization/Arrows/CenterFiberAudit.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Components/Synchronization/Arrows/FiberPassAudit.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Components/Synchronization/SmallRoot/RadicalCheck.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Operators/Paths/Uniform/Audit.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Refinement/Higher.olean
+   .lake/build/lib/lean/Isomorphism/SingleExponential/Auxiliary/Refinement/Prepare.olean
+SHA-256 of the clean object manifest with Lean-relative paths: 1afa0c72b518a26b3853fd13dd7ee7359edbc664dc14d77e91ad5f9bc8848468
+All old objects outside the active sources are absent from the fresh build.
+Active parts in the original and fresh builds with identical SHA-256, by library
+  GIModel: 17 of 17
+  GITheory: 2359 of 2359
+  GIReduce: 3374 of 3374
+  GIMachine: 1546 of 1546
+  Isomorphism: 3725 of 3725
+  GraphIso: 900 of 900
+  TauCeti: 114 of 114
+  CFSG: 33 of 33
+Matching SHA-256 values across the two builds: 12068 of 12068
+Different SHA-256 values: 0
+This is a comparison on one host with the same toolchain, source paths and dependencies.
+Completed 2026-12-19T08:18:09+00:00

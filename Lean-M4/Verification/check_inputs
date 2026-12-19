@@ -2,10 +2,12 @@
 """Freeze the scope of a root build, including the selected audit files."""
 from hashlib import sha256
 from pathlib import Path
-from lean_source import code_only
 import os
 import sys
 import re
+
+sys.dont_write_bytecode = True
+from lean_source import code_only
 
 os.chdir(Path(__file__).resolve().parents[1])
 roots = ['GIModel', 'GITheory', 'GIReduce', 'GIMachine', 'Isomorphism']
@@ -13,13 +15,17 @@ if sys.argv[1:] not in ([], ['--active']):
     sys.exit('Usage: Verification/check_inputs [--active]')
 selection = Path('Verification/active-audits.txt')
 active = [Path(x) for x in selection.read_text().splitlines()]
-if len(active) < 470 or len(set(active)) != len(active):
-    sys.exit('The conditional enumeration suite requires at least 470 distinct active audits.')
+if len(active) < 495 or len(set(active)) != len(active):
+    sys.exit('The single-exponential suite requires at least 495 distinct active audits.')
 if any(p.parent != Path('Verification') or p.suffix != '.lean' or not p.is_file() for p in active):
     sys.exit('An active audit path was missing or malformed.')
 audits = active if sys.argv[1:] else sorted(Path('Verification').glob('*.lean'))
 for required in ['SingleExponentialCentralAudit',
-                 'SingleExponentialOrdinaryAudit',
+                 'SingleExponentialRouteAudit',
+                 'SingleExponentialInstancesAudit',
+                 'SingleExponentialOfCFSGAudit',
+                 'SingleExponentialSynchronizationAudit',
+                 'SingleExponentialOrdinaryAudit', 'SingleExponentialPolicyAudit',
                  'SingleExponentialDoubleAudit',
                  'SingleExponentialAdaptiveAudit',
                  'SingleExponentialMixedAudit',

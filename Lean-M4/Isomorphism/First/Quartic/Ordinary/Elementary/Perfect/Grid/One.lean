@@ -12,6 +12,8 @@ needs valid replies only on the actual table branch.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -39,7 +41,7 @@ variable {α : Type} {Γ : Formula.Context α} {u : α → Source} (h : Fields �
 
 include h
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
     (a b : ∀ i, (u i).Orbit) (ha : Num Γ (fun i => (a i).val))
     (hb : Num Γ (fun i => (b i).val))
 
@@ -59,7 +61,7 @@ theorem play_hit (y : ∀ i, ((u i).equation (a i) (b i)).Reply)
     ((u i).one_hit (a i) (b i) (f i) (y i) (hy i)).2.symm
 
 variable {r : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
-    (good : TableRAM.EnumerationComputes T)
+    (good : TableRAM.EnumerationComputes T Timing.work)
     (rate : ∀ i, (u i).s.a.t.rates = r)
     (actual : ∀ i, HEq (u i).s.a.S.tables (T (u i).s.a.d (u i).s.a.hd))
     (hd : Num Γ (fun i => (u i).s.a.d))

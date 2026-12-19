@@ -2,7 +2,8 @@
 # Recheck existing library roots and selected audits, or explicitly expand the roots.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-logs=Verification/logs
+export PYTHONDONTWRITEBYTECODE=1
+logs=.lake/verification
 mkdir -p "$logs"
 # Keep concurrent suites from mixing results in the same log directory.
 exec 9< "$logs"
@@ -45,5 +46,8 @@ cat "$logs/AxiomAudit.log" "$logs/UpstreamAudit.log" "$logs/Inventory.log" \
     "$logs/BlueprintAudit.log" "$logs/QuarticOfCFSGAudit.log" \
     "$logs/QuarticCatalogueAudit.log" "$logs/JointCatalogueAudit.log" \
     "$logs/EnumerationOfCFSGAudit.log" "$logs/EnumerationCatalogueAudit.log" \
-    "$logs/EnumerationJointCatalogueAudit.log"
-Verification/status
+    "$logs/EnumerationJointCatalogueAudit.log" \
+    "$logs/SingleExponentialPolicyAudit.log" "$logs/SingleExponentialSynchronizationAudit.log" \
+    "$logs/SingleExponentialOfCFSGAudit.log" "$logs/SingleExponentialInstancesAudit.log" \
+    "$logs/SingleExponentialRouteAudit.log"
+echo "Verification complete. Local reports are in $logs. Run Verification/status to update the graph."

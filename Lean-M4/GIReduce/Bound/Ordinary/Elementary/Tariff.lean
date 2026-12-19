@@ -22,16 +22,16 @@ variable {d k b : ℕ} {j : Internal d} {hd : 5 ≤ d}
 def price (b : ℕ) := Perfect.raise ⟨1,13⟩ (workExponent b + 1)
 
 theorem local_bound :
-    (dispatch F he hb A ha z).localCost f ≤ cap j hd ^ (workExponent b + 1) := by
+    (dispatch F he hb A ha z).localCost f ≤ scanAllowance j hd ^ (workExponent b + 1) := by
   rw [dispatch,Query.localCost_substitute]
   have hs := (j.single hd).min_measure
-  have hx : (j.single hd).measure ≤ cap j hd :=
+  have hx : (j.single hd).measure ≤ scanAllowance j hd :=
     Nat.le_mul_of_pos_left _ (Scales.mk d).F_pos
-  have h₂ : 2 ≤ cap j hd := by omega
+  have h₂ : 2 ≤ scanAllowance j hd := by omega
   have ht := (work hb A ha z (answers F he f)).trans (budget_bound hs)
   have hn := (Elementary.calls hb A ha z (answers F he f)).trans (Nat.pow_le_pow_left hx _)
   have hg := Query.map_sum_le ((step hb A ha z).requests (answers F he f))
-    (fun q => (q.route F he).localCost f) (cap j hd ^ 31)
+    (fun q => (q.route F he).localCost f) (scanAllowance j hd ^ 31)
     (fun q _ => (q.route_cost F he f).le.trans (q.fee_bound F))
   have hc := hg.trans (Size.mul hn (le_refl _))
   exact Size.add h₂ ht (Size.up h₂ hc (by unfold workExponent rateExponent; omega))

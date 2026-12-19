@@ -12,6 +12,8 @@ row. The formula remains total when there are no local points.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

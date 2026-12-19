@@ -12,6 +12,8 @@ from the leaf packet. Neither the origin nor the new target is guessed.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

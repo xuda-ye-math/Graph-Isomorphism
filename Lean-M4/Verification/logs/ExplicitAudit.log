@@ -1,0 +1,8 @@
+'GI.Verification.ExplicitAudit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ExplicitAudit.triality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ExplicitAudit.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ExplicitAudit.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ExplicitAudit.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ExplicitAudit.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Geck.raise_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Geck.negative_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]

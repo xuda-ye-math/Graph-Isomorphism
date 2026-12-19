@@ -13,6 +13,8 @@ external to the machine and may have any label type.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM
@@ -35,8 +37,8 @@ variable {β : Type u} {sample : β → Layers.Source}
 def PlaysOn (sample : β → Layers.Source) : Prop :=
   ∀ {α : Type} {Γ : Formula.Context α} (x : α → β),
     Num Γ (fun i => (sample (x i)).d) →
-    Num Γ (fun i => (Scales.mk (sample (x i)).d).F) →
-    Num Γ (fun i => GI.Enumeration.workScale (sample (x i)).d) →
+    Num Γ (fun i => (Scales.mk (sample (x i)).d).W) →
+    Num Γ (fun i => Timing.work (sample (x i)).d) →
     Word Γ (fun i => (sample (x i)).v) →
     Plays Γ (fun i => (sample (x i)).log) (fun i => (sample (x i)).answer)
 
@@ -57,7 +59,7 @@ theorem PlaysOn.compile (p : PlaysOn sample) (m : ℕ) (t : Raised.Plan) (layer 
           (held (sample z).v w) (held (sample z).answer w) l n ∧ n ≤ r.fee N := by
   obtain ⟨A,b,hb⟩ := monomial (price_poly t layer)
   obtain ⟨r,run⟩ := Layers.Source.NextWide.compileBounded.{v}
-    (ok := fun x => ∃ z, sample z = x) (@PlaysOn.next β sample p) m A b
+    (ok := fun x => ∃ z, sample z = x) p.next m A b
   refine ⟨r,?_⟩
   intro z X l ask reply fitted N hn bound
   exact run (sample z) ⟨z,rfl⟩ l ask reply fitted N (layer.fee N) (bound.trans (hb N hn))

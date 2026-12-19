@@ -8,6 +8,8 @@ The execution logs and the fee of the active arm are unchanged on
 embedding it in any full controller with that arm.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticImplementation
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

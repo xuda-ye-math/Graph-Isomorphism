@@ -9,6 +9,10 @@ adjustments and the interval fee can be removed from the observable
 run, leaving just the stamped linear fragment.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl

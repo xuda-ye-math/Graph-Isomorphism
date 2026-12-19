@@ -8,6 +8,10 @@ action on those classes. This equality follows from normality and
 does not require a separate physical choice of a lift.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect

@@ -16,6 +16,8 @@ and the uncompressed list. No request-size hypothesis is used.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Initial
@@ -75,7 +77,7 @@ theorem tape_length {X : Type*} (l : List X) (ask reply : X → Bits) (n : ℕ)
     omega
 
 theorem pay {a : Site} (p : Plan a) {layer : Routine} {N : ℕ}
-    (hd : a.d ≤ N) (hs : (Scales.mk a.d).F ≤ N) (hw : GI.Enumeration.workScale a.d ≤ N)
+    (hd : a.d ≤ N) (hs : (Scales.mk a.d).W ≤ N) (hw : Timing.work a.d ≤ N)
     (hr : p.root.length ≤ incoming a.t layer N) (hl : p.external.length ≤ calls a.t N)
     (hy : ∀ q ∈ p.external, (RowFocus.answer a q).length ≤ response a.t N) :
     (source p).wideSize + space (layer.fee N) p.root.length ≤ price a.t layer N := by

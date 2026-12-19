@@ -57,6 +57,8 @@ theorem principal (L : ℕ) (y : N.VectorPair)
   intro M
   exact (grid T hg hz ht H _ M).bind (fun _ => True.intro)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 theorem simple (A : N.VectorPair → F.ShortProgram q N.Raw)
     (ha : ∀ y, Confined (A y)) (x : GI.Vector.Affine.Job N) :
     Confined (Available.simple hg hz ht H T aut hs A x) := by

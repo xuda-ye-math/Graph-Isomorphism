@@ -48,6 +48,8 @@ def smallIndex (hd : 5 ≤ d) (R : Frame j) (h : representatives S.gens (vectorS
         ((Nat.le_add_left _ _).trans (RelativeRate.budget_work grant hd h₂))
   requests _ := Nat.zero_le _
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def largeIndex : TerminalAnswer R t N y :=
   let limits := RelativeRate.budget_limits grant A path core.models core.estimates budget
     S.terminal (index_bound S core budget path)

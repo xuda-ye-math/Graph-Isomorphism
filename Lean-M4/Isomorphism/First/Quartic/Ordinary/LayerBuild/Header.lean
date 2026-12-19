@@ -11,6 +11,8 @@ precisely the caller's original numbering and packet.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Build
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Labels
@@ -22,7 +24,7 @@ open scoped IsMulCommutative GI.Faithful.Layer.Slice
 variable {α : Type} {Γ : Formula.Context α} {v : α → Site} {k : ℕ}
 
 def caller (w : Site) : Bits :=
-  Codec.nat.put w.x.m ++ (Codec.nat.put (Scales.mk w.x.d).F ++
+  Codec.nat.put w.x.m ++ (Codec.nat.put (Scales.mk w.x.d).W ++
     (Codec.nat.put w.x.F.degree ++ pair (GI.Quartic.OrdinaryRAM.packet w.x.F)
       (pair ((Codec.permutation _).list.put (w.x.j.cover.generators.map w.x.F.top))
         (pair w.B.generatorBits (pair w.U.generatorBits

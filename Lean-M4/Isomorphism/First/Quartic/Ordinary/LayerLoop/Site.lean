@@ -11,6 +11,8 @@ the same order as the actual structural computation.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Site
 
 variable (a : Site)
@@ -21,7 +23,7 @@ def source : Layers.Source :=
       (visibleFormat.visibleInput a.j.measure q,visibleFormat.visibleOutput a.j.measure a.answer q)⟩
 
 theorem source_size :
-    a.source.wideSize = 2+a.d+(Scales.mk a.d).F+GI.Enumeration.workScale a.d+(regularVisible a.R a.y).length+
+    a.source.wideSize = 2+a.d+(Scales.mk a.d).W+Timing.work a.d+(regularVisible a.R a.y).length+
       a.path.length+(tape a.source.log).length := by
   simp only [Layers.Source.wideSize,source,List.length_map]
 

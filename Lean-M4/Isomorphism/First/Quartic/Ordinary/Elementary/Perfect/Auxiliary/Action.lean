@@ -13,6 +13,8 @@ uses the same numbered stabilizer action as the matrix scan.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -66,7 +68,7 @@ theorem transfer (i : ∀ a, (u a).Orbit) (hi : Num Γ (fun a => (i a).val))
   simp only [Source.transfer,GI.Vector.Affine.Job.Seed.orbitRoute,
     Source.embed,MonoidHom.comp_apply,Subgroup.subtype_apply,map_mul,map_inv]
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 theorem blockWidth : Num Γ (fun i => (u i).blockWidth) :=

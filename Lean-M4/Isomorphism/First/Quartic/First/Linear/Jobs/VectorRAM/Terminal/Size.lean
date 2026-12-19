@@ -16,6 +16,8 @@ operation is unnecessary.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM
@@ -47,11 +49,8 @@ open GI.Bound
 open GI.Faithful.Ordinary.Frame.Enumeration.Model (seed)
 
 theorem price {x : α → Jobs.Transport.Query} (h : Core.Input Γ x) :
-    Num Γ (fun i => (Scales.mk (x i).d).P) := by
-  apply (Cap.capped h.scale (Cap.square h.degree)).congr
-  intro i
-  apply min_eq_right
-  exact GI.Enumeration.request_le_work (h.five i)
+    Num Γ (fun i => (Scales.mk (x i).d).P) :=
+  Timing.request_visible h.degree h.five h.scale
 
 theorem uniform_domain (u v : Raised.Plan) (k l : ℕ) :
     OrbitSolver.domain (plan u k) = OrbitSolver.domain (plan v l) := by

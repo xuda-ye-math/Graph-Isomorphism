@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Chief.Refine.Run
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -27,10 +29,12 @@ open GI.RAM.First.Quartic.Inflation.Affine.Terminal
 open GI.Faithful.Ordinary.Frame
 
 theorem top_of_fixed (t₀ : Raised.Plan) {ρ : Tables.Rates}
-    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T)
+    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T Timing.work)
     (labels : LabelsVisible) (fixed : FixedVisible) (layer : Routine) (m : ℕ) :
     Provides t₀ T layer m ExternalAt :=
-  top_of_render t₀ T good Affine.ChiefScan.refine (render fixed labels) layer m
+  top_of_render t₀ T good Affine.ChiefScan.refine
+    (fun z w => render fixed labels z
+      ⟨w.degree,w.scale,w.data,w.survey,w.left,w.right,w.weight⟩) layer m
 
 
 end GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External

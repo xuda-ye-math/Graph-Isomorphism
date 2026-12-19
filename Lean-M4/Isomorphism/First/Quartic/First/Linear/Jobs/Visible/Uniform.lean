@@ -12,6 +12,8 @@ routine are fixed before the invocation.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.Visible
 
 open GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame

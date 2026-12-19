@@ -12,6 +12,8 @@ retains the source of a ticket even when two words coincide.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
@@ -46,12 +48,12 @@ end Source
 
 variable {ρ : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction ρ d}
 
-theorem runner (t₀ : Raised.Plan) (good : TableRAM.EnumerationComputes T) (layer : Routine) (m : ℕ) :
+theorem runner (t₀ : Raised.Plan) (good : TableRAM.EnumerationComputes T Timing.work) (layer : Routine) (m : ℕ) :
     ∃ r : Routine, ∀ (u : Source) (N : ℕ), u.s.a.t.rates = ρ →
       HEq u.s.a.S.tables (T u.s.a.d u.s.a.hd) → u.Registered →
       Cost.Resources u.s.a layer N → Cost.Charge u.s.a t₀ layer N →
         u.Scheduled m r layer N (u.lastWord u.readChart) := by
-  obtain ⟨r,run⟩ := @Cost.PlaysOn.compile.{_,0} (Sample T)
+  obtain ⟨r,run⟩ := @Cost.PlaysOn.compile.{_,0} _ _ (Sample T)
     (fun z => z.u.programSource) (Sample.plays good) m t₀ layer
   refine ⟨r,?_⟩
   intro u N rate actual ok res bill

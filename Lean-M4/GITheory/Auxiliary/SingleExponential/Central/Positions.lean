@@ -33,26 +33,34 @@ theorem commute {i j : L.I} (hne : i ≠ j) (x y : L.T) :
   (Pi.mulSingle_commute (f := fun _ => L.T) hne x y).map
     (L.N.subtype.comp L.e.symm.toMonoidHom)
 
+def route : A →* Equiv.Perm L.I := indexPerm L.e
+
+abbrev change (g : A) (i : L.I) := transition (conjugation L.e g) i
+
 def positions : L.K →* Equiv.Perm L.I :=
   factorPerm.comp ((conjugation L.e).comp L.K.subtype)
 
 abbrev mode (k : L.K) (i : L.I) := transition (conjugation L.e k.val) i
 
-theorem moves (k : L.K) (i : L.I) (x : L.T) :
-    MulAut.conjNormal k.val (L.slot i x) = L.slot (L.positions k i) (L.mode k i x) := by
+theorem move_any (g : A) (i : L.I) (x : L.T) :
+    MulAut.conjNormal g (L.slot i x) = L.slot (L.route g i) (L.change g i x) := by
   apply L.e.injective
-  change conjugation L.e k.val (Pi.mulSingle (M := fun _ => L.T) i x) =
-    L.e (L.e.symm (Pi.mulSingle (M := fun _ => L.T) (L.positions k i) (L.mode k i x)))
+  change conjugation L.e g (Pi.mulSingle (M := fun _ => L.T) i x) =
+    L.e (L.e.symm (Pi.mulSingle (M := fun _ => L.T) (L.route g i) (L.change g i x)))
   rw [MulEquiv.apply_symm_apply]
   funext j
-  obtain ⟨j,rfl⟩ := (L.positions k).surjective j
+  obtain ⟨j,rfl⟩ := (L.route g).surjective j
   have he (y : L.I → L.T) :
-      conjugation L.e k.val y (L.positions k j) = L.mode k j (y j) :=
+      conjugation L.e g y (L.route g j) = L.change g j (y j) :=
     (transition_eval _ _ _).symm
   rw [he]
   by_cases e : j = i
   · rw [e,Pi.mulSingle_eq_same,Pi.mulSingle_eq_same]
-  rw [Pi.mulSingle_eq_of_ne e,Pi.mulSingle_eq_of_ne ((L.positions k).injective.ne e),map_one]
+  rw [Pi.mulSingle_eq_of_ne e,Pi.mulSingle_eq_of_ne ((L.route g).injective.ne e),map_one]
+
+theorem moves (k : L.K) (i : L.I) (x : L.T) :
+    MulAut.conjNormal k.val (L.slot i x) = L.slot (L.positions k i) (L.mode k i x) :=
+  L.move_any k.val i x
 
 theorem travel (k : L.K) (i : L.I) (x : L.T) :
     MulAut.conj k.val (L.embed i x) = L.embed (L.positions k i) (L.mode k i x) :=

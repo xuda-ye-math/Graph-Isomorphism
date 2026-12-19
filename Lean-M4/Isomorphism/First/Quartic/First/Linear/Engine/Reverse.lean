@@ -12,12 +12,14 @@ The cost of that entire prefix occurs inside the loop body.
 
 namespace GI.Quartic.Large.Linear.Engine.Reverse
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Layer
 open GI.RAM.First.Quartic.Inflation.Solvable (Solver)
 
 variable {α : Type} {Γ : Context α} {x : α → Sample} {T : ∀ i, (x i).Slice}
-  (solve : Solver) (q : ∀ i, Cursor (x i).t (x i).cap (T i))
-  (hx : Given Γ x) (hb : At Γ x (fun i => (q i).here)) (ht : At Γ x T)
+  (solve : Solver) (q : ∀ i, Cursor (x i).t ((x i).threshold phase) (T i))
+  (hx : Given Γ x phase) (hb : At Γ x (fun i => (q i).here)) (ht : At Γ x T)
   (h : ∀ i, (q i).Built)
   (z : ∀ i, (x i).t.Profile (x i).t.affineRate (q i).plan.last)
 
@@ -28,7 +30,7 @@ theorem step {n : α → ℕ} (hn : Num Γ n) (hi : ∀ i, n i < (x i).rounds)
     AtPairs Γ x (fun i => (q i).returning (z i) (x i).rounds (n i+1)) := by
   let k := fun i => (x i).rounds - (n i+1)
   have hk : Num Γ k := hx.rounds.sub (hn.add (Num.const _ 1))
-  let p := fun i => Position.make (x i) (T i) ((q i).seek (k i))
+  let p := fun i => Position.make (phase := phase) (x i) (T i) ((q i).seek (k i))
     ((q i).returning (z i) (x i).rounds (n i))
   have hp : Position.Ready Γ p := ⟨hx,Forward.seek solve q hx hb ht h hk,ht,hr,
     fun i => (h i).seek (k i),fun i _ ha => (q i).returning_agrees (z i) (hi i) ha⟩
@@ -45,7 +47,7 @@ theorem tick :
   have old : Word Δ (fun u => v u.1 u.2.val) := Word.input Δ none
   have idx : Num Δ (fun u => u.2.val) :=
     (Num.finIndex Γ N).pull id some (fun _ _ => rfl)
-  have sample : Given Δ (fun u => x u.1) :=
+  have sample : Given Δ (fun u => x u.1) phase :=
     hx.pull (Δ := Δ) Sigma.fst (fun k => some (some k)) (fun _ _ => rfl)
   have base : At Δ (fun u => x u.1) (fun u => (q u.1).here) :=
     Word.pull (Δ := Δ) hb Sigma.fst (fun k => some (some k)) (fun _ _ => rfl)

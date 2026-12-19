@@ -68,14 +68,17 @@ theorem code (i : x.X.I) : x.X.code i = (x.num i).val + 1 := by
   rw [num,x.X.C.rowNumber_get x.nodup]
   rfl
 
-theorem simple_bound (i : x.X.I) (k : (x.board i).Index) :
-    Nat.card ((x.board i).Atom k) ≤ GI.Enumeration.workScale x.d := by
+theorem simple_embeds (i : x.X.I) (k : (x.board i).Index) :
+    GI.EmbedsSym x.d ((x.board i).Atom k) := by
   let f := (Pi.evalMonoidHom x.K i).comp x.e.toMonoidHom
   have hf : Function.Surjective f := fun t => ⟨x.e.symm (Pi.mulSingle i t),by simp [f]⟩
   have hg := GammaHat.of_surjective f hf (x.gamma.subgroup x.π.ker)
   obtain ⟨hA,hW⟩ := x.valid.board_spec x.accepted i
-  exact ((x.board i).atom_embeds (x.valid.entry_onto i) hA hW hg k).card.trans
-    (GI.Enumeration.factorial_le_work x.d)
+  exact (x.board i).atom_embeds (x.valid.entry_onto i) hA hW hg k
+
+theorem simple_bound (i : x.X.I) (k : (x.board i).Index) :
+    Nat.card ((x.board i).Atom k) ≤ GI.Enumeration.workScale x.d :=
+  (x.simple_embeds i k).card.trans (GI.Enumeration.factorial_le_work x.d)
 
 theorem center (i : x.X.I) : x.X.C.computed.center i = (x.board i).inner := by
   have e := x.valid.prepare_eq x.accepted i

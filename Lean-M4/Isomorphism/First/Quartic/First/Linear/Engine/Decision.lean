@@ -15,12 +15,14 @@ of the selected upper slice.
 
 namespace GI.Quartic.Large.Linear.Engine.Position
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.RAM.First.Image GI.Faithful GI.Faithful.Layer
 open GI.RAM.First.Quartic.Inflation.Solvable (Solver)
 
-variable {α : Type} {Γ : Context α} {p : α → Position}
+variable {α : Type} {Γ : Context α} {p : α → Position phase}
 
-abbrev upper (a : Position) (ho : ¬ a.target.group ≤ a.here.group) :=
+abbrev upper (a : Position phase) (ho : ¬ a.target.group ≤ a.here.group) :=
   (a.q.pick ho).node.upper
 
 variable (h : Ready Γ p)
@@ -38,7 +40,7 @@ theorem agree_upper {U : ∀ i, (p i).x.Slice} (he : ∀ i, (p i).next = U i) :
 section
 include hu
 
-theorem list_case (hw : ∀ i, (p i).here.width ((p i).upper (ho i)) ≤ (p i).x.cap) :
+theorem list_case (hw : ∀ i, (p i).here.width ((p i).upper (ho i)) ≤ (p i).x.threshold phase) :
     Output Γ p := by
   have hc (i) := Cursor.listed (h.built i) (ho i) (hw i)
   have he (i) : (p i).next = (p i).upper (ho i) := (hc i).1
@@ -46,7 +48,7 @@ theorem list_case (hw : ∀ i, (p i).here.width ((p i).upper (ho i)) ≤ (p i).x
     (fun i => ((p i).q.pick (ho i)).node.strict.le) hw (agree_upper h he)
   exact advance hu ans he (fun i => (hc i).2 _)
 
-variable (hw : ∀ i, ¬ (p i).here.width ((p i).upper (ho i)) ≤ (p i).x.cap)
+variable (hw : ∀ i, ¬ (p i).here.width ((p i).upper (ho i)) ≤ (p i).x.threshold phase)
 include hw
 
 theorem affine_case (solve : Solver)

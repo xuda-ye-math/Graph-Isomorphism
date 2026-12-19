@@ -1,5 +1,7 @@
 import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Split.Packet
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticSplitRAMAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

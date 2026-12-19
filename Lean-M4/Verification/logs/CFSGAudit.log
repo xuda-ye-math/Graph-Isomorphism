@@ -1,0 +1,77 @@
+Audited 1891 theorems in 38 Tau Ceti modules.
+def GI.CFSG : Prop :=
+∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T],
+  (∃ p, Nat.Prime p ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n, 5 ≤ n ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin n)))) ∨
+      GI.Simple.ClassicalFamily T ∨
+        GI.Simple.SuzukiFamily T ∨
+          GI.Simple.SmallRee T ∨
+            GI.Simple.LargeRee T ∨
+              GI.Simple.SplitExceptional T ∨ GI.Simple.DiagramExceptional T ∨ ∃ i, Nonempty (T ≃* i.Group)
+inductive TauCeti.SporadicName : Type
+number of parameters: 0
+constructors:
+TauCeti.SporadicName.M11 : TauCeti.SporadicName
+TauCeti.SporadicName.M12 : TauCeti.SporadicName
+TauCeti.SporadicName.M22 : TauCeti.SporadicName
+TauCeti.SporadicName.M23 : TauCeti.SporadicName
+TauCeti.SporadicName.M24 : TauCeti.SporadicName
+TauCeti.SporadicName.J1 : TauCeti.SporadicName
+TauCeti.SporadicName.J2 : TauCeti.SporadicName
+TauCeti.SporadicName.J3 : TauCeti.SporadicName
+TauCeti.SporadicName.J4 : TauCeti.SporadicName
+TauCeti.SporadicName.HS : TauCeti.SporadicName
+TauCeti.SporadicName.McL : TauCeti.SporadicName
+TauCeti.SporadicName.He : TauCeti.SporadicName
+TauCeti.SporadicName.Ru : TauCeti.SporadicName
+TauCeti.SporadicName.Suz : TauCeti.SporadicName
+TauCeti.SporadicName.ONan : TauCeti.SporadicName
+TauCeti.SporadicName.Co1 : TauCeti.SporadicName
+TauCeti.SporadicName.Co2 : TauCeti.SporadicName
+TauCeti.SporadicName.Co3 : TauCeti.SporadicName
+TauCeti.SporadicName.Fi22 : TauCeti.SporadicName
+TauCeti.SporadicName.Fi23 : TauCeti.SporadicName
+TauCeti.SporadicName.Fi24Prime : TauCeti.SporadicName
+TauCeti.SporadicName.HN : TauCeti.SporadicName
+TauCeti.SporadicName.Ly : TauCeti.SporadicName
+TauCeti.SporadicName.Th : TauCeti.SporadicName
+TauCeti.SporadicName.B : TauCeti.SporadicName
+TauCeti.SporadicName.M : TauCeti.SporadicName
+def TauCeti.SporadicName.presentation : TauCeti.SporadicName → TauCeti.GroupPresentation :=
+fun x =>
+  match x with
+  | TauCeti.SporadicName.M11 => TauCeti.Sporadic.m11Presentation
+  | TauCeti.SporadicName.M12 => TauCeti.Sporadic.m12Presentation
+  | TauCeti.SporadicName.M22 => TauCeti.Sporadic.m22Presentation
+  | TauCeti.SporadicName.M23 => TauCeti.Sporadic.m23Presentation
+  | TauCeti.SporadicName.M24 => TauCeti.Sporadic.m24Presentation
+  | TauCeti.SporadicName.J1 => TauCeti.Sporadic.j1Presentation
+  | TauCeti.SporadicName.J2 => TauCeti.Sporadic.j2Presentation
+  | TauCeti.SporadicName.J3 => TauCeti.Sporadic.j3Presentation
+  | TauCeti.SporadicName.J4 => TauCeti.Sporadic.j4Presentation
+  | TauCeti.SporadicName.HS => TauCeti.Sporadic.hsPresentation
+  | TauCeti.SporadicName.McL => TauCeti.Sporadic.mclPresentation
+  | TauCeti.SporadicName.He => TauCeti.Sporadic.hePresentation
+  | TauCeti.SporadicName.Ru => TauCeti.Sporadic.ruPresentation
+  | TauCeti.SporadicName.Suz => TauCeti.Sporadic.suzPresentation
+  | TauCeti.SporadicName.ONan => TauCeti.Sporadic.onanPresentation
+  | TauCeti.SporadicName.Co1 => TauCeti.Sporadic.co1Presentation
+  | TauCeti.SporadicName.Co2 => TauCeti.Sporadic.co2Presentation
+  | TauCeti.SporadicName.Co3 => TauCeti.Sporadic.co3Presentation
+  | TauCeti.SporadicName.Fi22 => TauCeti.Sporadic.fi22Presentation
+  | TauCeti.SporadicName.Fi23 => TauCeti.Sporadic.fi23Presentation
+  | TauCeti.SporadicName.Fi24Prime => TauCeti.Sporadic.fi24PrimePresentation
+  | TauCeti.SporadicName.HN => TauCeti.Sporadic.hnPresentation
+  | TauCeti.SporadicName.Ly => TauCeti.Sporadic.Lyons.presentation
+  | TauCeti.SporadicName.Th => TauCeti.Sporadic.Thompson.presentation
+  | TauCeti.SporadicName.B => TauCeti.Sporadic.BabyMonster.presentation
+  | TauCeti.SporadicName.M => TauCeti.Sporadic.Monster.presentation
+'GI.CFSG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.Catalog.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.Sporadic.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.sizeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.aut_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.aut_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.central_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.CFSG.central_quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

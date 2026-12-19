@@ -1,0 +1,9 @@
+Visited 38735 declarations for [GI.SingleExponential.Frames.installed,
+ GI.SingleExponential.Frames.installed_correct,
+ GI.SingleExponential.Frames.installed_priced], checked 8 required dependencies.
+Visited 77412 declarations for [GI.SingleExponential.Frames.shortReplay], checked 23 required dependencies.
+Axioms checked for GI.SingleExponential.Frames.installed.
+Axioms checked for GI.SingleExponential.Frames.installed_correct.
+Axioms checked for GI.SingleExponential.Frames.installed_priced.
+Axioms checked for GI.SingleExponential.Frames.shortReplay.
+Axioms checked for GI.SingleExponential.of_physical_auxiliary.

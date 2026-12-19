@@ -10,6 +10,8 @@ is complete, the returned frame retains every bit of the unused suffix.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Build
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Labels

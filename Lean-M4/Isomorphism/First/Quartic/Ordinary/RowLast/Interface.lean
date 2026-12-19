@@ -16,6 +16,8 @@ same caller stack convention.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -37,7 +39,7 @@ def LateReady (r : Routine) : Prop :=
         Start (Late.copy (a.site y) z w).plan r GI.Enumeration.Table.reserve ((layerRoutine main).fee N) N)
 
 theorem starts_of_ready (compute : TableRAM.EnumerationComputes
-    (fun _ hd => Matching.tables base.rates hd main.aut)) (r : Routine) (late : LateReady main r) :
+    (fun _ hd => Matching.tables base.rates hd main.aut) Timing.work) (r : Routine) (late : LateReady main r) :
     InitializersExist main := by
   obtain ⟨first, hf⟩ := first_ready main compute
   refine ⟨first,r,?_⟩

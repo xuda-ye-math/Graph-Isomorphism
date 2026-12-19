@@ -41,6 +41,8 @@ variable {p d a : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]
     (H : OrbitSolver.Support c r a j) (T : Tables.Reduction r d)
     (h : Simple.ExceptionalAut.{0} d a)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 theorem orbitEntries_only (fee : ℕ) :
     OrbitSolver.Limited (.charge fee (w.runOrbitEntries s hs hn hz hm H T h)) := by
   constructor
@@ -85,6 +87,8 @@ theorem orbitTableCall_only (u : q.OrbitGrid F w) :
     exact (OrbitSolver.table_only T (q.orbit_limits F w hn he u hv H.top)
       (q.top_size F he)).bind (fun _ => trivial)
   trivial
+
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
 
 theorem runOrbitEntries_only :
     OrbitSolver.Limited (q.runOrbitEntries F w hn ha hu H T h) :=

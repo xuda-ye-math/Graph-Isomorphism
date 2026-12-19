@@ -14,6 +14,8 @@ remove the relation suffix before compressing the kernel generators.
 
 namespace GI.Quartic.Large.Linear.Engine.Slices
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful GI.RAM.FrameTable
 
 variable {α : Type} {Γ : Context α}
@@ -74,7 +76,7 @@ theorem fields (hF : Word Γ (fun i => shortWord (F i))) :
 theorem count (hF : Word Γ (fun i => shortWord (F i))) :
     Num Γ (fun i => (F i).m) := (fields hF).1
 
-variable (hx : Given Γ x) (he : ∀ i, Entry (F i)) (hF : Word Γ (fun i => shortWord (F i)))
+variable (hx : Given Γ x phase) (he : ∀ i, Entry (F i)) (hF : Word Γ (fun i => shortWord (F i)))
 
 include hx he hF
 
@@ -94,7 +96,7 @@ theorem rootList : First.Image.PermList Γ (fun i => roots (F i)) := by
   exact congrArg (Codec.permutation _).list.put (Option.some.inj h)
 
 theorem goal : At Γ x (fun i => (F i).goal (x i).hd) := by
-  exact @ofList α Γ x hx (fun i => (F i).kernel) (fun i => (F i).normal)
+  exact @ofList phase α Γ x hx (fun i => (F i).kernel) (fun i => (F i).normal)
     (fun i => (F i).generators)
     (fun i => (F i).generated) (rootList hx he hF)
 

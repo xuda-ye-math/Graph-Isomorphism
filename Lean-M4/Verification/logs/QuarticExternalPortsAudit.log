@@ -1,0 +1,16 @@
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Cell.v' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Lifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Feed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.EvaluationRAM.Roster' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Hit.responses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.Hit.output' depends on axioms: [propext, Classical.choice, Quot.sound]

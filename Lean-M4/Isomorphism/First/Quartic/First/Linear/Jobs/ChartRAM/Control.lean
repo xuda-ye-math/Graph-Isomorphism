@@ -13,6 +13,8 @@ is obtained by a scan of these boards.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -22,7 +24,7 @@ open GI.Abelian.Preliminary GI.Service GI.Abelian.Heavy.Compute.Central
 structure Control {α : Type} (Γ : Context α) (x : α → Layer) : Prop where
   data : Data Γ (fun i => (x i).X)
   mask : ∀ i, (x i).X.MaskSpec
-  work : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  work : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).d)
 
 namespace Control
 
@@ -42,10 +44,10 @@ theorem size : Num Γ (fun i => (x i).size) :=
 
 theorem ready (a : ∀ i, (x i).X.I) (ha : Num Γ (fun i => (x i).X.code (a i))) :
     Heavy.Ready Γ (fun i => (x i).X.onKernel (h.mask i)) (fun i => (x i).board (a i))
-      (fun i => GI.Enumeration.workScale (x i).d) :=
+      (fun i => (x i).d) :=
   ⟨h.data.prepared h.mask a ha (fun i => (x i).board (a i))
      (fun i => (x i).valid.prepare_eq (x i).accepted (a i)),
-   h.data.degree,h.work,fun i => (x i).simple_bound (a i)⟩
+   h.data.degree,h.work,fun i => (x i).simple_embeds (a i)⟩
 
 theorem width : Num Γ (fun i => (x i).width) := by
   let n := fun i => (x i).X.C.rows.length

@@ -14,6 +14,8 @@ layer routine, before the invocation or the credit is known.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
@@ -43,7 +45,7 @@ theorem execute {m : ℕ} {r : Routine} {c : Controller} {N : ℕ}
 end Source
 
 theorem orbit_program (t₀ : Raised.Plan) {ρ : Tables.Rates}
-    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T)
+    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T Timing.work)
     (layer : Routine) (m : ℕ) : Provides t₀ T layer m OrbitAt := by
   obtain ⟨r,run⟩ := runner t₀ good layer m
   refine ⟨r,?_⟩

@@ -12,6 +12,8 @@ packet, the degree and the work scale.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.AttachRAM
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -31,7 +33,7 @@ def Scene.Uses (x : Scene) : Prop :=
 def Supports (a : Source) : Prop :=
   ∃ (x : Scene) (l : Script), x.Uses T ∧ x.Accepted l x.projected ∧ a = x.sample l
 
-theorem plays (W : Traversal) (good : TableRAM.EnumerationComputes T) :
+theorem plays (W : Traversal) (good : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work) :
     Jobs.Visible.Plays (Supports T) := by
   intro α Γ a ha hd hw hp
   choose x l use accepted eq using ha

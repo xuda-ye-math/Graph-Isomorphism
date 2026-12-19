@@ -1,0 +1,7 @@
+'GI.Verify.PSLOuter.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSLOuter.commute_commutators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSLOuter.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSLOuter.local_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.ProjectiveLinear.outer_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Low.of_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.Estimates.of_non_projective' depends on axioms: [propext, Classical.choice, Quot.sound]

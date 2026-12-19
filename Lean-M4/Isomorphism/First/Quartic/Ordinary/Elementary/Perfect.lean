@@ -10,6 +10,10 @@ reply, children and external requests are precisely those of the orbit
 dialogue with its actual mixed ports.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl

@@ -24,16 +24,6 @@ section
 
 variable {d : ℕ} {j : Internal d} (F : Frame j) (a : F.Axis)
 
-abbrev catalogue : Catalogue where
-  v := model F a
-  finite := inferInstanceAs (Finite (F.Atom a))
-  simple := inferInstanceAs (IsSimpleGroup (F.Atom a))
-  perfect := inferInstanceAs (Group.IsPerfect (F.Atom a))
-  s := F.atomGens a
-  hs := F.atom_generated a
-  cap := GI.Enumeration.workScale d
-  bound := atom_bound F a
-
 def image_roots := (generators F).map (F.axisMap a)
 
 theorem image_generated : listGroup (image_roots F a) = ⊤ := by
@@ -69,18 +59,5 @@ theorem gen_conjugates :
   exact List.map_congr_left (fun u _ => total_conjugate F g u)
 
 end
-
-variable {α : Type} {Γ : Formula.Context α} {x : α → Layers.Input}
-    (h : Layers.Given Γ x) (hp : ∀ i, FrameTable.Pointwise (x i).F)
-    (o : First.Quartic.Inflation.Affine.Height.Operations)
-    (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
-    (a : ∀ i, (x i).F.Axis)
-    (hk : Num Γ (fun i => (a i).1.val)) (ht : Num Γ (fun i => (a i).2.val))
-
-include h hp o hw hk ht
-
-theorem catalogue_data : Catalogue.Data Γ (fun i => catalogue (x i).F (a i)) := by
-  obtain ⟨hn,hl⟩ := target_data h hp o a hk ht
-  exact ⟨hn,hl,hw⟩
 
 end GI.Quartic.OrdinaryRAM.Regular.Rows.RowMarks

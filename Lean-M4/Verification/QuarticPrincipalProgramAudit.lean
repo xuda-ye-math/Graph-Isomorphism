@@ -8,6 +8,8 @@ come from the same installed series. The table machine is the only
 further uniform routine supplied when choosing the principal program.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalProgram
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -20,7 +22,7 @@ open GI.Faithful.Ordinary.Frame
 example (t₀ : Raised.Plan) {ρ : Tables.Rates}
     (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T)
     (layer : Routine) (m : ℕ) : Provides t₀ T layer m PrincipalAt :=
-  principal_program t₀ T good layer m
+  principal_program (timing := OrdinaryRAM.Timing.direct) t₀ T good layer m
 
 #print axioms Seen.playStamped
 #print axioms Origin.observations

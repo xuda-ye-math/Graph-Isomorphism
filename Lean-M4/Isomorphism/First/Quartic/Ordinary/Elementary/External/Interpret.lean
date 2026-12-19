@@ -8,6 +8,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Visit
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -37,7 +39,7 @@ namespace Visit
 
 variable {α : Type} {Γ : Formula.Context α}
 
-private theorem relay (good : TableRAM.EnumerationComputes T) (z : α → Board)
+private theorem relay (good : TableRAM.EnumerationComputes T Timing.work) (z : α → Board)
     (A : ∀ i, (z i).s.Program (z i).b.M.Raw)
     (ha : ∀ i, (z i).plan = A i)
     (hr : (∀ i, (z i).s.valid (z i).plan) → Recorded Γ T z)
@@ -47,7 +49,7 @@ private theorem relay (good : TableRAM.EnumerationComputes T) (z : α → Board)
   rw [← funext ha] at hv ⊢
   exact (hr hv).play good g
 
-theorem play (good : TableRAM.EnumerationComputes T) (compute : PrincipalComputation T) (x : α → Visit)
+theorem play (good : TableRAM.EnumerationComputes T Timing.work) (compute : PrincipalComputation T) (x : α → Visit)
     (h : Fields Γ T (fun i => (x i).b)) :
     Plays Γ (fun i => (x i).b.log) (fun i => (x i).b.reply) := by
   apply h.play good

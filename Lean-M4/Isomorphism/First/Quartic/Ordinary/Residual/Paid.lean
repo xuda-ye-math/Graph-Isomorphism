@@ -12,6 +12,8 @@ choice of branches and the exact recursive results all come from
 the unmodified mixed execution. No charge is inserted at a child.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM

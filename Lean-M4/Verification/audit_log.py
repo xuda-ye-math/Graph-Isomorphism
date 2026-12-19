@@ -11,7 +11,10 @@ axiom_report = re.compile(
     r"^'(.+)' (?:depends on axioms:\s*\[([^\]]+)\]|does not depend on any axioms)$", re.M)
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 summaries = {
-    'Inventory': ['Checked both conditional enumeration routes and ', 'Checked the classification scope of '],
+    'SingleExponentialRouteAudit': ['anchors from the joint theorem alone,', 'factor applications.'],
+    'SingleExponentialPolicyAudit': ['implementation dependencies and all three selected chart sites.'],
+    'SingleExponentialOfCFSGAudit': ['Verified four exact applications under GI.CFSG alone and the installed solver.'],
+    'Inventory': ['Checked the single-exponential theorem, both enumeration routes and ', 'Checked the classification scope of '],
     'FactorAudit': ['Checked the internal factor deductions'],
     'CFSGCostAudit': ['project-local dependencies of GI.Enumeration.of_chief_formulas.'],
     'EnumerationJointCatalogueAudit': ['one shared triple in GI.enumeration_joint_of_cfsg.',

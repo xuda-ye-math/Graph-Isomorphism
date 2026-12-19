@@ -20,6 +20,8 @@ the nonprincipal routine introduces no additional execution premise.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -61,7 +63,7 @@ theorem active_of_arms (top : ActiveArm main ExternalAt) (linear : ActiveArm mai
   have h := ElementaryControl.Services.equations spec (Nat.le_trans (by decide : 1 ≤ 2) res.cap.two) rfl
   exact ⟨h.direct,h.copy⟩
 
-theorem active_of_tables (good : TableRAM.EnumerationComputes (activeTables main))
+theorem active_of_tables (good : TableRAM.EnumerationComputes (activeTables main) Timing.work)
     (top : ActiveArm main ExternalAt) (linear : ActiveArm main PrincipalAt) :
     ActiveRoutineExists main :=
   active_of_arms main top linear

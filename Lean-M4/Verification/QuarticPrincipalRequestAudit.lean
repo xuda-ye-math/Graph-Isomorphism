@@ -4,6 +4,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Request
 # Audit of the normalized request given the cells, top answer and probe
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalRequest
 
 open GI.RAM GI.RAM.Formula
@@ -29,4 +31,3 @@ theorem encoded {α : Type} {Γ : Formula.Context α} {u : α → Source}
 #print axioms encoded
 
 end GI.Verify.QuarticPrincipalRequest
-

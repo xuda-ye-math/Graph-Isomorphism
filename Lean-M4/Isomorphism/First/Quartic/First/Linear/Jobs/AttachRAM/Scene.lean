@@ -16,6 +16,8 @@ In particular the proof of the gate is not tested by the program.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.AttachRAM
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -77,7 +79,7 @@ end Scene
 
 structure Given {α : Type} (Γ : Formula.Context α) (x : α → Scene) : Prop where
   degree : Num Γ (fun i => (x i).q.d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (x i).q.d)
+  scale : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).q.d)
   data : Join.Data Γ (fun i => (x i).q)
 
 end GI.Quartic.Large.Linear.Jobs.AttachRAM

@@ -9,6 +9,8 @@ summands suffice for both preparations and the exact chart, so that
 same power pays for all of them.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 namespace GI.Vector.Affine.Job.Seed
 
 open GI.Faithful GI.Tables GI.Tables.Fixed.Recognition

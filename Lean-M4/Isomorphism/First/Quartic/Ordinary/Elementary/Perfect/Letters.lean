@@ -14,6 +14,8 @@ of the automorphism table come from the visible action of the loop.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -31,7 +33,7 @@ variable {α : Type} {Γ : Formula.Context α} {u : α → Source} (h : Fields �
 
 include h
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 
 include hw
 
@@ -50,7 +52,7 @@ theorem automorphism (j : ∀ i, (u i).w.Row) (hj : Num Γ (fun i => (j i).val))
     (fun i => (u i).aut (j i) (g i)) (fun i => (u i).conjugate (j i) (g i))
     (fun i => (u i).projects (j i) (g i)) h.seed.degree hd.1 (h.lifted j hj) hd.2
     (h.conjugate j hj g hg)
-  exact alphabetAction (h.catalogue j hj hw) (fun i => (u i).aut (j i) (g i)) z
+  exact (h.catalogue j hj hw).action (fun i => (u i).aut (j i) (g i)) z
 
 theorem letters (a : ∀ i, (u i).Orbit) (ha : Num Γ (fun i => (a i).val)) :
     Num Γ (fun i => (u i).w.orbitSize (u i).s.gamma (a i)) :=

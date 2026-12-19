@@ -11,6 +11,8 @@ The measure stored in the chart supplies the external question prefix.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -29,7 +31,7 @@ structure Running {α : Type} (Γ : Context α) (y : α → Site)
     {r : Tables.Rates} (T : ∀ d, 5 ≤ d → Tables.Reduction r d) : Prop where
   given : Given Γ (fun i => (y i).x)
   traverse : Traversal
-  table : TableRAM.EnumerationComputes T
+  table : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work
   rates : ∀ i, (y i).a.t.rates = r
   actual : ∀ i, HEq (y i).a.T (T (y i).x.d (y i).a.hd)
 

@@ -3,6 +3,8 @@ import GITheory.FPT.Classification
 import GITheory.FPT.Estimates
 import Isomorphism.Quartic.Model.Reduced.Active
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticPerfectAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

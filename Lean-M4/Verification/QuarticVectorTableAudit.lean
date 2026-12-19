@@ -5,6 +5,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Dispatch.Linear
 # Uniform projected execution, with the principal continuation still exposed
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticVectorTableAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -24,4 +26,3 @@ theorem remaining (main : GI.CFSG.Factors)
 #print axioms remaining
 
 end GI.Verification.QuarticVectorTableAudit
-

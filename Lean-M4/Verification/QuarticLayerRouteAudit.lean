@@ -8,6 +8,8 @@ A stronger check here omits that hypothesis. Only the decomposition
 of the chronological question list and the unused suffix are needed.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticLayerRoute
 
 open scoped IsMulCommutative GI.Faithful.Layer.Slice

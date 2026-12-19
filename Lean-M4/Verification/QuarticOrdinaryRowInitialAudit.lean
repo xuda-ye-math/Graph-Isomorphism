@@ -8,6 +8,8 @@ passed to the constructor. Its cost is already part of the replay
 estimate. There is no assumption about an external row oracle.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticOrdinaryRowInitialAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -30,4 +32,3 @@ theorem first (t : Raised.Plan) (T : ∀ d, 5 ≤ d → Tables.Reduction t.rates
 #print axioms first
 
 end GI.Verification.QuarticOrdinaryRowInitialAudit
-

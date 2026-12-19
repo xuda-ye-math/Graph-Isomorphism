@@ -1,15 +1,18 @@
+import Isomorphism.SingleExponential.Ordinary.Radical.Bound
 import GITheory.Bound.Enumeration.Scale
-import Isomorphism.SingleExponential.Ordinary.Radical.Selection
 import GIMachine.First.Affine.Chart.Locate.Branch.Arithmetic
 
 /-!
 # Removing only the kernel of the induced action
 
 The normal closures and the lifted marker use the input kernel and roots.
-The larger allowance still suffices to run the adjusted presentation.
+The short invocation bounds the orbit of the lifted marker, preserving
+the ordered transversal without traversing the original large orbit.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical
 
@@ -25,7 +28,8 @@ variable {α : Type} {Γ : Context α} {u : α → Section}
 structure Input (Γ : Context α) (u : α → Section) : Prop where
   degree : Num Γ (fun i => (u i).v.n)
   parameter : Num Γ (fun i => (u i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (u i).d)
+  scale : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (u i).d)
+  large : ∀ i, 5 ≤ (u i).d
   roots : PermList Γ (fun i => (u i).s.map (u i).v.act)
   kernel : PermList Γ (fun i => (u i).t.map (u i).v.act)
   seed : Scan.Table Γ (fun i => (u i).v.act (u i).a)
@@ -52,17 +56,21 @@ theorem compare :
   rw [← (u (e j)).compare (g j) (z j)]
   simp only [map_mul,map_inv]
 
-theorem cap : Num Γ (fun i => (u i).cap) := by
-  have k := Locate.Branch.factorial h.scale h.parameter
+theorem cap (he : timing.method = .direct) : Num Γ (fun i => (u i).cap) := by
+  have hw := h.scale
+  unfold GI.Quartic.OrdinaryRAM.Timing.work at hw
+  rw [he] at hw
+  change Num Γ (fun i => GI.Enumeration.workScale (u i).d) at hw
+  have k := Locate.Branch.factorial hw h.parameter
   apply ((h.degree.mul h.degree).mul k).congr
   intro i
   rw [min_eq_right (GI.Enumeration.factorial_le_work (u i).d)]
   rw [Section.cap,Atoms.budget,(u i).v.size,pow_two]
 
-theorem given : Given Γ (v := fun i => (u i).v) (fun i => (u i).roster) := by
+theorem given (he : timing.method = .direct) : Given Γ (v := fun i => (u i).v) (fun i => (u i).roster) := by
   refine ⟨h.degree,?_,h.compare⟩
   exact Seed.stages (X := fun i => (u i).Y) (fun i => (u i).σ) (fun i => (u i).x)
-    (fun i => (u i).v.act) (fun i => (u i).s) h.degree h.cap h.roots
+    (fun i => (u i).v.act) (fun i => (u i).s) h.degree (h.cap he) h.roots
     (fun i => (Atoms.complete (u i).v.D (u i).π (u i).onto (u i).s (u i).t
       (u i).ker (u i).a (u i).simple (u i).perfect (u i).bounded).1) h.compare
 
@@ -71,16 +79,23 @@ theorem run (l : ∀ i, List (u i).v.G) (hl : PermList Γ (fun i => (l i).map (u
       (u i).t (u i).ker (u i).a (u i).simple (u i).perfect (u i).bounded (l i)).map
       (u i).v.act) := by
   have hv : Visible Γ (fun i => (u i).frame) := ⟨h.degree,h.roots,h.kernel,h.seed⟩
-  exact (hv.adjusted.at_cap h.cap (fun i => (u i).adjusted.bound)).sifted l hl
+  cases e : timing.method with
+  | direct =>
+    exact (hv.adjusted.at_cap (h.cap e) (fun i => (u i).adjusted.bound)).sifted l hl
+  | chart main =>
+    have hw := h.scale
+    unfold GI.Quartic.OrdinaryRAM.Timing.work at hw
+    rw [e] at hw
+    exact hv.singleExponential (fun _ => main.aut.order) h.large hw l hl
 
 end Input
 end Orbit
 
 theorem centralizes : Centralizes := by
-  intro α Γ v L inst π hπ d s hs t ht a ha hp hg l degree param scale _ roots ker seed visible
+  intro α Γ v L inst π hπ d s hs t ht a ha hp hg l degree param scale large roots ker seed visible
   let u := fun i => Orbit.Section.mk (v i) (L i) (π i) (hπ i) (d i) (s i) (hs i)
     (t i) (ht i) (a i) (ha i) (hp i) (hg i)
-  have h : Orbit.Input Γ u := ⟨degree,param,scale,roots,ker,seed⟩
+  have h : Orbit.Input Γ u := ⟨degree,param,scale,large,roots,ker,seed⟩
   exact h.run l visible
 
 end GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical

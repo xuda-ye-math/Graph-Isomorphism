@@ -11,6 +11,8 @@ the row under the displayed permutation for the top.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -53,7 +55,7 @@ theorem chosen_entry (a : ∀ i, (u i).Orbit) (ha : Num Γ (fun i => (a i).val))
   exact (((h.actionColumn.element q hq).inv h.count).apply (j := a) ha).congr
     (fun i => congrArg Fin.val (RightAction.inv_toPerm_apply _ _ _))
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 theorem choose : Scan.Table Γ (fun i => (u i).fullChart ((u i).choose (q i))) := by

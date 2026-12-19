@@ -9,6 +9,8 @@ replay theorem. The traversal still needs the frame invariant on the
 tickets it reaches. The second check keeps that distinction explicit.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticLayerAffineAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

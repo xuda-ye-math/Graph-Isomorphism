@@ -1,0 +1,4 @@
+'GI.EmbedsSym.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.Maroti.SubsetCase.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.Maroti.AlmostSimpleCase.aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.Maroti.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]

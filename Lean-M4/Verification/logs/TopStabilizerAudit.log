@@ -1,0 +1,24 @@
+'GI.Verification.TopStabilizerAudit.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.TopStabilizerAudit.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.TopPrincipal.principal_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.TopPrincipal.principal_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.Action.RosterData.ambient_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.Action.RosterData.build' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.Action.Formal.compute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Vector.Affine.Frame.Coordinate.Chart.Action.Formal.kernel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Position.Batches.Mixed.Node.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.lineSolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.mixed_tariff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.localCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.useModels' depends on axioms: [propext, Classical.choice, Quot.sound]

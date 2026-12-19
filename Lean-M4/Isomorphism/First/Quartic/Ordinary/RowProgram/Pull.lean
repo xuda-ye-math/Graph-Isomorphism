@@ -10,6 +10,8 @@ necessary panel data from the root, and replaces only the saved state.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.Quartic.Aligned.Common

@@ -11,6 +11,8 @@ numbering as the mathematical projection of the row source.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image

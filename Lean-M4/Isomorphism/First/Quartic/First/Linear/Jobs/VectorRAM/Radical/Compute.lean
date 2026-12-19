@@ -6,6 +6,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Radical.Advance
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -42,10 +44,10 @@ theorem result : Nonprincipal.Given Γ (fun i => (p i).v) (fun i => (p i).result
 end Input
 
 theorem computes : Computes := by
-  intro α Γ v L inst π hπ d hg s hs test ht degree param scale _ roots visible
+  intro α Γ v L inst π hπ d hg s hs test ht degree param scale large roots visible
   let p := fun i => Problem.mk (v i) (L i) (π i) (hπ i) (d i) (hg i) (s i)
     (hs i) (test i) (ht i)
-  have h : Input Γ p := ⟨degree,param,scale,roots,visible⟩
+  have h : Input Γ p := ⟨degree,param,scale,large,roots,visible⟩
   exact h.result
 
 end GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical

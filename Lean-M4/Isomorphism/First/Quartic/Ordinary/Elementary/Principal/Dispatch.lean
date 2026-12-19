@@ -7,6 +7,10 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Linear
 # Semantics of the actual marked series in a live linear branch
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal

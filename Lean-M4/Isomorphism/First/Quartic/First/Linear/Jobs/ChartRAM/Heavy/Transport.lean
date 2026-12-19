@@ -4,12 +4,14 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.ChartRAM.Heavy.Move
 # Computing the letter inside the target factor
 
 Transport the target table along the conjugated source generators.
-Lifting the ordered roster through its original faithful action now
-gives the same roster in the target action. Comparing membership
+Lifting the sampled elements through its original faithful action now
+gives the same samples in the target action. Comparing membership
 on every entry identifies the transported letter.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM.Heavy
 
@@ -31,8 +33,8 @@ variable {α β : Type} {Γ : Formula.Context α} {v : α → Atom.View}
 
 include h ha
 
-theorem roster :
-    PermList Γ (fun i => (catalogue (v i) (F i) (h.src.bound i) (a i)).roster.map
+theorem samples :
+    PermList Γ (fun i => (catalogue (v i) (F i) (h.src.bound i) (a i)).samples.map
       (fun t => (Affine.Height.target ((D i).factors.item ((u i).move (a i)))).act
         ((u i).iso (a i) t))) := by
   let b := fun i => (u i).move (a i)
@@ -44,17 +46,17 @@ theorem roster :
   have z := h.src.data a ha
   exact Atom.Lift.transfer (G := fun i => (F i).Atom (a i))
     (fun i => (y i).act) (fun i => moved (v i) (u i) (a i)) (fun i => (y i).faithful)
-    (fun i => (F i).atomGens (a i)) (fun i => (catalogue (v i) (F i) (h.src.bound i) (a i)).roster)
+    (fun i => (F i).atomGens (a i)) (fun i => (catalogue (v i) (F i) (h.src.bound i) (a i)).samples)
     (fun i => (F i).atom_generated (a i)) z.length e.degree z.gens
     (Word.congr ht (fun i =>
       congrArg (Codec.permutation _).list.put (moved_map (v i) (u i) (a i)).symm))
-    z.roster
+    z.samples
 
 theorem letter (k : ∀ i, ((F i).alphabet (a i)).Index) (hk : Num Γ (fun i => (k i).val)) :
     Num Γ (fun i => (((u i).shift ⟨a i,k i⟩).2).val) :=
   (h.src.data a ha).transport
     (h.dst.data (fun i => (u i).move (a i)) (h.move a ha))
-    (fun i => (u i).iso (a i)) (h.roster a ha) k hk
+    (fun i => (u i).iso (a i)) (h.samples a ha) k hk
 
 end PassData
 end GI.Quartic.Large.Linear.Jobs.ChartRAM.Heavy

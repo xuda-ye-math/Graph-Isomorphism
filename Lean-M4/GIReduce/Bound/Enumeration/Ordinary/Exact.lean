@@ -5,6 +5,8 @@ import GIReduce.Bound.Quartic.Exact.Funding.Compare
 # Homogeneous call budgets and the exact residual solver
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Enumeration.Exact.Funding

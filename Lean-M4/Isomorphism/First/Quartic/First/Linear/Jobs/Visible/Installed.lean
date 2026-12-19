@@ -45,6 +45,10 @@ theorem gate_price :
   rw [vectorPower_eq _ base _ 0] at h
   exact pay N q hn h
 
+section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 theorem gated_cases :
     ∃ A b : ℕ, ∀ (main : GI.CFSG.Factors)
       (code : Jobs.Kind → Block) (C r d : ℕ) (hd : 5 ≤ d)
@@ -91,6 +95,12 @@ theorem remaining_of_live
   refine ⟨C,rows,active,?_⟩
   intro d hd a N hn
   exact paid main B.extra B.coefficient B.exponent d hd a N hn (extra d hd a N hn)
+
+end
+
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
+variable (main : GI.CFSG.Factors) (B : Routines)
 
 /-- The only auxiliary jobs that still require a routine are the live
 ones. The two ordinary assumptions here are the unmodified installed

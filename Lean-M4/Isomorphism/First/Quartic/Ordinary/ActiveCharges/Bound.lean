@@ -13,6 +13,8 @@ two fixed exponents of these bounds enter the final estimate.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular
 
 open GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame

@@ -12,14 +12,17 @@ cover the final partially processed layer.
 
 namespace GI.Quartic.Large.Linear.Engine
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.RAM.First.Cap GI.Faithful
 
 namespace Sample
 
 variable (x : Sample)
 
+/-- Pair storage uses the input measure alone, independently of either list cutoff. -/
 def pairLimit :=
-  let b := x.cap^108
+  let b := (x.j.measure^13)^108
   let p := Payload.permBound x.j.degree
   b+1+b*(p+p)+(p+p)+1
 
@@ -42,7 +45,7 @@ theorem pair_limit (z : x.t.Pairs) (hz : x.short z) :
   cases he : z.answer with
   | none => exact Nat.succ_le_succ (Nat.zero_le _)
   | some a =>
-    have h := (hz a he).trans (Nat.pow_le_pow_left (Layer.large x.t le_rfl) 108)
+    have h := (hz a he).trans (Nat.pow_le_pow_left (x.j.single_size x.hd) 108)
     have hm := c.list_length_le (a.generators.map x.twin) (p+p) (by
       intro _ hg
       obtain ⟨g,_,rfl⟩ := List.mem_map.mp hg
@@ -55,7 +58,7 @@ theorem pair_limit (z : x.t.Pairs) (hz : x.short z) :
 
 end Sample
 
-variable {α : Type} {Γ : Context α} {x : α → Sample} (h : Given Γ x)
+variable {α : Type} {Γ : Context α} {x : α → Sample} (h : Given Γ x phase)
 
 include h
 
@@ -67,7 +70,7 @@ theorem Given.listBound : Num Γ (fun i => Payload.listBound (x i).j.degree) :=
 
 theorem Given.pairLimit : Num Γ (fun i => (x i).pairLimit) := by
   have p := h.permBound.add h.permBound
-  have b := fixed_power h.cap 108
+  have b := fixed_power (fixed_power h.measure 13) 108
   exact (((b.add (Num.const _ 1)).add (b.mul p)).add p).add (Num.const _ 1)
 
 end GI.Quartic.Large.Linear.Engine

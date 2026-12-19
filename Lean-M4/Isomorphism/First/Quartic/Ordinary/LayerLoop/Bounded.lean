@@ -8,6 +8,8 @@ the caller's saved word. Composition changes only the numerical charge,
 leaving the code, the register layout and the ordered calls unchanged.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular
 
 open GI.RAM GI.Tasks

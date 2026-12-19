@@ -9,6 +9,10 @@ Liveness records the precise original structural request. In particular
 no interval hypothesis is required for unreached jobs.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl

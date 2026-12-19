@@ -12,10 +12,12 @@ need not describe the original upper endpoint.
 
 namespace GI.Quartic.Large.Linear.Engine.Slices
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Layer
 
 variable {α : Type} {Γ : Context α} {x : α → Sample} {B U : ∀ i, (x i).Slice}
-    (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U)
+    (hx : Given Γ x phase) (hb : At Γ x B) (hu : At Γ x U)
 
 include hx in
 theorem data : First.Quartic.Inflation.Plan.Data Γ (fun i => (x i).t.J) :=

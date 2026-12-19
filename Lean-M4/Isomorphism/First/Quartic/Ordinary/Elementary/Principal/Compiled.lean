@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Sessions
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
@@ -54,12 +56,12 @@ theorem fitted (u : Session T) :
       u.origin.a.visible.reply u.origin.a.P u.origin.a.f u.origin.a.node q)) =
         u.origin.message from rfl)
 
-theorem complete (t₀ : Raised.Plan) (good : TableRAM.EnumerationComputes T)
+theorem complete (t₀ : Raised.Plan) (good : TableRAM.EnumerationComputes T Timing.work)
     (layer : Routine) (m : ℕ) :
     ∃ r : Routine, ∀ (u : Session T) (N : ℕ),
       Cost.Resources u.origin.a layer N →
       Cost.Charge u.origin.a t₀ layer N → Scheduled u.origin m layer N r := by
-  obtain ⟨r,run⟩ := @Cost.PlaysOn.compile.{2,1} (Session T) (@sample ρ T) (plays good) m t₀ layer
+  obtain ⟨r,run⟩ := @Cost.PlaysOn.compile.{2,1} _ _ (Session T) (@sample _ _ ρ T) (plays good) m t₀ layer
   refine ⟨r,?_⟩
   intro u N res bill
   have exec := @run u u.origin.Event u.origin.issued (u.origin.a.visible.ask u.origin.a.node)

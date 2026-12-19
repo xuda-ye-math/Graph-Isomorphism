@@ -26,6 +26,8 @@ variable {d p a : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]
     (A : N.VectorPair → Query (fun u : F.Request c => u.val.Reply) N.Raw)
     (x : GI.Vector.Affine.Job N)
 
+variable [method : Seed.Policy d]
+
 def decideCase (o : x.Screen (cap j hd)) : Query (fun u : F.Request c => u.val.Reply) N.Raw :=
   match o.out with
   | .inl z => .done z.answer
@@ -35,7 +37,7 @@ def decideCase (o : x.Screen (cap j hd)) : Query (fun u : F.Request c => u.val.R
   | .inr (.perfect w hn,_) => perfect hg hz ht H T h hs hn w
 
 def scanFee (o : x.Screen (cap j hd)) :=
-  N.orbitFee (cap j hd) + N.originFee + (o.rounds + o.sections)
+  N.orbitFee (scanAllowance j hd) + N.originFee + (o.rounds + o.sections)
 
 def simple : Query (fun u : F.Request c => u.val.Reply) N.Raw :=
   let o := x.screen (cap j hd) hs
@@ -61,16 +63,16 @@ theorem simple_good (hT : T.Correct) (hp : T.Priced)
     | perfect w hn => exact perfect_good _ _ _ _ _ _ _ _ _ _ hT hp hf
 
 include hz in
-omit [DecidableEq P] in
+omit [DecidableEq P] method in
 theorem scan_price (o : x.Screen (cap j hd)) :
-    scanFee x o ≤ cap j hd ^ 30 := by
-  have hx : (j.single hd).measure ≤ cap j hd := Nat.le_mul_of_pos_left _ (Scales.mk d).F_pos
+    scanFee x o ≤ scanAllowance j hd ^ 30 := by
+  have hx : (j.single hd).measure ≤ scanAllowance j hd := Nat.le_mul_of_pos_left _ (Scales.mk d).F_pos
   have h := hz.large
-  have h₂ : 2 ≤ cap j hd := by omega
+  have h₂ : 2 ≤ scanAllowance j hd := by omega
   have hP := Nat.pow_le_pow_left (hz.degree.trans (Nat.pow_le_pow_left hx 6)) 2
   rw [← pow_mul] at hP
   have hr := o.length.trans hP
-  have ht := o.bound.trans (Size.mul hr (Size.plus h₂ hP (Size.one (by omega : 1 ≤ cap j hd))))
+  have ht := o.bound.trans (Size.mul hr (Size.plus h₂ hP (Size.one (by omega : 1 ≤ scanAllowance j hd))))
   exact Size.plus h₂ (Size.plus h₂ (GI.Vector.Affine.Frame.orbit_fee hz)
     (GI.Vector.Affine.Frame.origin_fee hz)) (Size.plus h₂ hr ht)
 

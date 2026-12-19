@@ -13,6 +13,8 @@ the projected board coset back to the original action.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -109,7 +111,7 @@ theorem run : Plays Γ (fun i => (a i).log) (fun i => (a i).word) := by
 end Known
 
 theorem Stage.run (a : α → Stage) (rates : ∀ i, (a i).t.rates = r)
-    (run : TableRAM.EnumerationComputes T)
+    (run : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work)
     (actual : ∀ i, HEq (a i).S.tables (T (a i).x.d (a i).hd))
     (given : Given Γ (fun i => (a i).x))
     (header : Word Γ (fun i => (a i).header))

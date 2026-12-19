@@ -11,6 +11,8 @@ select the affine call and its restoration.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Cursor
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Image GI.RAM.Quartic.Aligned.Common

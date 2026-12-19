@@ -7,6 +7,8 @@ import GIMachine.First.Atom.Strip.Iterate
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Visible
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -38,7 +40,7 @@ theorem current {n : α → ℕ} (hn : Num Γ n) :
   have k : Input Δ (fun z => p z.1) := h.pull Prod.fst some (fun _ _ => rfl)
   have step : Word Δ (fun z => w z.1 (z.2 + 1)) := by
     have old : Word Δ (fun z => w z.1 z.2) := Word.input Δ none
-    have now := @forward (α × ℕ) Δ (fun z => p z.1) (fun z => (p z.1).state z.2) k old
+    have now := @forward _ _ (α × ℕ) Δ (fun z => p z.1) (fun z => (p z.1).state z.2) k old
     simp only [w,Problem.succ]
     exact now
   have hs : Num Γ (fun i => (p i).s.length) :=

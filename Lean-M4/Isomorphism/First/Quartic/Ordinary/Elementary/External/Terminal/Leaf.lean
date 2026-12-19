@@ -11,6 +11,8 @@ import Isomorphism.First.Quartic.Ordinary.Layers.Compose
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -68,8 +70,8 @@ theorem value_eq : Solvable.reply w.z.u
 variable {α : Type} {Γ : Formula.Context α} {r : Tables.Rates}
     {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
 
-theorem play (w : α → Leaf) (tables : TableRAM.EnumerationComputes T) (render : Renders)
-    (ready : Ready Γ T (fun i => (w i).s)) (shown : Shown Γ (fun i => (w i).z))
+theorem play (w : α → Leaf) (tables : TableRAM.EnumerationComputes T Timing.work) (render : RendersAt)
+    (ready : Ready Γ T (fun i => (w i).s)) (shown : ShownAt Γ (fun i => (w i).z))
     (hv : ∀ i, (w i).s.valid (w i).query) :
     Plays Γ (fun i => (w i).log) (fun i => (w i).value) := by
   have run := ready.table tables (fun i => (w i).L) (shown.packet render (fun i => (w i).hg))

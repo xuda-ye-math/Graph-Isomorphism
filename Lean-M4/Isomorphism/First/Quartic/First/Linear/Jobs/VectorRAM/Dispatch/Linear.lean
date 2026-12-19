@@ -10,6 +10,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Dispatch.Joined
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -24,7 +26,7 @@ variable (main : GI.CFSG.Factors)
 
 open VectorRAM.Endgame
 
-theorem vector_of_linear (compute : GI.Quartic.TableRAM.Lifted.Computes)
+theorem vector_of_linear (compute : GI.Quartic.TableRAM.Lifted.ComputesAt GI.Quartic.OrdinaryRAM.Timing.work)
     (linear : Screen.LinearStage (Scene.setup (main := main))) :
     ScriptFor main .vector :=
   vector_of_stages main linear (Screen.Grid.seed (Screen.Grid.computes main compute))

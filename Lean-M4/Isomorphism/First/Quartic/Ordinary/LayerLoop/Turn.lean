@@ -1,5 +1,5 @@
 import Isomorphism.First.Quartic.Ordinary.LayerLoop.Cursor
-import Isomorphism.First.Quartic.Ordinary.Startup.Program
+import GIMachine.Table.SingleExponential.Startup
 import Isomorphism.First.Quartic.First.Linear.Peel
 
 /-!
@@ -93,16 +93,22 @@ private theorem price (A b C e m n d r N : ℕ)
 theorem machine (k : ℕ) (next : Next ok) : Nonempty (Machine ok k) := by
   obtain ⟨p,_,⟨C,e,hC⟩,run⟩ := (Cursor.formula next).assign (Cursor.port k)
     (base := 33+k) (dst := 0) (by intro i; unfold Cursor.port; split_ifs <;> omega) (by omega)
-  let f := GI.Quartic.Large.Linear.Engine.Startup.block (k+1)
+  let f := TableScale.startup TableScale.work (k+1)
   refine ⟨⟨.seq (reverseTape k) (.seq f.code (.seq p (.seq (clear 2) (clear (32+k))))),
     f.A+C+30,1+f.b+e,?_⟩⟩
   intro j s hs hd
   have head := reverseTape_linear k s hs j.source.v j.pre
-  have boot := f.run j.source.d j.source.hd _ (j.available hs)
-    (by rw [State.set_other _ (by omega : 26 ≠ 32+k)]; exact hd) j.source.v []
-  rw [State.set_eq _ (show ((s.set (32+k) (tape j.pre)).set 0 j.source.v).reg 1 = [] by
-    rw [State.set_other _ (by decide : 1 ≠ 0)]
-    exact (j.available hs).1 _ (by decide))] at boot
+  have av := j.available hs
+  let start := (s.set (32+k) (tape j.pre)).set 0 j.source.v
+  have boot := f.run j.source.d start
+    (by unfold start; rw [State.set_other _ (by decide : 26 ≠ 0),
+      State.set_other _ (by omega : 26 ≠ 32+k)]; exact hd)
+    (av.1 2 (by decide)) (av.1 3 (by decide)) (av.1 4 (by decide))
+    (by
+      intro i hi
+      unfold start
+      rw [State.set_other _ (by omega : i ≠ 0)]
+      exact av.2 i (by omega))
   have step := run (j.ready k s) j _ (j.inputs k hd) j.sizes
     (by change j.source.v.length ≤ _; exact j.sizes 0) (j.free hs)
   apply (head.seq (boot.seq ((step.mono (hC _)).seq (j.release hs)))).mono
@@ -112,6 +118,7 @@ theorem machine (k : ℕ) (next : Next ok) : Nonempty (Machine ok k) := by
     omega
   · exact (show (tape j.pre).length ≤ j.source.total - 1 from j.sizes 1).trans (Nat.sub_le _ _)
   unfold total scale
+  rw [TableScale.work_value]
   omega
 
 end GI.Quartic.OrdinaryRAM.Regular.Layers.Source

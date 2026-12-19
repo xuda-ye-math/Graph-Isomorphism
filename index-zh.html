@@ -59,7 +59,7 @@ window.MathJax = {
     <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 360 页</small></a>
     <a class="poster" href="Poster/poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M8 6h8M8 10h3v4H8zM14 10h2m-2 4h2M8 18h8"/></svg>海报 <small>PDF · A0</small></a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
-    <a href="Lean-M3/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M3 证明</a>
+    <a href="Lean-M4/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M4 证明</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
   <p class="fine">相关论文 · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">排除拓扑子式的图同构问题</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude">项目仓库</a></p>
@@ -74,8 +74,8 @@ window.MathJax = {
 </section>
 
 <section class="status" aria-labelledby="formal">
-  <h2 class="label" id="formal">Lean 4 · M3 已完成 <a href="#lean">复验 M3 ↓</a></h2>
-  <p>在有限单群分类定理（CFSG）的前提下，Lean 已验证同构判定和同构映射构造的时间界 $2^{O(d\log(d+2))}(n+2)^{O(1)}$，达到<a href="Paper/main.pdf#page=202">定理 12.11</a> 的度数依赖。<strong>论文中更强的时间界和两个完整自同构群的恢复仍有待形式化。</strong></p>
+  <h2 class="label" id="formal">Lean 4 · M4 已完成 <a href="#lean">复验 M4 ↓</a></h2>
+  <p>在有限单群分类定理（CFSG）的前提下，Lean 已验证同构判定和同构映射构造的时间界 $T(n,d)\le 2^{a d}(n+2)^b$，达到<a href="Paper/main.pdf#page=264">定理 16.14</a> 的单指数界。<strong>定理 1 中更强的时间界，以及两个完整自同构群的生成集构造，仍有待形式化。</strong></p>
 </section>
 
 <h2 id="guide">证明导读</h2>
@@ -144,32 +144,32 @@ window.MathJax = {
     <img src="assets/proof-graph.webp" width="936" height="622" alt="证明提纲的依赖图" loading="lazy">
     <div><strong>交互式证明提纲</strong><span>76 个编号文件收录 489 个数学条目，另有 35 条参考文献。箭头从前置结论指向由它推出的结果。</span></div>
   </a>
-  <a class="card" href="Lean-M3/dependencies.html#proof/Main">
-    <img src="assets/lean-graph.webp?v=m3" width="936" height="622" alt="Lean M3 证明的依赖图" loading="lazy">
-    <div><strong>Lean M3 证明</strong><span>沿 36 个证明步骤查看从分类假设到程序构造和比特开销的推导，也可浏览 9,067 个相关模块的导入关系。</span></div>
+  <a class="card" href="Lean-M4/dependencies.html#proof/Main">
+    <img src="assets/lean-graph.webp?v=m4" width="936" height="622" alt="Lean M4 证明的依赖图" loading="lazy">
+    <div><strong>Lean M4 证明</strong><span>沿 42 个证明步骤查看从分类假设到程序构造和比特开销的推导，也可浏览 10,675 个相关模块的导入关系。</span></div>
   </a>
 </div>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">各章源码与编译说明</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">提纲与论文对照</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Poster/poster.tex">海报源码</a> · <a href="#cite">引用格式</a></p>
 
-<h2 id="lean">复验 Lean M3</h2>
-<p><code>GI.enumeration_joint_of_cfsg</code> 的唯一数学前提是 <code>GI.CFSG</code>，即每个有限单群都同构于指定清单中的某个群。定理同时给出图同构的数学规格和比特 RAM 解释器的运行保证。两者共用一个程序和两个绝对常数 $a,b$。</p>
-<p>程序只读取两个图的邻接表。同构时输出一个同构映射，不同构时输出单个比特 0。取两图中最长邻接表的长度为 $d$，对数以 2 为底。读入、计算和输出合计至多需要 $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ 次比特操作。</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60">联合定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/GITheory/FPT/Classification.lean#L20">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Isomorphism/Enumeration/Evaluator.lean">比特 RAM 规格</a></p>
+<h2 id="lean">复验 Lean M4</h2>
+<p><code>GI.single_exponential_joint_of_cfsg</code> 的唯一数学前提是 <code>GI.CFSG</code>，即每个有限单群都同构于指定清单中的某个群。定理同时给出图同构的数学规格和比特 RAM 解释器的运行保证。两者共用一个程序和两个绝对常数 $a,b$。</p>
+<p>程序只读取两图的邻接表。同构时输出一个同构映射，不同构时输出单个比特 0。无论 $d$ 是给定的公共度数上界，还是两图中最长邻接表的长度，读入、计算和输出的总比特开销都满足 $T(n,d)\le 2^{a d}(n+2)^b$。</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61">联合定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/GITheory/FPT/Classification.lean#L20">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Isomorphism/SingleExponential/Evaluator.lean">比特 RAM 规格</a></p>
 <p>安装 Elan 后，在仓库根目录运行以下命令。项目固定使用 Lean 4.36.0。首次构建时，第二条命令会下载 Mathlib 的编译缓存。</p>
-<pre class="verify-commands">cd Lean-M3
+<pre class="verify-commands">cd Lean-M4
 lake exe cache get
 LEAN_NUM_THREADS=2 lake --wfail build \
-  Isomorphism.Enumeration.OfCFSG
+  Isomorphism.SingleExponential.OfCFSG
 lake env lean -j2 -DwarningAsError=true \
   --stdin &lt;&lt;'LEAN'
-<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.Enumeration.OfCFSG</span>
-<span class="kw">#check</span> <span class="name">GI.enumeration_joint_of_cfsg</span>
+<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.SingleExponential.OfCFSG</span>
+<span class="kw">#check</span> <span class="name">GI.single_exponential_joint_of_cfsg</span>
 <span class="kw">#print</span> <span class="name">GI.CFSG</span>
-<span class="kw">#print axioms</span> <span class="name">GI.enumeration_joint_of_cfsg</span></code>
+<span class="kw">#print axioms</span> <span class="name">GI.single_exponential_joint_of_cfsg</span></code>
 LEAN</pre>
 <p>先看 <code>#check</code> 输出的定理类型。其中 <code>(h : GI.CFSG)</code> 是定理的显式前提，下一条命令展开其定义。<code>#print axioms</code> 只列出 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。显式前提不会出现在这份公理列表里。</p>
-<p>清空项目缓存后，全部 9,788 个模块编译成功，477 项检查全部通过。Lean 内核重新检查了全部 113,603 个定理证明体。</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Verification/Expected.log">预期输出</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/README.md#verification">完整复验步骤</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Logs/M3-Build.log">编译日志</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Logs/M3-Replay.log">内核重放</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Logs/README.md">全部记录</a></p>
+<p>清空项目缓存后，全部 11,370 个模块编译成功，495 项检查全部通过。Lean 内核重新检查了全部 132,413 个定理证明体。</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Verification/Expected.log">预期输出</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/README.md#verification">完整复验步骤</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Logs/M4-Build.log">编译日志</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Logs/M4-Replay.log">内核重放</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Logs/README.md">全部记录</a></p>
 
 <h2 id="cite">引用</h2>
 <pre>@misc{YeChuLin2026,

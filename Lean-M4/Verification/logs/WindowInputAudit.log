@@ -1,0 +1,5 @@
+'GI.RAM.RunsTo.rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.WindowInput.lookupInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.WindowInput.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.WindowInput.convert_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.WindowInputAudit.packet' depends on axioms: [propext, Classical.choice, Quot.sound]

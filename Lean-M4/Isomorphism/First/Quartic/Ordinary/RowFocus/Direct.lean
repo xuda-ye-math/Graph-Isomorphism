@@ -12,6 +12,8 @@ the invocation header and the correctness of the actual answers.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.RowFocus
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image GI.RAM.First.Quartic.Inflation
@@ -54,10 +56,10 @@ structure Ports (Γ : Formula.Context α) (x : α → Port r)
     (T : ∀ d, 5 ≤ d → Tables.Reduction r d) : Prop where
   hd : ∀ i, 5 ≤ (x i).d
   actual : ∀ i, (x i).T = T (x i).d (hd i)
-  run : TableRAM.EnumerationComputes T
+  run : TableRAM.EnumerationComputes T Timing.work
   correct : ∀ i, (x i).T.Correct
   degree : Num Γ (fun i => (x i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  scale : Num Γ (fun i => Timing.work (x i).d)
   header : Word Γ (fun i => (x i).header)
   good : ∀ i (q : (x i).Task), q.val.Good ((x i).f q)
 

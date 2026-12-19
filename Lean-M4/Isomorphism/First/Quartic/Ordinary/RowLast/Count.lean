@@ -14,6 +14,8 @@ cancelled from the accounting inequality.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Last
@@ -74,7 +76,7 @@ theorem total_count :
 
 theorem local_count :
     v.issues.length ≤ Raised.Late.calls (lateTable t) v.a.j :=
-  @Events.cancel v.site (v.view v.initial) (v.finish v.x.arrived)
+  @Events.cancel _ _ v.site (v.view v.initial) (v.finish v.x.arrived)
     (Raised.Late.calls (lateTable t) v.a.j) v.issues v.trace v.total_count (v.last_count v.x.arrived)
 
 end Visit

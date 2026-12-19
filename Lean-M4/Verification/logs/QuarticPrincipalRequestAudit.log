@@ -1,0 +1,13 @@
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Fields.invisible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Cells.packed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Cells.allowed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal.Cells.restored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verify.QuarticPrincipalRequest.encoded' depends on axioms: [propext, Classical.choice, Quot.sound]

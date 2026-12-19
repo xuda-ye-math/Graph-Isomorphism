@@ -8,6 +8,10 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Perfect.Grid.Promotion
 # Installing the unpromoted service at the actual occurrence
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

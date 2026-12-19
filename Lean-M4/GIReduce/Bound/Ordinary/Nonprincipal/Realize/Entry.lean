@@ -38,6 +38,8 @@ variable {p d a : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]
 theorem orbitFrame_class : GammaHat d (w.orbitFrame s O hs hn).G :=
   w.orbitPermImage_class s O
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def localOrbitQuery :
     Query (fun u : F.Request c => u.val.Reply) (w.orbitFrame s O hs hn).Raw :=
   OrbitSolver.solve (w.orbitFrame_class s hs hn O)

@@ -4,8 +4,9 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Cells
 /-!
 # Traversal of the numbered hierarchy
 
-The only numeric inputs beside the packet are the degree and its
-enumeration scale. The fold is still bounded by the initial row count.
+At entry, compute the request scale once by capped powering. Every
+row uses this value with the same degree. The initial row count
+bounds the fold.
 At a stage it computes each pair in the original order, then installs the
 entire resulting matrix together with its induced action.
 -/
@@ -20,7 +21,7 @@ variable {α β : Type} {Γ : Context α} {x : α → Session} {k : ℕ} {r : Ra
 
 structure EnumerationHeader (Γ : Context α) (x : α → Session) : Prop where
   degree : Num Γ (fun i => (x i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  scale : Num Γ (fun i => GI.Enumeration.requestScale (x i).d)
   input : Word Γ (fun i => (x i).input)
 
 theorem EnumerationHeader.weaken (h : EnumerationHeader Γ x) {Δ : Context β} {e : β → α}
@@ -43,8 +44,10 @@ def EnumerationTransitiveRuns : Prop :=
     Ready Γ x (fun i => (b i).solve (hd i) (U i)) →
     Executes Γ x (fun i => (b i).solve (hd i) (U i))
 
-theorem enumerationReduction (price : ∀ d hd, (M d hd).Priced) (row : EnumerationTransitiveRuns M) :
-    EnumerationComputes (fun d hd => (M d hd).reduction ((by decide : 1 ≤ 5).trans hd)) where
+theorem enumerationReductionAt {work : ℕ → ℕ} {b : ℕ}
+    (bound : ∀ d, 5 ≤ d → GI.Enumeration.requestScale d ≤ work d ^ b)
+    (price : ∀ d hd, (M d hd).Priced) (row : EnumerationTransitiveRuns M) :
+    EnumerationComputes (fun d hd => (M d hd).reduction ((by decide : 1 ≤ 5).trans hd)) work where
   priced d hd := (M d hd).reduction_priced _ (price d hd)
   execute := by
     intro α Γ x U hd rate actual degree scale input valid port
@@ -54,7 +57,9 @@ theorem enumerationReduction (price : ∀ d hd, (M d hd).Priced) (row : Enumerat
     obtain ⟨base,hn⟩ := read (x := x) input
     have top : Ready Γ x (fun i => (U i).expand (x i).R (x i).t) :=
       ⟨base,port,valid⟩
-    have data : EnumerationHeader Γ y := ⟨degree,scale,input⟩
+    have request := First.Cap.capped (First.Cap.fixed_power scale b) (First.Cap.square degree)
+    have data : EnumerationHeader Γ y :=
+      ⟨degree,request.congr (fun i => min_eq_right (bound _ (hd i))),input⟩
     apply Executes.outside rate h m U actual
     apply combine (x := y) h (fun i => (m i).orbitCalls (h i) (x i).R (x i).t)
       hn (Ready.inside rate h m U actual top)
@@ -63,6 +68,11 @@ theorem enumerationReduction (price : ∀ d hd, (M d hd).Priced) (row : Enumerat
     exact row (fun i => y (e i)) (fun i => hd (e i)) (fun i => m (e i))
       (fun _ => rfl) (fun _ => HEq.rfl) info
       (fun i => (y (e i)).initial (j i)) (initialWord j info.input pos) ready
+
+theorem enumerationReduction (price : ∀ d hd, (M d hd).Priced) (row : EnumerationTransitiveRuns M) :
+    EnumerationComputes (fun d hd => (M d hd).reduction ((by decide : 1 ≤ 5).trans hd)) :=
+  enumerationReductionAt M (b := 1)
+    (fun _ hd => by rw [pow_one]; exact GI.Enumeration.request_le_work hd) price row
 
 end GI.Quartic.TableRAM
 

@@ -10,6 +10,8 @@ ordinary loop. The scale is not added to the caller's input and the
 block does not inspect results beyond the current transcript prefix.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Source
 
 open GI.RAM
@@ -40,7 +42,7 @@ theorem NextWide.compile {ok : Source → Prop} (next : NextWide ok) (m : ℕ) :
     ∃ r : Routine, ∀ x : Source, ok x → ∀ {X : Type*} (l : List X) (u v : X → Bits),
       l.map (fun q => (u q,v q)) = x.log →
       ∃ n, Eval (schedule m x.d u v) r.code (slot x.v) (slot x.answer) l n ∧
-        n ≤ r.fee (2+x.d+(Scales.mk x.d).F+GI.Enumeration.workScale x.d+x.v.length+x.log.length+
+        n ≤ r.fee (2+x.d+(Scales.mk x.d).W+Timing.work x.d+x.v.length+x.log.length+
           (tape x.log).length) := by
   obtain ⟨p,A,b,start⟩ := prepend m
   obtain ⟨r,run⟩ := Next.compile (ok := paddedOk ok) (NextWide.next next) m

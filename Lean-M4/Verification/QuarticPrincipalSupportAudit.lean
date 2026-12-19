@@ -4,6 +4,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Restricted
 # Audit of support recovery and indexed comparison generation
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalSupport
 
 open GI.RAM GI.RAM.Formula

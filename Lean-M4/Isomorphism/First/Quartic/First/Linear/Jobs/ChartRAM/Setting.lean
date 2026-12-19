@@ -15,6 +15,8 @@ not supply any further data to the RAM.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -112,7 +114,7 @@ end Setting
 structure Given {α : Type} (Γ : Context α) (x : α → Setting) : Prop where
   data : Data Γ (fun i => (x i).X)
   degree : Num Γ (fun i => (x i).d)
-  work : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  work : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).d)
 
 namespace Given
 

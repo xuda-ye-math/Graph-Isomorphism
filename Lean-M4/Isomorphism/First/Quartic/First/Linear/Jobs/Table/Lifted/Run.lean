@@ -40,8 +40,8 @@ theorem handles (sound : ∀ i, (x i).sound) (port : Ports Γ x) :
     (fun i => sound _ _ (reached (f i))) (word.reindex f) response
   exact h.congr fun i => ((X (f i)).response_eq (sound _) (q (f i)) (active (f i))).symm
 
-theorem run (compute : Computes) (degree : Num Γ (fun i => (x i).d))
-    (scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+theorem run {work : ℕ → ℕ} (compute : ComputesAt work) (degree : Num Γ (fun i => (x i).d))
+    (scale : Num Γ (fun i => work (x i).d))
     (input : Word Γ (fun i => ((x i).t.packet (x i).R).encode))
     (sound : ∀ i, (x i).sound) (port : Ports Γ x) :
     Plays Γ (fun i => (x i).log) (fun i => (x i).answer) :=

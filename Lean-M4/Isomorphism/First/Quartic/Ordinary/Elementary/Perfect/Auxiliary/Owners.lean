@@ -11,6 +11,8 @@ same one-based convention as permutation entries.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -76,7 +78,7 @@ theorem headerSlots :
       Jobs.slot (u i).direct (some a))) :=
   Word.congr (Scan.Table.identity h.count) fun i => (u i).slot_header
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 theorem owners :

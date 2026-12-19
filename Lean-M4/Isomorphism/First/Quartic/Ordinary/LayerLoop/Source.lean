@@ -24,7 +24,7 @@ def Source.Next (ok : Source → Prop) : Prop :=
   ∀ {α : Type} {Γ : Formula.Context α} {x : α → Source}
     (pre rem : α → List (Bits × Bits)),
     (∀ i, ok (x i)) → (∀ i, pre i ++ rem i = (x i).log) →
-    Num Γ (fun i => (x i).d) → Num Γ (fun i => (Scales.mk (x i).d).F) →
+    Num Γ (fun i => (x i).d) → Num Γ (fun i => (Scales.mk (x i).d).W) →
     Word Γ (fun i => (x i).v) → Word Γ (fun i => tape (pre i)) →
     Word Γ (fun i => event (x i).answer (rem i))
 

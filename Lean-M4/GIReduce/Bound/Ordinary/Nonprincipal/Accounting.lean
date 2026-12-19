@@ -10,6 +10,8 @@ there is at most one preliminary question, its fourth power therefore
 costs at most sixteen times the fourth power of the equation mass.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Task

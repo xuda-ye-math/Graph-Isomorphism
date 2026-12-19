@@ -15,7 +15,7 @@ between a statement and its anchor still requires the indicated audit.
 open Lean
 
 -- A closed definition describes the intermediate factor hypothesis.
--- The two reductions from classification remain conditional.
+-- The reductions from classification remain conditional.
 private def endpointRows : List (String × Name × String) :=
   [("SingleExponentialSpec", `GI.uniform_single_exponential_iff_rows, "closed"),
    ("SingleExponentialFactor", `GI.single_exponential_factor, "closed"),
@@ -31,9 +31,27 @@ private def endpointRows : List (String × Name × String) :=
    ("SingleExponentialFirst", `GI.SingleExponential.Table.reduction_metered, "conditional"),
    ("SingleExponentialForest", `GI.Auxiliary.SingleExponential.Forest.Tree.Path.normalize, "closed"),
    ("SingleExponentialDelay", `GI.Auxiliary.SingleExponential.Recursion.Delay.saving, "closed"),
+   ("SingleExponentialSmallTable", `GI.RAM.Auxiliary.SingleExponential.SmallTable.Visible.physical, "closed"),
+   ("SingleExponentialResidue", `GI.RAM.Auxiliary.SingleExponential.Double.Site.Prepared.Reduction.Engine.firstReport, "conditional"),
+   ("SingleExponentialLayer", `GI.RAM.Auxiliary.SingleExponential.Double.Site.Prepared.Reduction.Engine.higherReport, "conditional"),
+   ("SingleExponentialPhysical", `GI.SingleExponential.physical_components, "conditional"),
+   ("SingleExponentialFromComponents", `GI.SingleExponential.of_component_engine, "conditional"),
    ("SingleExponentialSpan", `GI.RAM.Auxiliary.SingleExponential.Double.Realizes.physical, "conditional"),
-   ("SingleExponentialFromSpan", `GI.SingleExponential.of_ordinary_auxiliary, "conditional"),
+   ("SingleExponentialVisit", `GI.RAM.Auxiliary.SingleExponential.Double.Site.Prepared.Tests.physical, "conditional"),
+   ("SingleExponentialDouble", `GI.RAM.Auxiliary.SingleExponential.Double.Site.Process.physical, "conditional"),
+   ("SingleExponentialOrdinary", `GI.SingleExponential.Frames.installed_resources, "conditional"),
+   ("SingleExponentialFromSpan", `GI.SingleExponential.of_physical_auxiliary, "conditional"),
    ("SingleExponentialAssembly", `GI.SingleExponential.of_ordinary_affine, "conditional"),
+   ("SingleExponentialComponentEngine", `GI.SingleExponential.installedEngine_renders, "closed"),
+   ("SingleExponentialPencils", `GI.RAM.Auxiliary.SingleExponential.Components.Part.pencils_renders, "closed"),
+   ("SingleExponentialFieldBranches", `GI.RAM.Auxiliary.SingleExponential.Components.Arrows.pencilRead, "closed"),
+   ("SingleExponentialInstalled", `GI.SingleExponential.installedSolver_physical, "closed"),
+   ("SingleExponentialFactorBound", `GI.single_exponential_of_factors, "conditional"),
+   ("SingleExponentialModelsOnly", `GI.single_exponential_of_cfsg, "conditional"),
+   ("SingleExponentialExplicit", `GI.single_exponential_explicit_of_cfsg, "conditional"),
+   ("SingleExponentialRun", `GI.single_exponential_run_of_cfsg, "conditional"),
+   ("SingleExponentialRegression", `GI.single_exponential_regression_of_cfsg, "conditional"),
+   ("SingleExponentialMain", `GI.single_exponential_joint_of_cfsg, "conditional"),
    ("EnumerationSpec", `GI.uniform_enumeration_iff_rows, "closed"),
    ("EnumerationMeasured", `GI.Enumeration.iff_actual_rows, "closed"),
    ("EnumerationPadding", `GI.Enumeration.budget_internal, "closed"),
@@ -81,7 +99,8 @@ private def proofEdges (c : ConstantInfo) : Array Name := Id.run do
   | _ => return ds
 
 private def checkEndpoints (env : Environment) : Elab.Command.CommandElabM Unit := do
-  for n in [`GI.enumeration_main, `GI.enumeration_explicit, `GI.enumeration_run,
+  for n in [`GI.single_exponential_main, `GI.single_exponential_explicit,
+      `GI.single_exponential_run, `GI.enumeration_main, `GI.enumeration_explicit, `GI.enumeration_run,
       `GI.quartic_main, `GI.quartic_explicit, `GI.quartic_run] do
     if env.contains n then throwError "Review {n} before changing the conditional target"
   for n in [`GI.UniformSingleExponentialGI, `GI.UniformEnumerationGI, `GI.UniformQuarticGI, `GI.CFSG.Factors] do
@@ -89,6 +108,7 @@ private def checkEndpoints (env : Environment) : Elab.Command.CommandElabM Unit 
     unless d.levelParams.isEmpty && d.type == mkSort .zero && d.safety == .safe do
       throwError "Expected a closed proposition defining {n}"
   for (target, pointwise) in [
+      (`GI.single_exponential_joint_of_cfsg, `GI.SingleExponentialEvaluator.pointwise_iff),
       (`GI.enumeration_joint_of_cfsg, `GI.EnumerationEvaluator.pointwise_iff),
       (`GI.quartic_joint_of_cfsg, `GI.QuarticEvaluator.pointwise_iff)] do
     let some (.thmInfo main) := env.find? target |
@@ -122,7 +142,7 @@ private def checkEndpoints (env : Environment) : Elab.Command.CommandElabM Unit 
     for ax in ← collectAxioms n do
       unless allowed.contains ax do throwError "Unexpected axiom {ax} in {n}"
     pending := pending.push n
-  -- Include imported opaque values and recursor rules on both routes.
+  -- Include imported opaque values and recursor rules on all routes.
   let mut visited : Std.HashSet Name := {}
   while !pending.isEmpty do
     let n := pending.back!
@@ -136,7 +156,7 @@ private def checkEndpoints (env : Environment) : Elab.Command.CommandElabM Unit 
     if n == `GI.Simple.ExplicitClassification then throwError "Legacy classification premise"
     for dep in proofEdges c do
       if !visited.contains dep then pending := pending.push dep
-  logInfo m!"Checked both conditional enumeration routes and {visited.size} reachable declarations."
+  logInfo m!"Checked the single-exponential theorem, both enumeration routes and {visited.size} reachable declarations."
 
 run_cmd do
   let env ← getEnv
@@ -206,6 +226,24 @@ run_cmd do
       let some (.thmInfo t) := env.find? decl | throwError "Expected main theorem"
       unless decl == `GI.main && t.type == mkConst `GI.UniformGI && state == "closed" do
         throwError "The main theorem must have type GI.UniformGI without parameters"
+    if key == "SingleExponentialModelsOnly" then
+      let some (.thmInfo t) := env.find? decl | throwError "Expected a single-exponential theorem"
+      let .forallE _ arg body .default := t.type |
+        throwError "Expected one explicit classification assumption"
+      unless decl == `GI.single_exponential_of_cfsg && t.levelParams.isEmpty &&
+          arg == mkConst `GI.CFSG &&
+          body == mkConst `GI.UniformSingleExponentialGI && state == "conditional" do
+        throwError "Only GI.CFSG may precede GI.UniformSingleExponentialGI"
+    if key == "SingleExponentialExplicit" then
+      let some (.thmInfo t) := env.find? decl | throwError "Expected a theorem on exact budgets"
+      let some (.thmInfo norm) := env.find? `GI.UniformSingleExponentialGI.normalized |
+        throwError "Missing normalization theorem"
+      let .forallE _ src conclusion .default := norm.type | throwError "Missing normalization input"
+      let .forallE _ arg body .default := t.type | throwError "Missing classification input"
+      unless decl == `GI.single_exponential_explicit_of_cfsg && t.levelParams.isEmpty &&
+          src == mkConst `GI.UniformSingleExponentialGI && arg == mkConst `GI.CFSG &&
+          body == conclusion && body.isAppOf `Exists && state == "conditional" do
+        throwError "The normalized result must have exactly the GI.CFSG premise"
     if key == "EnumerationModelsOnly" then
       let some (.thmInfo t) := env.find? decl | throwError "Expected a enumeration theorem"
       let .forallE _ arg body .default := t.type |
@@ -296,8 +334,8 @@ run_cmd do
     if key == "Main" then
       if seen then throwError "Duplicate endpoint"
       seen := true
-      unless fields[6]!.toName == `GI.enumeration_joint_of_cfsg && state == "conditional" do
-        throwError "The current graph must end at the joint enumeration theorem"
+      unless fields[6]!.toName == `GI.single_exponential_joint_of_cfsg && state == "conditional" do
+        throwError "The current graph must end at the joint single-exponential theorem"
     if key == "Classification" then
       unless state == "hypothesis" && fields[6]!.toName == `GI.CFSG do
         throwError "Expected the local classification at the only hypothesis node"

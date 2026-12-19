@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Alphabet.Visible
 import GITheory.Bound.Enumeration.Scale
 import Isomorphism.First.Quartic.Ordinary.Elementary.Perfect.Factors
 import Isomorphism.First.Quartic.Ordinary.RowMarks.Alphabet.Membership
@@ -12,6 +13,8 @@ isomorphism or a table of its elements as additional input.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
@@ -95,9 +98,10 @@ theorem display :
   intro i
   exact congrArg (Codec.permutation _).list.put ((u i).display_eq (j i)).symm
 
-theorem catalogue (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d)) :
-    Catalogue.Data Γ (fun i => (u i).catalogue (j i)) :=
-  ⟨(h.display j hj).1,(h.display j hj).2,hw⟩
+theorem catalogue (hw : Num Γ (fun i => Timing.work (u i).s.a.d)) :
+    Catalogue.Display Γ (fun i => (u i).catalogue (j i)) :=
+  Catalogue.display (fun i => (u i).s.a.d) hw (h.display j hj).1 (h.display j hj).2
+    (fun i => (u i).w.embeds_image ((u i).label (j i))) (fun _ => rfl)
 
 end Fields
 

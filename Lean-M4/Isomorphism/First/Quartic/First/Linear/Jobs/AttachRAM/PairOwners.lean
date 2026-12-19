@@ -118,6 +118,8 @@ theorem key : FrameTable.Promotion.key t.owner =
 
 namespace Input
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {α β : Type} {Γ : Formula.Context α} {t : α → Pairing} (h : Input Γ t)
 
 include h

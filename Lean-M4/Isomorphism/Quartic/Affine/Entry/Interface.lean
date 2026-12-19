@@ -28,14 +28,16 @@ structure EntryData (Γ : Context α) (x : α → Sample) {B U : ∀ i, (x i).Sl
     Word Γ (fun i => Jobs.vectorReply (e i).frame (r i).data) →
     AtPairs Γ x (fun i => (e i).restore (r i))
 
-def Entries : Prop :=
+def EntriesAt (phase : Phase) : Prop :=
   ∀ {α : Type} {Γ : Context α} {x : α → Sample} {B U : ∀ i, (x i).Slice}
     [∀ i, (B i).VectorLayer (U i)] {p : ∀ i, GeneratorCoset ((x i).t.Source × (x i).t.Source)},
-    Given Γ x → At Γ x B → At Γ x U →
+    Given Γ x phase → At Γ x B → At Γ x U →
     ∀ above : ∀ i, (x i).j.cover.denominator ≤ (B i).group,
       AtPairs Γ x (fun i => ⟨some (p i),1⟩) →
       ∀ agree : ∀ i, (x i).t.agrees (U i) (p i),
         EntryData Γ x (B := B) (U := U)
           (fun i => Elementary.Entry.make (above i) (p i) (agree i))
+
+abbrev Entries := EntriesAt .whole
 
 end GI.Quartic.Large.Linear.Engine

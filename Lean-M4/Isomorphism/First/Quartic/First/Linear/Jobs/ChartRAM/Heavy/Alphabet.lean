@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Alphabet.Visible
 import Isomorphism.First.Quartic.First.Linear.Jobs.ChartRAM.Heavy.Inner
 import Isomorphism.First.Quartic.Ordinary.RowMarks.Factor
 import Isomorphism.First.Quartic.Ordinary.RowMarks.Alphabet.Membership
@@ -6,12 +7,13 @@ import GIReduce.Abelian.Preliminary.Quartic.Match.Visible.Rank
 /-!
 # Access to every alphabet of a marked board
 
-The cap bounds orders of simple quotients. In the installed jobs it
-is the shared work parameter. No order bound on the whole board
-group is needed.
+The board supplies a degree bound for the simple factors. This bounds
+the letters of each alphabet, including its regular case.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM.Heavy
 
@@ -28,12 +30,12 @@ variable {α β : Type} {Γ : Formula.Context α} {v : α → Atom.View}
 open RowMarks
 
 def Bounded (u : Atom.View) (D : BoardAt u) (m : ℕ) :=
-  ∀ k : D.Index, Nat.card (D.Atom k) ≤ m
+  ∀ k : D.Index, GI.EmbedsSym m (D.Atom k)
 
 structure Ready (Γ : Formula.Context α) (v : α → Atom.View)
     (F : ∀ i, BoardAt (v i)) (m : α → ℕ) : Prop extends Prepared Γ v F where
   degree : Num Γ (fun i => (v i).n)
-  cap : Num Γ m
+  cap : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (m i))
   bound : ∀ i, Bounded (v i) (F i) (m i)
 
 abbrev catalogue (u : Atom.View) (D : BoardAt u) {m : ℕ} (hb : Bounded u D m)
@@ -44,8 +46,8 @@ abbrev catalogue (u : Atom.View) (D : BoardAt u) {m : ℕ} (hb : Bounded u D m)
   perfect := inferInstanceAs (Group.IsPerfect (D.Atom k))
   s := D.atomGens k
   hs := D.atom_generated k
-  cap := m
-  bound := hb k
+  cap := GI.Enumeration.workScale m
+  bound := (hb k).card.trans (GI.Enumeration.factorial_le_work m)
 
 namespace Ready
 
@@ -67,9 +69,10 @@ theorem projection (a : ∀ i, (F i).Index) (ha : Num Γ (fun i => (a i).val)) :
   select_factor r.projections a ha
 
 theorem data (a : ∀ i, (F i).Index) (ha : Num Γ (fun i => (a i).val)) :
-    Catalogue.Data Γ (fun i => catalogue (v i) (F i) (r.bound i) (a i)) := by
+    Catalogue.Display Γ (fun i => catalogue (v i) (F i) (r.bound i) (a i)) := by
   have e := r.projection a ha
-  refine ⟨e.degree, Word.congr e.images ?_, r.cap⟩
+  refine Catalogue.display m r.cap e.degree (Word.congr e.images ?_)
+    (fun i => r.bound i (a i)) (fun _ => rfl)
   intro i
   dsimp only [catalogue,Board.atomGens]
   erw [List.map_map]

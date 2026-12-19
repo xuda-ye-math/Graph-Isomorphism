@@ -10,6 +10,8 @@ The charge is added once. Reply values and the ordered requests
 survive the change in the proof of the request bound.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Quartic.Model.Installed.Audit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

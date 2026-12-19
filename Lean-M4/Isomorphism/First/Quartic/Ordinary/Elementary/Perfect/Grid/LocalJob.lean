@@ -11,6 +11,10 @@ The root measure belongs to the header of the parent, while support
 and the table limits use the local frame.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
@@ -63,7 +67,7 @@ def call : TableRAM.Call where
   s := Fintype.card _
   G := (u.frame a).G
   R := (u.frame a).available (u.classBound a)
-  t := (Rows.build z (u.simple a) (u.nonprincipal a b)).table
+  t := z.selectedTable (u.simple a) (u.nonprincipal a b)
   r := u.s.a.t.rates
   T := u.s.a.S.tables
   j := u.s.x.u
@@ -71,7 +75,7 @@ def call : TableRAM.Call where
   c := u.rules
   mode := .split (OrbitSolver.split (u.classBound a))
   support := OrbitSolver.limits (u.classBound a) (u.bounds a) (u.localSize a) u.support
-    (OrbitSolver.direct_size (u.simple a) (u.nonprincipal a b) z (u.bounds a))
+    (z.selected_small (u.simple a) (u.nonprincipal a b) (u.bounds a))
   f := f
   header := u.header
 

@@ -53,7 +53,7 @@ function restore(){
   const [path,args]=location.hash.slice(1).split("?");
   let id;
   try{id=decodeURIComponent(path.split("/").at(-1))}catch(_){id="Main"}
-  if(!lookup(id))id=path==="imports"?"GIModel.Enumeration":"Main";
+  if(!lookup(id))id=path==="imports"?"GIModel.SingleExponential":"Main";
   const options=new URLSearchParams(args);
   go(id,{scope:options.get("scope")||(proof.has(id)?"all":"local"),
          library:options.get("library")||"",dense:options.get("edges")==="all",
@@ -180,18 +180,21 @@ function group(label,ids){
   return '<details open class="group"><summary>'+icon("down")+esc(label)+' <span>'+numeral(ids.length)+'</span></summary>'+
       ids.map(id=>row(lookup(id))).join("")+"</details>";
 }
+// Keep local source links relative and open the same files on GitHub from Pages.
+const sourceLink = path => location.hostname === "xuda-ye-math.github.io"
+  ? "https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/"+path : path;
 function panel(){
   const n=index.get(key), m=modules.get(n.module);
   const link=(href,label)=>'<a target="_blank" rel="noopener" href="'+esc(href)+'">'+label+icon("open")+'</a>';
   const heading=page==="imports"?'<div class="path">'+esc(n.id)+'</div>':"";
-  const rate=n.id==="Main"?'<div class="formula" aria-label="2 to the power a times d times ceiling log base two of d plus two, times n plus two to the power b">2<sup>a d ⌈log(d + 2)⌉</sup> (n + 2)<sup>b</sup></div>':"";
+  const rate=n.id==="Main"?'<div class="formula" aria-label="2 to the power a times d, times n plus two to the power b">2<sup>a d</sup> (n + 2)<sup>b</sup></div>':"";
   const rel=page==="imports"?[...proof.values()].filter(k=>k.module===key).map(k=>k.id):[];
   $("panel").innerHTML='<div class="eyebrow">'+chip(n)+esc(n.g)+'</div><h2>'+esc(n.title)+'</h2>'+heading+
     '<div class="badge">'+dot(n)+stateNames[n.s]+'</div>'+rate+
     (n.text?'<p>'+esc(n.text)+'</p>':"")+
     (n.decl?'<div class="anchor">'+esc(n.decl)+'</div>':"")+
-    '<div class="actions">'+(m?link(m.path,"Lean source"):"")+
-    (n.pp?link(n.pp,"Proof outline"):"")+(key==="Main"?link("PLAN-M3.md","Plan"):"")+'</div>'+
+    '<div class="actions">'+(m?link(sourceLink(m.path),"Lean source"):"")+
+    (n.pp?link(sourceLink(n.pp),"Proof outline"):"")+(key==="Main"?link(sourceLink("PLAN-M4.md"),"Proof map"):"")+'</div>'+
     (m&&page==="proof"?'<button class="jump" data-go="'+esc(m.id)+'">Explore module imports '+icon("right")+'</button>':"")+
     group(page==="imports"?"Imports":"Prerequisites",n.deps)+group(page==="imports"?"Imported by":"Used by",n.out)+
     group("Proof steps",rel);
@@ -360,7 +363,7 @@ $("chapter").onchange=()=>{
 $("dense").onchange=()=>go(key,{dense:$("dense").checked});
 for(const b of all("[data-layer]"))b.onclick=()=>{
   if(b.dataset.layer===page)return;
-  if(page==="proof")go(proof.get(key).module||selectedSource||"GIModel.Enumeration");
+  if(page==="proof")go(proof.get(key).module||selectedSource||"GIModel.SingleExponential");
   else go([...proof.values()].find(n=>n.module===key)?.id||selectedProof);
 };
 document.addEventListener("click",e=>{

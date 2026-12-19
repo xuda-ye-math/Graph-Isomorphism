@@ -9,6 +9,8 @@ The two programs and both fee exponents are chosen before the degree.
 There is one table implementation for all three shapes.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticOrdinaryRowLastAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -29,4 +31,3 @@ theorem all_starts (main : GI.CFSG.Factors)
 #print axioms GI.Quartic.Model.Reduced.Installed.late_ready
 
 end GI.Verification.QuarticOrdinaryRowLastAudit
-

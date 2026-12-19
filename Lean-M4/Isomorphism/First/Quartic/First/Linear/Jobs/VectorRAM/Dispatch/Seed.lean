@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Selected
 import Isomorphism.First.Enumeration.Nonprincipal
 import GIReduce.Bound.Enumeration.Ordinary.Cells
 import GIReduce.Bound.Enumeration.Ordinary.Uniform
@@ -15,6 +16,10 @@ the seed. No bound on the composition factors of the full cover is needed.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
@@ -66,9 +71,9 @@ def Case.seedGrid (y : Case A) (w : y.b.x.Seed)
   embed := y.b.i
   view := y.b.view
   bounded := y.b.bounds
-  t := (y.rows w hn).table
-  visible := (y.rows w hn).visible (y.x.y.problem.denote.comp y.b.i.into) y.b.i.fixed y.simple
-  small := ((y.rows w hn).measure y.simple hn y.b.bounds).trans
+  t := y.rows w hn
+  visible := w.selected_visible y.simple hn (y.x.y.problem.denote.comp y.b.i.into) y.b.i.fixed
+  small := (w.selected_measure y.simple hn y.b.bounds).trans
     ((AffineSolve.fullFits y.b.bounds.large).trans
       (Principal.Enumeration.size_le y.x.d y.b.bounds.large))
 
@@ -80,13 +85,9 @@ theorem Given.seedPacket (h : Given Γ y)
     Word Γ (fun i => ((y i).seedGrid (w i) (hn i)).packet) := by
   by_cases hα : Nonempty α
   case neg => exact (Word.const Γ []).congr fun i => (hα ⟨i⟩).elim
-  refine TablePacket.assemble (fun i => (y i).b.act) (fun i => (y i).b.M.gens)
-    (fun i => ((y i).rows (w i) (hn i)).table)
-    seed.degree seed.rows seed.perms seed.outerGenerators ?_
-  intro β Δ e r he i j hi hj
-  exact (seed.pull e r he).enumerationCell (h.affine.pull e r he)
-    (fun z => (y (e z)).simple) (fun z => hn (e z))
-    (Setup.site (x := (y hα.some).x)).S.models (h.ambient.core.scale.pull e r he) i j hi hj
+  exact (seed.selectedRendered h.affine (fun i => (y i).simple) hn
+    (Setup.site (x := (y hα.some).x)).S.models h.ambient.core.degree
+    h.ambient.core.five h.ambient.core.scale).display seed.degree seed.perms
 
 theorem Grid.seed (g : Grid.Computes A) : SeedStage A := by
   intro α Γ y h _ w hn seed

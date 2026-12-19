@@ -1,0 +1,6 @@
+'GI.Verification.QuarticVectorOrderAudit.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Input.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.small_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Verification.QuarticVectorOrderAudit.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

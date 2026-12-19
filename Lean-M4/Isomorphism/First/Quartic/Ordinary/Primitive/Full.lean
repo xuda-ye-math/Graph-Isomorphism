@@ -25,7 +25,7 @@ variable {α : Type} {Γ : Context α} {x : α → Sample} (W : Traversal) (hx :
 
 include W hx in
 theorem endpoint : At Γ x (fun i => (chain (x i)).last) := by
-  have h := W.endpoint (fun i => full (chain (x i))) hx (start hx) (top hx)
+  have h := W.endpoint (phase := .whole) (x := x) (fun i => full (chain (x i))) hx (start hx) (top hx)
     (fun i => built (x i))
   exact h.word.congr (fun i => congrArg (x i).layer (full_last (chain (x i))))
 

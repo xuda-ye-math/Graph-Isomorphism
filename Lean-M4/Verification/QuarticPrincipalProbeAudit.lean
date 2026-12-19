@@ -4,6 +4,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Probe
 # Audit of the regular vector request
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalProbe
 
 open GI.RAM GI.RAM.Formula

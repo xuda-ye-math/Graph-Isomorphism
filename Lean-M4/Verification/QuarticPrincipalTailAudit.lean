@@ -7,6 +7,8 @@ This interface is parametric in the table machine, marked replies,
 and exact scripts of the four ticket types.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalTail
 
 open GI.RAM GI.RAM.Formula GI.Quartic GI.Quartic.OrdinaryRAM.Regular
@@ -34,4 +36,3 @@ example {α : Type} {Γ : Formula.Context α} {u : α → Source} {w : ∀ i, (u
 #print axioms Cells.playTail
 
 end GI.Verify.QuarticPrincipalTail
-

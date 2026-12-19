@@ -10,6 +10,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.InstalledWire
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
@@ -27,7 +29,7 @@ attribute [local instance] Task.typeDecidable Task.typeFintype
 open GI.Faithful.Ordinary.Frame GI.Faithful.Ordinary.Frame.Enumeration
 
 theorem principal_program (t₀ : Raised.Plan) {ρ : Tables.Rates}
-    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T)
+    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T Timing.work)
     (layer : Routine) (m : ℕ) : Provides t₀ T layer m PrincipalAt := by
   obtain ⟨r,run⟩ := Session.complete t₀ good layer m
   refine ⟨r,?_⟩

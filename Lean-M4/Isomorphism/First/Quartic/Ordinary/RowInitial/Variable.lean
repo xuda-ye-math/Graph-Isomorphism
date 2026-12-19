@@ -16,6 +16,8 @@ inside one input family.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Initial
@@ -41,13 +43,13 @@ variable {r : Tables.Rates} {U : ∀ d, 5 ≤ d → Tables.Reduction r d}
 def domain (U : ∀ d, 5 ≤ d → Tables.Reduction r d) (z : Layers.Source) :=
   ∃ a : Sample r, a.v.U.S.tables = U a.v.d a.v.hd ∧ a.v.recorded = z
 
-theorem replay (compute : TableRAM.EnumerationComputes U) : Layers.Source.NextWide (domain U) := by
+theorem replay (compute : TableRAM.EnumerationComputes U Timing.work) : Layers.Source.NextWide (domain U) := by
   intro α Γ x pre rem real split hd _ hw hv saved
   choose a actual eq using fun i => real i
   let v := fun i => (a i).v
   have h : Rows.Measured Γ (fun i => (v i).x) := Rows.Measured.read
     (hd.congr (fun i => congrArg Layers.Source.d (eq i).symm))
-    (hw.congr (fun i => congrArg (fun u : Layers.Source => GI.Enumeration.workScale u.d) (eq i).symm))
+    (hw.congr (fun i => congrArg (fun u : Layers.Source => Timing.work u.d) (eq i).symm))
     (hv.congr (fun i => (congrArg Layers.Source.v (eq i).symm).trans (v i).payload))
     (fun i => (v i).entry.positive) (fun i => (v i).hp) heightOperations
   have ports : Ports Γ (fun i => (v i).port) U :=

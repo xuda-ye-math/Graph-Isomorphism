@@ -30,7 +30,7 @@ theorem compact_input (x : Sample) (p : GeneratorCoset (Pairs.Item x)) :
 
 variable {α : Type} {Γ : Context α} {x : α → Sample}
 
-theorem compacted (hx : Given Γ x) (p : ∀ i, GeneratorCoset (Pairs.Item (x i)))
+theorem compacted {phase : Phase} (hx : Given Γ x phase) (p : ∀ i, GeneratorCoset (Pairs.Item (x i)))
     (hp : AtPairs Γ x (fun i => ⟨some (p i),1⟩)) :
     Word Γ (fun i => Pullback.coset (Pairs.action (x i))
       (compact (x i).t.pairDomain.member (p i))) := by
@@ -45,7 +45,7 @@ namespace EntryData
 variable {α : Type} {Γ : Context α} {x : α → Sample} {B U : ∀ i, (x i).Slice}
     [v : ∀ i, (B i).VectorLayer (U i)]
 
-theorem build (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U)
+theorem build {phase : Phase} (hx : Given Γ x phase) (hb : At Γ x B) (hu : At Γ x U)
     (e : ∀ i, Elementary.Entry (j := (x i).j) (hd := (x i).hd) (B i) (U i))
     (hp : Word Γ (fun i => Pullback.coset (Pairs.action (x i)) (e i).pair)) :
     EntryData Γ x (B := B) (U := U) e := by
@@ -65,8 +65,10 @@ theorem build (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U)
 
 end EntryData
 
-theorem entries : Entries := by
+theorem entriesAt (phase : Phase) : EntriesAt phase := by
   intro α Γ x B U v p hx hb hu above hp agree
   exact EntryData.build hx hb hu _ (Affine.compacted hx p hp)
+
+theorem entries : Entries := entriesAt .whole
 
 end GI.Quartic.Large.Linear.Engine

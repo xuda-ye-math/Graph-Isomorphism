@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Install
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -28,8 +30,8 @@ open GI.Faithful.Ordinary.Frame
 open Affine.ChiefScan
 
 theorem top_of_render (t₀ : Raised.Plan) {ρ : Tables.Rates}
-    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T)
-    (refines : Refines) (render : Renders) (layer : Routine) (m : ℕ) :
+    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T Timing.work)
+    (refines : Refines) (render : RendersAt) (layer : Routine) (m : ℕ) :
     Provides t₀ T layer m ExternalAt :=
   top_from t₀ T good (principal_of_render good refines render) layer m
 

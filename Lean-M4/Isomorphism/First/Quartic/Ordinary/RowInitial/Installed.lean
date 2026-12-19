@@ -18,6 +18,8 @@ choosing the maximum degree.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -46,7 +48,7 @@ def FirstReady (r : Routine) : Prop :=
       Start (Early.plan (a.site y) w) r GI.Enumeration.Table.reserve ((layerRoutine main).fee N) N
 
 theorem first_ready
-    (compute : TableRAM.EnumerationComputes (fun _ hd => Matching.tables base.rates hd main.aut)) :
+    (compute : TableRAM.EnumerationComputes (fun _ hd => Matching.tables base.rates hd main.aut) Timing.work) :
     ∃ r : Routine, FirstReady main r := by
   obtain ⟨r,hr⟩ := Initial.compile (Initial.Sample.replay compute) GI.Enumeration.Table.reserve
     (Initial.price_poly (plan (localPlan base 0 0 0) 0) (layerRoutine main))

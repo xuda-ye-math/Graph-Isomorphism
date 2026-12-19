@@ -145,6 +145,8 @@ variable {X : Tariff.Auxiliary.{i}} (S : Core t hd k) (h : Coverage t e table to
     (linear : (LinearSolver.jobs R t e hd k).Inclusion X)
     (orbit : (OrbitSolver.jobs R t e hd k).Inclusion X)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 /-- An edge for a principal question carries a homogeneous or preliminary
 job. The nonprincipal case instead attaches its measured orbit chart. -/
 def equation (entry : y.frame.Entry F) (he : F.Exact)
@@ -245,6 +247,8 @@ structure Addresses (R : Frame j) (t : Raised.Plan) (e : ℕ) (hd : 5 ≤ d) (k 
   linear : (Elementary.LinearSolver.jobs R t e hd k).Inclusion X
   orbit : (OrbitSolver.jobs R t e hd k).Inclusion X
   run : ∀ z (go : Mixed.Respond R t e X (.inr z)), Branch.Action go (work t j) (calls t j)
+
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
 
 /-- In both ordinary presentations the scope of the raised top is
 derived from the actual path to this ticket. -/

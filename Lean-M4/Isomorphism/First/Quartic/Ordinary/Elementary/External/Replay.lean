@@ -11,6 +11,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Cost.Arms
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -40,7 +42,7 @@ variable {p : GI.Bound.Monomial}
 def sample (u : Replay T p) : Layers.Source :=
   ⟨u.x.d,u.x.hd,topWord u.x.n u.x.q u.x.t,u.x.b.reply,u.x.b.log⟩
 
-theorem plays (good : TableRAM.EnumerationComputes T) (compute : PrincipalComputation T) :
+theorem plays (good : TableRAM.EnumerationComputes T Timing.work) (compute : PrincipalComputation T) :
     Cost.PlaysOn (fun u : Replay T p => u.sample) := by
   intro α Γ v hd _ hw input
   dsimp only [sample,topWord] at hd hw input ⊢
@@ -49,8 +51,8 @@ theorem plays (good : TableRAM.EnumerationComputes T) (compute : PrincipalComput
   have packet : Word Γ (fun i => Affine.packet (x i).u (x i).t.job) :=
     (input.afterFields (Num.const _ 1)).congr fun _ => First.Restrict.after_one _ _
   have source : ∃ w : α → ℕ, Num Γ w ∧ ∀ i, (x i).j.measure ≤ w i := by
-    refine ⟨_, (Cap.fixed_power hw p.param).mul (Cap.fixed_power n p.size), fun i => ?_⟩
-    exact (v i).small.trans (p.monotone (GI.Enumeration.request_le_work (x i).hd) le_rfl)
+    have hp := Timing.request_visible hd (fun i => (x i).hd) hw
+    exact ⟨_, (Cap.fixed_power hp p.param).mul (Cap.fixed_power n p.size), fun i => (v i).small⟩
   have ready : Ready Γ T (fun i => (x i).port) :=
     ⟨hd,hw,n.put,fun i => (v i).rate,fun i => (v i).actual,source⟩
   exact Visit.play good compute x ⟨ready,Affine.Data.read packet,fun i => (v i).valid⟩

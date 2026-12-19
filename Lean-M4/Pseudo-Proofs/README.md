@@ -4,7 +4,7 @@
 
 [Theorem](12_graph/1_main.md#12_graph/1_main::thm::main) · [Classification](1_model/1_target.md#1_model/1_target::as::classification) · [Reading order](#reading-order) · [File overview](#file-overview) · [Dependencies](#dependencies) · [Lean comparison](#lean-comparison)
 
-## The conditional target
+## The conditional theorem
 
 Assume the [covering direction of the classification of finite simple groups](1_model/1_target.md#1_model/1_target::as::classification). There is a single deterministic bit program and there are absolute natural numbers $a,b$ such that for every pair of simple undirected graphs of order $n$ and maximum degree at most $d$ the program decides isomorphism and supplies an isomorphism on success within
 
@@ -22,12 +22,12 @@ The [complete mathematical theorem](12_graph/1_main.md#12_graph/1_main::thm::lin
 | [M1](../Isomorphism/FPT.lean) | 🟡 | Conditional uniform FPT with a computable positive degree factor. |
 | [M2](../Isomorphism/Quartic/OfCFSG.lean) | 🟡 | Conditional $2^{a d^4}(n+2)^b$ for the decision and witness word. |
 | [M3](../Isomorphism/Enumeration/OfCFSG.lean) | 🟡 | [Decision and witness](12_graph/1_main.md#12_graph/1_main::thm::enumeration_witness) at the enumeration bound under `GI.CFSG`. Both formulations share one program and one pair of exponents. |
-| [M4](../PLAN-M4.md) | 🩶 | [Decision and witness](12_graph/1_main.md#12_graph/1_main::thm::main) under `GI.CFSG` with a linear exponent $ad$. The executable proof is in progress. |
+| [M4](../Isomorphism/SingleExponential/OfCFSG.lean) | 🟡 | [Decision and witness](12_graph/1_main.md#12_graph/1_main::thm::main) under `GI.CFSG` at $2^{ad}(n+2)^b$. The promised and measured bounds hold for the same program and exponents. |
 | [Complete output](12_graph/1_main.md#12_graph/1_main::thm::linear) | 🩶 | The two generating lists require a separate output specification and a verification of their construction. |
 
 ## Reading order
 
-The [enumeration argument](12_graph/1_main.md#12_graph/1_main::thm::first) uses a direct permutation scan. The single-exponential proof replaces that scan by a subspace calculation and retains the same graph reduction. The outline arranges the material by dependency. Its twelve chapters use the same paths as the public outline. The [conditional theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives the precise target for formalization.
+The [enumeration argument](12_graph/1_main.md#12_graph/1_main::thm::first) uses a direct permutation scan. The single-exponential proof replaces that scan by a subspace calculation and retains the same graph reduction. The outline arranges the material by dependency. Its twelve chapters use the same paths as the public outline. The [conditional theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives the precise scope of the formalization.
 
 | Files in dependency order | Work on the single-exponential path |
 | --- | --- |
@@ -61,20 +61,21 @@ The [graph transfer](12_graph/1_main.md#12_graph/1_main::thm::transfer) then cos
 
 The decision and witness theorem has one mathematical premise, [`GI.CFSG`](../GITheory/FPT/Classification.lean). Its [nine alternatives](1_model/1_target.md#1_model/1_target::def::models) specify group models only. The [expansion audit](../Verification/CFSGAudit.lean) spells out the local definitions. The algorithm receives no classification witness, group order estimate, recognition algorithm or complexity bound.
 
-The table records the checked enumeration baseline. The M4 target has a separate entry in [the plan](../PLAN-M4.md).
+The following correspondences trace the single-exponential result from the words supplied by the caller to the component comparisons that determine the running time.
 
 | Topic | Lean evidence | Scope of the correspondence |
 | --- | --- | --- |
-| Degree and words | [Budget](../GIModel/Enumeration.lean), [normalization](../Isomorphism/Enumeration/Budget.lean) | The charge includes input and output. The factor for padding the degree to five is at most $2^{15a}$. |
-| Program and cost | [Interpreter](../GIModel/Program.lean), [row equivalence](../Isomorphism/Enumeration/Evaluator.lean) | For each fixed program and pair of exponents, the [two specifications](1_model/2_machine.md#1_model/2_machine::lem::rows) agree. Fuel and the charge for the complete run are checked separately. |
+| Degree and words | [Budget](../GIModel/SingleExponential.lean), [normalization](../Isomorphism/SingleExponential/Budget.lean) | The charge includes input and output. The factor for padding the degree to five is at most $2^{5a}$. |
+| Program and cost | [Interpreter](../GIModel/Program.lean), [row equivalence](../Isomorphism/SingleExponential/Evaluator.lean) | For each fixed program and pair of exponents, the [two specifications](1_model/2_machine.md#1_model/2_machine::lem::rows) agree. Fuel and the charge for the complete run are checked separately. |
 | Group estimates | [Factor cases](../GITheory/FPT/Factors.lean), [height](../GITheory/FPT/Height.lean) | The [finite presentation bound](1_model/1_target.md#1_model/1_target::lem::sporadic) takes an absolute maximum over the 26 sporadic presentations. |
-| Short domains | [Scale comparisons](../GITheory/Bound/Enumeration/Scale.lean), [bit program](../GIMachine/Window/Enumeration/Price.lean) | The [arithmetic estimate](2_groups/3_services.md#2_groups/3_services::lem::enumeration_price) is applied to the solver on its actual domain. |
-| Ordinary transport | [Source weights](../Verification/EnumerationSourcesAudit.lean), [ordered chart](../Verification/EnumerationLabelsAudit.lean), [fixed row](../Verification/EnumerationReplyAudit.lean) | The comparisons share one ordering. The implementation computes widths, label images and block projections from the action. |
-| Graph controller | [Graph program](../Isomorphism/Enumeration/Controller.lean), [service](../Isomorphism/Enumeration/Graph.lean) | The Lean machine targets the [witness](1_model/1_target.md#1_model/1_target::def::witness) interface directly. The outline also constructs the [complete answer](1_model/1_target.md#1_model/1_target::def::uniform). |
+| Short domains | [Scale comparisons](../GITheory/Bound/SingleExponential/Scale.lean), [bit program](../GIMachine/Window/SingleExponential/Price.lean) | The [short-domain estimate](2_groups/3_services.md#2_groups/3_services::lem::short_price) is charged locally. A large record need not produce as many recursive requests as it has entries. |
+| Components | [Synchronization](../Verification/SingleExponentialSynchronizationAudit.lean), [installation](../Isomorphism/SingleExponential/Projection/Installed.lean) | The [pair construction](6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::pair_closure) retains correlations. The [padded estimate](6_auxiliary/14_components.md#6_auxiliary/14_components::lem::padded) charges every field choice to the original allowance. |
+| Ordinary transport | [Subspace calculation](../Verification/SingleExponentialSpanAudit.lean), [mixed transport](../Verification/SingleExponentialMixedAudit.lean), [ordinary transport](../Verification/SingleExponentialOrdinaryAudit.lean) | The local solver is installed before the graph reduction. Its cost is charged once per local job. |
+| Graph controller | [Graph program](../Isomorphism/SingleExponential/Controller.lean), [instances](../Verification/SingleExponentialInstancesAudit.lean) | The Lean machine targets the [witness](1_model/1_target.md#1_model/1_target::def::witness) interface directly. The outline also constructs the [complete answer](1_model/1_target.md#1_model/1_target::def::uniform). |
 
-The [correspondence table](../Verification/pp.tsv) is a selective index. Its rows refer to individual statements in this outline. An unmapped statement may involve a different algorithm or a stronger output format. For the scope of the formal result, read [the joint theorem](../Isomorphism/Enumeration/OfCFSG.lean) and [its independent expansion](../Verification/EnumerationOfCFSGAudit.lean).
+The [correspondence table](../Verification/pp.tsv) is a selective index. Its rows refer to individual statements in this outline. An unmapped statement may involve a different algorithm or a stronger output format. For the scope of the formal result, read [the joint theorem](../Isomorphism/SingleExponential/OfCFSG.lean) and [its independent expansion](../Verification/SingleExponentialOfCFSGAudit.lean).
 
-The [references](references.md) are mathematical sources. Every cited result needed in Lean must be proved, obtained from a checked library, or replaced by a checked sufficient statement. In particular, the family identifications, outer automorphism estimates and string algorithm are not fields of the classification premise. A link in the [inventory](../Verification/pp.tsv) indicates related code. Its scope and its cost column determine what it covers. The [M2 evidence](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/ee5674bfb57789d2c685913e68c8d7c0600ab7cf/Lean-M2/Verification/M2/README.md) belongs to the earlier snapshot.
+The [references](references.md) are mathematical sources. Every cited result needed in Lean must be proved, obtained from a checked library, or replaced by a checked sufficient statement. In particular, the family identifications, outer automorphism estimates and string algorithm are not fields of the classification premise. A link in the [inventory](../Verification/pp.tsv) indicates related code. Its scope and its cost column determine what it covers. The [M2 evidence](../../Lean-M2/Verification/M2/README.md) belongs to the earlier snapshot.
 
 ## File overview
 

@@ -1,0 +1,6 @@
+'GI.RAM.First.Lift.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstLiftAudit.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstLiftAudit.arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstLiftAudit.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstLiftAudit.empty_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstLiftAudit.literal_program' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'GI.Verify.GeckExponential.fourth_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.GeckExponential.simple_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.GeckExponential.conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.GeckExponential.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Geck.Bruhat.exp_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Geck.Bruhat.exp_conjugate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

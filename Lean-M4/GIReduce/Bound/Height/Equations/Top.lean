@@ -9,6 +9,8 @@ of homogeneous restrictions, with only the final homogeneous vector
 service supplied separately.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Frame

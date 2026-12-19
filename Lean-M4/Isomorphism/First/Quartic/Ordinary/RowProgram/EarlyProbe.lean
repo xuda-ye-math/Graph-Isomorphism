@@ -13,6 +13,8 @@ unselected branch. It can never cause a spurious ordinary call.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison
 
 open GI.RAM GI.RAM.Formula GI.RAM.ShortRead
@@ -43,7 +45,7 @@ theorem early_data {α : Type} {Γ : Formula.Context α} {x : α → Entry false
 theorem early_mark {α : Type} {Γ : Formula.Context α} {x : α → Entry false}
     (q : EarlySide) (f : EarlyQuestion q)
     (z : ∀ i, (x i).Early)
-    (hd : Num Γ (fun i => (x i).x.d)) (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).x.d))
+    (hd : Num Γ (fun i => (x i).x.d)) (hw : Num Γ (fun i => Timing.work (x i).x.d))
     (v : Word Γ (fun i => record ((x i).earlyState (z i)) (x i).x.visible)) :
     Word Γ (fun i => earlyMark q (x i) (z i)) := by
   obtain ⟨h,hz⟩ := stored Layers.heightOperations (x := x)

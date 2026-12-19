@@ -1,0 +1,17 @@
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Base.extract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Interval.row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Interval.selector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Interval.descend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.shrink_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Interval.iterate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.refine' depends on axioms: [propext, Classical.choice, Quot.sound]

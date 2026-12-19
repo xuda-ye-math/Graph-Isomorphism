@@ -60,12 +60,14 @@ abbrev plan : x.session.Plan :=
 
 end Instance
 
-def Computes : Prop :=
+def ComputesAt (work : ℕ → ℕ) : Prop :=
   ∀ {α : Type} {Γ : Context α} (x : α → Instance),
-    Num Γ (fun i => (x i).d) → Num Γ (fun i => GI.Enumeration.workScale (x i).d) →
+    Num Γ (fun i => (x i).d) → Num Γ (fun i => work (x i).d) →
     Word Γ (fun i => (x i).session.input) →
     (∀ i, (x i).session.valid (x i).plan) →
     Handles Γ (fun i => (x i).session) (fun i => (x i).session.used (x i).plan) →
     Executes Γ (fun i => (x i).session) (fun i => (x i).plan)
+
+abbrev Computes := ComputesAt GI.Enumeration.workScale
 
 end GI.Quartic.TableRAM.Lifted

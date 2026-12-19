@@ -8,6 +8,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Terminal.Expose
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -29,8 +31,8 @@ open GI.RAM.Quartic
 variable {α : Type} {Γ : Formula.Context α} {r : Tables.Rates}
     {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
 
-private theorem Leaf.relay (w : α → Leaf) (tables : TableRAM.EnumerationComputes T) (render : Renders)
-    (ready : Ready Γ T (fun i => (w i).s)) (shown : Shown Γ (fun i => (w i).z))
+private theorem Leaf.relay (w : α → Leaf) (tables : TableRAM.EnumerationComputes T Timing.work) (render : RendersAt)
+    (ready : Ready Γ T (fun i => (w i).s)) (shown : ShownAt Γ (fun i => (w i).z))
     (A : ∀ i, (w i).s.Program (w i).z.M.Raw) (eq : ∀ i, (w i).query = A i)
     (hv : ∀ i, (w i).s.valid (A i)) :
     Plays Γ (fun i => (w i).s.trace (A i))
@@ -50,7 +52,7 @@ include ready record
 theorem showLeaf (refines : Refines) (z : ∀ i, ((x i).D (y i)).last.child.VectorPair)
     (hl : Word Γ (fun i => Elimination.row ((x i).D (y i)).last.child.coords.tests (z i).source))
     (hr : Word Γ (fun i => Elimination.row ((x i).D (y i)).last.child.coords.tests (z i).target)) :
-    Shown Γ (fun i => (x i).point (y i) (z i)) := by
+    ShownAt Γ (fun i => (x i).point (y i) (z i)) := by
   refine ⟨ready.degree,ready.scale,record.child,?_,hl,hr,?_⟩
   · exact survey record.child (fun i => (x i).view.child ((x i).D (y i)).last) refines
       (fun i => ((x i).D (y i)).series) (fun i => (x i).settled (y i))
@@ -60,7 +62,7 @@ theorem showLeaf (refines : Refines) (z : ∀ i, ((x i).D (y i)).last.child.Vect
       (x i).q (x i).t ((x i).D (y i)).last ((x i).D (y i)).series (x i).main).trans
       (Nat.pow_le_pow_left (price i) _)
 
-theorem handles (tables : TableRAM.EnumerationComputes T) (refines : Refines) (render : Renders) :
+theorem handles (tables : TableRAM.EnumerationComputes T Timing.work) (refines : Refines) (render : RendersAt) :
     HandlesPairs Γ (fun i => (x i).board (y i)) := by
   intro β Δ e a he z hl hr hv
   have r := ready.pull e a he
@@ -72,8 +74,8 @@ theorem handles (tables : TableRAM.EnumerationComputes T) (refines : Refines) (r
 
 end Visit
 
-theorem principal_of_render (tables : TableRAM.EnumerationComputes T) (refines : Refines)
-    (render : Renders) : PrincipalComputation T := by
+theorem principal_of_render (tables : TableRAM.EnumerationComputes T Timing.work) (refines : Refines)
+    (render : RendersAt) : PrincipalComputation T := by
   intro α Γ x y ready data
   have h := projection data (fun i => (x i).view) (fun i => (x i).input.2.1)
     (fun i => (y i).positive) refines

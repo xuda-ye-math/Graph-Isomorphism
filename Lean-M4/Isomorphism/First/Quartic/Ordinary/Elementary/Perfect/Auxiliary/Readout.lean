@@ -13,6 +13,8 @@ each chart element is represented by a synchronised tuple.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -75,7 +77,7 @@ theorem chartTop (y : ∀ i, (u i).Cover)
   Atom.Pointwise.left_table (m := fun i => (u i).tailWidth)
     h.basic.degree hy (fun i => (u i).exposes (y i))
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 theorem tailWidth : Num Γ (fun i => (u i).tailWidth) :=

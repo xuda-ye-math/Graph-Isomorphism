@@ -71,9 +71,32 @@ example {base : Frame.Raised.Plan} {k m : ℕ} {r : Tables.Rates}
 
 section Components
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 open GI.Quartic
 open GI.Quartic.Model.Reduced.Installed
 open GI.RAM.First.Quartic.Inflation.Solvable (solver)
+
+/-- These intermediate statements retain the generic cell solver. The
+enumeration reduction fixes its timing instance internally. -/
+def componentsType : Prop :=
+  ∀ {k : ℕ} [GI.Enumeration.Cells k] (main : CFSG.Factors) (B : OrdinaryRAM.Components),
+    Ready main solver B → UniformEnumerationGI
+
+def remainingType : Prop :=
+  ∀ {k : ℕ} [GI.Enumeration.Cells k] (main : CFSG.Factors) (B : Routines),
+    Remaining main B → UniformEnumerationGI
+
+def startsType : Prop :=
+  ∀ {k : ℕ} [GI.Enumeration.Cells k] (main : CFSG.Factors) (B : StartRoutines),
+    StartsReady main B → UniformEnumerationGI
+
+def splitType : Prop :=
+  ∀ {k : ℕ} [GI.Enumeration.Cells k] (main : CFSG.Factors),
+    InitializersExist main → ActiveRoutineExists main → AuxiliaryBlocksExist main →
+    UniformEnumerationGI
+
+variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 #check enumeration_of_components
 
@@ -227,7 +250,9 @@ run_cmd do
        `GI.Quartic.Model.Reduced.Installed.gate_price,
        `GI.Quartic.Model.Reduced.Installed.vectorPower_eq]),
     (`GI.Quartic.Model.Reduced.Installed.enumeration_of_starts,
-      [`GI.Quartic.Model.Reduced.Installed.enumeration_of_live,
+      [`GI.Quartic.Model.Reduced.Installed.remaining_of_starts,
+       `GI.Quartic.Model.Reduced.Installed.remaining_of_live,
+       `GI.Quartic.Model.Reduced.Installed.enumeration_of_remaining,
        `GI.Quartic.Model.Reduced.Installed.rows_of_starts,
        `GI.Quartic.Model.Reduced.Installed.rowPrograms,
        `GI.Quartic.OrdinaryRAM.Regular.Comparison.local_scripts,
@@ -260,7 +285,8 @@ run_cmd do
        `GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.computes,
        `GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.linear_of_render,
        `GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Screen.Grid.seed,
-       `GI.RAM.First.Quartic.Inflation.Affine.Terminal.Renders.relative,
+       `GI.RAM.First.Quartic.Inflation.Affine.Terminal.Renders.atDirect,
+       `GI.RAM.First.Quartic.Inflation.Affine.Terminal.RendersAt.relative,
        `GI.Vector.Affine.Frame.Chief.mixedCells,
        `GI.Vector.Affine.Frame.Chief.mixedPlan,
        `GI.Vector.Affine.Frame.Chief.orderedPlan,
@@ -312,48 +338,23 @@ run_cmd do
     unless idx == mkConst `Nat && cells == mkApp (mkConst `GI.Enumeration.Cells) (.bvar 0) do
       throwError "Unexpected coordinate parameters"
     pure body
-  let entry := `GI.Quartic.Model.Reduced.Installed.enumeration_of_components
-  let some (.thmInfo t) := env.find? entry | throwError "Missing theorem {entry}"
-  let .forallE _ premise (.forallE _ data (.forallE _ ready result .default) .default) .default :=
-    (← stripCells t.type) | throwError "Expected exactly three explicit arguments for {entry}"
-  -- The elaborator can eta-expand the solver over its three implicit arguments.
-  -- Contract only that subterm before comparing the literal declaration names.
-  let .app (.app (.app head main) solver) block := ready |
-    throwError "Expected a three-argument readiness predicate for {entry}"
-  let normalized := mkApp3 head main solver.eta block
-  let expected := mkApp5 (mkConst `GI.Quartic.Model.Reduced.Installed.Ready) (.bvar 3) (.bvar 2)
-    (.bvar 1) (mkConst `GI.RAM.First.Quartic.Inflation.Solvable.solver) (.bvar 0)
-  unless t.levelParams.isEmpty && premise == mkConst `GI.CFSG.Factors &&
-      data == mkConst `GI.Quartic.OrdinaryRAM.Components && normalized == expected &&
-      result == mkConst `GI.UniformEnumerationGI do
-    throwError "Unexpected type of {entry}"
-  for (reduced, package, condition) in [
+  -- Compare the complete types, including the direct timing instance in
+  -- the readiness predicates. The four independent statements above also
+  -- pin the order of the implementation arguments.
+  for (entry, signature) in [
+      (`GI.Quartic.Model.Reduced.Installed.enumeration_of_components,
+       `GI.Verification.Catalog.componentsType),
       (`GI.Quartic.Model.Reduced.Installed.enumeration_of_remaining,
-       `GI.Quartic.Model.Reduced.Installed.Routines,
-       `GI.Quartic.Model.Reduced.Installed.Remaining),
+       `GI.Verification.Catalog.remainingType),
       (`GI.Quartic.Model.Reduced.Installed.enumeration_of_starts,
-       `GI.Quartic.Model.Reduced.Installed.StartRoutines,
-       `GI.Quartic.Model.Reduced.Installed.StartsReady)] do
-    let some (.thmInfo u) := env.find? reduced | throwError "Missing theorem {reduced}"
-    let .forallE _ premise (.forallE _ data (.forallE _ left result .default) .default) .default :=
-      (← stripCells u.type) | throwError "Expected exactly three explicit arguments for {reduced}"
-    let expected := mkApp4 (mkConst condition) (.bvar 3) (.bvar 2)
-      (.bvar 1) (.bvar 0)
-    unless u.levelParams.isEmpty && premise == mkConst `GI.CFSG.Factors &&
-        data == mkConst package &&
-        left == expected && result == mkConst `GI.UniformEnumerationGI do
-      throwError "Unexpected type of {reduced}"
-  let split := `GI.Quartic.Model.Reduced.Installed.enumeration_of_implementations
-  let some (.thmInfo t) := env.find? split | throwError "Missing theorem {split}"
-  let .forallE _ main (.forallE _ rows (.forallE _ active
-      (.forallE _ extra out .default) .default) .default) .default := (← stripCells t.type) |
-    throwError "Expected simple-factor estimates and three separate implementation proofs for {split}"
-  unless t.levelParams.isEmpty && main == mkConst `GI.CFSG.Factors &&
-      rows == mkApp3 (mkConst `GI.Quartic.Model.Reduced.Installed.InitializersExist) (.bvar 2) (.bvar 1) (.bvar 0) &&
-      active == mkApp3 (mkConst `GI.Quartic.Model.Reduced.Installed.ActiveRoutineExists) (.bvar 3) (.bvar 2) (.bvar 1) &&
-      extra == mkApp3 (mkConst `GI.Quartic.Model.Reduced.Installed.AuxiliaryBlocksExist) (.bvar 4) (.bvar 3) (.bvar 2) &&
-      out == mkConst `GI.UniformEnumerationGI do
-    throwError "Unexpected type of {split}"
+       `GI.Verification.Catalog.startsType),
+      (`GI.Quartic.Model.Reduced.Installed.enumeration_of_implementations,
+       `GI.Verification.Catalog.splitType)] do
+    let some (.thmInfo t) := env.find? entry | throwError "Missing theorem {entry}"
+    let some (.defnInfo spec) := env.find? signature | throwError "Missing type {signature}"
+    let _ ← stripCells t.type
+    unless t.levelParams.isEmpty && t.type == spec.value do
+      throwError "Unexpected type of {entry}"
   let combined := `GI.Quartic.Model.Reduced.Installed.enumeration_of_execution
   let some (.thmInfo t) := env.find? combined | throwError "Missing theorem {combined}"
   let some (.defnInfo expected) := env.find? `GI.Verification.Catalog.executionType |

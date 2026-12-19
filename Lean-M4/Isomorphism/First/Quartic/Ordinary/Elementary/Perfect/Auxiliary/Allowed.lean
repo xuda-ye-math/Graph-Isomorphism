@@ -12,6 +12,8 @@ group. Append the ordered kernel list before passing to the image.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -68,7 +70,7 @@ variable {α : Type} {Γ : Formula.Context α} {u : α → Source} (h : Fields �
 
 include h
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 variable (M : Word Γ (fun i => (u i).rowMatrix))

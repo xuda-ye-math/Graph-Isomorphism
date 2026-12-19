@@ -8,6 +8,10 @@ and result. A successful first search asks nothing. A seed delegates
 the entry to the table call with that same seed.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect

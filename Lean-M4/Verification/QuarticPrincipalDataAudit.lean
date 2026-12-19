@@ -5,6 +5,8 @@ import Isomorphism.First.Quartic.Ordinary.LayerLoop.Bounded
 # Audit of the active affine packet and suspended transcript compiler
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalData
 
 open GI.RAM GI.RAM.Formula GI.RAM.Quartic

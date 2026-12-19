@@ -50,6 +50,8 @@ theorem orbitPairs_bound (b : ℕ) :
   exact Nat.pow_le_pow_left ((w.orbit_count s hs hn).trans
     (hz.dimension.trans (Nat.pow_le_pow_left (j.single_size hd) _))) _
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def orbitPairQuery (z : w.Orbit s × w.Orbit s) :=
   w.runOrbitEntry s hs hn hz hm H T h z.1 z.2
 

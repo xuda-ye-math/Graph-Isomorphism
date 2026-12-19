@@ -32,6 +32,8 @@ The lifting formula has an explicit work-scale input. The direct table
 has separate bounds for its local ledger and its scaled work.
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticRowPorts
 
 open GI.Quartic.OrdinaryRAM.Regular.Comparison

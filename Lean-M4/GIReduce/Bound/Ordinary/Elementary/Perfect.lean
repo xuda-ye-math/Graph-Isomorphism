@@ -1,11 +1,11 @@
-import GIReduce.Bound.Ordinary.Nonprincipal.Realize.DirectTable
+import GIReduce.Vector.Affine.SingleExponential.Policy
 import GIReduce.Bound.Ordinary.Elementary.Allowance
 import GIReduce.Bound.Ordinary.Elementary.Reply
 
 /-!
 # Nonprincipal transport in an available top
 
-The table is enumerated directly on the actual numbered cover.
+The selected table is built on the actual numbered cover.
 Each row gives a cell in the same faithful action as the input. A single invocation
 therefore handles all components and retains the correlations among
 them. The only outgoing questions have the original ordinary form.
@@ -27,18 +27,20 @@ variable {d p a : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]
     (h : Simple.ExceptionalAut.{0} d a) (hs : N.action.Simple)
     (hn : ¬ GI.Vector.Affine.Principal N.action x.f) (w : x.Seed)
 
+variable [method : Seed.Policy d]
+
 def perfect : Query (fun u : F.Request c => u.val.Reply) N.Raw :=
   let _ := h
   .charge (OrbitSolver.directFee (j.single hd).measure) <|
-    run hg hz (OrbitSolver.direct_size hs hn w hz) ht H T
+    run hg hz (w.selected_small hs hn hz) ht H T
 
 variable (f : ∀ u : F.Request c, u.val.Reply)
 
 theorem perfect_good (hT : T.Correct) (hp : T.Priced)
     (hf : ∀ u ∈ (perfect hg hz ht H T h hs hn w).requests f, u.val.Good (f u)) :
     x.Good ((perfect hg hz ht H T h hs hn w).run f) :=
-  (Rows.build w hs hn).exact hs
-    (correct hg hz (OrbitSolver.direct_size hs hn w hz) ht H T f hT hp hf)
+  w.selected_good hs hn
+    (correct hg hz (w.selected_small hs hn hz) ht H T f hT hp hf)
 
 def perfectWork (a : ℕ) (r : Rates) :=
   (Perfect.raise ⟨1,13⟩ (12 + Seed.pairPower a)).plus (work r)
@@ -48,7 +50,7 @@ theorem perfect_priced (hp : T.Priced) :
       (perfectWork a r).eval (Scales.mk d).F j.measure ∧
     ((perfect hg hz ht H T h hs hn w).requests f).length ≤
       (calls r).eval (Scales.mk d).P j.measure := by
-  obtain ⟨h₁,h₂⟩ := priced hg hz (OrbitSolver.direct_size hs hn w hz) ht H T f hp
+  obtain ⟨h₁,h₂⟩ := priced hg hz (w.selected_small hs hn hz) ht H T f hp
   refine ⟨?_,h₂⟩
   rw [perfect,Query.localCost]
   apply le_trans _ (Monomial.plus_eval _ _ (Scales.mk d).F_pos

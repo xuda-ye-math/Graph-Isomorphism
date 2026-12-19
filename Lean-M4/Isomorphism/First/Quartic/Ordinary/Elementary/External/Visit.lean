@@ -12,6 +12,10 @@ import GIReduce.Bound.Ordinary.Enlarge.QuarticTop.Service
 # Instantiating the actual ticket on a fixed numbered quotient
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

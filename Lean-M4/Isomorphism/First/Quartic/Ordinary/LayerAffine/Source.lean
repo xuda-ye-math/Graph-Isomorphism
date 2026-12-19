@@ -12,6 +12,8 @@ inferred from the kernel alone. The enumeration work scale is used by the
 bounded affine leaf and is independent of the local enumeration cap.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Image GI.RAM.Quartic.Aligned.Common
@@ -21,8 +23,8 @@ variable {α β : Type} {Γ : Formula.Context α} {Δ : Formula.Context β} {x :
 
 structure Source (Γ : Formula.Context α) (x : α → Input) : Prop where
   data : Given Γ x
-  scale : Num Γ (fun i => (Scales.mk (x i).d).F)
-  work : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  scale : Num Γ (fun i => (Scales.mk (x i).d).W)
+  work : Num Γ (fun i => Timing.work (x i).d)
   topDegree : Num Γ (fun i => (x i).F.degree)
   top : PermList Γ (fun i => (x i).j.cover.generators.map (x i).F.top)
 
@@ -34,7 +36,7 @@ theorem Source.weaken (h : Source Γ x) {e : β → α} (inc : Inclusion Γ Δ e
 theorem Source.reindex (h : Source Γ x) (e : β → α) : Source (Γ.reindex e) (fun i => x (e i)) :=
   h.weaken (e := e) ⟨id,fun _ _ => rfl⟩
 
-theorem Source.engine (h : Source Γ x) : Engine.Given Γ (fun i => (x i).sample) :=
+theorem Source.engine (h : Source Γ x) : Engine.Given Γ (fun i => (x i).sample) .frame :=
   h.data.engine h.scale
 
 theorem Source.size (h : Source Γ x) : Num Γ (fun i => (x i).sample.t.measure) :=

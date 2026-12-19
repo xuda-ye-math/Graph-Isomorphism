@@ -1,0 +1,12 @@
+'GI.Verify.SmallBridge.permutation_carriers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SmallBridge.first_janko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SmallBridge.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SmallBridge.alternating_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SmallBridge.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.SmallBridge.numerical' depends on axioms: [propext, Quot.sound]
+'GI.Verify.SmallBridge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.SmallBridge.orders_length' does not depend on any axioms
+'GI.Simple.SmallBridge.orders_distinct' does not depend on any axioms
+'GI.Simple.SmallBridge.baby_value' depends on axioms: [propext]
+'GI.Simple.SmallBridge.monster_value' depends on axioms: [propext]
+'GI.Simple.ExplicitClassification.of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Entry.Port
 import Isomorphism.First.Quartic.Ordinary.Regular.Gate
 import Isomorphism.First.Quartic.Ordinary.Residual.Visible
 import Isomorphism.First.Quartic.Ordinary.Exit.Goal
@@ -15,6 +16,7 @@ noncomputable section
 
 namespace GI.Quartic.Large.Linear.Engine.Gate
 
+open GI.SingleExponential.Frames
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
 open GI.RAM.First GI.RAM.Quartic.Aligned.Common
 open GI.Quartic.OrdinaryRAM (topData visiblePacket)
@@ -59,15 +61,16 @@ theorem body (h : Word Γ (fun a => (i a).word)) :
     (tail := fun a => shortWord (i a).F) hp).2
 
 theorem supplied (v : α → Bits)
-    (h : Word (Adapter.context (fun a => (i a).x) v (fun _ => [])) (fun a => (i a).word)) :
-    Given (Adapter.context (fun a => (i a).x) v (fun _ => [])) (fun a => (i a).x) := by
+    (h : Word (Port.context (fun a => (i a).x.d) v (fun _ => [])) (fun a => (i a).word)) :
+    Given (Port.context (fun a => (i a).x.d) v (fun _ => [])) (fun a => (i a).x) .frame := by
   have hf := body h
   unfold shortWord FrameTable.Promotion.wrap at hf
-  exact Adapter.given _ _ _ (Fields.split (Fields.split hf).2).2
+  exact Given.ofWork (Port.degree _ _ _) (Fields.split (Fields.split hf).2).2
+    (Port.work _ _ _)
 
 variable (W : Traversal)
 
-private theorem lastQuestion {x : α → Sample} (hx : Given Γ x)
+private theorem lastQuestion {x : α → Sample} (hx : Given Γ x .frame)
     (F : ∀ a, Frame (x a).j)
     (l : At Γ x (fun a => ((F a).route (x a).hd).last)) :
     Word Γ (fun a => ((F a).question (x a).hd).pureTop.encode) :=
@@ -76,9 +79,9 @@ private theorem lastQuestion {x : α → Sample} (hx : Given Γ x)
 
 set_option maxHeartbeats 800000 in
 include W in
-theorem forward : Word (Adapter.context Input.x Input.word (fun _ => [])) Input.marked := by
-  let Γ := Adapter.context Input.x Input.word (fun _ => [])
-  have h := Adapter.source Input.x Input.word (fun _ => [])
+theorem forward : Word (Port.context (fun i : Input => i.x.d) Input.word (fun _ => [])) Input.marked := by
+  let Γ := Port.context (fun i : Input => i.x.d) Input.word (fun _ => [])
+  have h := Port.source (fun i : Input => i.x.d) Input.word (fun _ => [])
   have hx := supplied (i := id) Input.word h
   have hg := Slices.ordinary_goal_all hx (F := Input.F) (body (i := id) h)
   have l := last W hx hg
@@ -95,22 +98,22 @@ theorem forward : Word (Adapter.context Input.x Input.word (fun _ => [])) Input.
   rfl
 
 include W in
-theorem backward : Word (Adapter.context (fun i : Receipt => i.1.x)
+theorem backward : Word (Port.context (fun i : Receipt => i.1.x.d)
     Receipt.word (fun _ => [])) Receipt.output := by
   let x := fun i : Receipt => i.1.x
   let F := fun i : Receipt => i.1.F
   let q := fun i : Receipt => (F i).question (x i).hd
-  have raw := Adapter.source x Receipt.word (fun _ => [])
+  have raw := Port.source (fun i : Receipt => i.1.x.d) Receipt.word (fun _ => [])
   have pair := Fields.split (w := fun i : Receipt => (q i).pureTop.wireReply i.2.val)
     (tail := fun i => i.1.word) (raw.drop (Num.const _ 1))
   have hx := supplied (i := fun i : Receipt => i.1) Receipt.word pair.2
   have hg := Slices.ordinary_goal_all hx (F := F) (body (i := fun i : Receipt => i.1) pair.2)
   exact finish W hx hg 0 (fun i => i.2.val) pair.1 (fun i => i.2.property)
 
-def probe (k : ℕ) := Adapter.machine Input.x Input.word (fun _ => [])
+def probe (k : ℕ) := Port.machine (fun i : Input => i.x.d) Input.word (fun _ => [])
   Input.marked k (forward W)
 
-def decode (k : ℕ) := Adapter.machine (fun i : Receipt => i.1.x) Receipt.word (fun _ => [])
+def decode (k : ℕ) := Port.machine (fun i : Receipt => i.1.x.d) Receipt.word (fun _ => [])
   Receipt.output k (backward W)
 
 end GI.Quartic.Large.Linear.Engine.Gate

@@ -12,6 +12,8 @@ trace nor the answer. No record of rates is read from the chart.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -60,7 +62,7 @@ variable {α : Type} {Γ : Context α} {r : Tables.Rates}
     (rates : ∀ i, (a i).t.rates = r)
 
 include rates
-theorem run (run : TableRAM.EnumerationComputes T)
+theorem run (run : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work)
     (actual : ∀ i, HEq (a i).T (T (a i).x.d (a i).hd))
     (given : Given Γ (fun i => (a i).x))
     (header : Word Γ (fun i => (a i).header))

@@ -5,6 +5,10 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Events
 # Raw child replies and the three physical channel identities
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal

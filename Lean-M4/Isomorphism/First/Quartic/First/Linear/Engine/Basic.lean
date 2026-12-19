@@ -22,6 +22,12 @@ structure Sample where
   hd : 5 ≤ d
   j : Internal d
 
+/-- The initial probe and the prescribed frame can share a traversal.
+Only the former is allowed to use the larger list threshold. -/
+inductive Phase
+  | whole
+  | frame
+
 namespace Sample
 
 variable (x : Sample)
@@ -33,6 +39,22 @@ abbrev Slice := Layer.Slice x.t.J
 abbrev cap := Layer.allowance x.d x.t.measure
 
 abbrev scale := (Scales.mk x.d).F
+
+abbrev budget : Phase → ℕ
+  | .whole => x.scale
+  | .frame => (Scales.mk x.d).W
+
+abbrev threshold (phase : Phase) := x.budget phase * x.t.measure ^ 26
+
+theorem budget_ge (phase : Phase) : (Scales.mk x.d).W ≤ x.budget phase := by
+  cases phase with
+  | whole => exact (Scales.mk x.d).W_le_F
+  | frame => exact le_rfl
+
+theorem large (phase : Phase) : x.t.measure ≤ x.threshold phase := by
+  have h : 0 < (Scales.mk x.d).W := Nat.pow_pos (by decide)
+  exact (Nat.le_self_pow (by decide) x.t.measure).trans
+    (Nat.le_mul_of_pos_left _ (h.trans_le (x.budget_ge phase)))
 
 def list (B : x.Slice) := B.gens.map x.j.cover.group.subtype
 
@@ -67,11 +89,11 @@ end Sample
 
 variable {α β : Type} {Γ : Context α} {Δ : Context β} {x : α → Sample}
 
-structure Given (Γ : Context α) (x : α → Sample) : Prop where
+structure Given (Γ : Context α) (x : α → Sample) (phase : Phase := .whole) : Prop where
   degree : Num Γ (fun i => (x i).d)
   payload : Word Γ (fun i => (x i).j.payload.encode)
-  scale : Num Γ (fun i => (x i).scale)
-  cap : Num Γ (fun i => (x i).cap)
+  scale : Num Γ (fun i => (x i).budget phase)
+  cap : Num Γ (fun i => (x i).threshold phase)
 
 abbrev At (Γ : Context α) (x : α → Sample) (B : ∀ i, (x i).Slice) :=
   First.Image.PermList Γ (fun i => (x i).list (B i))
@@ -82,17 +104,19 @@ abbrev AtPairs (Γ : Context α) (x : α → Sample) (z : ∀ i, (x i).t.Pairs) 
 abbrev AtReply (Γ : Context α) (x : α → Sample) (y : ∀ i, (x i).t.Reply) :=
   Word Γ (fun i => (x i).reply (y i))
 
-theorem Given.n (h : Given Γ x) : Num Γ (fun i => (x i).j.degree) :=
+variable {phase : Phase}
+
+theorem Given.n (h : Given Γ x phase) : Num Γ (fun i => (x i).j.degree) :=
   h.payload.headField.congr (fun _ => field_zero _ _)
 
-theorem Given.measure (h : Given Γ x) : Num Γ (fun i => (x i).j.measure) :=
+theorem Given.measure (h : Given Γ x phase) : Num Γ (fun i => (x i).j.measure) :=
   (Num.const _ 16).add h.payload.length
 
-theorem Given.pull (h : Given Γ x) (f : β → α) (ι : Γ.Key → Δ.Key)
-    (he : ∀ i a, Δ.val (ι i) a = Γ.val i (f a)) : Given Δ (fun a => x (f a)) :=
+theorem Given.pull (h : Given Γ x phase) (f : β → α) (ι : Γ.Key → Δ.Key)
+    (he : ∀ i a, Δ.val (ι i) a = Γ.val i (f a)) : Given Δ (fun a => x (f a)) phase :=
   ⟨h.degree.pull f ι he,h.payload.pull f ι he,h.scale.pull f ι he,h.cap.pull f ι he⟩
 
-theorem Given.reindex (h : Given Γ x) (f : β → α) : Given (Γ.reindex f) (fun a => x (f a)) :=
+theorem Given.reindex (h : Given Γ x phase) (f : β → α) : Given (Γ.reindex f) (fun a => x (f a)) phase :=
   h.pull f id (fun _ _ => rfl)
 
 theorem At.word {B : ∀ i, (x i).Slice} (h : At Γ x B) :

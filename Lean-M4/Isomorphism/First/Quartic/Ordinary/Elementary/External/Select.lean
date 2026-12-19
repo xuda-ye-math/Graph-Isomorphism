@@ -7,6 +7,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Nonprincipal
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -34,7 +36,7 @@ variable {α : Type} {Γ : Formula.Context α}
 
 include h
 
-theorem playFirst (good : TableRAM.EnumerationComputes T) (hn : ∀ i, (b i).x.origin = none) :
+theorem playFirst (good : TableRAM.EnumerationComputes T Timing.work) (hn : ∀ i, (b i).x.origin = none) :
     Plays Γ (fun i => (b i).log) (fun i => (b i).reply) := by
   let t := fun i => ((b i).first (hn i)).out
   apply Plays.cases (Affine.Data.seedFlag t (h.first hn))
@@ -47,7 +49,7 @@ theorem playFirst (good : TableRAM.EnumerationComputes T) (hn : ∀ i, (b i).x.o
 
 /-- The continuation receives the two ordered rows and validity on the
 requests that are actually made by the principal program. -/
-theorem play (good : TableRAM.EnumerationComputes T)
+theorem play (good : TableRAM.EnumerationComputes T Timing.work)
     (next : ∀ {β : Type} (e : β → α) (v : ∀ i, (b (e i)).M.V)
       (hv : ∀ i, (b (e i)).x.origin = some (v i)),
       let pair := fun i => (b (e i)).pair (v i) (hv i)

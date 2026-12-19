@@ -13,6 +13,8 @@ is the framed list of replies already obtained.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -21,8 +23,8 @@ open GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
 
 theorem Scene.read {α : Type} {Γ : Formula.Context α} {x : α → Input}
     (hd : Num Γ (fun i => (x i).d))
-    (hs : Num Γ (fun i => (Scales.mk (x i).d).F))
-    (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+    (hs : Num Γ (fun i => (Scales.mk (x i).d).W))
+    (hw : Num Γ (fun i => Timing.work (x i).d))
     (hv : Word Γ (fun i => (x i).visible)) :
     Scene Γ x := by
   obtain ⟨hm,hf⟩ := Labels.readNat
@@ -59,8 +61,8 @@ theorem next {ok : Source → Prop} (access : Access P) (replay : Affine.Replay 
   have scene : Scene Γ (fun i => (a i).x) :=
     Scene.read
       (hd.congr (fun i => congrArg Source.d (eq i).symm))
-      (hs.congr (fun i => congrArg (fun u : Source => (Scales.mk u.d).F) (eq i).symm))
-      (hw.congr (fun i => congrArg (fun u : Source => GI.Enumeration.workScale u.d) (eq i).symm))
+      (hs.congr (fun i => congrArg (fun u : Source => (Scales.mk u.d).W) (eq i).symm))
+      (hw.congr (fun i => congrArg (fun u : Source => Timing.work u.d) (eq i).symm))
       (hv.congr (fun i => congrArg Source.v (eq i).symm))
   have run := traverse access replay scene (fun i => (a i).ready)
     (fun i => (a i).fee) (fun i => (a i).f) (fun i => (a i).good)

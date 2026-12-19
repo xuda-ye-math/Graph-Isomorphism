@@ -11,6 +11,8 @@ an affine request. The distinguished first projection and its
 subquotient data are retained for both.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Completion

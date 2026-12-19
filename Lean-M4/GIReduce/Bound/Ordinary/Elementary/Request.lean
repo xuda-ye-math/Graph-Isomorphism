@@ -20,10 +20,19 @@ variable {d k : ℕ} {j : Internal d} {hd : 5 ≤ d}
     {B U : Slice (j.single hd).J} [v : B.VectorLayer U]
     (q : Task B U k) (F : Ordinary.Frame j)
 
-abbrev cap (j : Internal d) (hd : 5 ≤ d) := projectedCap d (j.single hd).measure
+/-- Probe a simple affine orbit only up to the single-exponential cutoff. -/
+abbrev scanCap (d n : ℕ) := (Scales.mk d).W * n
+
+abbrev cap (j : Internal d) (hd : 5 ≤ d) := scanCap d (j.single hd).measure
+
+/-- The existing charge also covers this shorter traversal. -/
+abbrev scanAllowance (j : Internal d) (hd : 5 ≤ d) := projectedCap d (j.single hd).measure
+
+theorem cap_le : cap j hd ≤ scanAllowance j hd :=
+  Nat.mul_le_mul_right _ (Scales.mk d).W_le_F
 
 theorem cap_pos : 0 < cap j hd :=
-  Nat.mul_pos (Scales.mk d).F_pos ((by decide : 0 < 16).trans_le (j.single hd).min_measure)
+  Nat.mul_pos (Nat.pow_pos (by decide : 0 < 2)) ((by decide : 0 < 16).trans_le (j.single hd).min_measure)
 
 def Task.through (he : F.Exact) (z : q.leaf.job.Shape) (h : q.topOnly F) :
     q.leaf.job.Through (q.top F) where

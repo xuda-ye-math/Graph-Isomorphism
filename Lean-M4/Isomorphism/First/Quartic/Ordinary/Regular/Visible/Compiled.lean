@@ -45,7 +45,7 @@ structure Checked (m N : ℕ) (r : Engine) (measure : ℕ) (hd : 5 ≤ d) (G : F
 
 set_option exponentiation.threshold 40000 in
 theorem checked (W : Traversal) (m p : ℕ) (measure : ℕ) (hd : 5 ≤ d) (G : Frame v)
-    (h : 2 ≤ N^p) (hd' : d ≤ N^p) (hf : (Scales.mk d).F ≤ N^p)
+    (h : 2 ≤ N^p) (hd' : d ≤ N^p) (hf : (Scales.mk d).W ≤ N^p)
     (hm : measure ≤ N^p) (hv : v.measure ≤ N^p) :
     Checked m N (engine W m p) measure hd G := by
   let x : Sample := ⟨d,hd,v⟩

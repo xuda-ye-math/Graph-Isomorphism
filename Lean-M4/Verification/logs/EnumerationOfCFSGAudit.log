@@ -1,0 +1,6 @@
+Checked the explicit CFSG premise and the result of GI.enumeration_of_cfsg.
+Checked the explicit CFSG premise and the result of GI.enumeration_explicit_of_cfsg.
+Checked the explicit CFSG premise and the result of GI.Verification.EnumerationOfCFSG.explicit.
+Checked 89814 project-local dependencies of GI.enumeration_explicit_of_cfsg.
+'GI.enumeration_explicit_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.EnumerationOfCFSG.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,6 +13,8 @@ semantic sample, its answers, or its proofs.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
@@ -35,7 +37,7 @@ namespace Sample
 
 variable {ρ : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction ρ d}
 
-theorem plays (good : TableRAM.EnumerationComputes T) :
+theorem plays (good : TableRAM.EnumerationComputes T Timing.work) :
     Cost.PlaysOn (fun z : Sample T => z.u.programSource) := by
   intro α Γ x hd _ hw input
   dsimp only [Source.programSource,Cost.source] at hd hw input ⊢

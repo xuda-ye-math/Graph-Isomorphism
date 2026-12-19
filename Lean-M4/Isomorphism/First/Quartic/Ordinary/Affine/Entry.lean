@@ -13,6 +13,8 @@ noncomputable section
 
 namespace GI.Quartic.Large.Linear.Engine.Affine
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.QuarticProjection GI.Faithful GI.Faithful.Layer
 
 variable (x : Sample)
@@ -98,7 +100,7 @@ private theorem present (a : (model x).Pair) (ha : x.t.agrees U a) (he : arg x z
 
 theorem select (h : B.group ≤ U.group) :
     (if (Cyclic.pairs x.t z).headD false then result x B U z hs v ok else [false]) =
-      Cyclic.pairs x.t (x.t.nextPair B U h (.linear (cap := x.cap) hs v) z) := by
+      Cyclic.pairs x.t (x.t.nextPair B U h (.linear (cap := (x.threshold phase)) hs v) z) := by
   unfold Cyclic.pairs TopQuestion.nextPair
   cases he : z.answer with
   | none => rfl

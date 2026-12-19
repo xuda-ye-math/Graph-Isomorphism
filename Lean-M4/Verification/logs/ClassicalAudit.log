@@ -1,0 +1,4 @@
+'GI.Verification.ClassicalAudit.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ClassicalAudit.hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.ClassicalAudit.class_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Simple.RemainingAut.aut' depends on axioms: [propext, Classical.choice, Quot.sound]

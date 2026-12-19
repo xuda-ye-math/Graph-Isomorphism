@@ -13,6 +13,8 @@ a second invocation with a different input convention.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM
@@ -48,11 +50,7 @@ theorem of_round (advance : Round) : Program :=
 
 namespace Program
 
-variable (walk : Program) (h : Ready Γ x)
-
-include walk h
-
-theorem which : Num Γ (fun i => bit (Divides (x i))) := by
+theorem which (walk : Program) (h : Ready Γ x) : Num Γ (fun i => bit (Divides (x i))) := by
   apply (walk h).headField.congr
   intro i
   dsimp only [Divides]
@@ -63,14 +61,14 @@ theorem which : Num Γ (fun i => bit (Divides (x i))) := by
     cases eq
   | inr r => rw [code,field_zero,bit_true ⟨r,rfl⟩]
 
-theorem cuts (r : ∀ i, (x i).A.Restriction) (hr : ∀ i, (x i).A.findCore = .inr (r i)) :
+theorem cuts (walk : Program) (h : Ready Γ x) (r : ∀ i, (x i).A.Restriction) (hr : ∀ i, (x i).A.findCore = .inr (r i)) :
     Word Γ (fun i => Codec.nat.list.list.list.put (matrices (x i) (r i))) := by
   apply ((walk h).drop (Num.const Γ 2)).congr
   intro i
   rw [hr,code]
   rfl
 
-theorem lifts (s : ∀ i, Result (x i)) (hs : ∀ i, (x i).A.findCore = .inl (s i)) :
+theorem lifts (walk : Program) (h : Ready Γ x) (s : ∀ i, Result (x i)) (hs : ∀ i, (x i).A.findCore = .inl (s i)) :
     PermList Γ (fun i => generators (x i) (s i)) := by
   apply ((walk h).drop (Num.const Γ 1)).congr
   intro i

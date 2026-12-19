@@ -1,4 +1,8 @@
-# Connecting the enumeration bound to AxiomMath/CFSG
+# AxiomMath/CFSG interfaces
+
+The [M4 joint theorem](../../Isomorphism/SingleExponential/OfCFSG.lean#L61) assumes only [`GI.CFSG`](../../GITheory/FPT/Classification.lean#L20). A [separate M4 application](../../Verification/SingleExponentialOfCFSGAudit.lean#L67) derives the single-exponential result from the three catalogue statements below. It uses the [same internal estimates](../../GITheory/FPT/Blueprint.lean). The optional integration targets in this directory exercise the earlier enumeration interface.
+
+## Catalogue inputs
 
 The compact project proves the [catalogue implications](../../Isomorphism/Enumeration/Catalogue.lean)
 under **three explicit group hypotheses**. The [direct application](Main.lean)

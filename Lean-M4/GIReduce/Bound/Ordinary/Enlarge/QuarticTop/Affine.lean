@@ -20,6 +20,8 @@ open scoped IsMulCommutative GI.Faithful.Layer.Slice
 variable {d a k : ℕ} {j : Internal d} {F : Frame j} {hd : 5 ≤ d}
     {q : Rules} {r : Rates} {u v : Monomial}
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 section Simple
 
 variable {p : ℕ} [Fact p.Prime] {P : Type} [Fintype P] [DecidableEq P]

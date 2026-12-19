@@ -1,0 +1,24 @@
+'GI.Quartic.old_work_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.old_eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.affine_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.confined_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.ofPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.EquationTop.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.EquationTop.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.EquationTop.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.quartic_correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.quartic_priced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Completion.Ticket.quartic_confined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Top.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Top.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Quartic.Top.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticTopAudit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticTopAudit.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticTopAudit.transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticTopAudit.paid' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GIReduce.Bound.Enumeration.Ordinary.Cells
 import GIReduce.Bound.Enumeration.Ordinary.Actions
 import Isomorphism.First.Quartic.First.Linear.Jobs.Visible.Inputs
@@ -13,6 +14,8 @@ The input bounds supply the remaining lengths, including the root list.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 

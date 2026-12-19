@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import Isomorphism.First.Enumeration.Table.Computes
 import GITheory.Bound.Enumeration.Scale
 import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Computes
@@ -9,6 +10,8 @@ import GIMachine.First.Quartic.Projection.Inflation.Solvable.Reply
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
 
@@ -64,7 +67,7 @@ variable {α : Type} {Γ : Formula.Context α}
 structure Ready (Γ : Formula.Context α) (T : ∀ d, 5 ≤ d → Tables.Reduction r d)
     (s : α → Port) : Prop where
   degree : Num Γ (fun i => (s i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (s i).d)
+  scale : Num Γ (fun i => Timing.work (s i).d)
   header : Word Γ (fun i => (s i).header)
   rate : ∀ i, (s i).r = r
   actual : ∀ i, HEq (s i).T (T (s i).d (s i).hd)
@@ -87,7 +90,7 @@ theorem pull {β : Type} {Δ : Formula.Context β} (e : β → α) (a : Γ.Key �
 theorem reindex {β : Type} (e : β → α) : Ready (Γ.reindex e) T (fun i => s (e i)) :=
   h.pull e id (fun _ _ => rfl)
 
-theorem table (good : TableRAM.EnumerationComputes T)
+theorem table (good : TableRAM.EnumerationComputes T Timing.work)
     {n : α → ℕ} {G : α → Type} [∀ i, Group (G i)]
     {R : ∀ i, Numbered (s i).d (n i) (G i)} {t : ∀ i, Tables.Input (G i)}
     (L : ∀ i, Table.Limits (s i).F (s i).c (s i).r (R i) (t i))

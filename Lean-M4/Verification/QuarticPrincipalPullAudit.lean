@@ -4,6 +4,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Checked
 # Verification of top packets and the exact marked continuation
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalPull
 
 open GI.RAM GI.RAM.Formula
@@ -40,4 +42,3 @@ theorem encoded {α : Type} {Γ : Formula.Context α} {u : α → Source}
 #print axioms encoded
 
 end GI.Verify.QuarticPrincipalPull
-

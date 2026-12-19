@@ -15,6 +15,8 @@ top action. The machine consumes the same tape as the original
 query. Its polynomial price includes the initial enumeration charge.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

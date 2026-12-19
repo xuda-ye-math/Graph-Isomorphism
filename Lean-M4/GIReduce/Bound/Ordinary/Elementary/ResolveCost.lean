@@ -9,6 +9,8 @@ once with the same charge. These bounds do not depend on the
 accuracy of the resolver.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Completion.Ticket

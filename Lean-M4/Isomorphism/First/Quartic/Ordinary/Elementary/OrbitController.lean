@@ -10,6 +10,10 @@ schedule. The raised trace theorem ensures every preliminary ticket has
 a physical child port, independently of the supplied external answers.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl

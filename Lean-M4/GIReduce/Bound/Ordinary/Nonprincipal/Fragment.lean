@@ -11,6 +11,8 @@ and their semantics are interpreted on the faithful chart. All
 ordinary questions are forwarded through the supplied bridge.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Task

@@ -4,6 +4,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Principal.Generators
 # Audit of the principal chart and its synchronized generators
 -/
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verify.QuarticPrincipalGenerators
 
 open GI.RAM GI.RAM.Formula
@@ -24,4 +26,3 @@ theorem generators {α : Type} {Γ : Formula.Context α} {u : α → Source}
 #print axioms generators
 
 end GI.Verify.QuarticPrincipalGenerators
-

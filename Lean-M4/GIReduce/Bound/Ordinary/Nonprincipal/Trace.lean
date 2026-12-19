@@ -39,6 +39,8 @@ def selected : OrbitTicket F c G → Option (GI.Abelian.Preliminary.Request G)
 
 end OrbitTicket
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def orbitTrace :=
   ((q.runNonprincipal F w hn ha hu he H T h).requests g).filterMap OrbitTicket.selected
 
@@ -78,6 +80,7 @@ theorem orbitTrace_direct (ht : T.Correct) (hp : T.Priced)
   exact q.orbitSecond_direct F w hn _ _ (q.runNonprincipal_first F w hn ha hu he H T h g ht hp hf)
     y hy
 
+omit method in
 theorem orbitSecond_cost (z : q.OrbitPair F w) (R : q.OrbitService F w) :
     (q.orbitSecond F w z).localCost R = 0 := by
   unfold orbitSecond orbitStage Job.Seed.orbitStep

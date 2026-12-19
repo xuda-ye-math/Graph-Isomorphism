@@ -13,6 +13,8 @@ the final state. Both late cases use the same program.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.Quartic.Aligned.Common
@@ -29,7 +31,7 @@ variable {b : Bool} (o : First.Quartic.Inflation.Affine.Height.Operations)
 
 include o in
 theorem stored {α : Type} {Γ : Formula.Context α} {x : α → Entry b} {s : α → Bits}
-    (hd : Num Γ (fun i => (x i).x.d)) (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).x.d))
+    (hd : Num Γ (fun i => (x i).x.d)) (hw : Num Γ (fun i => Timing.work (x i).x.d))
     (h : Word Γ (fun i => record (s i) (x i).x.visible)) :
     Measured Γ (fun i => (x i).x) ∧ Word Γ s := by
   obtain ⟨hs,hx⟩ := Fields.split (w := s) (tail := fun i => (x i).x.visible)

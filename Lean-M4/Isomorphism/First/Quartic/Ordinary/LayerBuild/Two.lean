@@ -10,6 +10,8 @@ freshly chosen ordering of the cover. Its leading tag is always zero.
 Dropping this single bit leaves exactly the required reply word.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Build
 
 open GI.RAM GI.RAM.Formula GI.Faithful.Inflated

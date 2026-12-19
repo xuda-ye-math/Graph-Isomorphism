@@ -14,10 +14,10 @@ open GI.RAM.First.Quartic.Inflation.Solvable (Solver)
 
 theorem traversal (solve : Solver) : Traversal where
   endpoint := by
-    intro α Γ x B T p hx hb ht h
+    intro phase α Γ x B T p hx hb ht h
     exact Forward.endpoint (x := x) (T := T) solve (fun i => ⟨B i,p i⟩) hx hb ht h
   carry := by
-    intro α Γ x B T p hx hb ht h z hz hs
+    intro phase α Γ x B T p hx hb ht h z hz hs
     exact Reverse.carry (x := x) (T := T) solve (fun i => ⟨B i,p i⟩) hx hb ht h z hz hs
 
 end GI.Quartic.Large.Linear.Engine

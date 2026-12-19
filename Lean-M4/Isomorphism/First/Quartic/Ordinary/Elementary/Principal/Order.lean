@@ -9,6 +9,8 @@ The proof follows the queries instead of imposing an order on arbitrary
 members of the request type. This also treats the copied frame.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Faithful.Ordinary.Elementary
 open scoped IsMulCommutative GI.Faithful.Layer.Slice
 

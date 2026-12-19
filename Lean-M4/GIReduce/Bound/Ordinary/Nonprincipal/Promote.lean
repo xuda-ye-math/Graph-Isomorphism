@@ -63,6 +63,8 @@ open GI.Faithful.Ordinary.Frame.Raised.TopService
 variable {u : Internal d} {R : Ordinary.Frame u} {p : Monomial} {e : ℕ} {C : Rules}
     (scope : R.Raised F p e) (permit : RulesWithin u (budget c p e) C)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def orbitRaised : Query (OrbitTicket.Reply (F := R) (c := C) (G := q.OrbitCover F w)) q.Reply :=
   .charge ((q.orbitCounts F w).fee r.operation) <|
     (Query.reindex (Reply := OrbitTicket.Reply) OrbitTicket.ordinary

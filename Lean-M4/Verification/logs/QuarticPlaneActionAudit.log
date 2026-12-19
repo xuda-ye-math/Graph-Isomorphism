@@ -1,0 +1,6 @@
+'GI.Vector.Affine.Frame.FourthPower.double_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.FourthPower.fourth_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.native_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.native_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.four_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.plane_test' depends on axioms: [propext, Classical.choice, Quot.sound]

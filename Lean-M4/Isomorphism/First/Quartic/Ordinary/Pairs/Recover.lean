@@ -13,11 +13,13 @@ existing walk program, even when the terminal reply is empty.
 
 namespace GI.Quartic.Large.Linear.Engine.Pairs
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful
 
 variable {α : Type} {Γ : Context α} {x : α → Sample} {B : ∀ i, (x i).Slice}
 
-theorem recover_word (hx : Given Γ x) (hb : At Γ x B)
+theorem recover_word (hx : Given Γ x phase) (hb : At Γ x B)
     (h : ∀ i, (x i).j.cover.denominator ≤ (B i).group)
     (y : ∀ i, ((x i).t.segment (B i) (h i)).Reply) (hy : AtReply Γ x y) :
     AtPairs Γ x (fun i => (x i).t.recoverAt (B i) (h i) (y i)) := by
@@ -37,7 +39,7 @@ theorem recover_short (x : α → Sample) (B : ∀ i, (x i).Slice)
     ∀ i, (x i).short ((x i).t.recoverAt (B i) (h i) (y i)) :=
   fun i _ hp => (x i).t.initial_length (B i) (h i) (good i) hp
 
-theorem recover (hx : Given Γ x) (hb : At Γ x B)
+theorem recover (hx : Given Γ x phase) (hb : At Γ x B)
     (h : ∀ i, (x i).j.cover.denominator ≤ (B i).group)
     (y : ∀ i, ((x i).t.segment (B i) (h i)).Reply) (hy : AtReply Γ x y)
     (_good : ∀ i, ((x i).t.segment (B i) (h i)).Good (y i)) :

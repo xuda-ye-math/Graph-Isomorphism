@@ -10,6 +10,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Cycle.Installed
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed

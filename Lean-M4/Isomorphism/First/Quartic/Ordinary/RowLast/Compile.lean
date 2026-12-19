@@ -14,6 +14,8 @@ entry shapes will be instantiated from this same statement.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Last
@@ -29,7 +31,7 @@ open GI.RAM.QuarticJoined (Pipeline)
 
 
 theorem compile {r : Tables.Rates} {T : ∀ d, 5 ≤ d → Tables.Reduction r d}
-    (compute : TableRAM.EnumerationComputes T) (k : ℕ) (W : Traversal) (power : ℕ)
+    (compute : TableRAM.EnumerationComputes T Timing.work) (k : ℕ) (W : Traversal) (power : ℕ)
     {cap : ℕ → ℕ} (poly : Poly cap) :
     ∃ routine : Routine, ∀ (t : Raised.Plan) (v : Visit t) (layer : Routine) (N : ℕ),
       t.rates = r → power = Invocation.rowExitPower t →

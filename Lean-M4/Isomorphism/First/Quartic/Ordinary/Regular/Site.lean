@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GIReduce.Bound.Enumeration.Ordinary.Controller
 import Isomorphism.First.Quartic.Ordinary.Regular.Format
 
@@ -9,6 +10,10 @@ this ticket. Both identities below refer to the semantic program, with
 all children evaluated by well-founded recursion, and not to an
 independent specification of the dialogue.
 -/
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
 
 noncomputable section
 

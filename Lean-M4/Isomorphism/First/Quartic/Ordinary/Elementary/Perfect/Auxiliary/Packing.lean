@@ -11,6 +11,8 @@ permutation then occupies the part following the common top.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -28,7 +30,7 @@ include h
 theorem liftFin (k : α → ℕ) : Fields (Γ.bindFin k) (fun i => u i.1) :=
   h.pull Sigma.fst some (fun _ _ => rfl)
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 section

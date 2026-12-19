@@ -1,0 +1,12 @@
+{
+  "backup": "/data/backup/Isomorphism/M4/Before-clean-20261219T054311Z",
+  "archive_sha256": "493aa078f25d55430834b5e053a833880f469f4f38177862f2988383885245c9",
+  "source_files": 13100,
+  "cache_files": 93807,
+  "cache_bytes": 32948039104,
+  "readback": "2026-12-19T05:45:10+00:00",
+  "isolated": "/data/projects/Graph-Isomorphism-Lean/.work/m4/Saved-cache-20261219T054311Z",
+  "empty": "2026-12-19T05:45:13+00:00"
+}
+Retained toolchain, Mathlib and package checkouts. The old project cache was isolated after readback.
+2026-12-19T05:45:13Z  Verified empty project cache. Package checkouts and pinned toolchain retained.

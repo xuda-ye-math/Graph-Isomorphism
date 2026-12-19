@@ -1,0 +1,30 @@
+'GI.Abelian.Preliminary.Cover.Chart.Cut.frame_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Types.Masking.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.principal_masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Elementary.Task.orbit_masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Types.Projection.Rows.Roster.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Types.Projection.Rows.Roster.empty_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Preliminary.GeneralPair.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Preliminary.Paired.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Abelian.Preliminary.Cover.Chart.Valid.trivialPacked_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Mixed.reentry_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Linear.chart_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Orbit.route_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.FullAttachment.action_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Prepared.homogeneous_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Prepared.inputs_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Faithful.Ordinary.Frame.Enumeration.Prepared.withTables_clear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Quartic.OrdinaryRAM.Invocation.auxiliary_of_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.sources_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Model.Installed.auxiliary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticAuxiliaryPointwiseAudit.actual' depends on axioms: [propext, Classical.choice, Quot.sound]

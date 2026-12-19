@@ -9,6 +9,8 @@ two cosets preserves the original generators and their order.
 
 namespace GI.Quartic.Large.Linear.Engine
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.Faithful
 
 variable {α : Type} {Γ : Context α} {x : α → Sample}
@@ -37,21 +39,21 @@ theorem parse (h : Word Γ (fun i => (x i).j.payload.encode)) : Input Γ x := by
   have hy := (FourLists.split_coset hn (fun i => (w i).data.2.2.1) y hc).2
   exact ⟨hn,hg,hd,(Restrict.before_word hc hy).congr (fun _ => Restrict.before_append _ _),hy⟩
 
-theorem Given.input (h : Given Γ x) : Input Γ x := parse h.payload
+theorem Given.input (h : Given Γ x phase) : Input Γ x := parse h.payload
 
-theorem Given.generators (h : Given Γ x) :
+theorem Given.generators (h : Given Γ x phase) :
     Image.PermList Γ (fun i => (x i).j.cover.generators.map (x i).j.cover.group.subtype) :=
   h.input.generators
 
-theorem Given.relations (h : Given Γ x) :
+theorem Given.relations (h : Given Γ x phase) :
     Image.PermList Γ (fun i => (x i).j.cover.relations.map (x i).j.cover.group.subtype) :=
   h.input.relations
 
-theorem Given.left (h : Given Γ x) :
+theorem Given.left (h : Given Γ x phase) :
     Word Γ (fun i => (Payload.cosetCodec (x i).j.degree).put
       ((x i).j.left.project (x i).j.cover.group.subtype)) := h.input.left
 
-theorem Given.right (h : Given Γ x) :
+theorem Given.right (h : Given Γ x phase) :
     Word Γ (fun i => (Payload.cosetCodec (x i).j.degree).put
       ((x i).j.right.project (x i).j.cover.group.subtype)) := h.input.right
 

@@ -6,6 +6,8 @@ import Isomorphism.First.Quartic.Ordinary.RowPull.Late
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Supported
 
 open GI.RAM GI.RAM.Formula GI.RAM.First

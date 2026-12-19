@@ -49,7 +49,7 @@ theorem found (hq : q.Built) (h : ¬q.ended) :
 end
 
 variable {α : Type} {Γ : Formula.Context α} {x : α → Input}
-    (q : ∀ i, Cursor (x i)) (hx : Engine.Given Γ (fun i => (x i).sample))
+    (q : ∀ i, Cursor (x i)) (hx : Engine.Given Γ (fun i => (x i).sample) .frame)
     (hb : Word Γ (fun i => (q i).B.generatorBits))
     (hu : Word Γ (fun i => (x i).F.leftover.generatorBits))
 
@@ -82,7 +82,7 @@ theorem atIndex {n : α → ℕ} (hn : Num Γ n) :
     Word Γ (fun i => ((q i).seek (n i)).B.generatorBits) := by
   let w := fun i j => ((q i).seek j).B.generatorBits
   let Δ := (Γ.reindex (@Prod.fst α ℕ)).adjoin (fun a => w a.1 a.2)
-  have sample : Engine.Given Δ (fun a => (x a.1).sample) :=
+  have sample : Engine.Given Δ (fun a => (x a.1).sample) .frame :=
     hx.pull (Δ := Δ) Prod.fst some (fun _ _ => rfl)
   have step : Word Δ (fun a => w a.1 (a.2+1)) := by
     have h := advance (Γ := Δ) (x := fun a => x a.1) (fun a => (q a.1).seek a.2)

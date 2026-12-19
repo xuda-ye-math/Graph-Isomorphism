@@ -1,5 +1,5 @@
 import GIReduce.Bound.Ordinary.Nonprincipal.Realize.Limits
-import GIReduce.Bound.Ordinary.Nonprincipal.Realize.DirectTable
+import GIReduce.Vector.Affine.SingleExponential.Policy
 
 /-!
 # A nonprincipal equation with a local permutation cover
@@ -8,9 +8,7 @@ The search either returns a complete answer or produces a perfect
 section. In the latter case the compatible table uses the full
 cover, with its permutation action entirely in the local allowance.
 The charges record chief rounds and sections, cell preparation
-and the local table algorithm. Each row is built by direct
-traversal. The local charge is converted to physical work in
-`OrbitSolver.direct_cost`.
+and the local table algorithm. The caller chooses a single table construction for the run.
 -/
 
 noncomputable section
@@ -46,9 +44,11 @@ theorem cap_bound (a : ℕ) (j : Internal d) (hd : 5 ≤ d) :
   exact Nat.mul_le_mul_left _ ((size_bound a j hd).trans ((size a).work_eval
     (sc := Scales.mk d) ((by decide : 2 ≤ 5).trans hd) _))
 
+variable [method : Seed.Policy d]
+
 def useTable (w : x.Seed) : Query (fun u : F.Request c => u.val.Reply) N.Raw :=
   .charge (directFee (Seed.orbitScale d a * (j.single hd).measure))
-    (Table.Local.run T (limits hg hz hl H (direct_size hs hn w hz)))
+    (Table.Local.run T (limits hg hz hl H (w.selected_small hs hn hz)))
 
 def solve : Query (fun u : F.Request c => u.val.Reply) N.Raw :=
   let z := x.first hs hn
@@ -67,10 +67,10 @@ theorem correct (ht : T.Correct) (hp : T.Priced)
   cases z with
   | inl y => exact ⟨y.correct,y.short⟩
   | inr w =>
-    exact (GI.Vector.Homogeneous.Terminal.Nonprincipal.Rows.build w hs hn).exact hs (Table.Local.correct T
-      (limits hg hz hl H (direct_size hs hn w hz)) f ht hp hf)
+    exact w.selected_good hs hn (Table.Local.correct T
+      (limits hg hz hl H (w.selected_small hs hn hz)) f ht hp hf)
 
-omit [DecidableEq P] in
+omit [DecidableEq P] method in
 include hz in
 theorem search_bound (z : x.SearchResult (Fintype.card P ^ 2)) :
     z.rounds + z.steps ≤ (cap a).eval (Scales.mk d).F j.measure ^ 26 := by
@@ -89,8 +89,8 @@ theorem table_priced (w : x.Seed) (hp : T.Priced) :
     ((useTable hg hz hl H T hs hn w).requests f).length ≤
       (calls r a).eval (Scales.mk d).P j.measure := by
   obtain ⟨hw,hc,_⟩ := Table.Local.priced T
-    (limits hg hz hl H (direct_size hs hn w hz)) f hd hp
-  have hm := measure hg hz (direct_size hs hn w hz)
+    (limits hg hz hl H (w.selected_small hs hn hz)) f hd hp
+  have hm := measure hg hz (w.selected_small hs hn hz)
   simp only [useTable,Query.localCost,Query.requests]
   constructor
   · apply le_trans _ (Monomial.plus_eval _ _ (Scales.mk d).F_pos

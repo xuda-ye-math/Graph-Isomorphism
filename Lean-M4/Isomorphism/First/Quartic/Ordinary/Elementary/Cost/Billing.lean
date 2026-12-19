@@ -15,6 +15,10 @@ theorem, then cancel the common positive visit factor. This allows the
 same polynomial to bound every reached node, regular or auxiliary.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
@@ -71,7 +75,7 @@ theorem billedCount (x : (Jobs.family a.R t e hd k).Node)
   refine Nat.add_le_add hc (hr.trans (Nat.mul_le_mul hc (hu.trans ?_)))
   unfold Initial.power
   rw [Nat.pow_add]
-  exact s.rules.prices.calls.monotone ((GI.Enumeration.request_le_work hd).trans (a.work_bound hN))
+  exact s.rules.prices.calls.monotone (a.param_bound hN)
     (a.measure_bound hN)
 
 theorem billedEvents (y : Mixed.Ticket a.R e) (hN : a.credit ≤ N) (hy : a.visited y)

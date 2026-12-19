@@ -44,7 +44,8 @@ variable {d e k : ℕ} {j : Internal d} {R : Frame j} {t : Raised.Plan}
 
 variable {β : ℕ} [GI.Enumeration.Cells β]
 
-def Prepared.withTables (S : Core t hd k) (h : Bounds t e (lateTable t) q)
+def Prepared.withTables [method : GI.Vector.Affine.Job.Seed.Policy d]
+    (S : Core t hd k) (h : Bounds t e (lateTable t) q)
     (ha : 126 ≤ t.a)
     (grant : Reserve.Grants t Relative.corePrice (Threshold.rate t r r₀ w₀ c₀) j)
     (get : Terminal.Enumeration.MatchProvider r d) (price : AffineSolve.Enumeration.Uniform d r r₀ w₀ c₀) :
@@ -62,10 +63,10 @@ variable (base : Raised.Plan) (k : ℕ) (main : GI.CFSG.Factors)
     (get : ∀ d, 5 ≤ d → Terminal.Enumeration.MatchProvider (rows d) d)
     (price : ∀ d, 5 ≤ d → AffineSolve.Enumeration.Uniform d (rows d) r₀ w₀ c₀)
 
-def tableActions :
-    Actions base k Relative.corePrice (Threshold.work r₀ w₀ c₀) (AffineSolve.Enumeration.rates r₀)
-      (tableCalls rows) := by
-  intro d hd
+def tableAt (d : ℕ) [method : GI.Vector.Affine.Job.Seed.Policy d] (hd : 5 ≤ d) :
+    let b := budgeted base k Relative.corePrice (Threshold.work r₀ w₀ c₀) (tableCalls rows d)
+      (AffineSolve.Enumeration.rates r₀)
+    Active (plan b k) (width b k) hd k := by
   let b := budgeted base k Relative.corePrice (Threshold.work r₀ w₀ c₀) (tableCalls rows d)
     (AffineSolve.Enumeration.rates r₀)
   let S := core b k main hd
@@ -75,6 +76,13 @@ def tableActions :
     (tableCalls rows d) (AffineSolve.Enumeration.rates r₀) j
   exact Prepared.inputs S (bounds b k) (enough b k) g
     (Prepared.withTables S (bounds b k) (enough b k) g (get d hd) (price d hd))
+
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
+def tableActions :
+    Actions base k Relative.corePrice (Threshold.work r₀ w₀ c₀) (AffineSolve.Enumeration.rates r₀)
+      (tableCalls rows) :=
+  fun d hd => tableAt base k main rows r₀ w₀ c₀ get price d hd
 
 end Model
 end GI.Faithful.Ordinary.Frame.Enumeration

@@ -1,0 +1,8 @@
+'GI.Quartic.Large.Linear.Jobs.Visible.Trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.Displays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.Plays.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.Within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.Runs.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Quartic.Large.Linear.Jobs.Visible.Compiled.run' depends on axioms: [propext, Classical.choice, Quot.sound]

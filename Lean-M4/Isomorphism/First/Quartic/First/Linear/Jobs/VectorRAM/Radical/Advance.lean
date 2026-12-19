@@ -6,6 +6,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Radical.Tape
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -52,7 +54,7 @@ theorem restrict (hs : ∀ i, ¬(p i).soluble (z i) (active i)) :
     Word Γ (fun i => (p i).tape ((p i).next (z i))) := by
   let u := fun i => (p i).sectionOf (z i) (active i) (hs i)
   have hr : Orbit.Input Γ u :=
-    ⟨h.degree,h.parameter,h.scale,h.roots,k.base,h.seed k active⟩
+    ⟨h.degree,h.parameter,h.scale,h.large,h.roots,k.base,h.seed k active⟩
   have reduced := hr.run (fun i => (z i).current.gens) k.current
   apply (Labels.writePair k.base reduced).congr
   intro i

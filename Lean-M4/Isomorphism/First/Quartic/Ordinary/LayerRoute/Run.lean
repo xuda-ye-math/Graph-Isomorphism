@@ -10,6 +10,8 @@ of the service answer is not needed to reproduce the caller's bytes.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Route
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

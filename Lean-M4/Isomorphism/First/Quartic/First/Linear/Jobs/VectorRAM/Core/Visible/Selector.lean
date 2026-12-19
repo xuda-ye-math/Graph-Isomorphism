@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GITheory.Bound.Enumeration.Scale
 import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Core.Visible.Return
 import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Radical.Locate
@@ -9,6 +10,8 @@ import GIMachine.First.Atom.Route.Relay
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Visible
 
@@ -22,7 +25,7 @@ namespace Socle
 structure Input {α : Type} (Γ : Context α) (p : α → Problem) : Prop where
   degree : Num Γ (fun i => (p i).v.n)
   param : Num Γ (fun i => (p i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (p i).d)
+  scale : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (p i).d)
   five : ∀ i, 5 ≤ (p i).d
   roots : PermList Γ (fun i => (p i).s.map (p i).v.act)
   ker : PermList Γ (fun i => (p i).t.map (p i).v.act)

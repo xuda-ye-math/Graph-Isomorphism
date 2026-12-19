@@ -17,6 +17,8 @@ program still passed to this construction.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -42,7 +44,7 @@ private theorem tariff_power (t : Raised.Plan) (k : ℕ) (find w : Bound.Monomia
       Invocation.rowExitPower (plan (Components.tariff t k find w r c d) k) := rfl
 
 theorem late_ready
-    (compute : TableRAM.EnumerationComputes (fun _ hd => Matching.tables base.rates hd main.aut)) :
+    (compute : TableRAM.EnumerationComputes (fun _ hd => Matching.tables base.rates hd main.aut) Timing.work) :
     ∃ r : Routine, LateReady main r := by
   obtain ⟨r,hr⟩ := Last.compile compute GI.Enumeration.Table.reserve (Engine.traversal solver)
     (Invocation.rowExitPower (plan (localPlan base 0 0 0) 0))
@@ -75,7 +77,7 @@ theorem late_ready
   exact ⟨⟨plan (localPlan base 0 0 d) 0,v⟩,rfl,rfl⟩
 
 theorem initializers
-    (compute : TableRAM.EnumerationComputes (fun _ hd => Matching.tables base.rates hd main.aut)) :
+    (compute : TableRAM.EnumerationComputes (fun _ hd => Matching.tables base.rates hd main.aut) Timing.work) :
     InitializersExist main := by
   obtain ⟨r,h⟩ := late_ready main compute
   exact starts_of_ready main compute r h

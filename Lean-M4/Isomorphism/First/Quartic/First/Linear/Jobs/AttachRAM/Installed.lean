@@ -16,6 +16,8 @@ The table implementation and traversal are shared by both segments.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Model.Reduced.Installed
@@ -28,7 +30,7 @@ open GI.Quartic.Large.Linear GI.Quartic.Large.Linear.Jobs
 
 variable (main : GI.CFSG.Factors)
 
-theorem attachment_of_tables (table : TableRAM.EnumerationComputes (activeTables main)) :
+theorem attachment_of_tables (table : TableRAM.EnumerationComputes (activeTables main) GI.Quartic.OrdinaryRAM.Timing.work) :
     ScriptFor main .attachment := by
   refine ⟨AttachRAM.Supports (activeTables main),
     AttachRAM.plays _ (Engine.traversal solver) table,?_⟩

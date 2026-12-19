@@ -12,6 +12,8 @@ the matching fragment posts its own questions.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.AttachRAM
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -31,7 +33,7 @@ structure Running {α : Type} (Γ : Formula.Context α) (u : α → Selected)
     {r : Tables.Rates} (T : ∀ d, 5 ≤ d → Tables.Reduction r d) : Prop where
   given : ChartRAM.Given Γ (fun i => (u i).x)
   traverse : Traversal
-  table : TableRAM.EnumerationComputes T
+  table : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work
   rates : ∀ i, (u i).y.t.rates = r
   actual : ∀ i, HEq (u i).y.S.tables (T (u i).x.d (u i).y.x.hd)
 

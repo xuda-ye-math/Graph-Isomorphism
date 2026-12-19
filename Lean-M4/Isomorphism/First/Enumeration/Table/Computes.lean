@@ -3,10 +3,10 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Computes
 import GIMachine.First.Cap.Log
 
 /-!
-# Numbered tables with the enumeration scale
+# Numbered tables with an explicit work allowance
 
 The direct and split adapters preserve the original ordered requests.
-Both routes receive the same degree scale. The cost of the table itself
+Both routes receive the same function of the degree. The cost of the table itself
 is still its original bound in terms of the smaller request scale.
 -/
 
@@ -17,12 +17,13 @@ namespace GI.Quartic.TableRAM
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Tables GI.Quartic.OrdinaryRAM.Regular.Layers
 open GI.Faithful.Ordinary.Table.Local GI.Quartic.OrdinaryRAM.TableLocal
 
-structure EnumerationComputes {r : Rates} (T : ∀ d, 5 ≤ d → Reduction r d) : Prop where
+structure EnumerationComputes {r : Rates} (T : ∀ d, 5 ≤ d → Reduction r d)
+    (work : ℕ → ℕ := GI.Enumeration.workScale) : Prop where
   priced : ∀ d hd, (T d hd).Priced
   execute : ∀ {α : Type} {Γ : Context α} (x : α → Session)
     (U : ∀ i, Reduction (x i).r (x i).d) (hd : ∀ i, 5 ≤ (x i).d),
     (∀ i, (x i).r = r) → (∀ i, HEq (U i) (T (x i).d (hd i))) →
-    Num Γ (fun i => (x i).d) → Num Γ (fun i => GI.Enumeration.workScale (x i).d) →
+    Num Γ (fun i => (x i).d) → Num Γ (fun i => work (x i).d) →
     Word Γ (fun i => (x i).input) →
     (∀ i, (x i).valid ((U i).expand (x i).R (x i).t)) →
     Handles Γ x (fun i => (x i).used ((U i).expand (x i).R (x i).t)) →
@@ -30,7 +31,8 @@ structure EnumerationComputes {r : Rates} (T : ∀ d, 5 ≤ d → Reduction r d)
 
 namespace EnumerationComputes
 
-variable {r : Rates} {T : ∀ d, 5 ≤ d → Reduction r d} (run : EnumerationComputes T)
+variable {r : Rates} {T : ∀ d, 5 ≤ d → Reduction r d}
+    {work : ℕ → ℕ} (run : EnumerationComputes T work)
 
 include run
 
@@ -42,7 +44,7 @@ theorem bound (x : Call) (hd : 5 ≤ x.d) (rate : x.r = r)
 
 variable {α : Type} {Γ : Context α} (x : α → Call) (hd : ∀ i, 5 ≤ (x i).d)
     (rate : ∀ i, (x i).r = r) (actual : ∀ i, HEq (x i).T (T (x i).d (hd i)))
-    (degree : Num Γ (fun i => (x i).d)) (scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+    (degree : Num Γ (fun i => (x i).d)) (scale : Num Γ (fun i => work (x i).d))
     (input : Word Γ (fun i => (x i).session.input)) (valid : ∀ i, (x i).valid)
 
 include hd rate actual degree scale input valid

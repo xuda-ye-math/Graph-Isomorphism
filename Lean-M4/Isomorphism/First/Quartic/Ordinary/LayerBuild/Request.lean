@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GITheory.Bound.Enumeration.Scale
 import Isomorphism.First.Quartic.Ordinary.LayerBuild.Dispatch
 import GIReduce.Bound.Ordinary.Elementary.Build
@@ -19,6 +20,8 @@ is computed in unary.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Build
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Labels
@@ -29,7 +32,7 @@ open GI.Faithful GI.Faithful.Inflated GI.Vector.Affine
 abbrev Family (k : ℕ) := ∀ d, 5 ≤ d → AffineSolver d k
 
 def header (d s : ℕ) (w : Bits) := Codec.nat.put d ++ (Codec.nat.put s ++
-  (Codec.nat.put (GI.Enumeration.workScale d) ++ w))
+  (Codec.nat.put (Timing.work d) ++ w))
 
 def arguments (h v t : Bits) := pair h (pair v t)
 
@@ -100,7 +103,7 @@ def tagged (k : ℕ) := decide (r.Small k) :: r.input
 
 theorem read (f : α → Request) (h : Word Γ (fun i => (f i).input)) :
     Num Γ (fun i => (f i).d) ∧ Num Γ (fun i => (f i).s) ∧
-    Num Γ (fun i => GI.Enumeration.workScale (f i).d) ∧ Word Γ (fun i => (f i).head) ∧
+    Num Γ (fun i => Timing.work (f i).d) ∧ Word Γ (fun i => (f i).head) ∧
     Data Γ (M := fun i => (f i).M) (fun i => cover (f i).M) (fun i => (f i).x) ∧
     Word Γ (fun i => (f i).tape) := by
   obtain ⟨hh,hw⟩ := readPair h

@@ -62,6 +62,8 @@ variable (hu : U.group ≤ F.kernel) (he : F.Exact) {c : Rules} {r : Rates} {a :
 
 abbrev OrbitPair := q.OrbitGrid F w × Tables.Answer (q.top F).range
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def orbitFirst : Query (fun v : F.Request c => v.val.Reply) (q.OrbitPair F w) :=
   (q.runOrbitEntries F w hn ha hu H T h).bind fun u =>
     (q.orbitTableCall F w hn he H.top T u).bind fun b => .done (u,b)
@@ -74,11 +76,13 @@ def OrbitShort (z : q.OrbitPair F w) : Prop :=
   (∀ i i' y, z.1 i i' = some y → y.generators.length ≤
     Nat.card (Pair (j.single hd).points) * Nat.card (Pair (j.single hd).points)) ∧ Compact F.degree z.2
 
+omit method in
 private theorem orbitShort_mk (u : q.OrbitGrid F w) (b : Tables.Answer (q.top F).range)
     (hu : ∀ i i' y, u i i' = some y → y.generators.length ≤
       Nat.card (Pair (j.single hd).points) * Nat.card (Pair (j.single hd).points))
     (hb : Compact F.degree b) : q.OrbitShort F w (u,b) := ⟨hu,hb⟩
 
+omit method in
 private theorem orbitExact_mk (u : q.OrbitGrid F w) (b : Tables.Answer (q.top F).range)
     (hu : (q.orbitRows F w).Exact u)
     (hb : answers b = Matches (q.orbitRows F w).action (q.orbitRows F w).projected) :

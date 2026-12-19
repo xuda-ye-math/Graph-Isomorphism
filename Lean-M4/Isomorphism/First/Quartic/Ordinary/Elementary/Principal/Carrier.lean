@@ -12,6 +12,8 @@ second. This is the order used by the chart's copied presentation.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

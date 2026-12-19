@@ -10,11 +10,13 @@ assumption on the incoming generator list.
 
 namespace GI.Quartic.Large.Linear.Engine.Listed
 
+variable {phase : Phase}
+
 open GI.Faithful GI.RAM GI.RAM.Formula GI.RAM.ShortRead
 
 section
 
-variable (x : Sample) (B U : x.Slice) (h : B.group ≤ U.group) (hw : B.width U ≤ x.cap)
+variable (x : Sample) (B U : x.Slice) (h : B.group ≤ U.group) (hw : B.width U ≤ (x.threshold phase))
     (z : x.t.Pairs)
 
 theorem absent (hz : z.answer = none) :
@@ -34,11 +36,11 @@ end
 
 theorem step {α : Type} {Γ : Context α} {x : α → Sample}
     {B U : ∀ i, (x i).Slice} {z : ∀ i, (x i).t.Pairs}
-    (hx : Given Γ x) (hb : At Γ x B) (hu : At Γ x U) (hz : AtPairs Γ x z)
-    (h : ∀ i, (B i).group ≤ (U i).group) (hw : ∀ i, (B i).width (U i) ≤ (x i).cap)
+    (hx : Given Γ x phase) (hb : At Γ x B) (hu : At Γ x U) (hz : AtPairs Γ x z)
+    (h : ∀ i, (B i).group ≤ (U i).group) (hw : ∀ i, (B i).width (U i) ≤ ((x i).threshold phase))
     (agree : ∀ i a, (z i).answer = some a → (x i).t.agrees (U i) a) :
     AtPairs Γ x (fun i => (x i).t.nextPair (B i) (U i) (h i)
-      (Layer.Method.listed (cap := (x i).cap) (hw i)) (z i)) := by
+      (Layer.Method.listed (cap := ((x i).threshold phase)) (hw i)) (z i)) := by
   have full := (Pairs.convert x z hx.n).mp hz
   apply (Pairs.convert x _ hx.n).mpr
   refine QuarticProjection.Listed.Parts.top full ?_ ?_
@@ -62,7 +64,7 @@ theorem step {α : Type} {Γ : Context α} {x : α → Sample}
       (fun j => h (e j)) (fun j => hw (e j)) a ok input
     apply out.congr
     intro j
-    rw [present _ _ _ _ _ _ _ (ha j) (ok j)]
+    rw [present (phase := phase) _ _ _ _ _ _ _ (ha j) (ok j)]
     rfl
   intro β e he
   apply (Word.bit _ false).congr
@@ -70,7 +72,7 @@ theorem step {α : Type} {Γ : Context α} {x : α → Sample}
   specialize he j
   cases ha : (z (e j)).answer with
   | none =>
-    rw [absent _ _ _ _ _ _ ha]
+    rw [absent (phase := phase) _ _ _ _ _ _ ha]
     rfl
   | some a => rw [QuarticProjection.Cyclic.pairs,ha] at he; contradiction
 

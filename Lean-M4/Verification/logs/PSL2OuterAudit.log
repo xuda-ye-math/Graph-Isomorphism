@@ -1,0 +1,5 @@
+'GI.Verify.PSL2Outer.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSL2Outer.abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSL2Outer.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verify.PSL2Outer.local_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Height.OuterBudget.RankTwo.low' depends on axioms: [propext, Classical.choice, Quot.sound]

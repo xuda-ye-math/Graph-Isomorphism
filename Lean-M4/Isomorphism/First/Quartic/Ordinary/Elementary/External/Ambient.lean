@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.Perfect.Grid.Split
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -103,7 +105,7 @@ theorem packet (w : Word Γ (fun i => (z i).packed)) :
   exact d.congr fun i => congrArg Tables.Packet.encode
     (display_eq (z i).b.view (z i).b.hg (t i))
 
-theorem playTable (good : TableRAM.EnumerationComputes T) (w : Word Γ (fun i => (z i).packed)) :
+theorem playTable (good : TableRAM.EnumerationComputes T Timing.work) (w : Word Γ (fun i => (z i).packed)) :
     Plays Γ (fun i => (z i).s.trace (z i).rest)
       (fun i => Jobs.response (z i).b.u ((z i).plan.run (z i).s.f)) := by
   apply (h.ready.table good (fun i => (z i).limits (h.clean i))
@@ -111,7 +113,7 @@ theorem playTable (good : TableRAM.EnumerationComputes T) (w : Word Γ (fun i =>
   · exact fun i => congrArg (List.map (z i).s.message) ((z i).requests_eq (h.clean i)).symm
   exact fun i => (z i).reply_eq (h.clean i)
 
-theorem play (good : TableRAM.EnumerationComputes T) (g : HandlesPairs Γ z) :
+theorem play (good : TableRAM.EnumerationComputes T Timing.work) (g : HandlesPairs Γ z) :
     Plays Γ (fun i => (z i).s.trace (z i).plan)
       (fun i => Jobs.response (z i).b.u ((z i).plan.run (z i).s.f)) := by
   simp only [Board.plan_trace]

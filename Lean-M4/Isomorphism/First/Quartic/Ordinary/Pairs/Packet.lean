@@ -12,6 +12,8 @@ their input order and the cyclic list is empty.
 
 namespace GI.Quartic.Large.Linear.Engine
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.Faithful GI.Tables
 open GI.Faithful.Packet (row rowCodec rowsCodec)
 
@@ -55,7 +57,21 @@ theorem single_packet (h : Word Γ (fun i => (x i).j.payload.encode)) :
     ((Word.append p.generators (Word.append p.relations
       (Image.PermList.empty (fun i => (x i).j.degree)))).append (left.append right)))
 
-theorem Given.single (hx : Given Γ x) : Word Γ (fun i => (x i).t.packet.encode) :=
+theorem Given.single (hx : Given Γ x phase) : Word Γ (fun i => (x i).t.packet.encode) :=
   single_packet (x := x) hx.payload
+
+/-- The prescribed traversal only needs the single exponential and
+the ordinary payload. The initial probe already supplies a larger
+visible reserve, which can be used to cap the exponentiation. -/
+theorem Given.ofWork (hd : Num Γ (fun i => (x i).d))
+    (hp : Word Γ (fun i => (x i).j.payload.encode))
+    (hw : Num Γ (fun i => (Scales.mk (x i).d).W)) : Given Γ x .frame := by
+  have h := single_packet (x := x) hp
+  have n : Num Γ (fun i => (x i).t.measure) := (Num.const _ 16).add h.length
+  exact ⟨hd,hp,hw,hw.mul (Cap.fixed_power n 26)⟩
+
+theorem Given.frame (hx : Given Γ x phase) : Given Γ x .frame :=
+  Given.ofWork hx.degree hx.payload
+    ((Cap.capped hx.scale hx.degree).congr fun i => min_eq_right ((x i).budget_ge phase))
 
 end GI.Quartic.Large.Linear.Engine

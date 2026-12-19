@@ -14,6 +14,8 @@ sites of the family.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM
 
 open GI.RAM GI.RAM.First GI.RAM.Formula GI.RAM.First.Image GI.Faithful
@@ -43,7 +45,7 @@ end Site
 def Supports (a : Source) : Prop :=
   ∃ (y : Site) (s : y.Schedule), y.Uses T ∧ a = y.source s
 
-theorem plays (W : Traversal) (table : TableRAM.EnumerationComputes T) :
+theorem plays (W : Traversal) (table : TableRAM.EnumerationComputes T GI.Quartic.OrdinaryRAM.Timing.work) :
     GI.Quartic.Large.Linear.Jobs.Visible.Plays (Supports T) := by
   intro α Γ a ha hd hw hp
   choose y s ok eq using ha

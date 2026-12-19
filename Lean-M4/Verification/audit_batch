@@ -35,13 +35,18 @@ for line in manifest.read_text().splitlines():
         audits[src] = key
 if not audits:
     sys.exit('No audits selected.')
-# The installed FPT, quartic and enumeration endpoints import nearly the entire project.
+# The installed endpoints and two large M4 audits exceed the light worker budget.
 # Give these audits the existing serial budget before starting the two workers.
 large = {'AxiomAudit', 'UpstreamAudit', 'Inventory', 'CFSGCostAudit', 'CFSGTableIdentityAudit',
          'JointCatalogueAudit', 'QuarticCatalogueAudit', 'QuarticEvaluatorAudit',
          'QuarticOfCFSGAudit', 'QuarticProjectedLiftsAudit',
          'EnumerationOfCFSGAudit', 'EnumerationCatalogueAudit', 'EnumerationJointCatalogueAudit',
-         'EnumerationEvaluatorAudit', 'EnumerationAssemblyAudit'}
+         'EnumerationEvaluatorAudit', 'EnumerationAssemblyAudit',
+         'SingleExponentialSynchronizationAudit',
+         'SingleExponentialOfCFSGAudit',
+         'SingleExponentialInstancesAudit',
+         'SingleExponentialRouteAudit',
+         'SingleExponentialDoubleAudit', 'SingleExponentialInstallAudit'}
 ordered = sorted(audits)
 
 

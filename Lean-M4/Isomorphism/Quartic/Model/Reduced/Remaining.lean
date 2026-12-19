@@ -36,6 +36,10 @@ structure Routines where
 
 variable (main : GI.CFSG.Factors)
 
+section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 def layerRoutine : Regular.Routine :=
   Classical.choose (layer base main 0 GI.Enumeration.Table.reserve)
 
@@ -77,7 +81,11 @@ theorem ready_of_remaining (h : Remaining main B) :
   exact ⟨layer_ready main B a N hN,h.rows d hd a N hN,h.active d hd a N hN,
     h.extra d hd a N hN⟩
 
-theorem enumeration_of_remaining (h : Remaining main B) : UniformEnumerationGI :=
+end
+
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
+theorem enumeration_of_remaining (B : Routines) (h : Remaining main B) : UniformEnumerationGI :=
   enumeration_of_components main (components main B) (ready_of_remaining main B h)
 
 end GI.Quartic.Model.Reduced.Installed

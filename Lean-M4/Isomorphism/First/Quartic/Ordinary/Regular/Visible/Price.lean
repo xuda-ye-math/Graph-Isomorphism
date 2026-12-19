@@ -76,7 +76,7 @@ theorem word_bound (h : 2 ≤ N^p) {v : Bits} (hv : v.length ≤ (N^p)^39546) :
 
 variable (i : GI.Quartic.Large.Linear.Engine.Gate.Input)
 
-theorem probe_run (h : 2 ≤ N^p) (hd : i.x.d ≤ N^p) (hf : i.x.scale ≤ N^p)
+theorem probe_run (h : 2 ≤ N^p) (hd : i.x.d ≤ N^p) (hf : (Scales.mk i.x.d).W ≤ N^p)
     (hv : i.word.length ≤ (N^p)^9) (w : Bits) :
     Batch (engine W m p).probe (held (k := m) (d := i.x.d) i.word w) (held i.marked w)
       ((engine W m p).bound N) := by
@@ -89,7 +89,7 @@ theorem probe_run (h : 2 ≤ N^p) (hd : i.x.d ≤ N^p) (hf : i.x.scale ≤ N^p)
     (by omega) (by omega))
 
 theorem decode_run (z : Receipt) (h : 2 ≤ N^p)
-    (hd : z.1.x.d ≤ N^p) (hf : z.1.x.scale ≤ N^p)
+    (hd : z.1.x.d ≤ N^p) (hf : (Scales.mk z.1.x.d).W ≤ N^p)
     (hv : z.1.word.length ≤ (N^p)^9)
     (hr : ((z.1.F.question z.1.x.hd).pureTop.wireReply z.2.val).length ≤ (N^p)^39546)
     (w : Bits) :

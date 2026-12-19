@@ -11,6 +11,8 @@ routine serves every reached ticket at every supported degree. The
 routine is chosen before the degree, the invocation and its budget.
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Components

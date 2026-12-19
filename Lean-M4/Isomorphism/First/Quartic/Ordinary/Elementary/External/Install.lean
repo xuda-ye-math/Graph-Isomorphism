@@ -9,6 +9,8 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Promote
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -22,10 +24,10 @@ open GI.RAM.First GI.RAM.First.Image
 open scoped IsMulCommutative GI.Faithful.Layer.Slice
 
 theorem top_from (t₀ : Raised.Plan) {ρ : Tables.Rates}
-    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T)
+    (T : ∀ d, 5 ≤ d → Tables.Reduction ρ d) (good : TableRAM.EnumerationComputes T Timing.work)
     (compute : PrincipalComputation T) (layer : Routine) (m : ℕ) :
     Provides t₀ T layer m ExternalAt := by
-  obtain ⟨r,run⟩ := @Cost.PlaysOn.compile.{_,0} (Replay T (OrbitSolver.domain t₀)) (fun v => v.sample)
+  obtain ⟨r,run⟩ := @Cost.PlaysOn.compile.{_,0} _ _ (Replay T (OrbitSolver.domain t₀)) (fun v => v.sample)
     (Replay.plays good compute) m t₀ layer
   refine ⟨r,?_⟩
   intro d e k hd t U a y c N rate actual hc res bill x q h s hs

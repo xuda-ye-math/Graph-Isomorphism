@@ -10,6 +10,8 @@ here. The exceptional automorphism estimate is the remaining
 classification input to the construction.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Task

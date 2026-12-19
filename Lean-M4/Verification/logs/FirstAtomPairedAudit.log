@@ -1,0 +1,4 @@
+'GI.Verification.FirstAtomPairedAudit.Test.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Atom.General.Paired.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstAtomPairedAudit.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FirstAtomPairedAudit.program' depends on axioms: [propext, Classical.choice, Quot.sound]

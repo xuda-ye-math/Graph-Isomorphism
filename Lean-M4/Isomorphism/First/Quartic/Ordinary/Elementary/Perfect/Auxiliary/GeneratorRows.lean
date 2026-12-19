@@ -11,6 +11,8 @@ labels. The last column is recovered from the known top action.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -100,7 +102,7 @@ theorem record (g : ∀ i, (u i).Cover)
   have ha := h.actionColumn.element (fun i => (u i).theta (g i)) ht
   exact Word.congr (Word.append hg (Word.append ht ha)) fun i => (u i).record_eq (g i)
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 theorem chartBasis : PermList Γ (fun i => (u i).basis.map (u i).Cover.subtype) :=

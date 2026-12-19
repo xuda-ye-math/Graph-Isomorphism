@@ -13,6 +13,8 @@ its complete ordered top action and the parent's saved word.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular
 
 open GI.RAM GI.Tasks GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -71,7 +73,7 @@ variable (a : Site)
 
 theorem visible_upper (W : Large.Linear.Engine.Traversal) (m p : ℕ)
     (c : Controller) (N : ℕ) (hN : 1 ≤ N) (h : 2 ≤ N^p)
-    (hd : a.d ≤ N^p) (hf : (Scales.mk a.d).F ≤ N^p) (hm : a.j.measure ≤ N^p)
+    (hd : a.d ≤ N^p) (hf : (Scales.mk a.d).W ≤ N^p) (hm : a.j.measure ≤ N^p)
     (hv : ∀ x : Exit.Target a, x.v.measure ≤ N^p)
     (good : ∀ z : a.R.Request a.t.rules, z.val.Good (a.f z))
     (hc : c.arm .upper = (Exit.engine W m p).routine m) : a.VisibleUpper m c N := by

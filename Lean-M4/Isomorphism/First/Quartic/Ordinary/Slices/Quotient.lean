@@ -13,10 +13,12 @@ uses the width up to this endpoint and the transmitted slot count.
 
 namespace GI.Quartic.Large.Linear.Engine.Slices
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful
 
 variable {α : Type} {Γ : Context α} {x : α → Sample} {F : ∀ i, Ordinary.Frame (x i).j}
-    (hx : Given Γ x) (he : ∀ i, Entry (F i)) (hF : Word Γ (fun i => shortWord (F i)))
+    (hx : Given Γ x phase) (he : ∀ i, Entry (F i)) (hF : Word Γ (fun i => shortWord (F i)))
     (hl : At Γ x (fun i => ((F i).route (x i).hd).last))
 
 include hx he hF hl

@@ -8,6 +8,8 @@ order. The ordinary questions contribute the neutral factor. The
 length and work bounds apply even if earlier answers are invalid.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Elementary.Completion

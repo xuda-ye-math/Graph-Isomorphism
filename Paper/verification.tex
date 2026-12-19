@@ -1,5 +1,5 @@
-% Lean-M3/Isomorphism/Enumeration/OfCFSG.lean, GI.enumeration_joint_of_cfsg.
-% Lean-M3/GITheory/FPT/Classification.lean and Lean-M3/Isomorphism/Enumeration/Evaluator.lean.
+% Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean, GI.single_exponential_joint_of_cfsg.
+% Lean-M4/GITheory/FPT/Classification.lean and Lean-M4/Isomorphism/SingleExponential/Evaluator.lean.
 \ifpartialcopy\else\clearpage\fi
 \phantomsection
 \addcontentsline{toc}{part}{Formal verification}
@@ -7,17 +7,17 @@
   \markboth{Formal verification}{}
   \chapter*{Formal verification}\label{note:verification}
 \fi
-The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M3}{third Lean milestone (M3)} matches the time bound of Theorem~\ref{thm:first-fpt} for deciding isomorphism and finding a witness. Under the classification hypothesis below, the theorem \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/Isomorphism/Enumeration/OfCFSG.lean\#L60}{\texttt{GI.enumeration\_joint\_of\_cfsg}} gives one deterministic bit RAM program and absolute integers $a,b\Ge0$. For all $n,d\Ge0$ the worst-case bit cost of this program satisfies
+The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M4}{fourth Lean milestone (M4)} verifies the single-exponential bound of Theorem~\ref{thm:linear} for deciding isomorphism and finding one isomorphism when it exists. Under the classification hypothesis below, the \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean\#L61}{joint theorem} gives one deterministic bit RAM program and absolute integers $a,b\Ge0$. For all $n,d\Ge0$ the worst-case bit cost of this program satisfies
 \begin{equation*}
-  T_{\mathrm{M3}}(n,d)\Le 2^{a d\lceil\log(d+2)\rceil}(n+2)^b .
+  T(n,d)\Le 2^{a d}(n+2)^b.
 \end{equation*}
 The program and the two constants are fixed before the graphs, their order $n$, the common degree bound $d$ and the ordering of the adjacency lists are chosen. Only the two graph presentations enter the program.
 
-The sole mathematical hypothesis, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M3/GITheory/FPT/Classification.lean\#L20}{\texttt{GI.CFSG}}, is the covering direction of the classification. Every finite simple group must be isomorphic to a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six sporadic presentations. The list may have overlaps. The hypothesis makes no separate assertion that every presentation defines a finite simple group.
+The sole mathematical hypothesis, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/GITheory/FPT/Classification.lean\#L20}{\texttt{GI.CFSG}}, is the covering direction of the classification. Every finite simple group must be isomorphic to a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six sporadic presentations. The list may have overlaps. The hypothesis makes no separate assertion that every presentation defines a finite simple group.
 
 The two clauses of the theorem describe the same computation. The first applies to every valid encoding \eqref{eq:input-word} and every common degree bound. The second runs the interpreter on the two lists with $d$ equal to the largest row length $\delta$ in \eqref{eq:working-degree}. The bound includes the input length, transition cost and output length.
 
-The verified output is the initial part of \eqref{eq:graph-output}. On a positive instance it is $1\,P(\sigma)$ for a vertex bijection preserving adjacency in both directions. On a negative instance it is the single bit $0$. The construction of generating sets for both full automorphism groups and the two sharper time bounds in Table~\ref{tab:stages} remain outside this verification.
+The verified output is the initial part of \eqref{eq:graph-output}. On a positive instance it is $1\,P(\sigma)$ for a vertex bijection preserving adjacency in both directions. On a negative instance it is the single bit $0$. The construction of a generating set for each full automorphism group and the sharper time bound of Theorem~\ref{thm:main} remain outside this verification.
 
 \ifpartialcopy\else
   \phantomsection

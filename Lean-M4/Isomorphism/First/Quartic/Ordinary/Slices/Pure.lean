@@ -11,6 +11,8 @@ left and right generator lists retain their original multiplicities.
 
 namespace GI.Quartic.Large.Linear.Engine.Slices
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful
 open GI.Faithful.Packet (rowCodec rowsCodec)
 
@@ -57,7 +59,7 @@ theorem pureTop (ht : Word Γ (fun i => (t i).packet.encode)) :
       ((Word.append e (Word.append e e)).append (a.append b)))
   exact (ht.append w).congr fun i => by rw [Short.encode, (t i).same_packet]
 
-theorem question {x : α → Sample} (hx : Given Γ x) (F : ∀ i, Ordinary.Frame (x i).j)
+theorem question {x : α → Sample} (hx : Given Γ x phase) (F : ∀ i, Ordinary.Frame (x i).j)
     (hl : At Γ x (fun i => ((F i).route (x i).hd).last)) :
     Word Γ (fun i => ShortRead.Second.question (x i).j.measure ((F i).question (x i).hd).pureTop) := by
   have p := ShortRead.parseExact (p := fun i => (x i).t.packet) hx.single

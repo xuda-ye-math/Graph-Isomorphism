@@ -12,6 +12,8 @@ returns the endpoint, including when the chain stopped early.
 
 namespace GI.Quartic.Large.Linear.Engine
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Layer
 open GI.RAM.First.Quartic.Inflation.Solvable (Solver)
 
@@ -19,19 +21,19 @@ variable {α : Type} {Γ : Context α} {x : α → Sample} {T : ∀ i, (x i).Sli
 
 def Sample.rounds (x : Sample) := x.j.degree^2+1
 
-theorem Given.rounds (hx : Given Γ x) : Num Γ (fun i => (x i).rounds) :=
+theorem Given.rounds (hx : Given Γ x phase) : Num Γ (fun i => (x i).rounds) :=
   (First.Cap.fixed_power hx.n 2).add (Num.const _ 1)
 
 namespace Forward
 
-variable (solve : Solver) (q : ∀ i, Cursor (x i).t (x i).cap (T i))
-  (hx : Given Γ x) (hb : At Γ x (fun i => (q i).here)) (ht : At Γ x T)
+variable (solve : Solver) (q : ∀ i, Cursor (x i).t ((x i).threshold phase) (T i))
+  (hx : Given Γ x phase) (hb : At Γ x (fun i => (q i).here)) (ht : At Γ x T)
   (h : ∀ i, (q i).Built)
 
 include solve hx hb ht h
 
 theorem step : At Γ x (fun i => (q i).next.here) := by
-  let p := fun i => Position.make (x i) (T i) (q i) ⟨none,0⟩
+  let p := fun i => Position.make (phase := phase) (x i) (T i) (q i) ⟨none,0⟩
   have hp : Position.Ready Γ p :=
     ⟨hx,hb,ht,Word.const Γ [false],h,fun _ _ eq => nomatch eq⟩
   exact (Position.choose hp solve).layer
@@ -53,7 +55,7 @@ theorem tick :
   intro v
   let Δ := (Γ.reindex (@Prod.fst α ℕ)).adjoin (fun u => v u.1 u.2)
   have here : Word Δ (fun u => v u.1 u.2) := Word.input Δ none
-  have sample : Given Δ (fun u => x u.1) := hx.pull (Δ := Δ) Prod.fst some (fun _ _ => rfl)
+  have sample : Given Δ (fun u => x u.1) phase := hx.pull (Δ := Δ) Prod.fst some (fun _ _ => rfl)
   have target : At Δ (fun u => x u.1) (fun u => T u.1) :=
     Word.pull (Δ := Δ) ht Prod.fst some (fun _ _ => rfl)
   exact shifted (α := α × ℕ) (Γ := Δ) (x := fun u => x u.1) (T := fun u => T u.1) solve

@@ -10,6 +10,8 @@ No search through all words of a given length is performed.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.ChartRAM.Heavy
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image

@@ -6,6 +6,8 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.VectorRAM.Core.Visible.Select
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM.Core.Visible
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image

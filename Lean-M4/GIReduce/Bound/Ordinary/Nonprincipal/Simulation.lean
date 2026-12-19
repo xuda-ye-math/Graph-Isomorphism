@@ -37,6 +37,8 @@ def ParentGood : (t : OrbitTicket R C (q.OrbitCover F w)) → t.Reply → Prop
   | .ordinary z => z.val.Good
   | .preliminary y => fun z => q.OrbitDirect F w hn y → q.OrbitGood F w hn y z
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 theorem orbitRaised_simulation :
     let A := q.orbitRaised F w hn ha hu he H T h scope permit
     let D := q.runNonprincipal F w hn ha hu he H T h

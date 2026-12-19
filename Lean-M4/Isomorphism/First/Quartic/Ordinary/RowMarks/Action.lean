@@ -13,6 +13,8 @@ or on the size of a particular position is needed.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Rows.RowMarks
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image
@@ -21,7 +23,7 @@ open GI.Faithful GI.Faithful.Ordinary
 variable {α : Type} {Γ : Formula.Context α} {x : α → Layers.Input}
     (h : Layers.Given Γ x) (hp : ∀ i, FrameTable.Pointwise (x i).F)
     (o : First.Quartic.Inflation.Affine.Height.Operations)
-    (hw : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+    (hw : Num Γ (fun i => Timing.work (x i).d))
     (g : ∀ i, (x i).j.cover.group) (hg : Scan.Table Γ (fun i => (g i).val))
     (b : Bool)
 

@@ -13,6 +13,8 @@ and each uses the common input-size limit of the ambient installation.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Last
@@ -51,7 +53,7 @@ theorem count {N : ℕ} (hN : v.a.credit ≤ N) :
 theorem estimate {α : Type*} {layer : Routine} {N : ℕ}
     (s : Layers.Source) (qs : List α) (ask reply : α → Bits)
     (log : qs.map (fun q => (ask q,reply q)) = s.log)
-    (hd : s.d ≤ N) (hs : (Scales.mk s.d).F ≤ N) (hw : GI.Enumeration.workScale s.d ≤ N)
+    (hd : s.d ≤ N) (hs : (Scales.mk s.d).W ≤ N) (hw : Timing.work s.d ≤ N)
     (hr : s.v.length ≤ incoming t layer N) (hl : qs.length ≤ queryCount t N)
     (hy : ∀ q ∈ qs, (reply q).length ≤ response t N) :
     s.wideSize + space (layer.fee N) s.v.length ≤ price t layer N := by

@@ -9,6 +9,10 @@ import Isomorphism.First.Quartic.Ordinary.Elementary.External.Inputs
 # A wide equation on the numbered top with its actual answers
 -/
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
+open scoped GI.Quartic.OrdinaryRAM.Timing
+
 noncomputable section
 
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.External
@@ -72,10 +76,10 @@ theorem hit (y : b.x.Reply) (hy : (b.first hn).out = .inl y) :
     b.A b.x b.hw hn y hy]
   exact ⟨rfl,rfl⟩
 
-abbrev grid (w : b.x.Seed) := (Rows.build w b.hs (b.x.origin_none hn)).table
+abbrev grid (w : b.x.Seed) := w.selectedTable b.hs (b.x.origin_none hn)
 abbrev limits (w : b.x.Seed) :
     Table.Limits b.s.F b.s.c b.s.r (b.M.available b.hg) (b.grid hn w) :=
-  Available.limits b.hg b.hz (OrbitSolver.direct_size b.hs (b.x.origin_none hn) w b.hz)
+  Available.limits b.hg b.hz (w.selected_small b.hs (b.x.origin_none hn) b.hz)
     b.ht b.H
 
 theorem seed (w : b.x.Seed) (hw : (b.first hn).out = .inr w) :

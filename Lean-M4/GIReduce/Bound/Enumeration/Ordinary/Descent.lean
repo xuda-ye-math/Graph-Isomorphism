@@ -203,6 +203,8 @@ theorem pairedCalls_le (hn : 16 ≤ n)
 
 def directWork (wp wt : Monomial) := work (Nonprincipal.Enumeration.directWork wp wt)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def directScreens (hd : 5 ≤ d) (main : GI.CFSG.Factors) (A : PrincipalAt N μ n r wp cp)
     (T : TablesAt N μ n r (fullTableSize.eval (Scales.mk d).P n)
       (wt.eval (workScale d) n) (ct.eval (Scales.mk d).P n)) :

@@ -45,8 +45,8 @@ theorem ports (gens : PermList Γ (fun i => (x i).T.gens.map (x i).T.action))
   exact play.congr (fun i => ((j i).outgoing (w i) (active i)).symm)
     (fun i => ((j i).incoming (w i) (active i) (sound (e i))).symm)
 
-theorem run (compute : Computes) (degree : Num Γ (fun i => (x i).d))
-    (scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d))
+theorem run {work : ℕ → ℕ} (compute : ComputesAt work) (degree : Num Γ (fun i => (x i).d))
+    (scale : Num Γ (fun i => work (x i).d))
     (input : Word Γ (fun i => ((x i).t.packet (x i).R).encode))
     (gens : PermList Γ (fun i => (x i).T.gens.map (x i).T.action))
     (sound : ∀ i, (x i).sound) (outside : Ports Γ x) :

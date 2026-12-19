@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Principal
 import GIReduce.Bound.Enumeration.Ordinary.Source.Weight
 import GIReduce.Bound.Enumeration.Ordinary.Cells
 import GIReduce.Bound.Enumeration.Ordinary.Actions
@@ -15,6 +16,8 @@ on exactly these coset words.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.RAM.First.Quartic.Inflation.Affine.Terminal
@@ -23,7 +26,7 @@ open Formula Image GI.Faithful GI.Vector.Affine GI.RAM.Quartic
 
 variable {α : Type} {Γ : Context α} {d : α → ℕ} {z : ∀ i, RelativePoint (d i)}
 
-theorem RelativeShown.finish (w : RelativeShown Γ z) (a : ∀ i, (z i).M.Raw)
+theorem RelativeShownAt.finish (w : RelativeShownAt Γ z) (a : ∀ i, (z i).M.Raw)
     (good : ∀ i, (z i).grid.Good (Fintype.card (z i).P) (a i))
     (answer : Word Γ (fun i => Solvable.reply (z i).u (a i))) :
     Word Γ (fun i => Solvable.reply (z i).u
@@ -90,7 +93,7 @@ include h
 theorem shown (p : ∀ i, (z i).C.child.VectorPair)
     (hl : Word Γ (fun i => Elimination.row (z i).C.child.coords.tests (p i).source))
     (hr : Word Γ (fun i => Elimination.row (z i).C.child.coords.tests (p i).target)) :
-    Affine.Terminal.RelativeShown Γ (fun i => (z i).point (p i)) := by
+    Affine.Terminal.RelativeShownAt Γ (fun i => (z i).point (p i)) := by
   refine ⟨h.input.ambient.core.degree,h.input.ambient.core.scale,h.last.child,?_,hl,hr,?_⟩
   · exact Affine.ChiefScan.survey h.last.child (fun i => (z i).v) Affine.ChiefScan.refine
       (fun i => (z i).D.series) (fun i => (z i).settled)
@@ -99,7 +102,7 @@ theorem shown (p : ∀ i, (z i).C.child.VectorPair)
 
 end Known
 
-theorem leaves (compute : Grid.Computes A) (render : Affine.Terminal.RelativeRenders) :
+theorem leaves (compute : Grid.Computes A) (render : Affine.Terminal.RelativeRendersAt) :
     Leaves A := by
   intro α Γ z h p hl hr
   have shown := h.shown p hl hr
@@ -111,7 +114,7 @@ theorem leaves (compute : Grid.Computes A) (render : Affine.Terminal.RelativeRen
     (fun i => (z (e i)).valid (p (e i))) answer
 
 theorem linear_of_render (compute : Grid.Computes A)
-    (render : Affine.Terminal.RelativeRenders) : LinearStage A :=
+    (render : Affine.Terminal.RelativeRendersAt) : LinearStage A :=
   linear compute (leaves compute render)
 
 end Screen

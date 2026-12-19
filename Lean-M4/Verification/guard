@@ -77,12 +77,16 @@ with (slots / 'next').open('a') as queue:
             sys.exit('Build slots or memory reservations occupied. Retry after another job finishes.')
         time.sleep(.20)
 unit = f'gi-check-{os.getpid()}'
+# Full replay checks every theorem in a single fresh kernel environment.
+# Only this fixed replay command needs more time than a library batch.
+replay = ['lake', 'env', 'lean', '-j2', '--run', 'Logs/M4Replay.lean']
+seconds = 2700 if sys.argv[1:] == replay else 1200
 # Do not round the pressure threshold down to zero on a one-GiB job.
 high_mib = limit * 840 if limit < 4 else (limit * 5 // 6) * 1024
 args = ['systemd-run','--user','--quiet','--collect','--wait','--pipe',
         '--unit='+unit, '--working-directory='+str(ROOT),
         '-p',f'MemoryMax={limit}G','-p',f'MemoryHigh={high_mib}M','-p','MemorySwapMax=0',
-        '-p','RuntimeMaxSec=1200','-p','TasksMax=128','-p','TimeoutStopSec=3',
+        '-p',f'RuntimeMaxSec={seconds}','-p','TasksMax=128','-p','TimeoutStopSec=3',
         '--setenv=PATH='+os.environ['PATH'], '--setenv=LEAN_NUM_THREADS=2',
         '--setenv=MALLOC_ARENA_MAX=2','--', *sys.argv[1:]]
 start = time.monotonic()

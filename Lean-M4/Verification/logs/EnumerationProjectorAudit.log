@@ -1,0 +1,19 @@
+'GI.Vector.Affine.Frame.Chief.activeIdem_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.activeIdem_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.activeProject_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Vector.Affine.Frame.Chief.rowSplit_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.activeProject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.eligibleWidth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.chosenWidth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.rowProject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.RAM.First.Quartic.Inflation.Affine.ChiefScan.Layers.jointColumns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

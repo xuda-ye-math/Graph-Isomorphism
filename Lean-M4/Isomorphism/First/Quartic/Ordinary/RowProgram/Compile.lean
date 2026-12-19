@@ -14,11 +14,13 @@ the degree, preserving the enclosing continuation in register 34 + k.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison
 
 open GI.RAM GI.RAM.Formula GI.RAM.FrameTable.Promotion
 
-def size (d : ℕ) (v : Bits) := 2+d+(Scales.mk d).F+GI.Enumeration.workScale d+v.length
+def size (d : ℕ) (v : Bits) := 2+d+(Scales.mk d).W+Timing.work d+v.length
 
 structure Code where
   program : Program
@@ -36,20 +38,20 @@ variable {α : Type} (d : α → ℕ) (input : α → Bits)
 
 def ports : Formula.Context α where
   Key := Bool
-  val key i := if key then Codec.nat.put (d i) else Codec.nat.put (GI.Enumeration.workScale (d i)) ++ input i
+  val key i := if key then Codec.nat.put (d i) else Codec.nat.put (Timing.work (d i)) ++ input i
 
 theorem degree : Num (ports d input) d := by
   have hd : Word (ports d input) (fun i => Codec.nat.put (d i)) :=
     Word.input (ports d input) true
   exact hd.headField.congr fun i => by simpa only [List.append_nil] using field_zero (d i) []
 
-theorem work : Num (ports d input) (fun i => GI.Enumeration.workScale (d i)) := by
-  have h : Word (ports d input) (fun i => Codec.nat.put (GI.Enumeration.workScale (d i)) ++ input i) :=
+theorem work : Num (ports d input) (fun i => Timing.work (d i)) := by
+  have h : Word (ports d input) (fun i => Codec.nat.put (Timing.work (d i)) ++ input i) :=
     Word.input (ports d input) false
   exact h.headField.congr fun _ => field_zero _ _
 
 theorem read : Word (ports d input) input := by
-  have h : Word (ports d input) (fun i => Codec.nat.put (GI.Enumeration.workScale (d i)) ++ input i) :=
+  have h : Word (ports d input) (fun i => Codec.nat.put (Timing.work (d i)) ++ input i) :=
     Word.input (ports d input) false
   exact (h.afterFields (Num.const _ 1)).congr fun _ => First.Restrict.after_one _ _
 
@@ -57,7 +59,7 @@ theorem bound (i : α) (key : (ports d input).Key) :
     ((ports d input).val key i).length + 1 ≤ size (d i) (input i) := by
   change Bool at key
   cases key
-  · change (Codec.nat.put (GI.Enumeration.workScale (d i)) ++ input i).length + 1 ≤ _
+  · change (Codec.nat.put (Timing.work (d i)) ++ input i).length + 1 ≤ _
     rw [List.length_append,Codec.nat_length,size]
     omega
   · change (Codec.nat.put (d i)).length + 1 ≤ _

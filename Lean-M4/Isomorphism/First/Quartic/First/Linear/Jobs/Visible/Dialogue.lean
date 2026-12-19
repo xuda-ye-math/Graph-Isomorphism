@@ -14,6 +14,8 @@ Compilation occurs once, before the degree, frame and run are fixed.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.Large.Linear.Jobs.Visible
 
 open GI.Faithful GI.Faithful.Ordinary GI.Faithful.Ordinary.Frame
@@ -52,7 +54,7 @@ theorem compile {ok : Layers.Source → Prop} (next : Layers.Source.NextWide ok)
 def Plays (ok : Layers.Source → Prop) : Prop :=
   ∀ {α : Type} {Γ : Formula.Context α} (x : α → Layers.Source),
     (∀ i, ok (x i)) → Formula.Num Γ (fun i => (x i).d) →
-    Formula.Num Γ (fun i => GI.Enumeration.workScale (x i).d) → Formula.Word Γ (fun i => (x i).v) →
+    Formula.Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).d) → Formula.Word Γ (fun i => (x i).v) →
     Layers.Plays Γ (fun i => (x i).log) (fun i => (x i).answer)
 
 theorem Plays.next {ok : Layers.Source → Prop} (h : Plays ok) : Layers.Source.NextWide ok := by

@@ -15,6 +15,8 @@ by that search, with no extra header field and no external promise.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
 namespace GI.Quartic.Large.Linear.Jobs.VectorRAM
@@ -59,7 +61,7 @@ theorem play (walk : Core.Computes) (stop : Endgame.Indexed T) (divide : Divisio
   choose q hd hv hl split single using fun i => classify (hs i)
   have h : Core.Input Γ q :=
     ⟨fun i => hd i ▸ (s i).hd,hl,dd.congr hd,
-      scale.congr (fun i => congrArg GI.Enumeration.workScale (hd i)),
+      scale.congr (fun i => congrArg GI.Quartic.OrdinaryRAM.Timing.work (hd i)),
       Jobs.Transport.Data.of_word (word.congr hv)⟩
   let P := fun i => Core.Divides (q i)
   refine Layers.Plays.cases (P := P) (walk.which h) ?_ ?_
@@ -71,7 +73,7 @@ theorem play (walk : Core.Computes) (stop : Endgame.Indexed T) (divide : Divisio
     have g : Core.Input (Γ.reindex f) (fun i => (x i).parent) :=
       ⟨fun i => (x i).hd,fun i => Visible.recursive_live (x i).y,
         (dd.reindex f).congr (fun i => congrArg Layers.Source.d (eq i)),
-        (scale.reindex f).congr (fun i => congrArg (fun z : Layers.Source => GI.Enumeration.workScale z.d) (eq i)),
+        (scale.reindex f).congr (fun i => congrArg (fun z : Layers.Source => GI.Quartic.OrdinaryRAM.Timing.work z.d) (eq i)),
         Jobs.Transport.Data.of_word
           ((word.reindex f).congr (fun i => congrArg Layers.Source.v (eq i)))⟩
     have lift := walk.lifts g (fun i => (x i).s) (fun i => (x i).selected)

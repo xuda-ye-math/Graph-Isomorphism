@@ -12,6 +12,8 @@ or sorting their generators.
 
 namespace GI.Quartic.Large.Linear.Engine.Slices
 
+variable {phase : Phase}
+
 open GI.RAM GI.RAM.Formula GI.Faithful
 
 variable {α : Type} {Γ : Context α} {x : α → Sample} {B U : ∀ i, (x i).Slice}
@@ -19,7 +21,7 @@ variable {α : Type} {Γ : Context α} {x : α → Sample} {B U : ∀ i, (x i).S
 theorem visible (hb : At Γ x B) :
     First.Quartic.Inflation.Plan.Given Γ (J := fun i => (x i).t.J) B := hb
 
-theorem ofList (hx : Given Γ x) (K : ∀ i, Subgroup (x i).t.J.cover.group)
+theorem ofList (hx : Given Γ x phase) (K : ∀ i, Subgroup (x i).t.J.cover.group)
     [∀ i, (K i).Normal] (l : ∀ i, List (x i).t.J.cover.group)
     (hl : ∀ i, listGroup (l i) = K i)
     (hw : First.Image.PermList Γ (fun i => (l i).map (x i).t.J.cover.group.subtype)) :

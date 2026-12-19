@@ -1,0 +1,6 @@
+'GI.faithful_of_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Driver.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Faithful.Stage.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FaithfulAudit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FaithfulAudit.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.FaithfulAudit.fee_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]

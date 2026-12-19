@@ -12,6 +12,8 @@ generators embedded at that row. No deduplication is performed.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Perfect
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary
@@ -59,7 +61,7 @@ include h
 theorem fiberGens : PermList Γ (fun i => (u i).membersOfKernel.map (u i).inclusion) :=
   Word.congr h.basic.gamma fun i => congrArg (Codec.permutation _).list.put (u i).kernel_map.symm
 
-variable (hw : Num Γ (fun i => GI.Enumeration.workScale (u i).s.a.d))
+variable (hw : Num Γ (fun i => Timing.work (u i).s.a.d))
 include hw
 
 theorem insertAll (l : ∀ i, (u i).Orbit → List (u i).Fiber)

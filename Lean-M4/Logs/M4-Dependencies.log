@@ -1,0 +1,9 @@
+Logical axiom propext
+Logical axiom Quot.sound
+Logical axiom Classical.choice
+One root reaches 180822 declarations, including 130904 theorems in a total of 11188 modules.
+The factor proof supplies an explicit argument to GI.CFSG.Factors.aut_power.
+The factor proof supplies an explicit argument to GI.CFSG.Factors.outer_order.
+The factor proof supplies an explicit argument to GI.SingleExponential.Table.reduction_metered.
+The factor proof supplies an explicit argument to GI.RAM.QuarticProjection.SingleExponential.Inflation.Affine.solver.
+Checked 42 anchors from the joint theorem alone, 54 dependency paths and 4 factor applications.

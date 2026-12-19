@@ -9,6 +9,8 @@ an active equation use the linear and orbit addresses of the same
 mixed tree, including when a duplicate presents the equation.
 -/
 
+open scoped GI.Vector.Affine.Job.Seed.DirectTables
+
 noncomputable section
 
 namespace GI.Faithful.Ordinary.Frame.Quartic

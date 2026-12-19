@@ -41,6 +41,8 @@ variable {𝔅 : GI.Tasks.Branch.{n,i,0}} {x : 𝔅.Node}
     (go : 𝔅.Calls (fun z : R.Request C => z.val.Reply) x)
     (A : q.OrbitPorts F w hn 𝔅 x)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 theorem raisedTrace_count (b : q.ParentAnswers F w R C) :
     (q.raisedTrace F w hn ha hu he H T h scope permit b).length ≤ 1 := by
   obtain ⟨g,_,_,_,ht,_⟩ := q.orbitRaised_simulation F w hn ha hu he H T h scope permit b
@@ -59,6 +61,7 @@ theorem raisedRoutes_allowed (b : q.ParentAnswers F w R C) (t : OrbitTicket R C 
     rw [← heq,raisedTrace]
     exact List.mem_filterMap.mpr ⟨_,ht,rfl⟩
 
+omit method in
 theorem raisedRoutes_valid (t : OrbitTicket R C (q.OrbitCover F w)) (z : t.Reply)
     (ht : (q.orbitRoutes F w hn A).valid t z) : q.ParentGood F w hn t z := by
   cases t <;> exact ht

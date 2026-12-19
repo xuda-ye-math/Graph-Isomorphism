@@ -14,6 +14,8 @@ answer outside the validity predicate of the abstract problem.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison
 
 open GI.RAM GI.RAM.Formula GI.Quartic.Large.Replay
@@ -21,8 +23,8 @@ open GI.RAM GI.RAM.Formula GI.Quartic.Large.Replay
 structure Capacity (d M : ℕ) : Prop where
   two : 2 ≤ M
   degree : d ≤ M
-  scale : (Scales.mk d).F ≤ M
-  work : GI.Enumeration.workScale d ≤ M
+  scale : (Scales.mk d).W ≤ M
+  work : Timing.work d ≤ M
 
 namespace Capacity
 

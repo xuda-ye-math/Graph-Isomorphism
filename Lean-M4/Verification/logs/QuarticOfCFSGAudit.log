@@ -1,0 +1,6 @@
+Checked the explicit CFSG premise and the result of GI.quartic_of_cfsg.
+Checked the explicit CFSG premise and the result of GI.quartic_explicit_of_cfsg.
+Checked the explicit CFSG premise and the result of GI.Verification.QuarticOfCFSG.explicit.
+Checked 89841 project-local dependencies of GI.quartic_explicit_of_cfsg.
+'GI.quartic_explicit_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.QuarticOfCFSG.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

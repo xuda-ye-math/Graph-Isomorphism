@@ -9,6 +9,8 @@ after conjugation gives the exact position in the original type list.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.ElementaryControl.Principal
 
 open GI.RAM GI.RAM.Formula GI.Faithful GI.Faithful.Ordinary

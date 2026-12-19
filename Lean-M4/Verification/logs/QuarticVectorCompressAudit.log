@@ -1,0 +1,3 @@
+'GI.Quartic.Large.Linear.Jobs.VectorRAM.Endgame.Rebase.compress' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

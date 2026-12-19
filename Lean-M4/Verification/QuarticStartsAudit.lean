@@ -1,6 +1,8 @@
 import GITheory.FPT.Classification
 import Isomorphism.Quartic.Model.Reduced.Starts
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Verification.QuarticStartsAudit
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]

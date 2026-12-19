@@ -75,7 +75,7 @@ def main():
     if not args.plan:
         os.environ.setdefault('GI_GIB', '8')
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
-        logs = Path('Verification/logs') / ('build-' + stamp)
+        logs = Path('.lake/verification') / ('build-' + stamp)
         logs.mkdir(parents=True)
         print(f'Logs in {logs}', flush=True)
     for i, (size, targets) in enumerate(batches, 1):

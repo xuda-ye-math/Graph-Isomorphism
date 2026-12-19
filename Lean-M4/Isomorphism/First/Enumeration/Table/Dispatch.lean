@@ -6,7 +6,7 @@ import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Dispatch
 
 The selected child grid has two cases. A short block runs one wreath
 question after matching. On a longer block the scan uses the original
-cutoff, computed by capping binary powering at the enumeration scale.
+cutoff, computed from the request scale in the header.
 An overflow invokes exactly the original residual routine.
 -/
 
@@ -180,12 +180,8 @@ open GI.Faithful GI.Tables GI.Quartic.OrdinaryRAM.Regular.Layers
 
 variable {α : Type} {Γ : Context α} {x : α → Session} {z : ∀ i, Focus (x i)}
 
-theorem EnumerationHeader.price (h : EnumerationHeader Γ x) (hd : ∀ i, 5 ≤ (x i).d) :
-    Num Γ (fun i => (Scales.mk (x i).d).P) := by
-  apply (Cap.capped h.scale (Cap.square h.degree)).congr
-  intro i
-  apply min_eq_right
-  exact GI.Enumeration.request_le_work (hd i)
+theorem EnumerationHeader.price (h : EnumerationHeader Γ x) (_hd : ∀ i, 5 ≤ (x i).d) :
+    Num Γ (fun i => (Scales.mk (x i).d).P) := h.scale
 
 theorem EnumerationHeader.limit (h : EnumerationHeader Γ x) (hd : ∀ i, 5 ≤ (x i).d) (k : ℕ) :
     Num Γ (fun i => Tables.limit (x i).R (x i).t k) :=

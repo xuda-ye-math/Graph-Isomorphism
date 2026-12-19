@@ -12,6 +12,8 @@ capacity is computed from the unary field in the unchanged header.
 
 noncomputable section
 
+open scoped GI.Quartic.OrdinaryRAM.DirectTiming
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Layers.Affine.Build
 
 open GI.RAM GI.RAM.Formula GI.RAM.First.Labels

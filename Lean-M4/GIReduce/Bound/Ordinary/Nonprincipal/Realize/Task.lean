@@ -34,6 +34,8 @@ variable {d k a : ℕ} {j : Internal d} {hd : 5 ≤ d}
     (H : OrbitSolver.Support c r a j) (T : Tables.Reduction r d)
     (h : Simple.ExceptionalAut.{0} d a)
 
+variable [method : GI.Vector.Affine.Job.Seed.Policy d]
+
 def runOrbitEntries : Query (fun u : F.Request c => u.val.Reply) (q.OrbitGrid F w) :=
   .charge (layerFee w.points.length (q.gamma F).length)
     (w.runOrbitEntries (q.gamma F) q.leaf.simple hn q.leaf.size

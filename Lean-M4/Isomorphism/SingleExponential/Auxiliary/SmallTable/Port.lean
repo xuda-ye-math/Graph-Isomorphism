@@ -1,14 +1,13 @@
-import Isomorphism.SingleExponential.Auxiliary.SmallTable.Meet
-import Isomorphism.SingleExponential.Auxiliary.SmallTable.Rows
+import GIMachine.Auxiliary.SingleExponential.SmallTable.Problem
+import Isomorphism.SingleExponential.Auxiliary.SmallTable.Equality
 import Isomorphism.First.Quartic.First.Linear.Jobs.Table.Prefix.Plain
 
 /-!
-# The local port of the small table service
+# Local execution of all table intersections
 
-Every request of the row program is one wreath pair over the letters
-with no auxiliary factor. Its degree is one more than the number of
-letters, so twice the visible budget bounds the traversal. The reply
-is computed without an external call and the script stays empty.
+Every active request has one block over the original group. Padding
+with an empty auxiliary base gives the same two input words. Each
+answer is computed locally and contributes an empty external script.
 -/
 
 noncomputable section
@@ -16,47 +15,67 @@ set_option autoImplicit false
 
 namespace GI.RAM.Auxiliary.SingleExponential.SmallTable
 
-open Formula First First.Image GI.Faithful GI.Tables GI.Tables.Fixed
+open Formula First First.Image First.Quartic.Inflation GI.Faithful GI.Tables
+open GI.Tables.SingleExponential
+
 open GI.Quartic.TableRAM GI.Quartic.TableRAM.Primitive
-open GI.Quartic.OrdinaryRAM.Regular.Layers
+open GI.Quartic.OrdinaryRAM.Regular.Layers GI.RAM.ShortRead
+open GI.Tables.Fixed GI.Tables.Label
 
 namespace Problem
 
 variable (q : Problem)
 
-/-- The session whose replies are the local intersections. -/
-abbrev session : Session := ⟨q.s, q.s, q.G, q.numbered, q.t, rates, q.replies, fun _ => []⟩
+def session : Session where
+  d := q.s
+  s := q.s
+  G := q.G
+  R := q.number
+  t := q.t
+  r := Plan.rates
+  f := Plan.replies q.number q.t
+  script _ := []
+
+def single (w : q.session.Request) := w.val.problem.q = 1
+
+abbrev program (hs : 1 ≤ q.s) : q.session.Plan := Plan.command q.number q.t hs
+
+theorem live (hs : 1 ≤ q.s) (w : q.session.Request)
+    (hw : q.session.used (q.program hs) w) : q.single w :=
+  (Plan.ordinary q.number q.t hs (Plan.replies q.number q.t) w hw).1
 
 end Problem
 
-variable {α : Type} {Γ : Formula.Context α} {q : α → Problem}
+namespace Visible
 
-theorem Visible.route (V : Visible Γ q) (hs : ∀ a, 0 < (q a).s) :
-    SessionPort.Route Γ (fun a => (q a).session)
-      (fun a => (q a).session.used ((q a).rowProgram (hs a))) := by
-  refine ⟨V.degree, fun a w _ =>
-    GI.Auxiliary.SingleExponential.SmallTable.reply_good (q a).numbered w.val, ?_⟩
-  intro β Δ e inc w live data
-  have pair := fun i => (GI.Auxiliary.SingleExponential.SmallTable.rowProgram_pairs
-    (q (e i)).numbered (q (e i)).t Problem.rates (hs (e i)) (hs (e i))).ordinary _ _ (live i)
-  have size : Num Δ (fun i => (q (e i)).s) := V.degree.weaken inc
-  have hb : Num Δ (fun i => 2 * 2 ^ (q (e i)).s) := (Num.const Δ 2).mul (V.budget.weaken inc)
-  have cap : ∀ i, 2 ^ ((w i).val.problem.q + (w i).val.problem.q *
-      ((q (e i)).s + (w i).val.extra.degree)) ≤ 2 * 2 ^ (q (e i)).s := fun i => by
-    have h0 : (w i).val.extra.degree = 0 := congrArg LocalBase.degree (pair i).2
-    have h1 : (w i).val.problem.q + (w i).val.problem.q *
-        ((q (e i)).s + (w i).val.extra.degree) = (q (e i)).s + 1 := by
-      rw [(pair i).1, h0]
-      omega
-    exact le_of_eq (by rw [h1, pow_succ'])
-  exact Plays.done ((meet_word
-    (fun i => (w i).val.problem.group (addAuxiliary (q (e i)).numbered (w i).val.extra))
-    (data.count.add (data.count.mul (size.add data.degree))) ⟨_, hb, cap⟩ _ _
-    data.left data.right).congr fun i => rfl)
+variable {α : Type} {Γ : Formula.Context α} {q : α → Problem} (h : Visible Γ q)
 
-theorem Visible.port (V : Visible Γ q) (hs : ∀ a, 0 < (q a).s) :
-    SessionPort.Plain Γ (fun a => (q a).session)
-      (fun a => (q a).session.used ((q a).rowProgram (hs a))) :=
-  (V.route hs).plain
+include h
+
+theorem plain :
+    SessionPort.Plain Γ (fun i => (q i).session) (fun i => (q i).single) := by
+  refine ⟨h.degree,fun i w _ => Letters.good (q i).number w.val,?_⟩
+  intro β Δ e inc w live hq hl hr
+  let R := fun i => (q (e i)).number
+  let W := fun i => (w i).overBase
+  let P := fun i => (W i).problem.group (addAuxiliary (R i) (W i).extra)
+  have h₁ (i : β) : (w i).q = 1 := live i
+  have hs := h.degree.weaken inc
+  have hn := hq.add (hq.mul hs)
+  have hb : Num Δ (fun i => 2 ^ ((w i).q + (w i).q * (q (e i)).s)) :=
+    ((Num.const Δ 2).mul (h.budget.weaken inc)).congr fun i => by
+      rw [h₁,one_mul,pow_add,pow_one]
+  apply Plays.done
+  exact Equality.meet_word P hn hb (fun i => (W i).problem.left)
+    (fun i => (W i).problem.right)
+    (hl.congr fun i => (padded (R i) (w i).left).symm)
+    (hr.congr fun i => (padded (R i) (w i).right).symm)
+
+theorem port (hs : ∀ i, 1 ≤ (q i).s) :
+    SessionPort.Plain Γ (fun i => (q i).session)
+      (fun i => (q i).session.used ((q i).program (hs i))) :=
+  h.plain.restrict _ (fun i => (q i).live (hs i))
+
+end Visible
 
 end GI.RAM.Auxiliary.SingleExponential.SmallTable

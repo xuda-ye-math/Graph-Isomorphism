@@ -1,0 +1,24 @@
+'GI.RAM.First.Affine.result_located' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.RadicalRun.computer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Refine.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Refine.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Refine.series_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.prepared_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Request.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Front.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.RAM.First.Affine.Launch.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.start_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.input_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.prepare_run' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.answers_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.assembly_bound' depends on axioms: [propext, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Graph.FirstPlans.Frame.Layers.Primitive.Affine.block' depends on axioms: [propext, Classical.choice, Quot.sound]

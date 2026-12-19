@@ -1,3 +1,4 @@
+import Isomorphism.SingleExponential.Ordinary.Timing
 import GIReduce.Bound.Enumeration.Ordinary.Cells
 import GIReduce.Bound.Enumeration.Ordinary.Actions
 import GITheory.Bound.Enumeration.Scale
@@ -14,6 +15,8 @@ block system. The terminal case returns lifts in the original cover.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
@@ -43,7 +46,7 @@ structure Input (Γ : Context α) (x : α → Jobs.Transport.Query) : Prop where
   five : ∀ i, 5 ≤ (x i).d
   live : ∀ i, ¬(x i).trivial
   degree : Num Γ (fun i => (x i).d)
-  scale : Num Γ (fun i => GI.Enumeration.workScale (x i).d)
+  scale : Num Γ (fun i => GI.Quartic.OrdinaryRAM.Timing.work (x i).d)
   data : Jobs.Transport.Data Γ x
 
 theorem Input.reindex (h : Input Γ x) (f : β → α) :

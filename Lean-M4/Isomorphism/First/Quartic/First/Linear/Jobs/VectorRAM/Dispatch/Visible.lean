@@ -12,13 +12,15 @@ import GIMachine.Quartic.Aligned.Common.Response
 /-!
 # Computing and unpacking the simple screen
 
-The orbit limit uses the old affine scale, recovered from the enumeration
-allowance. A positive answer to the first test carries a second bit.
+The orbit limit uses the unary power of two, recovered by capped
+doubling under the enumeration allowance. A positive answer to the first test carries a second bit.
 When that bit announces a perfect section, two variable-length lists
 follow in the original numbering of permutations.
 -/
 
 noncomputable section
+
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
 
 variable {cellPower : ℕ} [GI.Enumeration.Cells cellPower]
 
@@ -79,13 +81,14 @@ namespace Given
 variable (h : Given Γ y)
 include h
 
-theorem scale : Num Γ (fun i => (Scales.mk (y i).x.d).F) :=
-  ChartRAM.Callback.scale h.ambient.core.five h.ambient.core.degree h.ambient.core.scale
+theorem smallScale : Num Γ (fun i => (Scales.mk (y i).x.d).W) :=
+  GI.Quartic.OrdinaryRAM.Timing.short_visible h.ambient.core.degree h.ambient.core.five
+    h.ambient.core.scale
 
 theorem decision (size : Num Γ (fun i => (y i).x.size)) :
     Word Γ (fun i => (y i).word) :=
   Layers.Affine.Route.screen h.affine (fun i => (y i).b.view) (fun i => (y i).simple)
-    Affine.Probe.computes (h.scale.mul size)
+    Affine.Probe.computes (h.smallScale.mul size)
 
 theorem seed (w : ∀ i, (y i).b.x.Seed)
     (hn : ∀ i, ¬ GI.Vector.Affine.Principal (y i).b.M.action (y i).b.x.f)

@@ -10,6 +10,8 @@ correlations needed by the next restoration.
 
 noncomputable section
 
+variable {machineTime : ℕ → ℕ} [timing : GI.Quartic.OrdinaryRAM.Timing machineTime]
+
 namespace GI.Quartic.OrdinaryRAM.Regular.Comparison.Supported
 
 open GI.RAM GI.RAM.Formula GI.RAM.First GI.RAM.First.Image

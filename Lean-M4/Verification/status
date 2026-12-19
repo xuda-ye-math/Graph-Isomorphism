@@ -155,7 +155,7 @@ body = [
     f'{states.count("closed")} | {states.count("conditional")} | '
     f'{sum(s in ("open", "stale", "hypothesis") for s in states)} |',
     '',
-    f'The [imports view](dependencies.html#imports/GIModel.Enumeration) has build evidence for '
+    f'The [imports view](dependencies.html#imports/GIModel.SingleExponential) has build evidence for '
     f'{built:,} of {len(sources):,} modules in the current source closure. '
     'A checked module may contain an implication with an open premise. '
     f'Last refreshed {now}.',

@@ -1,0 +1,2 @@
+'GI.Verification.EqualizerAudit.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.EqualizerAudit.empty_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
