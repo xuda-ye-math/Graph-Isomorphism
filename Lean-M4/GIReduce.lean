@@ -691,6 +691,9 @@ import GIReduce.Auxiliary.SingleExponential.Replay.Plan
 import GIReduce.Auxiliary.SingleExponential.Replay.Tree
 import GIReduce.Auxiliary.SingleExponential.Replay.TreeAction
 import GIReduce.Auxiliary.SingleExponential.Small
+import GIReduce.Auxiliary.SingleExponential.SmallTable.Meet
+import GIReduce.Auxiliary.SingleExponential.SmallTable.Rows
+import GIReduce.Auxiliary.SingleExponential.SmallTable.Whole
 import GIReduce.Auxiliary.SingleExponential.Span
 import GIReduce.Auxiliary.SingleExponential.Specified
 import GIReduce.Auxiliary.SingleExponential.Split

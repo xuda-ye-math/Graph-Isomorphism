@@ -441,6 +441,7 @@ Verification/SingleExponentialForestAudit.lean
 Verification/SingleExponentialMixedAudit.lean
 Verification/SingleExponentialOrdinaryAudit.lean
 Verification/SingleExponentialRecursionAudit.lean
+Verification/SingleExponentialSmallTableAudit.lean
 Verification/SingleExponentialSpanAudit.lean
 Verification/SingleExponentialTableAudit.lean
 Verification/SingleNumberAudit.lean
