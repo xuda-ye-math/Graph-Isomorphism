@@ -2,7 +2,6 @@
 namespace: 6_auxiliary/7_descent
 imports:
   - ../2_groups/1_presentations.md
-  - ../2_groups/2_sections.md
   - ../3_algebra/1_fields.md
   - 1_forest.md
   - 2_tables.md
@@ -53,45 +52,19 @@ Let $G$ have a large alternating series and let $1\to Z\to\widehat G\to G\to1$ b
 
 **Proof.**
 
-1. **A simple factor.** Two sections in a central extension of a perfect group agree because their pointwise quotient is a homomorphism into the center of the extension lying in the abelian kernel. For a natural alternating factor the normalized lifts of [alternating](4_characters.md#6_auxiliary/4_characters::lem::alternating) satisfy its presentation modulo signs. This proves the claim for one factor.
+1. **Sections over the simple factors.** Put $E=\widehat G/\mu$. Two sections over the same perfect subgroup agree, since their pointwise quotient is a homomorphism to the abelian central kernel $Z/\mu$. For a natural alternating factor the normalized lifts in [alternating](4_characters.md#6_auxiliary/4_characters::lem::alternating) satisfy the defining relations in $E$. They give the required section, also in characteristic two.
 
-   Induct on $|G|$, starting with the trivial group. We keep the full kernel $Z$ during induction, since dividing by signs first can introduce new elements of order two in the quotient kernel. A minimal nontrivial normal subgroup $N$ of $G$ is a direct product of isomorphic alternating factors $T_1,\ldots,T_b$ permuted transitively.
+   Induct on $|G|$, starting with the trivial group. If $G\ne1$ write $G=L\rtimes K$ as in [decomposition](4_characters.md#6_auxiliary/4_characters::lem::decomposition). The sections over the simple factors of $L$ commute. Indeed, fixing a lift in one section, its commutator with the other section takes values in the central kernel and is multiplicative there. Perfection makes it trivial. Multiplication therefore gives a section $s_L:L\to E$.
 
-   The aim of the induction is to remove the defect over $N$ while preserving the kernel used in the induction hypothesis. We first realize the defect on $N$ by a second extension of **all of** $G$, whose kernel consists only of signs. Subtracting that defect by a quotient of a product will leave an extension that splits over $N$ before any signs are removed.
-
-   Indeed the $G$-conjugates of a minimal normal subgroup of $N$ are pairwise commuting when distinct and generate $N$. Each is perfect by [series](1_forest.md#6_auxiliary/1_forest::def::series) and centerless, so their product is direct. A proper nontrivial normal subgroup of one direct factor would be normal in $N$, contradicting minimality there. The series identifies their simple type.
-
-2. **A cover of the induced automorphisms.** Write $T=T_1$. In its preimage let $U$ be the inverse image of the section modulo signs. Then $U$ covers $T$ with kernel $\mu$, and $UZ$ is the full preimage. Uniqueness makes $U$ invariant under lifts of the $T$-normalizer. The induced automorphism group $L$ contains the inner automorphisms $T$ and by [outer](../2_groups/2_sections.md#2_groups/2_sections::lem::outer) is $T$ or the natural symmetric group.
-
-   In the first case use $\widetilde L=U$. In the second, take a lift of a normalizer element acting on $T$ by a transposition. Its conjugation on $U$ fixes $\mu$ and squares to the identity. Indeed an automorphism inducing the identity on $T$ and $\mu$ differs from the identity by a homomorphism $T\to\mu$. Form $\widetilde L=U\rtimes C_2$ using this conjugation and map the involution to the transposition. This is a central cover of $L$ by $\mu$.
-
-   More explicitly, if $\alpha$ fixes $T$ in the quotient and fixes $\mu$ pointwise, then $\alpha(u)u^{-1}\in\mu$ depends only on the image of $u$ in $T$. Centrality makes the resulting map a character, and perfection makes it trivial. Apply this to the square of the lifted transposition action. Thus the semidirect product has the required action of an involution even if the chosen lift in $\widehat G$ itself has larger order.
-
-3. **Matching the whole minimal normal subgroup.** Identify $T$ with $T_i$ by conjugation by $g_i\in G$, with $g_1=1$. For $g\in G$ the coordinate map from $i$ to $i^g$ comes from $g_i g g_{i^g}^{-1}$. These maps with the label motion give a homomorphism into $L^b\rtimes S_b$ by cancellation. On $N$ they are the independent inner automorphisms.
-
-   In $\widetilde L^b\rtimes S_b$ divide the kernel $\mu^b$ by its tuples of product one. This subgroup is normal and the remaining kernel is central, identified with $\mu$ by multiplication. Pull back along the displayed homomorphism to obtain an extension $G_1$ of $G$ by $\mu$.
-
-   Over $N$ the new preimage consists of $b$ copies of $U$ with their kernels combined by multiplication. Map each to the corresponding conjugate in $\widehat G$ by a lift of $g_i$. Distinct images commute because commutators are central and multiplicative on the perfect projected factors. The product map kills the tuples of product one. This gives a comparison homomorphism $\psi$ over $N$ carrying $\mu$ to its inclusion in $Z$.
-
-   To see the comparison over $N$ explicitly, a tuple $(u_1,\ldots,u_b)$ of lifts determines the projected element of $N$. Map it to $\prod_i \widehat g_i^{-1}u_i\widehat g_i$, where $\widehat g_i$ is the chosen lift of $g_i$. The factors commute as just shown. Two representatives of the same tuple class differ by signs with product one. They have the same image. A tuple of signs with product $z$ maps to $z$, giving exactly the claimed inclusion of kernels.
-
-4. **Cancelling and passing to the quotient.** In $\widehat G\times G_1$ take the pairs with equal image in $G$ and divide by the diagonal copy of $\mu$. Call this group $G_2$. Its central kernel is $Z$ by $(z,w)\mapsto zw^{-1}$. The classes of $(\psi(a),a)$ for $a$ above $N$ give a section there, independent of the lift. Its image $N_2$ is normal in $G_2$ by uniqueness.
-
-   In fact changing $a$ by a sign changes $(\psi(a),a)$ by the diagonal sign killed in the quotient. The graph construction respects products, so it is a section over $N$. Conjugating this section by any element of $G_2$ gives another section over the normal subgroup $N$ after reindexing by the induced conjugation on $N$. They agree because $N$ is perfect. In particular $N_2\cap Z=1$.
-
-   Hence $G_2/N_2$ is a central extension of $G/N$ with the original kernel $Z$. By induction it has a complement to $Z/\mu$ after factoring out $\mu$. In the map
-
+2. **Combining the sections.** The complement $K$ has a large alternating series and smaller order than $G$. Apply induction to the full preimage of $K$ in $\widehat G$, whose kernel is still $Z$. This supplies a section $s_K:K\to E$. For $k\in K$ both sides of
    $$
-               G_2/\mu\longrightarrow (G_2/N_2)/\mu
+     s_K(k)^{-1}s_L(l)s_K(k)=s_L(k^{-1}lk)
    $$
+   lift the same automorphism of $L$. They agree by uniqueness after precomposing with its inverse. Consequently $lk\mapsto s_L(l)s_K(k)$ is a homomorphism. The decomposition $lk$ is unique, so this defines the required section on $G$.
 
-   take the inverse image of this complement. It contains the image of $N_2$ and reaches every coset of $N$ in $G$, hence projects onto $G$. Its intersection with $Z/\mu$ is trivial since the map in the display is injective on $Z/\mu$. It is the desired complement in $G_2/\mu$.
+3. **Constructing the lifts.** Begin with commutators of permutation generators and close the generated subgroup under conjugation by generators and inverses. Adjoin a conjugate only when outside the current subgroup. Membership by [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift) bounds strict enlargements by $\log(s!)$. At closure the quotient is abelian, so the subgroup is $G$ by perfection.
 
-   Projection of a pair to the first coordinate modulo signs is well defined on $G_2/\mu$. It is surjective onto $\widehat G/\mu$, induces the identity on $G$ and is bijective on the central kernels. Therefore it is an isomorphism. This finishes the induction.
-
-5. **Constructing the lifts.** Begin with commutators of permutation generators and close the generated subgroup under conjugation by generators and inverses. Adjoin a conjugate only when outside the current subgroup. Membership by [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift) bounds strict enlargements by $\log(s!)$. At closure the quotient is abelian, so the subgroup is $G$ by perfection.
-
-   Evaluate the commutators and conjugates on the given lifts. Modulo $\mu$ they lie in the unique complement since the split central extension is a direct product. Express the original generators in these new ones by [words](2_tables.md#6_auxiliary/2_tables::lem::words) and evaluate those circuits upstairs. The resulting lifts have the required defects. This polynomial procedure needs neither a series as input nor a construction of $G_1,G_2$. $\blacksquare$
+   Evaluate the commutators and conjugates on the given lifts. Modulo $\mu$ they lie in the unique complement since the split central extension is a direct product. Express the original generators in these new ones by [words](2_tables.md#6_auxiliary/2_tables::lem::words) and evaluate those circuits upstairs. The resulting lifts have the required defects. This polynomial procedure needs no series, decomposition of $L$ or complement $K$ as input. $\blacksquare$
 
 ---
 

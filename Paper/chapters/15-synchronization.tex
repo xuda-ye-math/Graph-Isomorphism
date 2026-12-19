@@ -464,86 +464,50 @@ Otherwise write $C,K$ for $C_z,K_i$ and $J=\rad C$. Since scalars commute with $
 Its $h^2$ matrix units span $KC$ over $K$, giving $p^2\Le h^2$. The $h$ diagonal units have nonzero independent images, giving $h\Le p$. Thus $h=p$ and the diagonal images are lines. Taking their bases compatibly by matrix units gives \eqref{eq:subfield-algebra}, with $K_0<K$ by properness. The orders of all these subfields agree by conjugation and transitivity. A subfield of order $q_0$ is exactly the set of roots of $t^{q_0}=t$ in the center field. This proves both assertions about the subfields.
 \end{proof}
 
-\subsection*{A ratio independent of the word}
+\subsection*{One map for two leaves}
 
-In the coordinates of \eqref{eq:subfield-algebra} the Frobenius map remembers the condition which the linear span lost. Its conjugate under a comparison can be determined up to a scalar. To use the equations for a permutation we will take a ratio of two such maps at the same center.
+If two algebras in \eqref{eq:subfield-algebra} differ, their intersection has smaller dimension over $K_{0,i}$. Its span over $K_i$ will then be proper. To use this observation we must first find a representative common to the two cosets. Requiring one map for every pair separately gives a necessary condition that we can test on the original letters.
 
-% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::ratios
-\begin{lemma}\label{lem:frobenius-ratio}
-Let $\phi_i:t\mapsto t^{q_0}$, with $q_0=|K_{0,i}|$. There are invertible $\phi_i$-semilinear maps $J_z$ with $K_i$-linear commutants $C_z$. Put
-\begin{equation}\label{eq:frobenius-ratio}
-        J'_z=V_z^{-1}J_z V_z,\qquad M_{z,y}=J_z J_y^{-1},\qquad
-                              M'_{z,y}=J'_z(J'_y)^{-1},
-\end{equation}
-for leaves over one center. If some $M_{z,y}$ is nonscalar, the orbit of this pair gives necessary conditions
-\begin{equation}\label{eq:frobenius-target}
-                S_i^{-1}M_{z,y}S_i=M'_{z^h,y^h}\beta_{z,y,h},
-\end{equation}
-and their source versions, with genuine semilinear composition on permutations. Use arrows of output dimension $2p$ over $K_i$, with proper projected algebra somewhere and at most $w^2$ new leaves per center.
+% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::pair_closure
+\begin{lemma}\label{lem:pair-closure}
+In the full-span case of Lemma~\ref{lem:subfield-form}, take one orbit of ordered pairs $(z,y)$ of leaves over the same center, allowing $z=y$. The labels admitting a common target map for the two leaves of each pair, independently from pair to pair, form an empty set or a coset. We can compute this answer in $2^{O(s)}N^{O(1)}$ bit operations without recursive comparisons.
 \end{lemma}
 \begin{proof}
-Use the coordinatewise power map in the basis for $z$. Commuting with it is entrywise fixedness. A second invertible map of the same field type centralizing $C_z$ must be proportional to $J_z$, since their ratio commutes with the full $K_i$-span. Conjugating by any source pass at $z$ thus gives
-\begin{equation}\label{eq:frobenius-scalar}
-                  U_{z,h}^{-1}J_z U_{z,h}=J_{z^h}\alpha_{z,h}.
-\end{equation}
-The field motions commute with the power maps. The output scalar can be read from one nonzero coordinate, and each member of the source coset gives the same scalar. For a target pass replace $J_{z^h}$ by $J'_{z^h}$, since the final linear map leaves that scalar unchanged.
-
-Conjugate by $U_{z,g}$, then by $U_{z^g,h}$. The defect on the left in \eqref{eq:leaf-composition} centralizes $J_z$. Hence on words
-\begin{equation}\label{eq:frobenius-product}
-                \alpha_{z,gh}=\alpha_{z^g,h}\gamma_{i^g,h}(\alpha_{z,g}).
-\end{equation}
-For the two leaves use the same $S_i$. From \eqref{eq:frobenius-ratio} and \eqref{eq:frobenius-scalar},
-\begin{align*}
-       S_i^{-1}J_z J_y^{-1}S_i
-          &=(J'_{z^h}\alpha_{z,h})(J'_{y^h}\alpha_{y,h})^{-1}\\
-          &=J'_{z^h}(\alpha_{z,h}/\alpha_{y,h})(J'_{y^h})^{-1}\\
-          &=M'_{z^h,y^h}\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h}).
-\end{align*}
-Thus $\beta_{z,y,h}=\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h})$. The inverse field automorphism acts on the scalar ratio. It enters because the scalar must pass through the inverse Frobenius on the right.
-
-The $\beta$ obey the same law as \eqref{eq:frobenius-product}. On an identity word $d$ use $c_{i,d}$ from \eqref{eq:leaf-identity}. Conjugation by this scalar multiplies every $J_z$ over $i$ on the right by $\phi_i(c_{i,d}^{-1})c_{i,d}$. The ratio is one. Thus the $\beta$ descend to permutations, even when the individual $\alpha$ do not.
-
-Choose the orbit of a pair with nonscalar ratio. Use the arrow $v\mapsto(v,vM_{z,y})$ and its primed version, writing the output as $P(i)\otimes_{K_i}K_i^2$. On the second factor use entrywise $\gamma_{i,h}$ followed by $\diag(1,\beta_{z,y,h}^{-1})$. This is a genuine motion. In \eqref{eq:arrow-comparison} the first coordinate forces $T=S_i$. The second says $M_{z,y}S_i\beta_{z,y,h}^{-1}=S_i M'_{z^h,y^h}$, exactly \eqref{eq:frobenius-target}. At the identity every homogeneous center map, including a singular one, must centralize the ratio. The selected nonscalar matrix has proper centralizer by the matrix unit test.
-\end{proof}
-
-% PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::lem::common
-\begin{lemma}\label{lem:common-form}
-If all the source ratios at common centers in \eqref{eq:frobenius-ratio} are scalar, we can reject, return a proper containing coset of labels, or compute a full relaxation without recursive vector requests.
-\end{lemma}
-\begin{proof}
-The $J_z$ at $i$ are proportional. Their linear commutants agree, say with $C(i)$. Reject if the target algebras $C'_z=V_z^{-1}C_z V_z$ fail to agree at any center. A single map from the preimage center would conjugate the same source algebra onto all of them.
-
-For a fixed word the sets in \eqref{eq:leaf-cosets} over $i$ on the target side are right cosets of one and the same $C(i)^\times$. Two such cosets which meet are equal. Consequently a common witness exists exactly when the two cosets at every ordered pair agree. Include the diagonal so the description also works with one leaf. This argument applies to source comparisons as well. The pair tests compose and invert on words. In a comparison followed by an inverse comparison the final $V$ maps cancel at each common target leaf. Composing again gives the rectangle law. The simultaneous scalars make this a permutation table.
-
-Test coset equality on source generators and at the identity to the target by checking that the right quotients of representatives lie in $C(i)$. With full success the common witnesses and the original $C(i)$ give the relaxation, including the simultaneous scalars for words. On failure compute the exact pair table.
-
-\subsection*{Comparing two cosets by an abelian image}
-
-For a required movement of $(z,y)$ take an empty entry if no such movement exists. Otherwise split into $G\tau$ with $G$ the kernel of the field motion in the pair stabilizer. There are at most $2^s$ branches by Lemma~\ref{lem:abelian-image}. The linear normalizer of $C(i)$ in $\GL_p(K_i)$ is
-\begin{equation}\label{eq:subfield-normalizer}
-                         D=C(i)^\times K_i^\times .
-\end{equation}
-Indeed in the subfield basis a normalizer induces an automorphism fixing the subfield scalars. Implement it in $C(i)^\times$ by Lemma~\ref{lem:inner-matrix}. Removing this conjugation leaves a matrix commuting with the full span.
-
-Use brackets for classes in the abelian quotient $D/C(i)^\times$ of \eqref{eq:subfield-normalizer}. For words $g$ above $G$ form
+For a prescribed movement, let $U,V$ represent the two source cosets or the two target cosets in \eqref{eq:leaf-cosets}. The field motions agree, so $UV^{-1}$ is $K_i$-linear. We need
 \begin{equation*}
-                       \Delta(g)=[U_{z,g}]\,[U_{y,g}]^{-1}.
+      aU=bV\quad\Longleftrightarrow\quad a(UV^{-1})b^{-1}=1,
+      \qquad a\in C_z^\times,\quad b\in C_y^\times.
 \end{equation*}
-Each class is multiplicative on these words. Their ratio is trivial on identity words by \eqref{eq:leaf-identity}, so $\Delta$ is a homomorphism on $G$. Put $R_z=U_{z,\tau}V_{z^\tau}$ and define $R_y$ similarly. Their quotient $R_z R_y^{-1}$ is linear and belongs to $D$, since both maps conjugate $C(i)$ to the same destination algebra. Equality of cosets for $g\tau$ now says
-\begin{equation}\label{eq:subfield-test}
-           U_{z,g}(R_z R_y^{-1}) U_{y,g}^{-1}\in C(i)^\times
-            \quad\Longleftrightarrow\quad
-                 \Delta(g)=[R_z R_y^{-1}]^{-1}.
-\end{equation}
-Enumerate the image of $\Delta$ of order at most $2^s$ with representatives and kernel generators. In \eqref{eq:subfield-test} test whether the invertible quotient matrix lies in $C(i)$. Restore $\tau$ and combine the answers. Solve the compatible table by Lemma~\ref{lem:same-letters}. Failed fullness forces rejection or a proper answer.
+Left multiplication by $C_z$ and right multiplication by $C_y$ commute on the underlying $F$-space of matrices. Lemma~\ref{lem:specified-two} with trivial permutation group tests the equation and gives a common map on success. By \eqref{eq:leaf-identity} a change of word multiplies both sets by the same center scalar and preserves feasibility.
+
+These tests give a compatible table on the orbit. Indeed, compose two target passes with the same destination, inverting the second. The target identifications cancel at both leaves, giving a source pass by \eqref{eq:leaf-composition}. Composing with a third target pass proves the rectangle law. In particular every nonempty entry is a right coset of the source success subgroup at its starting pair.
+
+Let $J$ stabilize $(z,y)$. The field automorphism group is abelian, so $J'$ fixes $K_i$ pointwise. Above a word representing an element of $J'$, the first leaf representative normalizes $C_z$ and is linear. Its conjugation fixes the subfield scalars in \eqref{eq:subfield-algebra}. By Lemma~\ref{lem:inner-matrix} we can remove this conjugation by an element of $C_z^\times$. What remains centralizes the full span and hence is a scalar. The same argument at $y$ gives another scalar, possibly different.
+
+In a commutator of two such words, use these scalar representatives and their inverses at each leaf. Both products are the identity. Products of commutators therefore admit a common witness. Thus every element of $J''$ passes the source test, and two applications of Lemma~\ref{lem:abelian-image} give
+\begin{equation*}
+                     [J:J'']=[J:J'][J':J'']\Le 2^{2s}.
+\end{equation*}
+For a reachable destination take one transporter $\tau$. Enumerate the sets $J''r$ in $J\tau$ and test one $r$ in each. Compute each derived subgroup by closing generator commutators under conjugation as in Lemma~\ref{lem:sign-section}. If $r_0$ passes, the entry is $Br_0$ with $B$ generated by $J''$ and all $rr_0^{-1}$ for passing representatives $r$. Each generator passes the source test, and $Br_0$ contains every passing set. An unreachable destination or the absence of a passing representative gives an empty entry.
+
+There are at most $uw^2$ pairs. At each gate of a word circuit keep a representative per leaf and use the moved leaf for the next factor. The coset laws absorb changes of representative. Lemma~\ref{lem:same-letters} solves the table within the stated bound.
 \end{proof}
 
 % PP Pseudo-Proofs/6_auxiliary/12_subfields.md#6_auxiliary/12_subfields::thm::subfields
 \begin{proposition}\label{prop:subfield-reduction}
-In $2^{O(s)}N^{O(1)}$ bit operations without recursion, the leaf cosets give a restriction, a full relaxation, or a necessary system of one of two kinds. We obtain proper $K_i$-algebras with permutation cosets on the original leaves or the ratio equations on one transitive orbit of at most $uw^2$ ordered pairs. Both systems retain the actual center maps of all source and target solutions for every chosen word.
+In $2^{O(s)}N^{O(1)}$ bit operations without recursion, the leaf cosets give rejection, a proper containing coset of labels, a full relaxation or a transitive family of permutation-indexed cosets with proper $K_i$-algebras. The last alternative retains every original solution with its actual center maps. It keeps the centers and their dimensions and uses at most $w^2$ leaves per center.
 \end{proposition}
 \begin{proof}
-Apply Lemma~\ref{lem:subfield-form}, then Lemmas~\ref{lem:frobenius-ratio} and~\ref{lem:common-form} as applicable. Use binary powering for the power maps. At each gate of a word circuit keep a representative for every leaf, moving the index by the first input before reading the matrix of the second. The coset laws absorb changes of representatives. Apart from polynomial matrix and field operations the only costs are the bounded field and quotient searches and the compatible table calculation.
+Apply Lemma~\ref{lem:subfield-form}. Proper spans already give the last alternative. Otherwise test every ordered pair over a common center at the identity to the target and at each source generator. On failure solve the table of Lemma~\ref{lem:pair-closure} on the orbit of that pair. A failed target test excludes the identity. If a source generator fails, its target pass followed by the inverse identity target pass at the destination would give the missing source pass. Thus the table rejects or gives a proper containing coset, since every genuine solution passes throughout the orbit.
+
+If all tests pass, composition gives pair witnesses on every word. Suppose first that the algebras above each center agree. For a fixed word we have pairwise intersecting cosets of the same unit group, hence identical cosets. One witness per center for each generator and for the identity to the target gives the full relaxation with the original kernels and simultaneous scalars.
+
+Otherwise retain the orbit of a pair with $C_z\ne C_y$. Intersect the cosets at each pair using the common witnesses just computed. At the destination pair $(z^h,y^h)$ a common target witness $W$ for the identity can replace both $V_{z^h}$ and $V_{y^h}$ in \eqref{eq:leaf-cosets}. Thus the target intersection is the source intersection multiplied on the right by $W$. The kernel is $(C_z\cap C_y)^\times$ by inverse closure. Conjugation transports the intersections, and the defects in \eqref{eq:leaf-composition} belong to these unit groups. Both algebras have dimension $p^2$ over the same scalar subfield $K_{0,i}$, even in different bases. Hence
+\begin{equation*}
+        \dim_{K_i} K_i(C_z\cap C_y)
+        \Le \dim_{K_{0,i}}(C_z\cap C_y)<p^2.
+\end{equation*}
+Enlarge each intersection to its proper span as in Lemma~\ref{lem:subfield-form}. The new kernels absorb the simultaneous scalars, so the cosets descend to permutations. The orbit projects onto every center. An original solution uses its actual center map at every pair over that center, even though the new comparisons allow independent choices.
 \end{proof}
 \fi
 
@@ -553,11 +517,11 @@ A successful batch gives us a condition on the original center space. We can the
 
 % PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::def::budget
 \begin{definition}\label{def:sync-budget}
-For \emph{synchronization} use Definition~\ref{def:leaf-cosets}, including its word version, and take $H$ to be a direct product on three disjoint parts of $s$ letters of sizes in $[s/4,s/2]$. Charge dimensions over $F$. The \emph{dimension budget} $M$ and two thresholds are given by
+For \emph{synchronization} use Definition~\ref{def:leaf-cosets}, including its word version, and take $H$ to be a direct product on three disjoint parts of $s$ letters of sizes in $[s/4,s/2]$. Charge dimensions over $F$. Write $v=uw$ for the number of leaves before pairing. The \emph{dimension budget} is the incoming dimension $m$ with an absolute constant $D_0\Ge0$ such that
 \begin{equation}\label{eq:sync-budget}
-              M\Ge \ell p^2\sqrt{uw},\qquad R_0=2^{Cs},\qquad R_1=2^{8s}.
+                 \ell p^2\Le m,\qquad \ell p^2\sqrt v\Le 2^{D_0s}m.
 \end{equation}
-Here $C\Ge8$ is an absolute integer to be chosen. We keep the constants in the construction at levels of size at least $R_0$ independent of $C$.
+Fix $D_0$ before choosing the integer $C\Ge8$. Put $R_0=2^{Cs}$ and $R_1=2^{8s}$. We keep the constants in the construction at levels of size at least $R_0$ independent of $C$.
 \end{definition}
 
 An occurrence of a condition must remember how it was reached. Figure~\ref{fig:occurrences} shows the three two-element subsets of a three-element set. The point $2$ occurs twice. If we kept only the occurrence on the left, the permutation interchanging $1$ and $3$ would no longer act on the retained occurrences. We keep both and allow them separate witnesses for the moment.
@@ -593,38 +557,41 @@ by $n\Le w^2$. The cost of duplicating occurrences is included in this estimate.
 
 % PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::lem::large
 \begin{lemma}\label{lem:sync-large}
-For sufficiently large absolute $C$, process all internal levels of size at least $R_0$ from the bottom up. A failure gives rejection or a proper containing coset, with at most $b^3$ exact two-unit requests of charged dimension at most $M/b^{1/8}$ for the size $b$ of that level. Successful levels make no requests. They give proper $K_i$-algebras with comparison cosets retaining the original maps on their subsets.
+For sufficiently large absolute $C$, process all internal levels of size at least $R_0$ from the bottom up. A failure gives rejection or a proper containing coset, with at most $b^3$ exact two-unit requests of charged dimension at most $m/b^{1/16}$ for the size $b$ of that level. Successful levels make no requests. They give proper $K_i$-algebras with comparison cosets retaining the original maps on their subsets.
 \end{lemma}
 \begin{proof}
-Give each node a copy of its center space. Allow independent maps at different nodes over the same center. For singleton occurrences of the original ratio equations take the arrows of Lemma~\ref{lem:frobenius-ratio}. Their output dimensions sum to at most $2kp$ at a parent with $k$ children. One arrow has proper projection, so the batch containing it also has proper projection. In every other case the children carry proper $K_i$-algebras with permutation cosets, from Proposition~\ref{prop:subfield-reduction} or from a successful level. Use Lemma~\ref{lem:leaf-arrows}. The outputs of \eqref{eq:leaf-arrow} now have total dimension at most $kp$ at the parent.
+Give each node a copy of its center space. Allow independent maps at different nodes over the same center. Each child carries a proper $K_i$-algebra with permutation cosets from Proposition~\ref{prop:subfield-reduction} or from the preceding successful level. For a parent with $k$ children use Lemma~\ref{lem:leaf-arrows}. The outputs of \eqref{eq:leaf-arrow} now have total dimension at most $kp$ at the parent.
 
 For a given original solution put its center map at every occurrence over that center. These maps satisfy the requirements on singletons. When children are combined they already have one and the same center map, so the batch passes with that map. Lemma~\ref{lem:compare-batches} preserves it on projection. Thus a failed test excludes its label in the comparison tested. In particular a failed source test precludes full target projection, since two target passes with the same destination compose, after inversion of the second, to a source pass. At a successful root level these cosets are already the desired relaxation.
 
-At the first failure solve the table and stop. By \eqref{eq:batch-requests} the number of requests is at most $2^s b^2\Le b^3$, each with charged dimension bounded by
-\begin{equation}\label{eq:large-pieces}
-               2^{O(s)}\ell(p+2kp)^2\Le 2^{Ds}\ell p^2 .
-\end{equation}
-Here $k\Le s^2 2^{8s}$, so $D$ can be fixed independently of $C$. By \eqref{eq:sync-level}, $b^{7/32}\Le\sqrt{uw}$. In \eqref{eq:sync-budget} choose $C\Ge8$ with $3C\Ge32D$. Then $b\Ge2^{Cs}$ implies $2^{Ds}\Le b^{3/32}$. The bound in \eqref{eq:large-pieces} is at most
+At the first failure solve the table and stop. By \eqref{eq:batch-requests} there are at most $2^s b^2\Le b^3$ requests. Since $k\Le s^2 2^{8s}$, the charged dimension $m'$ of any one satisfies
 \begin{equation*}
-                         b^{3/32}\frac{M}{b^{7/32}}=\frac{M}{b^{1/8}} .
+                  m'\Le 2^{O(s)}\ell(p+kp)^2\Le 2^{D_1s}\ell p^2
 \end{equation*}
+for an absolute $D_1$ independent of $C$. The cost of pairing leaves is already in \eqref{eq:sync-level}, which gives $b^7\Le v^{16}$ with the original $v$. Thus \eqref{eq:sync-budget} gives
+\begin{equation*}
+       b^7(m')^{32}\Le 2^{32D_1s}(\ell p^2\sqrt v)^{32}
+       \Le 2^{32(D_0+D_1)s}m^{32}\Le b^5m^{32},
+\end{equation*}
+where we choose $5C\Ge32(D_0+D_1)$ for the last inequality. Cancelling $b^5$ and taking square roots yields
+\begin{equation}\label{eq:final-probe}
+                         b(m')^{16}\Le m^{16}.
+\end{equation}
 Only one level counts, as earlier successes used only specified tests and linear projections.
 \end{proof}
 
 \subsection*{Few centers and semisimple child algebras}
 
-If $u<R_0$, stop at the roots before converting their children to arrows. Write $n$ now for the number of children per root. By Lemma~\ref{lem:sync-forest} we have $n\Le s^2R_0$. We still have either the original ratio conditions or actual cosets with proper $K_i$-algebras. We shall use this information to pass to fewer letters.
+If $u<R_0$, stop at the roots before converting their children to arrows. Write $n$ now for the number of children per root. By Lemma~\ref{lem:sync-forest} we have $n\Le s^2R_0$. We still have the child cosets with their proper $K_i$-algebras. We shall use this information to pass to fewer letters.
 
 % PP Pseudo-Proofs/6_auxiliary/13_synchronization.md#6_auxiliary/13_synchronization::lem::pencils
 \begin{lemma}\label{lem:sync-small}
-Suppose $u<R_0$ and the children at the roots carry ratio conditions or semisimple proper $K_i$-algebras. We can give a full relaxation or a non-full restriction. Only the latter can use requests, at most $2^{O(s)}$ exact two-unit tests on at most $3s/4$ letters, of charged dimension at most $2^{O(s)}\ell p^2$.
+Suppose $u<R_0$ and the children at the roots carry semisimple proper $K_i$-algebras. We can give a full relaxation or a non-full restriction. Only the latter can use requests, at most $2^{O(s)}$ exact two-unit tests on at most $3s/4$ letters, of charged dimension at most $2^{O(s)}\ell p^2$.
 \end{lemma}
 \begin{proof}
 We construct spaces $D_i$ over $K_i$ of dimension $a\Le2^{O(s)}$, with genuine semilinear transports over the prescribed field motions. On each we give two linear evaluations into $\End_{K_i}P(i)$ taking a distinguished transported vector to the identity. Some source value will be nonscalar. The resulting operator comparisons will be necessary for all original maps.
 
 To use Proposition~\ref{prop:moving-centers} choose a base center and one movement to each center. Identify the fields by their motions, the domains by their transports and the row spaces by entrywise field transport. In the common coordinates the evaluations are linear over the base center field because the changes on the argument and output cancel. Each movement now uses the stabilizer element of \eqref{eq:center-coordinate}. By \eqref{eq:center-requests} the number of requests is at most $2^{O(s)}u^4$, their charged dimension at most $\ell p^2a$. Transport the answer back to the original coordinates. This suffices since $u<2^{Cs}$.
-
-For ratios take one basis vector $e_r$ per pair occurrence $r$ besides the distinguished vector. Carry $e_r$ to $e_{r^h}\beta_{r,h}$ and extend semilinearly. The composition law in Lemma~\ref{lem:frobenius-ratio} makes this genuine. Use the two ratio matrices as the evaluations at $e_r$. The equations are \eqref{eq:frobenius-target} and their source versions, and $a=n+1$.
 
 For a semisimple child $z$ form the commutant $E_z$ of $C_z$ inside the center matrices. By \eqref{eq:leaf-decomposition} it is a product of full matrix algebras acting on the multiplicity spaces over the respective block fields. Indeed a commuting map respects the central idempotents and the field in each summand, and the matrix units identify its diagonal restrictions. If the commutant consisted only of $K_i$-scalars there would be a single block over $K_i$ with multiplicity one, contradicting properness of $C_z$.
 
@@ -693,15 +660,15 @@ Each table has at most $(un)^2$ entries with at most $(u2^s)^2 n$ list requests 
 \begin{proposition}\label{prop:synchronization}
 For any prescribed absolute lower bound on $C$ we can choose $C$ sufficiently large in Definition~\ref{def:sync-budget} to obtain rejection, a proper containing coset of labels, or a full relaxation retaining the simultaneous scalars. Only a non-full answer can use recursive requests. They are exact two-unit requests with genuine actions, in at most one of the following families.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item For a single $2^{Cs}\Le b\Le(uw)^{16/7}$, at most $b^3$ requests on subgroups of $H$, of charged dimension at most $M/b^{1/8}$.
+\item For a single $2^{Cs}\Le b\Le(uw)^{16/7}$, at most $b^3$ requests on subgroups of $H$, of charged dimension at most $m/b^{1/16}$.
 \item At most $2^{O(s)}$ requests on groups on at most $3s/4$ letters, of charged dimension at most $2^{O(s)}\ell p^2$.
 \end{enumerate}
 All other work takes $2^{O(s)}N^{O(1)}$ deterministic bit operations.
 \end{proposition}
 \begin{proof}
-Use Proposition~\ref{prop:subfield-reduction}. Unless it gives an immediate answer, build the forest of Lemma~\ref{lem:sync-forest} and apply Lemma~\ref{lem:sync-large} until a failure, successful completion, or a root level of size below $R_0$. Only in the last case use Lemmas~\ref{lem:sync-small} and~\ref{lem:sync-radical}. These start with intact child cosets or original ratio occurrences, so we have required no small-root procedure for arbitrary arrows.
+Use Proposition~\ref{prop:subfield-reduction}. Unless it gives an immediate answer, build the forest of Lemma~\ref{lem:sync-forest} and apply Lemma~\ref{lem:sync-large} until a failure, successful completion, or a root level of size below $R_0$. Only in the last case use Lemmas~\ref{lem:sync-small} and~\ref{lem:sync-radical}. These start with intact child cosets, so we have required no small-root procedure for arbitrary arrows.
 
-At every stage the actual center maps for source and target solutions survive. On a branch continuing to synchronization after subfield reduction, the kernel algebras are $K_i$-algebras and contain every center scalar. Pulling the permutation systems back to words therefore retains all simultaneous scalars. The immediate answer in Lemma~\ref{lem:common-form} retains them directly. A full relaxation can still include spurious solutions. It gives a proper algebra at each center which can be used to decrease a coefficient algebra.
+At every stage the actual center maps for source and target solutions survive. On a branch continuing to synchronization after subfield reduction, the kernel algebras are $K_i$-algebras and contain every center scalar. Pulling the permutation systems back to words therefore retains all simultaneous scalars. The immediate equal-algebra answer in Proposition~\ref{prop:subfield-reduction} retains them directly. A full relaxation can still include spurious solutions. It gives a proper algebra at each center which can be used to decrease a coefficient algebra.
 
 Level sizes and the number of levels are polynomial in the explicit data. Each successful level stores actual matrices in fresh bases over the same center fields. The extensions in Lemma~\ref{lem:leaf-arrows} have relative degree at most $p$ by \eqref{eq:leaf-decomposition}. Discard the enlarged spaces after extracting witnesses. Thus one polynomial bounds the data passed between levels. The bounds include the work of solving the terminating table.
 \end{proof}
@@ -847,11 +814,7 @@ A comparison of Definition~\ref{def:charged-comparison} gives a restriction on t
 \begin{proof}
 Apply Lemma~\ref{lem:individual-tests}. Empty support gives full success once the individual tests pass. Otherwise use Lemma~\ref{lem:proper-endpoint} or~\ref{lem:full-endpoints}. Unless the calculation terminates there, we have a single transitive family with $v$ leaves satisfying \eqref{eq:endpoint-bounds} and no request has occurred.
 
-In Proposition~\ref{prop:synchronization} take $M=2^{Ds}m$ and require $C\Ge16D$ as well as any prescribed lower bound. This works since $D$ in \eqref{eq:endpoint-bounds} was fixed before choosing the thresholds. For a large level $\log b\Ge Cs$ gives
-\begin{equation}\label{eq:final-probe}
-                    \frac{2^{Ds}m}{b^{1/8}}\Le \frac{m}{b^{1/16}} .
-\end{equation}
-Thus family \textup{(c)} suffices. In the remaining alternative we have at most $3s/4$ letters and charged dimension at most $2^{O(s)}\ell p^2\Le2^{O(s)}m$, as in \textup{(d)}. A full relaxation gives Lemma~\ref{lem:return-matrices} without requests. The local estimates include all specified tests, decompositions, table operations and recovery of the matrices.
+Take $v=uw$ before pairing and $D_0=D$ in \eqref{eq:sync-budget}. The endpoint estimate was obtained before choosing the threshold. Proposition~\ref{prop:synchronization} and \eqref{eq:final-probe} therefore give family \textup{(c)} directly at a failed large level. In the remaining alternative we have at most $3s/4$ letters and charged dimension at most $2^{O(s)}\ell p^2\Le2^{O(s)}m$, as in \textup{(d)}. A full relaxation gives Lemma~\ref{lem:return-matrices} without requests. The local estimates include all specified tests, decompositions, table operations and recovery of the matrices.
 \end{proof}
 
 What we have gained is the ability to keep the same unknowns through a change of space. A relaxation at a shared endpoint has come back as a condition on an actual matrix in the starting algebra. In the next chapter we use this property when a comparison has already succeeded modulo an ideal and the same matrices must satisfy one more congruence.

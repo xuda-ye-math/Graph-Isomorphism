@@ -178,7 +178,11 @@ with $w_i$ as in \eqref{eq:residual-sizes} and $C$ fixed.
 
 % PP Pseudo-Proofs/5_positions/14_passive.md#5_positions/14_passive::lem::sections
 \begin{lemma}\label{lem:small-closure}
-Smallness is equivalent to the same order bound on the nonabelian composition factors. It passes to subgroups, sections, products and extensions. A cyclic comparison with only a solvable permutation group is polynomial in the data, including for a projective action.
+Fix the threshold $B_\star$ in \eqref{eq:small-threshold}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Smallness is equivalent to the same order bound on the nonabelian composition factors. It passes to subgroups, sections, products and extensions.
+\item For a solvable permutation group one can solve a cyclic comparison in polynomial time, even when the given action is projective.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 As in Lemma~\ref{lem:local-five}, a simple section of an extension is a section of the kernel or the quotient. Iterate down a composition series and use that taking sections cannot increase order. Conversely every composition factor is itself a section. This proves the closure assertions.
@@ -192,21 +196,23 @@ The sum of the images recovers $X$. Conjugation $f\mapsto\rho(g)^{-1}f\rho(g)$ i
 
 % PP Pseudo-Proofs/5_positions/14_passive.md#5_positions/14_passive::lem::parameters
 \begin{lemma}\label{lem:small-parameters}
-In a small-section comparison use all listed positions as active and $t=\lceil\mathfrak r^{1/8}\rceil$. After at most eight changes as in Proposition~\ref{prop:small-change} the groups remain small, the total width is $O(W)$ and one can take $\mathfrak r_0=O(\mathfrak r)$ in each tree. The parameters of \eqref{eq:frame-cutoff} satisfy
-\begin{align}
-          A&=O(\mathfrak r^{7/8}W),&
-          e&=O(\mathfrak r^{15/8}),&
-          v&=O(\mathfrak r^{9/8}),\label{eq:small-tree}\\
-          te&=O(\mathfrak r^2),&
-          \sqrt{Av}&=O(\mathfrak r\sqrt W),&
-          v+Av/M_0&=O(\mathfrak r^2+W).\label{eq:small-work}
-\end{align}
-The log index at any one change is $O(W)$.
+In a small-section comparison make all listed positions active and put $t=\lceil\mathfrak r^{1/8}\rceil$. Apply Proposition~\ref{prop:small-change} at most eight times.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The groups remain small and the total width stays $O(W)$. In each tree we may take $\mathfrak r_0=O(\mathfrak r)$, and the parameters of \eqref{eq:frame-cutoff} satisfy
+\begin{equation}\label{eq:small-tree}
+       A=O(\mathfrak r^{7/8}W),\qquad e=O(\mathfrak r^{15/8}),\qquad v=O(\mathfrak r^{9/8}).
+\end{equation}
+\item The log index at each change is $O(W)$. The terms governing enumeration and the size of the tree satisfy
+\begin{equation}\label{eq:small-work}
+       te=O(\mathfrak r^2),\qquad \sqrt{Av}=O(\mathfrak r\sqrt W),\qquad
+       v+Av/M_0=O(\mathfrak r^2+W).
+\end{equation}
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 At entry \eqref{eq:small-input} gives the claimed $A,e$ since $w_i\Ge1$. The log order of any single element is at most $w_i$ by the matrix-power argument of \eqref{eq:paired-order}. Retaining a subset of the positions only decreases the sums.
 
-At each change the bounds on total and individual widths and on the logarithm of the count increase at most by absolute factors, which we may iterate eight times. We can keep $\mathfrak r_0\Ge\mathfrak r$. The new matrix kernels are central, as allowed by Definition~\ref{def:named-batch}. By \eqref{eq:small-matrix} and \eqref{eq:small-orders} the hypotheses of \eqref{eq:active-width} hold. Each new group is central over a nonalternating simple section $T$ of the preceding group. By Lemma~\ref{lem:small-closure} it remains small. For its model of dimension $h$ over a field of size $Q$,
+At each change the bounds on total and individual widths and on the logarithm of the count increase at most by absolute factors, which we may iterate eight times. We can keep $\mathfrak r_0\Ge\mathfrak r$. The new matrix kernels are central, as allowed by Definition~\ref{def:named-batch}. By \eqref{eq:small-matrix} and \eqref{eq:small-orders} the hypotheses of \eqref{eq:active-width} hold. Each new group is central over a nonalternating simple section $T$ of the preceding group. By Lemma~\ref{lem:small-closure}(a) it remains small. For its model of dimension $h$ over a field of size $Q$,
 \begin{equation*}
          \log|T|\Le\sqrt{B_\star}\sqrt{\log|T|}
                   \Le\sqrt{B_\star}\,h\sqrt{\log Q}
@@ -227,12 +233,12 @@ In particular the initial exponent $15/8$ for $e$ leaves exactly $1/8$ for $t$. 
 A small-section comparison can be solved, with its full coset and correcting unit on success, in $2^{O(W+\mathfrak r^2)}N^{O(1)}$ deterministic bit operations.
 \end{proposition}
 \begin{proof}
-In a tree with incoming prime dimension $m>0$ take $c_i=2b_i$ and $c_0=0$ in \eqref{eq:frame-weight}. By Lemma~\ref{lem:small-parameters} the sum of the $b_i$ is $O(W)$. Every positive node has weight at least one. Thus \eqref{eq:frame-sum} bounds their number by
+In a tree with incoming prime dimension $m>0$ take $c_i=2b_i$ and $c_0=0$ in \eqref{eq:frame-weight}. By Lemma~\ref{lem:small-parameters}(a) the sum of the $b_i$ is $O(W)$. Every positive node has weight at least one. Thus \eqref{eq:frame-sum} bounds their number by
 \begin{equation*}
                      m^2\,2^{O(W+v+Av/M_0)}
                          \Le m^2\,2^{O(W+\mathfrak r^2)} .
 \end{equation*}
-The batch enumeration with mass as large as $M_0+4te$ fits \eqref{eq:small-all}. At a terminal node try the at most $2^{M_0}$ active values, solve on the solvable kernel by Lemma~\ref{lem:small-closure} and restore all representatives. This covers also an empty active list.
+The batch enumeration with mass as large as $M_0+4te$ fits \eqref{eq:small-all}. At a terminal node try the at most $2^{M_0}$ active values, solve on the solvable kernel by Lemma~\ref{lem:small-closure}(b) and restore all representatives. This covers also an empty active list.
 
 At a residual node only the solvable permutation group is passive. The movement gap therefore applies to every nontrivial perfect subgroup. Use Proposition~\ref{prop:small-change} to start the next tree. The first change takes the supplied action solely on its actual subgroup. At each of the next seven changes the whole new product of \eqref{eq:small-change} is available as an ambient group. The new label groups are the full preimages under $\alpha$ of the subgroups produced by the kernel reduction. Only these preimages need to carry the action. This distinction lets us make the very same construction throughout.
 

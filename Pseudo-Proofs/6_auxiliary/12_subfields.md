@@ -10,7 +10,7 @@ imports:
 
 # Subfield forms and simultaneous scalars
 
-The algebra attached to a leaf may be linear only over the base field. Passing to its span over the center field can lose a proper condition. The case of full span has a concrete description by a Frobenius map. Ratios of two such maps eliminate the common scalar ambiguity of an identity word.
+The algebra attached to a leaf may be linear only over the base field. Passing to its span over the center field can lose a proper condition. When two distinct leaf algebras each span the full matrix algebra, intersect them before taking the span. The two leaves must admit the same map, a condition one can test before making any recursive request.
 
 ## The full-span case
 
@@ -40,104 +40,35 @@ in a suitable $K_i$-basis depending on $z$. Here $K_{0,i}$ is a proper subfield 
 
 ---
 
-<a id="6_auxiliary/12_subfields::lem::ratios"></a>`lem::ratios` << [6_auxiliary/11_batches::def::cosets](11_batches.md#6_auxiliary/11_batches::def::cosets), [6_auxiliary/11_batches::def::arrows](11_batches.md#6_auxiliary/11_batches::def::arrows)
+## One map for two leaves
 
-**Lemma (Ratios of Frobenius maps).**
+<a id="6_auxiliary/12_subfields::lem::pair_closure"></a>`lem::pair_closure` << [6_auxiliary/11_batches::def::cosets](11_batches.md#6_auxiliary/11_batches::def::cosets)
 
-In the subfield case use the power map $\phi_i:t\mapsto t^{q_0}$, $q_0=|K_{0,i}|$. There are invertible $\phi_i$-semilinear maps $J_z$ whose commutants among $K_i$-linear matrices are $C_z$. If some $M_{z,y}=J_z J_y^{-1}$ at a common center is nonscalar, then one transitive orbit of ordered pairs supplies necessary conditions of the form
-$$
-                   S_i^{-1}M_{z,y}S_i
-                       =M'_{z^h,y^h}\beta_{z,y,h}
-$$
-for target comparisons, with the unprimed version for source comparisons. The $\beta$ obey a genuine semilinear composition law on permutations. Equivalently these conditions are arrows with output dimension $2p$ over $K_i$ and a proper source projection somewhere. There are at most $w^2$ new leaves per center.
+**Lemma (The pair table).**
+
+In the full-span case of [form](#6_auxiliary/12_subfields::lem::form), take an orbit of ordered pairs $(z,y)$ above a common center, allowing $z=y$. The labels admitting a common target map for the two leaves of each pair, independently from pair to pair, form an empty set or a computable coset. The deterministic bit cost is $2^{O(s)}N^{O(1)}$ without recursive comparisons.
 
 **Proof.**
 
-1. **Post-scalars.** Use the coordinatewise power map in the basis from [form](#6_auxiliary/12_subfields::lem::form). Entrywise fixedness proves the commutant description. Any other invertible $\phi_i$-semilinear map centralizing $C_z$ is proportional to $J_z$, since their ratio centralizes the full $K_i$-span. Set $J'_z=V_z^{-1}J_z V_z$ and $M'_{z,y}=J'_z(J'_y)^{-1}$.
+1. **One entry.** For a prescribed movement, let $U,V$ represent the two source cosets or the two target cosets. Their field motions coincide. A common map amounts to
+   $$
+      aU=bV\quad\Longleftrightarrow\quad a(UV^{-1})b^{-1}=1,
+      \qquad a\in C_z^\times,\quad b\in C_y^\times .
+   $$
+   The middle matrix is $K_i$-linear. On the underlying $F$-space of matrices, left multiplication by $C_z$ and right multiplication by $C_y$ commute. Apply [specified](2_tables.md#6_auxiliary/2_tables::lem::specified) with trivial permutation group to test the equality and recover a common map. Changing the word multiplies both sets by the same center scalar, preserving feasibility.
 
-   Conjugating the source Frobenius map gives
-   $$
-                    U_{z,h}^{-1}J_z U_{z,h}=J_{z^h}\alpha_{z,h}.
-   $$
-   The field motions commute with the power maps. The formula holds for every member of the source coset, and for a target comparison with $J'_{z^h}$ in place of $J_{z^h}$. The scalar is determined by one nonzero coordinate. On words it satisfies
-   $$
-                    \alpha_{z,gh}
-                       =\alpha_{z^g,h}\gamma_{i^g,h}(\alpha_{z,g}).
-   $$
+   The entries form a compatible table. Two target passes with the same destination compose with the inverse of the second to give a source pass, since the target identifications cancel at both leaves. Composing with a third target pass gives the rectangle law. In particular a nonempty entry is a right coset of the source success subgroup at its starting pair.
 
-   For the composition law, conjugate first by $U_{z,g}$ and then by $U_{z^g,h}$. The second conjugation applies $\gamma_{i^g,h}$ to the old post-scalar. A left defect in $C_z^\times$ centralizes $J_z$, so it disappears. For the target map there is one further conjugation by $V_{z^h}$, which fixes that scalar since $V_{z^h}$ is linear.
+2. **A subgroup passing every source test at the pair.** Let $J$ stabilize $(z,y)$. The group $J'$ fixes $K_i$ pointwise because the field automorphism group is abelian. Above a word representing an element of $J'$, the first leaf representative is a linear normalizer of $C_z$. It fixes the scalars of $K_{0,i}$ and acts on $C_z$ by an inner automorphism by [inner](7_descent.md#6_auxiliary/7_descent::lem::inner). Removing the inner part leaves a matrix centralizing the full span. Thus the source coset contains a scalar. The same holds at $y$, possibly with a different scalar.
 
-2. **Removing the ambiguity.** In the ratio the intervening scalar passes through the inverse Frobenius, yielding
+   For a commutator of two such words use those scalars and their inverses at each leaf. Both products are the identity. Products of commutators therefore have a common witness, and changing the word preserves this property. Every element of $J''$ passes the source test. Twice applying [abelian](6_projections.md#6_auxiliary/6_projections::lem::abelian) gives
    $$
-                    \beta_{z,y,h}=
-                       \phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h}).
+                   [J:J'']=[J:J'][J':J'']\le 2^{2s}.
    $$
 
-   Indeed the same $S_i$ occurs at both leaves. Thus
+3. **Computing the table.** For each reachable destination take one transporter $\tau$ and enumerate the sets $J''r$ in $J\tau$. Compute each derived subgroup by closing the generator commutators under conjugation, retaining a new generator only on strict enlargement. There are at most $\log(s!)$ enlargements. Use [words](2_tables.md#6_auxiliary/2_tables::lem::words) for subgroup calculations and representatives. Test one $r$ per set. If $r_0$ passes, the entry is $B r_0$, with $B$ generated by $J''$ and all $r r_0^{-1}$ for passing representatives $r$. Each generator passes the source test, and the coset contains all passing sets. Unreachable destinations and entries with no pass are empty.
 
-   $$
-   \begin{aligned}
-    S_i^{-1}J_z J_y^{-1}S_i
-       &=(J'_{z^h}\alpha_{z,h})(J'_{y^h}\alpha_{y,h})^{-1}\\
-       &=J'_{z^h}(\alpha_{z,h}/\alpha_{y,h})(J'_{y^h})^{-1}\\
-       &=M'_{z^h,y^h}\phi_{i^h}^{-1}(\alpha_{z,h}/\alpha_{y,h}).
-   \end{aligned}
-   $$
-
-   The exponent $-1$ on $\phi$ in this formula means the inverse field automorphism. There is no inversion of the quotient of scalars in that step.
-
-   These scalars obey the same composition law. For an identity-permutation word $d$ take the common $c_{i,d}$ of [cosets](11_batches.md#6_auxiliary/11_batches::def::cosets). Its conjugation multiplies every $J_z$ above $i$ on the right by $\phi_i(c_{i,d}^{-1})c_{i,d}$. Thus $\beta_{z,y,d}=1$. The pair motions descend to permutations, with no requirement that each $\alpha$ separately descend.
-
-3. **Arrow realization.** Take the orbit of a pair with nonscalar ratio. Use the arrow $v\mapsto(v,vM_{z,y})$ and its primed version, writing the output as $P(i)\otimes_{K_i}K_i^2$. On the last factor use entrywise $\gamma_{i,h}$ followed by $\operatorname{diag}(1,\beta_{z,y,h}^{-1})$.
-
-   On an input row $v$, equality of the two first coordinates gives $vT=vS_i$ for every $v$. With $T=S_i$, the second coordinates say $M_{z,y} S_i\beta_{z,y,h}^{-1}=S_i M'_{z^h,y^h}$. Multiplying by $S_i^{-1}$ on the left and by $\beta_{z,y,h}$ on the right recovers the stated equation.
-
-   This is a genuine motion. The first coordinate forces the free output map to be $S_i$. The second imposes exactly the ratio equation. At the identity even singular center maps must centralize the selected matrix. A nonscalar value gives a proper centralizer by the matrix unit test. $\blacksquare$
-
----
-
-## Equal forms at each center
-
-<a id="6_auxiliary/12_subfields::lem::common"></a>`lem::common` << [6_auxiliary/11_batches::def::cosets](11_batches.md#6_auxiliary/11_batches::def::cosets)
-
-**Lemma (Testing equality of cosets).**
-
-If all the source ratios of [ratios](#6_auxiliary/12_subfields::lem::ratios) at common centers are scalar, one can reject, return a proper containing coset of permutation labels, or compute a full relaxation. No recursive vector requests are needed.
-
-**Proof.**
-
-1. **Reducing to pairs.** All $J_z$ over $i$ are proportional, so their commutants agree. Denote the algebra there by $C(i)$. Reject if the target algebras $C'_z=V_z^{-1} C_z V_z$ fail to agree at any center. A single map from the preimage center would conjugate the same source algebra to all of them.
-
-   For each ordered pair above one center require simultaneous membership in its two comparison cosets. An intersection is nonempty precisely when the two cosets of the common unit group are equal. Thus all pairs together are equivalent to all leaves. Comparisons compose and invert on words. In the ternary product the two final $V$ maps at the common target cancel, giving compatibility.
-
-   At fixed $h$ these sets are right cosets of **one and the same** $C(i)^\times$. If a map lies in two of them, each is the full set of left translates of that map by $C(i)^\times$. In particular pairwise intersection implies a common witness for the whole family, including a family consisting of just one leaf. This implication would fail for general subgroups.
-
-   Common scalars on identity words make this a permutation table. Test fullness by equality of the cosets for the source generators and for the identity to the target, testing right quotients of representatives in the algebra. On success the common witnesses give the desired relaxation with the original proper $C(i)$, including the common scalars on words.
-
-2. **A small abelian image.** On failure compute the exact pair table. For a movement of an ordered pair $(z,y)$ choose a transporter, or use an empty entry if none exists. Split further into $G\tau$ with $G$ the kernel of the field action in the pair stabilizer. There are at most $2^s$ branches by [abelian](6_projections.md#6_auxiliary/6_projections::lem::abelian). The $K_i$-linear normalizer $D$ of $C(i)$ satisfies
-   $$
-                        D=C(i)^\times K_i^\times .
-   $$
-   Indeed in the subfield basis each normalizer induces an automorphism fixing subfield scalars. By [inner](7_descent.md#6_auxiliary/7_descent::lem::inner) it is implemented inside $C(i)^\times$. Removing this conjugation leaves a matrix commuting with the full span. Hence $D/C(i)^\times$ is abelian.
-
-   Denote classes in this quotient by brackets. For words $g$ above $G$ form
-   $$
-                    \Delta(g)=[U_{z,g}]\,[U_{y,g}]^{-1}.
-   $$
-   Each class is multiplicative on such words. Their ratio is trivial on all identity-permutation words by the simultaneous scalars. Thus $\Delta$ is a homomorphism on $G$. Put $R_z=U_{z,\tau}V_{z^\tau}$ and similarly $R_y$. Then $R_z R_y^{-1}\in D$ by equality of destination algebras. Comparing $U_{z,g}R_z$ with $U_{y,g}R_y$ in the quotient gives exactly
-   $$
-                    \Delta(g)=[R_z R_y^{-1}]^{-1}.
-   $$
-
-   For clarity, both $R$'s have the same field map. Their quotient is linear and normalizes $C(i)$ because both conjugate it to the same target algebra. Equality of the two cosets for $g\tau$ says
-
-   $$
-       U_{z,g} (R_z R_y^{-1}) U_{y,g}^{-1} \in C(i)^\times .
-   $$
-
-   Taking classes in the abelian quotient gives the displayed equation. Its right side can be compared with image elements without computing a generator of the multiplicative group of the field.
-
-3. **Table solution.** Enumerate the image of $\Delta$ of order at most $2^s$ by [abelian](6_projections.md#6_auxiliary/6_projections::lem::abelian). Test class equality by membership of an invertible quotient matrix in $C(i)$. Keep representatives and kernel generators by [words](2_tables.md#6_auxiliary/2_tables::lem::words). Translate the empty or coset answers by $\tau$ and combine by ternary closure as in [batch](11_batches.md#6_auxiliary/11_batches::lem::batch). Solve the table by [tables](2_tables.md#6_auxiliary/2_tables::lem::tables). The failed fullness test guarantees rejection or a proper answer. $\blacksquare$
+   There are at most $uw^2$ pairs. At each circuit gate store one representative per leaf and use the moved leaf for the next factor. The coset laws absorb all changes of representative. The total cost, including [tables](2_tables.md#6_auxiliary/2_tables::lem::tables) on the original $s$ letters, is as stated. $\blacksquare$
 
 ---
 
@@ -145,11 +76,17 @@ If all the source ratios of [ratios](#6_auxiliary/12_subfields::lem::ratios) at 
 
 **Theorem (Subfield reduction).**
 
-In deterministic $2^{O(s)}N^{O(1)}$ bit operations without recursion, leaf cosets give a restriction, a full relaxation, or one of these necessary systems retaining the actual center maps in both problems.
-
-- Proper $K_i$-algebras with permutation cosets on the original leaves.
-- The ratio equations of [ratios](#6_auxiliary/12_subfields::lem::ratios) on one transitive orbit of at most $u w^2$ ordered pairs.
+In deterministic $2^{O(s)}N^{O(1)}$ bit operations without recursive comparisons one can reject, return a proper containing coset of labels, give a full relaxation, or retain a transitive family of permutation-indexed cosets with proper $K_i$-algebras. The last alternative keeps the original centers and their dimensions, has at most $w^2$ leaves per center and retains every genuine source and target solution with its actual center maps.
 
 **Proof.**
 
-Apply [form](#6_auxiliary/12_subfields::lem::form), then [ratios](#6_auxiliary/12_subfields::lem::ratios) and [common](#6_auxiliary/12_subfields::lem::common) as applicable. The only loops beyond polynomially many matrix and field operations are the bounded field and quotient searches and the compatible table algorithm. Power maps use binary powering. Compute a word representative for all leaves at each circuit gate, transporting its index before taking the next matrix. The coset laws absorb changes of representatives. Both remaining systems are defined on permutations and still contain the original maps for every chosen word. $\blacksquare$
+1. **Fullness.** Apply [form](#6_auxiliary/12_subfields::lem::form). Proper spans already give the last alternative. Otherwise test every same-center ordered pair at the identity to the target and at each source generator. If any test fails, solve [pair_closure](#6_auxiliary/12_subfields::lem::pair_closure) on its orbit. A failed target test excludes the identity. A failed source generator cannot coexist with all target labels, since its target pass followed by the inverse identity target pass at the destination would give the missing source pass. Thus the table rejects or gives a proper containing coset. Every original solution satisfies the entire table.
+
+2. **Passing pairs.** If all tests pass, composition supplies pair witnesses on every word. If at each center the source algebras coincide, the cosets for a fixed word are pairwise intersecting cosets of a single unit group. They coincide. Take one witness per center for each generator and for the identity to the target. The original kernels and these witnesses give a full relaxation on words, including the simultaneous scalars.
+
+   Otherwise take one pair with $C_z\ne C_y$ and keep its orbit. Intersect the two cosets at each pair, using their computed common witness as representative. At the destination pair $(z^h,y^h)$ a common target witness $W$ for the identity can replace both $V_{z^h}$ and $V_{y^h}$ in the leaf cosets. Thus the target intersection is the source intersection multiplied on the right by $W$. The source kernel is $(C_z\cap C_y)^\times$ by inverse closure. Conjugation transports the intersections, and all defects belong to these unit groups. Both algebras have dimension $p^2$ over the same scalar subfield $K_{0,i}$ even in different bases. Thus
+   $$
+     \dim_{K_i} K_i(C_z\cap C_y)
+     \le \dim_{K_{0,i}}(C_z\cap C_y)<p^2 .
+   $$
+   Enlarge the intersections to these proper spans as in [form](#6_auxiliary/12_subfields::lem::form). This absorbs every simultaneous scalar and gives permutation-indexed cosets. The orbit projects onto all centers. Putting an original map at each pair over its center retains that map, without asserting that arbitrary pair witnesses agree. $\blacksquare$

@@ -220,11 +220,6 @@ $$
 $$
 for an absolute $D$. No recursive request has occurred on this path.
 
-Apply [sync](13_synchronization.md#6_auxiliary/13_synchronization::thm::sync) with $M=2^{Ds}m$ and threshold constant at least $16D$ as well as any desired lower bound. For the large levels each charged dimension is at most
-$$
-                \frac{2^{Ds}m}{b^{1/8}}\le \frac{m}{b^{1/16}} .
-$$
-
-The constant $D$ in this application is obtained from the multiplicity and covering argument before choosing the synchronization threshold. Since $\log b\ge Cs\ge16Ds$, we can spend a factor $b^{1/16}$ to absorb $2^{Ds}$ and still save $b^{1/16}$. No choice of the threshold here changes the earlier multiplicity bound.
+Take $v=uw$ before pairing. Set $D_0=D$ in [sync](13_synchronization.md#6_auxiliary/13_synchronization::thm::sync). The endpoint estimate was obtained before choosing the threshold. A failed large level therefore gives the family of many smaller spaces directly, with $b(m')^{16}\le m^{16}$ for every charged dimension $m'$.
 
 The other alternative has degree at most $3s/4$ and charged dimension at most $2^{O(s)}\ell p^2\le2^{O(s)}m$. The full answer gives [return](#6_auxiliary/14_components::lem::return) without requests. All specified tests and the decompositions and witness recoveries are linear and algebra operations in explicit coordinates, with the bounded permutation searches of the preceding results. This proves the asserted cost. $\blacksquare$

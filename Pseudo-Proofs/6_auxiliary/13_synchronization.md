@@ -19,11 +19,11 @@ We require the same matrix at every leaf above a center. The construction first 
 
 **Definition (Synchronization budget).**
 
-Let $H$ be a direct product on three disjoint parts of the $s$ letters, each of size in $[s/4,s/2]$. Use the leaf cosets of [cosets](11_batches.md#6_auxiliary/11_batches::def::cosets), including the word version. Charge dimensions of spaces over extension fields by their dimension over $F$. Take a budget
+Let $H$ be a direct product on three disjoint parts of the $s$ letters, each of size in $[s/4,s/2]$. Use the data of [cosets](11_batches.md#6_auxiliary/11_batches::def::cosets), including the word version. Charge dimensions over $F$. Write $v=uw$ for the number of leaves before pairing. The incoming dimension $m$ and an absolute constant $D_0\ge0$ satisfy
 $$
-                              M\ge\ell p^2\sqrt{uw}.
+                \ell p^2\le m,\qquad \ell p^2\sqrt v\le2^{D_0s}m .
 $$
-Fix a positive integer $C\ge8$ to be chosen sufficiently large, and put $R_0=2^{Cs}$ and $R_1=2^{8s}$. The constants in the construction at levels with at least $R_0$ parents will be independent of $C$.
+Fix $D_0$ before choosing the integer $C\ge8$. Put $R_0=2^{Cs}$ and $R_1=2^{8s}$. The constants in the construction at levels with at least $R_0$ parents will be independent of $C$.
 
 ---
 
@@ -55,33 +55,28 @@ After [subfields](12_subfields.md#6_auxiliary/12_subfields::thm::subfields), sup
 
 **Lemma (Processing the large levels).**
 
-For a sufficiently large absolute $C$, all internal levels with at least $R_0$ nodes can be processed from the bottom up. A failure gives rejection or a proper containing coset with at most $b^3$ exact two-unit requests, each of dimension at most $M/b^{1/8}$, where $b$ is the number of nodes on that failed level. Successful levels make no recursive requests and give proper $K_i$-algebras with comparison cosets on their nodes, retaining the original maps on their subsets.
+For a sufficiently large absolute $C$, all internal levels with at least $R_0$ nodes can be processed from the bottom up. A failure gives rejection or a proper containing coset with at most $b^3$ exact two-unit requests, each of dimension at most $m/b^{1/16}$, where $b$ is the number of nodes on that failed level. Successful levels make no recursive requests and give proper $K_i$-algebras with comparison cosets on their nodes, retaining the original maps on their subsets.
 
 **Proof.**
 
 1. **Data at an internal node.** Use [tree](#6_auxiliary/13_synchronization::lem::tree). At each node take a separate copy of the original space at its center. Allow independent maps even at different nodes over the same center. Every common solution at the center still satisfies all necessary tests on its subsets.
 
-   For original singleton occurrences of the ratio equations use the arrows of [ratios](12_subfields.md#6_auxiliary/12_subfields::lem::ratios). Their output dimensions sum to at most $2kp$ at a parent with $k$ children. At least one arrow has proper projected algebra, hence the parent containing it has proper projection.
-
-   In all other cases the children carry proper $K_i$-algebras and permutation cosets from the subfield step or the previous successful level. Use [convert](11_batches.md#6_auxiliary/11_batches::lem::convert) to obtain a transitive family of arrows with total output dimension at most $kp$ at the parent and proper projection. The linear and field data are transported on the occurrence indices.
+   The children carry proper $K_i$-algebras and permutation cosets from the subfield step or the previous successful level. Use [convert](11_batches.md#6_auxiliary/11_batches::lem::convert) to obtain a transitive family of arrows with total output dimension at most $kp$ at a parent with $k$ children and proper projection. The linear and field data are transported on the occurrence indices.
 
    For each original solution place its center map at every occurrence above that center. This works on singletons. The children then share one center map, so the parent passes with that map. Projection retains the map but may admit others. Thus failure excludes the label in the comparison tested. A failed source test precludes full target projection, since two target passes with a common destination give a source pass on inverting the second. A relaxed pass alone does not certify the original constraints.
 
-2. **Comparison and cost.** Apply [batch](11_batches.md#6_auxiliary/11_batches::lem::batch). Success supplies proper projected algebras and cosets of exactly the required type for the next level. At a root this is already the desired full relaxation. Failure ends the construction. There are at most $2^s b^2\le b^3$ exact requests. Each has charged dimension at most
+2. **Comparison and cost.** Apply [batch](11_batches.md#6_auxiliary/11_batches::lem::batch). Success gives proper projected algebras and cosets for the next level, or the desired relaxation at the roots. On failure there are at most $2^s b^2\le b^3$ requests. Write $m'$ for the charged dimension of any one. Since $k\le s^2 2^{8s}$, an absolute $D_1$ independent of $C$ gives
    $$
-                   2^{O(s)}\ell (p+2kp)^2\le2^{Ds}\ell p^2
+          m'\le 2^{O(s)}\ell(p+kp)^2\le2^{D_1s}\ell p^2 .
    $$
-   for an absolute $D$ independent of $C$, since $k\le s^2 R_1$. By the level bound,
+   The level bound gives $b^7\le v^{16}$ even after passage to pairs. Apply [budget](#6_auxiliary/13_synchronization::def::budget) to the original leaves to obtain
    $$
-                      M\ge\ell p^2 b^{7/32}.
+     b^7(m')^{32}
+       \le 2^{32D_1s}(\ell p^2\sqrt v)^{32}
+       \le 2^{32(D_0+D_1)s}m^{32}
+       \le b^5m^{32}.
    $$
-   Indeed $b\le(uw)^{16/7}$ gives $b^{7/32}\le\sqrt{uw}$. The constant $D$ in the comparison cost can be fixed now, since every large parent uses at most $s^2 2^{8s}$ children. Choose an integer $C$ with $C\ge8$ and $3C\ge32D$. Then $b\ge2^{Cs}$ implies $2^{Ds}\le b^{3/32}$. Consequently
-
-   $$
-            2^{Ds}\ell p^2
-                 \le b^{3/32}\frac{M}{b^{7/32}}
-                 =\frac{M}{b^{1/8}} .
-   $$
+   Choose $5C\ge32(D_0+D_1)$ for the last inequality. Cancel $b^5$ and take square roots to obtain $b(m')^{16}\le m^{16}$.
 
    At successful levels only specified tests and linear projections were needed. At the first failed level solve its table and stop. In particular the recursion count never includes the product of the branching factors of several large levels. $\blacksquare$
 
@@ -93,7 +88,7 @@ For a sufficiently large absolute $C$, all internal levels with at least $R_0$ n
 
 **Lemma (Operator tests at a small root).**
 
-Suppose $u<R_0$ and no recursive request has yet been made. Stop at the roots before converting the remaining $n\le s^2R_0$ children per center to arrows. If these children are ratio conditions or have semisimple proper $K_i$-algebras, there is a full relaxation or a non-full restriction. Only a non-full result can use requests, at most $2^{O(s)}$ exact two-unit tests on at most $3s/4$ letters, each of charged dimension at most $2^{O(s)}\ell p^2$.
+Suppose $u<R_0$ and no recursive request has yet been made. Stop at the roots before converting the remaining $n\le s^2R_0$ children per center to arrows. If these children have semisimple proper $K_i$-algebras, there is a full relaxation or a non-full restriction. Only a non-full result can use requests, at most $2^{O(s)}$ exact two-unit tests on at most $3s/4$ letters, each of charged dimension at most $2^{O(s)}\ell p^2$.
 
 **Proof.**
 
@@ -103,9 +98,7 @@ Suppose $u<R_0$ and no recursive request has yet been made. Stop at the roots be
 
    The distinguished vector identifies the two changes of basis as inverses. A nonscalar value ensures there is a constraint on the change of basis at some center. Transitivity is used when converting full projected success into proper kernel algebras at every center.
 
-2. **Ratio children.** For each pair occurrence $r$ of [ratios](12_subfields.md#6_auxiliary/12_subfields::lem::ratios), use one basis vector $e_r$ in addition to the distinguished one. Carry it to $e_{r^h}\beta_{r,h}$ and extend semilinearly. The composition law gives a genuine action. Use the two ratio matrices as its two evaluations. The equations are precisely the ratio constraints, and $a=n+1$.
-
-3. **Semisimple children.** For a child $z$ form the commutant $E_z$ of $C_z$ inside the center matrices. By the decomposition in [convert](11_batches.md#6_auxiliary/11_batches::lem::convert), it is a product of full matrix algebras acting on the multiplicity spaces over the block fields. If it consisted only of the $K_i$-scalars, there would be a single block over $K_i$ with multiplicity one, contradicting properness of $C_z$.
+2. **Semisimple children.** For a child $z$ form the commutant $E_z$ of $C_z$ inside the center matrices. By the decomposition in [convert](11_batches.md#6_auxiliary/11_batches::lem::convert), it is a product of full matrix algebras acting on the multiplicity spaces over the block fields. If it consisted only of the $K_i$-scalars, there would be a single block over $K_i$ with multiplicity one, contradicting properness of $C_z$.
 
    Conjugations $t\mapsto U_{z,h}^{-1}tU_{z,h}$ are genuine on these commutants, since the left defect is a $C_z$-unit. In a base child stabilizer take the kernel of motion on $K_i$, of index at most $2^s$ by [abelian](6_projections.md#6_auxiliary/6_projections::lem::abelian). Apply [escape](8_prescriptions.md#6_auxiliary/8_prescriptions::lem::escape) to its linear action on $E_z$ with $J$ the one-dimensional scalar algebra.
 
@@ -187,16 +180,16 @@ The remaining case of child cosets with nonzero radical has the same outputs and
 
 For any prescribed absolute lower bound on $C$, choose $C$ sufficiently large. One can obtain rejection, a proper containing coset of target labels, or a full relaxation of the leaf cosets including their simultaneous scalars. Only a non-full result can require recursive comparisons. All are exact two-unit requests with genuine actions. At most one of the following costs is incurred.
 
-- For one $2^{Cs}\le b\le(uw)^{16/7}$, at most $b^3$ requests on subgroups of $H$ in charged dimension at most $M/b^{1/8}$.
+- For one $2^{Cs}\le b\le(uw)^{16/7}$, at most $b^3$ requests on subgroups of $H$ in charged dimension at most $m/b^{1/16}$.
 - At most $2^{O(s)}$ requests on groups of degree at most $3s/4$, each in charged dimension at most $2^{O(s)}\ell p^2$.
 
 All work outside these requests takes $2^{O(s)}N^{O(1)}$ deterministic bit operations.
 
 **Proof.**
 
-Apply [subfields](12_subfields.md#6_auxiliary/12_subfields::thm::subfields). Its immediate answers suffice. Otherwise construct [tree](#6_auxiliary/13_synchronization::lem::tree) and apply [large](#6_auxiliary/13_synchronization::lem::large) until a failure, successful completion, or a small root. Only in the last case use [pencils](#6_auxiliary/13_synchronization::lem::pencils) or [radical](#6_auxiliary/13_synchronization::lem::radical). Those arguments start with the intact child cosets or the original ratio occurrences. In particular the small-root treatment never needs an algorithm for arbitrary incoming arrows.
+Apply [subfields](12_subfields.md#6_auxiliary/12_subfields::thm::subfields). Its immediate answers suffice. Otherwise construct [tree](#6_auxiliary/13_synchronization::lem::tree) and apply [large](#6_auxiliary/13_synchronization::lem::large) until a failure, successful completion, or a small root. Only in the last case use [pencils](#6_auxiliary/13_synchronization::lem::pencils) or [radical](#6_auxiliary/13_synchronization::lem::radical). Those arguments start with the intact child cosets. In particular the small-root treatment never needs an algorithm for arbitrary incoming arrows.
 
-Each stage retains the original center maps at source and target. Kernels produced after the subfield step are unit groups of $K_i$-algebras and include every center scalar. Pulling the permutation systems back to words therefore retains all prescribed simultaneous scalars. The immediate common-form answer of [common](12_subfields.md#6_auxiliary/12_subfields::lem::common) retains them directly.
+Each stage retains the original center maps at source and target. Kernels produced after the subfield step are unit groups of $K_i$-algebras and include every center scalar. Pulling the permutation systems back to words therefore retains all prescribed simultaneous scalars. The immediate equal-algebra answer of [subfields](12_subfields.md#6_auxiliary/12_subfields::thm::subfields) retains them directly.
 
 The returned object in the full case is a relaxation. At each center it has a proper kernel algebra and witnesses, so it can be used to shrink a coefficient algebra while retaining every genuine witness. Passing it need not solve the original comparison. A proper restriction on permutation labels ends this use of synchronization immediately.
 

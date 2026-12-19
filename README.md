@@ -28,15 +28,15 @@ If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the co
 
 ### Reading the proof
 
-The [360-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=328) describing all 120 isomorphisms. The table uses printed page numbers.
+The [359-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=327) describing all 120 isomorphisms. The table uses printed page numbers.
 
 | Where to start | What to look for |
 | --- | --- |
 | [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–7 | [Theorem 1](Paper/main.pdf#page=13) gives the full output and bit cost. [Table 1.2](Paper/main.pdf#page=16) compares the time bounds. |
 | [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 17–33 | At most $4n^2$ string stabilizations suffice to compare the components and recover both groups. |
 | [Chapter 12](Paper/chapters/12-intersection.tex), pp. 183–191 | [Theorem 12.10](Paper/main.pdf#page=202) separates the number of calls from the cost of one local comparison. [Theorem 12.11](Paper/main.pdf#page=202) gives the first degree factor $2^{O(d\log(d+2))}$. |
-| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 245–253 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=264). |
-| [Part VI](Paper/main.pdf#page=265), Chapters 17–24, pp. 254–318 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=327) concludes on p. 316. |
+| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 244–252 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=263). |
+| [Part VI](Paper/main.pdf#page=264), Chapters 17–24, pp. 253–317 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=326) concludes on p. 315. |
 
 The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=55) specifies the inputs and outputs used in the paper.
 
@@ -53,7 +53,7 @@ All four milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean
 | [M3 · Enumeration bound](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) gives $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ with a binary logarithm and absolute constants $a,b$. The bound includes input, execution and output. |
 | [M4 · Single-exponential bound](Lean-M4/README.md) | [2026-12-19](Lean-M4/Logs/README.md) | [`GI.single_exponential_joint_of_cfsg`](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) gives $T(n,d)\le 2^{a d}(n+2)^b$. The same program and absolute constants $a,b$ work for any common degree bound and for the actual maximum degree. |
 
-M4 reaches the degree dependence of [Theorem 16.14](Paper/main.pdf#page=264) for decision and a witness. The [clean build](Lean-M4/Logs/M4-Build.log) covered 11,370 modules. All [495 audits](Lean-M4/Logs/M4-Check.log) passed, and [kernel replay](Lean-M4/Logs/M4-Replay.log) checked all 132,413 theorem bodies across the eight libraries.
+M4 reaches the degree dependence of [Theorem 16.14](Paper/main.pdf#page=263) for decision and a witness. The [clean build](Lean-M4/Logs/M4-Build.log) covered 11,370 modules. All [495 audits](Lean-M4/Logs/M4-Check.log) passed, and [kernel replay](Lean-M4/Logs/M4-Replay.log) checked all 132,413 theorem bodies across the eight libraries.
 
 **The paper is not yet fully formalized in Lean.** The sharper degree factor $d^{O(\log d)}$ and the construction of a generating set for each full automorphism group remain to be formalized.
 
@@ -77,15 +77,15 @@ $$
 
 ### 阅读路线
 
-[论文](Paper/main.pdf)共 360 页，分为六部分、24 章，另有三个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=328)表示全部 120 个同构映射。下表采用正文印刷页码。
+[论文](Paper/main.pdf)共 359 页，分为六部分、24 章，另有三个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=327)表示全部 120 个同构映射。下表采用正文印刷页码。
 
 | 阅读起点 | 主要内容 |
 | --- | --- |
 | [第 1 章](Paper/chapters/01-introduction.tex)，第 1–7 页 | [定理 1](Paper/main.pdf#page=13)给出完整输出和比特复杂度。[表 1.2](Paper/main.pdf#page=16)比较各项时间上界。 |
 | [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 17–33 页 | 如何用至多 $4n^2$ 次字符串稳定子计算比较连通分支，并恢复两个自同构群。 |
 | [第 12 章](Paper/chapters/12-intersection.tex)，第 183–191 页 | [定理 12.10](Paper/main.pdf#page=202)将调用次数和单次局部比较的代价分开估计。[定理 12.11](Paper/main.pdf#page=202)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
-| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 245–253 页 | [定理 16.14](Paper/main.pdf#page=264)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
-| [第六部分](Paper/main.pdf#page=265)，第 17–24 章，第 254–318 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 316 页完成[定理 1 的证明](Paper/main.pdf#page=327)。 |
+| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 244–252 页 | [定理 16.14](Paper/main.pdf#page=263)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
+| [第六部分](Paper/main.pdf#page=264)，第 17–24 章，第 253–317 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 315 页完成[定理 1 的证明](Paper/main.pdf#page=326)。 |
 
 最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=55)列出调用该算法时所需的输入与输出。
 
@@ -102,7 +102,7 @@ $$
 | [M3 · 枚举界](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) 给出时间界 $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$，其中对数以 2 为底，$a,b$ 为绝对常数。该界计入读取输入、执行计算和写出答案的全部开销。 |
 | [M4 · 单指数界](Lean-M4/README.md) | [2026-12-19](Lean-M4/Logs/README.md) | [`GI.single_exponential_joint_of_cfsg`](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) 给出时间界 $T(n,d)\le 2^{a d}(n+2)^b$。对任意公共度数上界和实际最大度数，同一程序和同一组绝对常数 $a,b$ 均适用。 |
 
-M4 在同构判定和同构映射构造上达到了[定理 16.14](Paper/main.pdf#page=264) 的度数依赖。[清空项目缓存后的全量编译](Lean-M4/Logs/M4-Build.log)覆盖 11,370 个模块，[495 项检查](Lean-M4/Logs/M4-Check.log)全部通过。[内核重放](Lean-M4/Logs/M4-Replay.log)核验了八个库中的全部 132,413 个定理证明体。
+M4 在同构判定和同构映射构造上达到了[定理 16.14](Paper/main.pdf#page=263) 的度数依赖。[清空项目缓存后的全量编译](Lean-M4/Logs/M4-Build.log)覆盖 11,370 个模块，[495 项检查](Lean-M4/Logs/M4-Check.log)全部通过。[内核重放](Lean-M4/Logs/M4-Replay.log)核验了八个库中的全部 132,413 个定理证明体。
 
 **论文尚未完全通过 Lean 形式化验证。** 更强的度数因子 $d^{O(\log d)}$ 和两个完整自同构群的生成集构造，仍有待形式化。
 
