@@ -19,7 +19,7 @@
 \hypersetup{
   pdftitle={Graph Isomorphism at Bounded Maximum Degree is FPT},
   pdfauthor={Xuda Ye, Deming Chu, Guang Lin},
-  pdfsubject={Deterministic graph isomorphism and automorphism group generators with quasipolynomial dependence on maximum degree},
+  pdfsubject={Deterministic graph isomorphism and generating sets for full automorphism groups with quasipolynomial dependence on maximum degree},
   pdfkeywords={graph isomorphism, fixed-parameter tractability, maximum degree, quasipolynomial time, automorphism groups},
   pdflang={en-US}}
 \pagestyle{empty}
@@ -87,9 +87,9 @@
 \lefttext{46}{218}{\caps{36}\color{Gold}DETERMINISTIC ALGORITHM}
 \copyat{46}{246}{346}{49}{59}{\color{white}%
   Given two simple undirected graphs on \(n\) vertices
-  each, we decide isomorphism and give a match if
-  one exists. In either case we return generators
-  of both automorphism groups.}
+  each, we find an isomorphism or report that none
+  exists. In either case we return a generating set
+  for each graph’s full automorphism group.}
 \centered{606}{273}{\sizept{111}{111}\color{white}%
   \(T(n,d)\leqslant {\color{Gold}d^{O(\log d)}}\,n^{O(1)}\)}
 \centered{606}{312}{\sans{46}\color{Mint}Worst-case bit cost for \(n\geqslant 2\) and \(d\geqslant 1\)}
@@ -171,8 +171,8 @@
 \end{scope}
 \stepheading{307}{934}{2}{Shrink the search}
 \copyat{307}{960}{229}{44}{53}{%
-  Two reductions shrink \(s\) points to at most \(s^{3/4}\) per recursive call.
-  With polynomial branching, the total number of calls is polynomial in \(s\).}
+  From \(s\) points we recurse only on sets of at most \(s^{3/4}\) points.
+  We solve larger cases directly. The total number of calls is polynomial in \(s\).}
 
 % 3. Degree factors in Chapters 16 and 24, for the same output in Theorem 12.10.
 \centered{682}{884}{\sizept{78}{78}%
@@ -183,18 +183,18 @@
   Refine the coordinates to work in smaller matrix groups.
   Use string isomorphism on small sets.}
 
-% Formal scope and links. Lean-M2/Isomorphism/Quartic/OfCFSG.lean, GI.quartic_joint_of_cfsg.
+% Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean, GI.single_exponential_joint_of_cfsg.
 \fill[Deep] (0,1080) rectangle (841,1189);
-\lefttext{46}{1110}{\caps{32}\color{Gold}LEAN 4\enspace\textperiodcentered\enspace M2}
+\lefttext{46}{1110}{\caps{32}\color{Gold}LEAN 4\enspace\textperiodcentered\enspace M4}
 \copyat{46}{1133}{402}{38}{47}{\color{white}%
   Assuming the classification of finite simple groups, Lean verifies\\
-  \(2^{a d^4}(n+2)^b\) for decision and a witness, with absolute \(a,b\).\\
-  The sharper bound and group generators await formalization.}
+  \(T(n,d)\leqslant 2^{a d}(n+2)^b\) for decision and a witness, with absolute \(a,b\).\\
+  The sharper bound and the generating sets await formalization.}
 \lefttext{475}{1110}{\caps{32}\color{Gold}\href{\Site}{PROJECT}}
 \lefttext{475}{1137}{\sans{40}\color{white}%
   \href{\Site Paper/main.pdf}{Paper}\enspace\textperiodcentered\enspace
   \href{\Site Pseudo-Proofs/dependencies.html}{Proof outline}\enspace\textperiodcentered\enspace
-  \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M2}{Lean code}}
+  \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M4}{Lean code}}
 \lefttext{475}{1163}{\sans{40}\color{Mint}\href{mailto:ye481@purdue.edu}{ye481@purdue.edu}}
 \fill[white] (719,1096) rectangle (795,1172);
 \node at (757,1134) {\color{black}\qrcode[height=58mm,level=M]{https://xuda-ye-math.github.io/Graph-Isomorphism/}};
