@@ -12,15 +12,19 @@
 
 ## English
 
-Graph isomorphism is **fixed-parameter tractable in the maximum degree**. Given two simple undirected graphs on $n$ vertices each, of maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns generators of **both full automorphism groups**, even if the graphs are nonisomorphic. When a match exists, the algorithm also returns one isomorphism. Composing it with the automorphisms of the first graph gives every match.
+Graph isomorphism is **fixed-parameter tractable in the maximum degree**.
+
+[**Theorem 1**](Paper/main.pdf#page=13). Suppose two simple undirected graphs each have $n$ vertices and maximum degree at most $d$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns **a generating set for each graph’s full automorphism group**.
 
 For $n\ge 2$ and $d\ge 1$, the worst-case number of bit operations satisfies
 
 $$
-T(n,d) \le d^{O(\log d)}n^{O(1)}.
+T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
 $$
 
-The exponent of $n$ is independent of $d$. The condition $d\le 2^{O(\sqrt{\log n})}$ guarantees [polynomial time](Paper/main.pdf#page=15) in $n$. The algorithm measures the degrees from the input and works for disconnected graphs.
+The two graphs are the only inputs. The exponent of $n$ is independent of $d$, so $d\le 2^{O(\sqrt{\log n})}$ suffices for [polynomial time](Paper/main.pdf#page=15). The algorithm also works for disconnected graphs.
+
+If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the coset $\mathrm{Aut}(G)\sigma$ when maps are composed from left to right.
 
 ### Reading the proof
 
@@ -56,15 +60,19 @@ Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.
 
 ## 中文
 
-以最大度数为参数，图同构问题是**固定参数可解的（FPT）**。给定两个各有 $n$ 个顶点、最大度数均不超过 $d$ 的简单无向图，论文给出的确定性算法判定两图是否同构。无论两图是否同构，它都输出**两个图各自的完整自同构群的生成集**。若两图同构，它还输出一个同构映射。将第一个图的自同构与这个映射复合，就能得到两图之间的所有同构。
+以最大度数为参数，图同构问题是**固定参数可解的（FPT）**。
 
-对 $n\ge 2$、$d\ge 1$，最坏情形下的比特操作次数满足
+[**定理 1**](Paper/main.pdf#page=13)　设两个简单无向图各有 $n$ 个顶点，且最大度数均不超过 $d$。本文的确定性算法判定两图是否同构，并在同构时给出一个同构映射。无论结果如何，算法都为每个图输出**完整自同构群的一个生成集**。
+
+当 $n\ge 2$ 且 $d\ge 1$ 时，最坏情形下的比特操作次数满足
 
 $$
-T(n,d) \le d^{O(\log d)}n^{O(1)}.
+T(n,d) \le d^{O(\log d)}\,n^{O(1)}.
 $$
 
-其中 $n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在关于 $n$ 的[多项式时间](Paper/main.pdf#page=15)内完成计算。算法从输入中自行计算度数，也适用于非连通图。
+只需输入两个图，无需给出 $d$。$n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在[多项式时间](Paper/main.pdf#page=15)内完成。算法也适用于非连通图。
+
+若 $\sigma$ 是从 $G$ 到 $H$ 的一个同构映射，则按从左到右复合映射的约定，从 $G$ 到 $H$ 的所有同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
 
 ### 阅读路线
 

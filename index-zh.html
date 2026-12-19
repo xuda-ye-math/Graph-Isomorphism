@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>以最大度为参数的图同构问题属于 FPT</title>
-<meta name="description" content="确定性图同构算法的运行时间关于最大度数 d 为拟多项式，关于顶点数 n 为固定次多项式。即使两图不同构，算法也会给出各自完整自同构群的生成元。">
+<meta name="description" content="确定性图同构算法的运行时间关于最大度数为拟多项式，关于顶点数为固定次多项式。无论两图是否同构，算法都为每个图输出完整自同构群的一个生成集。">
 <meta name="keywords" content="图同构, 最大度数, 固定参数可解性, 拟多项式时间, 自同构群, 置换群, Lean">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="以最大度数为参数的图同构问题的证明依赖图">
 <meta property="og:type" content="article">
 <meta property="og:title" content="以最大度为参数的图同构问题属于 FPT">
-<meta property="og:description" content="确定性图同构算法的运行时间关于最大度数 d 为拟多项式，关于顶点数 n 为固定次多项式。即使两图不同构，算法也会给出各自完整自同构群的生成元。">
+<meta property="og:description" content="确定性图同构算法的运行时间关于最大度数为拟多项式，关于顶点数为固定次多项式。无论两图是否同构，算法都为每个图输出完整自同构群的一个生成集。">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
 <link rel="stylesheet" href="assets/page.css?v=361">
@@ -67,10 +67,10 @@ window.MathJax = {
 
 <main>
 <section class="thm" aria-labelledby="statement">
-  <h2 class="label" id="statement">论文主定理 <span><a href="Paper/main.pdf#page=13">定理 1 · 第 2 页</a> <a href="Paper/main.pdf#page=327">证明 · 第 316 页</a></span></h2>
-  <p>给定两个各有 $n$ 个顶点、最大度数均不超过 $d$ 的简单无向图，确定性算法判定它们是否同构。无论结果如何，算法都为每张图给出<strong>完整自同构群的生成元</strong>。若两图同构，还给出一个同构映射。当 $n\ge 2$ 且 $d\ge 1$ 时，最坏情形下的比特操作次数满足</p>
+  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=13">定理 1 · 第 2 页</a> <a href="Paper/main.pdf#page=327">证明 · 第 316 页</a></span></h2>
+  <p>设两个简单无向图各有 $n$ 个顶点，且最大度数均不超过 $d$。本文的确定性算法判定两图是否同构，并在同构时给出一个同构映射。无论结果如何，算法都为每个图输出<strong>完整自同构群的一个生成集</strong>。当 $n\ge 2$ 且 $d\ge 1$ 时，最坏情形下的比特操作次数满足</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
-  <p>这里 $n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成计算。算法也适用于非连通图。</p>
+  <p>只需输入两个图，无需给出 $d$。$n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成。算法也适用于非连通图。</p>
 </section>
 
 <section class="status" aria-labelledby="formal">

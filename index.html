@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Graph Isomorphism at Bounded Maximum Degree is FPT</title>
-<meta name="description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on maximum degree. It also computes generators of both automorphism groups.">
+<meta name="description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on the maximum degree. It returns a generating set for each graph’s full automorphism group.">
 <meta name="keywords" content="graph isomorphism, maximum degree, fixed-parameter tractability, quasipolynomial time, automorphism groups, permutation groups, Lean">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Proof dependencies for graph isomorphism at bounded maximum degree">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Graph Isomorphism at Bounded Maximum Degree is FPT">
-<meta property="og:description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on maximum degree. It also computes generators of both automorphism groups.">
+<meta property="og:description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on the maximum degree. It returns a generating set for each graph’s full automorphism group.">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
  "datePublished":"2026-12-14",
  "dateModified":"2026-12-16",
  "inLanguage":"en",
- "description":"A deterministic graph isomorphism algorithm with quasipolynomial dependence on maximum degree. It also computes generators of both automorphism groups.",
+ "description":"A deterministic graph isomorphism algorithm with quasipolynomial dependence on the maximum degree. It returns a generating set for each graph’s full automorphism group.",
  "encoding":{"@type":"MediaObject","contentUrl":"https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf","encodingFormat":"application/pdf"},
  "url":"https://xuda-ye-math.github.io/Graph-Isomorphism/",
  "sameAs":"https://github.com/xuda-ye-math/Graph-Isomorphism",
@@ -88,9 +88,9 @@ window.MathJax = {
 <main>
 <section class="thm" aria-labelledby="statement">
   <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=13">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=327">Proof · p. 316</a></span></h2>
-  <p>Given two simple undirected graphs on $n$ vertices each, with maximum degree at most $d$, our deterministic algorithm decides isomorphism and returns generators of <strong>both automorphism groups</strong>. If the graphs are isomorphic, it also returns one isomorphism. For $n\ge 2$ and $d\ge 1$, the worst-case bit cost satisfies</p>
+  <p>Suppose two simple undirected graphs each have $n$ vertices and maximum degree at most $d$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns <strong>a generating set for each graph’s full automorphism group</strong>. For $n\ge 2$ and $d\ge 1$, the worst-case number of bit operations satisfies</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
-  <p>The exponent of $n$ is independent of $d$. The algorithm runs in <a href="Paper/main.pdf#page=15">polynomial time</a> whenever $d\le 2^{O(\sqrt{\log n})}$. It also works for disconnected graphs.</p>
+  <p>The two graphs are the only inputs. The exponent of $n$ is independent of $d$, so $d\le 2^{O(\sqrt{\log n})}$ suffices for <a href="Paper/main.pdf#page=15">polynomial time</a>. The algorithm also works for disconnected graphs.</p>
 </section>
 
 <section class="status" aria-labelledby="formal">
