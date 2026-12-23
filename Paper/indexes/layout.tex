@@ -43,5 +43,8 @@
   \par\noindent\hangindent=1.3em\hangafter=1\relax
   #1\nobreak\hspace{.45em}\dotfill\hspace{.45em}\mbox{#2}\par}
 \newcommand{\Topic}[2]{\SubjectEntry{#1}{\pageref{#2}}}
-\newcommand{\TopicPair}[3]{\SubjectEntry{#1}{\pageref{#2}, \pageref{#3}}}
-\newcommand{\TopicTriple}[4]{\SubjectEntry{#1}{\pageref{#2}, \pageref{#3}, \pageref{#4}}}
+% Adjacent anchors can move onto the same page when a proof is shortened.
+\newcommand{\NextSubjectPage}[2]{%
+  \ifnum\getpagerefnumber{#1}=\getpagerefnumber{#2}\relax\else, \pageref{#2}\fi}
+\newcommand{\TopicPair}[3]{\SubjectEntry{#1}{\pageref{#2}\NextSubjectPage{#2}{#3}}}
+\newcommand{\TopicTriple}[4]{\SubjectEntry{#1}{\pageref{#2}\NextSubjectPage{#2}{#3}\NextSubjectPage{#3}{#4}}}

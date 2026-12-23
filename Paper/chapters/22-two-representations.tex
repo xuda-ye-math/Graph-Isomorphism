@@ -144,7 +144,7 @@ Fix each component setwise and remove outer actions on the simple quotients. By 
                    =O\biggl(\frac{b\log(\mathfrak r+2)}{\mathfrak r^{3/4}}\biggr)
                    =O(w/\sqrt{\mathfrak r}).
 \end{equation*}
-Cancel the inner actions by one element of $E$. An automorphism of the perfect group $E$ inducing the identity modulo $Z(E)$ is the identity, since its discrepancy is a homomorphism to the center. The corrected element therefore centralizes $E$. On $M_{\mathrm{mov}}$ this leaves at most the number of choices in \eqref{eq:inherited-centralizer}. The preimage of the $E$-image there is normal since $E$ is normal. This is $G_0$ and proves \eqref{eq:split-overhead}. If $b=0$ then $E=1$ and there is no restriction.
+Cancel the inner actions by one element of $E$. An automorphism of the perfect group $E$ trivial modulo $Z(E)$ is trivial since its discrepancy is a homomorphism to the center. The corrected element thus centralizes $E$, leaving at most the number of choices in \eqref{eq:inherited-centralizer} on $M_{\mathrm{mov}}$. The preimage $G_0$ of the $E$-image there is normal since $E$ is normal. This proves \eqref{eq:split-overhead}. If $b=0$ then $E=1$ and there is no restriction.
 \end{proof}
 \fi
 
@@ -365,7 +365,7 @@ Finally \eqref{eq:level-parameters} gives $M_0=O(\mathfrak r^2+\mathfrak r\sqrt 
 Under the matrix and characteristic hypotheses of Theorem~\ref{thm:named}, the full transporter of two explicit subspaces for the projective action is computable within \eqref{eq:named-time}.
 \end{corollary}
 \begin{proof}
-Use Lemma~\ref{lem:named-stack}. Stacking the bases changes neither the positions nor the group, and both the rank and initial prime dimension are polynomially bounded in $N$. The returned labels already give the desired transporter.
+By Lemma~\ref{lem:named-stack}, stacking the bases preserves the positions and the group. The rank and initial prime dimension are polynomially bounded in $N$. The returned labels give the full transporter.
 \end{proof}
 
 We have reached the scale suggested by the example of $r$ copies of $\GL_r(2)$. There $W=r^2$ and $\mathfrak r=r$, so even the full coset costs $2^{O(r^2)}N^{O(1)}$. There is still a field condition in Theorem~\ref{thm:named}. The original coordinate calculation can involve a classical group defined in one characteristic acting on vectors over another. We next return to the representations from which those coordinates arose.

@@ -7,127 +7,78 @@ imports:
   - ../2_groups/3_services.md
   - ../4_tables/4_match.md
   - ../7_vectors/5_entries.md
-  - 2_reduction.md
+  - ../8_restriction/1_tables.md
+  - ../10_abelian/1_projections.md
+  - 1_local.md
+  - 2_linear.md
   - 3_small.md
 ---
 
-# Descent in faithful permutation degree
+# A single cut and the faithful recurrence
 
-Fix an ordinary transport implementation as in [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle). For a faithful action of degree $s$ above the stopping threshold, cut the orbits into terminal blocks. The first reduction bounds the logarithmic orders of its requests. The second converts these bounds to faithful degrees. Recurse only on degrees at most $s^{3/4}$ and solve larger candidates directly.
+Two estimates now determine the size of a recursive call. The top permutation group will cost the **square** of its log order. At one terminal block we can use the degree of a genuine permutation action. If we cut when a block first has size at most $s^\alpha$, these costs have powers $2(1-\alpha)$ and $\alpha$ of $s$ up to powers of $d$ and $\log(s+2)$. They agree at $\alpha=2/3$.
 
-During any fixed number of substitutions, use a common upper bound $N_1=C\mathfrak{q}_d^a(N+2)^b\ge N$ for the first set of records and proceed in the same way at the next substitution. The constants are absolute. Then $\log N_1=O(1+\log \mathfrak{q}_d+\log N)$, and bounds in terms of the original $N$ remain valid with $N_1$ even on a shorter record.
+## Choosing the blocks
 
-A recursive faithful call starts afresh. Its size measure includes $d$ by value. The following length convention describes only the permutation data. Share the degree parameter $d$ throughout the computation. On $v$ points send the ambient group, the two subgroups and their representatives, using $O((v+2)^3\log(v+2))$ bits after compression. All lifts, earlier covers and return maps stay with the parent.
+<a id="11_bounds/4_intersection::lem::cut"></a>`lem::cut` << [8_restriction/1_tables::def::cover](../8_restriction/1_tables.md#8_restriction/1_tables::def::cover), [2_groups/1_presentations::def::parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters), [2_groups/1_presentations::def::composition](../2_groups/1_presentations.md#2_groups/1_presentations::def::composition)
 
-A faithful request includes its permutation data explicitly. If a group first occurs as an image, the parent computes lifts of its compressed generators and saves the image kernel. Only the permutations in the faithful image enter the new request. On return a representative is lifted once, and the subgroup is lifted by the saved kernel and generator lifts. This convention prevents the input length at the next level from depending on the full path above it.
-
-## From logarithmic order to permutation degree
-
-<a id="11_bounds/4_intersection::lem::trivial"></a>`lem::trivial` << [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [11_bounds/2_reduction::def::pass](2_reduction.md#11_bounds/2_reduction::def::pass), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection)
-
-**Lemma (Trivial initial top).**
-For a permutation quotient $G\in\widehat\Gamma_d$ with $\log|G|\le\ell$, internal intersection reduces to internal intersections in faithfully given groups of the same class with permutation degree at most
+**Lemma (Cutting all orbits).**
+Let $H\le S_s$ belong to $\widehat\Gamma_d$ with $s\ge2$. Put $x=\log(s+2)$. In polynomial time on its permutation data one can construct an invariant partition $\mathcal B$ with
 $$
-                (1+\ell)\mathfrak{s}(d,N)^{O(1)} .
+        |\alpha|\le s^{2/3},\qquad
+        \log |L_\alpha|\le s^{2/3}x,\qquad
+        \log |P|\le 14\eta_d\,s^{1/3}(1+\log s)x ,
 $$
-The work outside these new requests is $2^{O(\mathsf F(d))}N^{O(1)}$. Their number is at most $b_0^{O(1)}$ where $b_0$ is the maximum of $16,d$ and the original cover degree. The permutation data sent to each new call have length polynomial in its own degree plus two.
+where $P$ and $L_\alpha$ are as in [cover](../8_restriction/1_tables.md#8_restriction/1_tables::def::cover).
 
 **Proof.**
 
-1. **Top projection.** Read the cosets and recompress the generators of the cover group, both operands and the denominator on the given cover. This takes polynomial work in $N$. Present this same permutation quotient with a single kernel factor $G$ over a trivial top. Keep the original presentation for the return. The new arrays have size $b_0^{O(1)}$ by [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift). Then $M_0\le\ell$. For each request in [pass](2_reduction.md#11_bounds/2_reduction::def::pass) take full preimages and apply [paired](../2_groups/3_services.md#2_groups/3_services::lem::paired) with the two bases $J$ and $B\times Z$. By [data](2_reduction.md#11_bounds/2_reduction::lem::data) the group $J$ has small log order after removing its supplied cyclic normal subgroup. Hence the first intersection in $J\wr W$ is solved by [small](3_small.md#11_bounds/3_small::thm::small).
+1. **Construction.** Start with the orbits. Keep a block $\alpha$ as soon as $|\alpha|^3\le s^2$, including an entire orbit satisfying this test. On a larger block use [blocks](../2_groups/1_presentations.md#2_groups/1_presentations::lem::blocks) for a primitive action of its setwise stabilizer on a proper subdivision. The stabilizer is transitive there. Indeed any map between two points of the same block preserves that block. Transport the subdivision to all blocks in its orbit. It is independent of transporter choice by invariance under the stabilizer. Each subdivision at least halves the size, so all levels together have polynomial size.
 
-2. **Paired intersection.** The second test uses one ordinary intersection in the square of $(B\times Z)\wr W$. It keeps the correlation of the projected coset of agreeing pairs. The degree of a faithful domain for this square is at most
+2. **Log order.** The bound on $L_\alpha$ follows from $|\alpha|!$. At a fixed depth the blocks still to be subdivided are disjoint and each has size greater than $s^{2/3}$. There are at most $s^{1/3}$ of them. The primitive image on the children of each has log order at most $14\eta_d x$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section), [parameters](../2_groups/1_presentations.md#2_groups/1_presentations::def::parameters) and [primitive](../2_groups/2_sections.md#2_groups/2_sections::lem::primitive).
 
-   $$
-                    2q\bigl(\deg B+\deg Z+1\bigr)
-                     \le (1+\ell)\mathfrak{s}(d,N)^{O(1)}
-   $$
-
-   by [data](2_reduction.md#11_bounds/2_reduction::lem::data), $M_0\le\ell$ and $q\le(d+2)^{O(1)}$. The extra point in each block makes the outer permutation visible in every case. All groups involved belong to the required class. Pass just the compressed image coset and the diagonal, with generators on this faithful domain. Maps and lifts for returning the answer stay in the calling procedure.
-
-   In the second request the group square acts faithfully on **two disjoint copies** of one faithful domain. If that domain has $v$ points this uses $2v$ points. The Cartesian square used for a binary-string diagonal test is introduced only inside the direct small-domain solver. Charging that Cartesian square as the degree of the next recursive group would lose the linear dependence on $1+\ell$.
-
-3. **Total cost.** By [pass](2_reduction.md#11_bounds/2_reduction::prop::pass) there are at most $b_0^{O(1)}$ requests before this substitution and at most one new faithful call for each. By [small](3_small.md#11_bounds/3_small::thm::small), solving each $J$ projection costs $2^{O(\mathsf F(d))}N^{O(1)}$ with the enlarged record bound. All preparatory maps and returning lifts cost polynomial time in $\mathfrak q_d,N$. Summing these costs as in [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates) proves the estimates. $\blacksquare$
+   Start at $H$ and successively fix every node at each depth, retaining terminal blocks on later levels. Each successive quotient embeds in the product of the child images at that depth. The final kernel is exactly the kernel on terminal blocks since every earlier block is a union of terminal blocks. Summing log orders over at most $1+\log s$ levels gives the claim. In particular the number of terminal blocks need not be small. $\blacksquare$
 
 ---
 
-<a id="11_bounds/4_intersection::lem::cut"></a>`lem::cut` << [11_bounds/2_reduction::def::pass](2_reduction.md#11_bounds/2_reduction::def::pass)
-
-**Lemma (Cutting all orbits of a faithful action).**
-Let $G\le S_s$ belong to $\widehat\Gamma_d$, with $s\ge2$, and write $x=\log(s+2)$. There is a single ordinary task with a faithful embedding of $G$, compressed size polynomial in $s+2$, and
-$$
-             \log |Q|=O(\eta\sqrt{s}\,x^2),\qquad
-             M_0\le \sqrt{s}\,x .
-$$
-Its solution on the embedded cosets gives the original intersection.
-
-**Proof.**
-
-1. **Terminal blocks.** On every orbit build a tree of primitive block actions using [blocks](../2_groups/1_presentations.md#2_groups/1_presentations::lem::blocks). Stop when the current block first has size at most $\sqrt{s}$. An orbit already below the threshold is itself a terminal block. All subdivisions are transported along the group, so the terminal blocks form an invariant partition even when their sizes differ.
-
-2. **Local groups.** Let $G'$ be the kernel on terminal blocks and $Q=G/G'$. Each internal block has more than $\sqrt{s}$ points. At most $\sqrt{s}$ such blocks occur at any depth, and paths have length at most $\log s$. The primitive image on the children of a block has log order at most $14\eta x$ by [primitive](../2_groups/2_sections.md#2_groups/2_sections::lem::primitive). The successive kernels on one level act through the product of the child images at that level. Their combined kernel is $G'$, giving the first estimate. For a terminal block $D$, the image $G_D$ of $G'$ on its points satisfies $\log|G_D|\le\sqrt{s}\,x$ directly.
-
-   To make the top count explicit, let the subgroup after level $i$ fix all nodes seen so far, retaining terminal blocks at subsequent levels. Its map on the children of the still internal nodes has kernel the next subgroup. At a fixed depth those internal nodes are disjoint and each contains more than $\sqrt{s}$ points, so their number is at most $\sqrt{s}$. Along every branch each proper block subdivision at least halves the block size. Consequently
-
-   $$
-           \log|Q|\le (1+\log s)\sqrt{s}\,14\eta x
-                           =O(\eta\sqrt{s}\,x^2).
-   $$
-
-   For a local block of size $k\le\sqrt{s}$, use $\log(k!)\le k\log k\le \sqrt{s}\,x$.
-
-3. **Embedding.** Retain the joint top and original action of $G$. Add the groups $G_D$ independently on their own domains with trivial top. The joint action normalizes their product. Its own top kernel is contained in this product, so the resulting top kernel is exactly the product.
-
-   Use the action on the family of terminal blocks as top and a second copy of the original points for the local parts. The pointwise condition holds there. Trivial factors can be dropped, retaining the top. The joint original image remains faithful, since every element in its kernel fixes the terminal blocks and is trivial on each of them.
-
-   For the group class, $Q$ and the $G_D$ are sections of $G$. Apply [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section) to their product kernel and its extension by $Q$. The two input cosets are kept inside the original joint image. Thus equality in the enlarged ambient group is equality of two original elements, and the solution can be taken back by the inverse of the embedding. $\blacksquare$
-
----
-
-## Two successive reductions
-
-<a id="11_bounds/4_intersection::lem::candidates"></a>`lem::candidates` << [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection), [11_bounds/2_reduction::def::pass](2_reduction.md#11_bounds/2_reduction::def::pass)
+<a id="11_bounds/4_intersection::lem::candidates"></a>`lem::candidates` << [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes), [11_bounds/2_linear::def::faithful_request](2_linear.md#11_bounds/2_linear::def::faithful_request), [11_bounds/1_local::def::local](1_local.md#11_bounds/1_local::def::local), [2_groups/3_services::def::wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath)
 
 **Lemma (Candidate degrees).**
-At faithful degree $s>d$ put $x=\log(s+2)$. Two successive structural reductions leave at most
+Fix the ordinary implementation and the corresponding string bound of [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). At degree $s>d$, a faithful request in the sense of [faithful_request](2_linear.md#11_bounds/2_linear::def::faithful_request) has a reduction to at most $(s+2)^{O(1)}$ faithful requests. For an absolute constant $C$, each degree $v$ satisfies
 $$
-                   (s+2)^{O(1)}
-$$
-faithful intersection requests. For an absolute constant $C$ every resulting degree $v$ satisfies
-$$
-                   v\le(d+2)^C\sqrt{s}\,(1+x)^C .
+                    v\le s^{2/3}(d+2)^C(1+\log(s+2))^C .
 $$
 The cost apart from these requests is $2^{O(\mathsf F(d))}(s+2)^{O(1)}$.
 
 **Proof.**
 
-1. **Order after the first reduction.** Use [cut](#11_bounds/4_intersection::lem::cut) followed by [pass](2_reduction.md#11_bounds/2_reduction::prop::pass). Here $N=(s+2)^{O(1)}$ since $d<s$. Keep the bound $N_1\le(\mathfrak q_d(s+2))^{O(1)}$ for the full records of the first set of requests. The degree of each presenting cover has the smaller bound $(s+2)^{O(1)}$ by [data](2_reduction.md#11_bounds/2_reduction::lem::data). The second structural count will use this degree. For the whole ambient group of one such request write
+1. **Separate the two coordinates.** Apply [cut](#11_bounds/4_intersection::lem::cut) and [localization](1_local.md#11_bounds/1_local::prop::localization) with $N=(s+2)^{O(1)}$. Put $\sigma=\mathfrak s(d,N)$. In each short request take full preimages of both operands in the defining subgroup. Regard these cosets as cosets inside
    $$
-       \ell=\log|(J\times B\times Z)\wr W|
-                  =q(\log|J|+\log|B|+\log|Z|)+\log|W|.
+                       (P\times B\times Z)\wr W
    $$
-   By [data](2_reduction.md#11_bounds/2_reduction::lem::data) the contribution of $J$ before multiplying by $q$ is at most
-   $$
-                O(\eta\sqrt s\,x^2)+M_0+(d+2+x)^{O(1)},
-                    \qquad M_0\le\sqrt s\,x .
-   $$
-   For each of the boundedly many local factors of $B$ the log order is at most $M_0(2\eta+\log(M_0+2))$. Indeed the local automorphism group has order at most $|T|^2$ by [GK](../references.md#references::ref::GK) and the position permutations contribute at most a factorial. The faithful action of $Z$ has degree $z\le(d+2+x)^{O(1)}$, so $\log|Z|\le z\log(z+1)$. Using $\eta=\eta_d\le(d+2)^2$, $q\le(d+2)^{O(1)}$ and $\log|W|\le q\log(q+1)$ gives
-   $$
-                      1+\ell\le(d+2)^{O(1)}\sqrt s\,(1+x)^{O(1)} .
-   $$
+   by [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), for $B$ of [local](1_local.md#11_bounds/1_local::def::local). Use [paired](../2_groups/3_services.md#2_groups/3_services::lem::paired) with $P$ first and $B\times Z$ second. Keep the paired answer of the first calculation when imposing the second. The two projected outer permutations are the same. All groups used are in $\widehat\Gamma_d$ by [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section). Since $d<s$, each request has $q\le(d+2)^{O(1)}$ positions and total length at most $(\mathfrak q_d(s+2))^{O(1)}$. By [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates) the short scale of that length is at most $\sigma^{O(1)}$.
 
-2. **Degree after the second reduction.** By [data](2_reduction.md#11_bounds/2_reduction::lem::data) the first short ambient group has a cover of degree $(s+2)^{O(1)}$, on the copies of the top cover, compact local domains, auxiliary points and block labels. For a request made in a section take the full preimages of the two cosets in its defining subgroup. These are cosets in that ambient group. In particular the request is an ordinary intersection, even if the two subgroups satisfy extra correlations among their coordinates.
-
-   Recompress both cosets and the ambient quotient on this cover. Let $b_1$ be the maximum of its degree, $d$ and $16$. The input to [trivial](#11_bounds/4_intersection::lem::trivial) now has size $b_1^{O(1)}$ with $b_1=(s+2)^{O(1)}$. Retain all section maps, old lifts and long records at the parent. Use the entire ambient group as a single kernel factor. The second reduction therefore has trivial initial top and local log order at most $\ell$. The resulting degree is bounded by
+2. **Top intersection.** First intersect in $P\wr W$. With $x=\log(s+2)$,
    $$
-             (1+\ell)\mathfrak{s}(d,b_1)^{O(1)}
-                 \le(d+2)^C\sqrt{s}\,(1+x)^C.
+     \begin{aligned}
+        \ell&=\lceil\log |P\wr W|\rceil\\
+             &\le 1+q\log|P|+q\log(q+1)
+                    \le s^{1/3}\sigma^{O(1)}
+     \end{aligned}
    $$
-   The first factor enters linearly because the paired group acts on a disjoint union.
+   by [cut](#11_bounds/4_intersection::lem::cut) and $\eta_d\le(d+2)^2$. Apply [small](3_small.md#11_bounds/3_small::thm::small). Its faithful requests have degree at most $(1+\ell)^2\sigma^{O(1)}\le s^{2/3}\sigma^{O(1)}$. The original action of $P$ may use all terminal blocks. That degree is used in preparing the calls and lifting the replies only.
 
-3. **Counts.** The first reduction uses $(s+2)^{O(1)}$ requests by [pass](2_reduction.md#11_bounds/2_reduction::prop::pass). Each gets a second reduction at scale $b_1$, so by [trivial](#11_bounds/4_intersection::lem::trivial) there are at most $b_1^{O(1)}$ faithful candidates for that request. The product is polynomial in $s+2$. Charging the second count to the length $N_1$ of a saved record would lose this conclusion. The fixed number of substitutions and all return operations fit the time allowance by [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) and [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates). $\blacksquare$
+3. **Local diagonal.** By [cut](#11_bounds/4_intersection::lem::cut) and [local](1_local.md#11_bounds/1_local::def::local), every local group $B$ has a faithful domain of degree at most $s^{2/3}\sigma^{O(1)}$. For $B_D$ this uses $r\le 2\log |L_\alpha|$ and the compact action. The second test is on the image of the retained pair coset in $((B\times Z)\wr W)^2$. Use the diagonal part of [actions](2_linear.md#11_bounds/2_linear::lem::actions) with two disjoint copies. The degree is at most
+   $$
+           2q(\deg B+\deg Z+1)\le s^{2/3}\sigma^{O(1)}.
+   $$
+   Include one point in each block to see its outer permutation. Return inside the paired coset and then project back to the requested section.
+
+4. **Counts.** There are $(s+2)^{O(1)}$ short requests. Each gives at most $(d+\ell+2)^{O(1)}$ top requests and one local diagonal. Since $\ell$ is polynomial in $s+2$, this gives the required count. In particular a factor $\mathfrak q_d$ in the length of a record never enters the count. The fixed number of substitutions and the returning lifts fit the local bound by [substitution](../1_model/2_machine.md#1_model/2_machine::lem::substitution) and [rates](../2_groups/3_services.md#2_groups/3_services::lem::rates). Compress every faithful request as in [faithful_request](2_linear.md#11_bounds/2_linear::def::faithful_request). This proves the displayed estimate. $\blacksquare$
 
 ---
+
+## Selecting the recursive calls
 
 <a id="11_bounds/4_intersection::thm::faithful"></a>`thm::faithful` << [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [2_groups/1_presentations::def::intersection](../2_groups/1_presentations.md#2_groups/1_presentations::def::intersection), [2_groups/1_presentations::def::composition](../2_groups/1_presentations.md#2_groups/1_presentations::def::composition), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
@@ -144,14 +95,14 @@ The polynomial exponent is independent of $d$.
    $$
                                   v^4\le s^3 .
    $$
-   Otherwise solve it directly on its faithful domain. These are integer tests independent of all the implicit constants. Successive recursive degrees strictly decrease. Correctness by induction follows from the full answer and pullback rules at the two reductions.
+   Otherwise solve it directly on its faithful domain. These are integer tests independent of all the implicit constants. Successive recursive degrees strictly decrease. Correctness by induction follows from the full answer and pullback rules in [candidates](#11_bounds/4_intersection::lem::candidates).
 
 2. **Price of a rejected child.** Write $x=\log(s+2)$. Failure of the recursion test implies $v>s^{3/4}$ and therefore
    $$
-                     \tfrac14\log s
+                     \tfrac{1}{12}\log s
                        \le C r_d+C\log(1+x).
    $$
-   For $s\ge2$ we have $x\le1+\log s$. By [absorb](../2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb), $C\log(1+x)\le x/8+C'$ with an absolute $C'$. Hence $(x-1)/4\le Cr_d+x/8+C'$ and $x=O(r_d)$. The degree bound of [candidates](#11_bounds/4_intersection::lem::candidates) now gives $\log(v+2)=O(r_d)$. Apply [binary](../2_groups/1_presentations.md#2_groups/1_presentations::lem::binary) on the diagonal with [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Even on $v^2$ points the exponent is $O(r_d^\nu)=O(\mathsf F(d))$. Thus all rejected candidates are paid for at their parent, using the polynomial count of [candidates](#11_bounds/4_intersection::lem::candidates).
+   For $s\ge2$ we have $x\le1+\log s$. By [absorb](../2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb), $C\log(1+x)\le x/24+C'$ with an absolute $C'$. Hence $(x-1)/12\le Cr_d+x/24+C'$ and $x=O(r_d)$. The degree bound of [candidates](#11_bounds/4_intersection::lem::candidates) now gives $\log(v+2)=O(r_d)$. Apply [binary](../2_groups/1_presentations.md#2_groups/1_presentations::lem::binary) on the diagonal with [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Even on $v^2$ points the exponent is $O(r_d^\nu)=O(\mathsf F(d))$. Thus all rejected candidates are paid for at their parent, using the polynomial count of [candidates](#11_bounds/4_intersection::lem::candidates).
 
 3. **All paths.** Let $s_0$ be the root degree and $L=\log(s_0+2)$. At an internal vertex of degree $s_i$ the number of actual recursive children is at most $(s_i+2)^{C_1}$ for a fixed $C_1$. Charge $C_1\log(s_i+2)$ to an edge out of this vertex. Consecutive internal degrees satisfy $\log s_{i+1}\le(3/4)\log s_i$ and each is at least two. Consequently
    $$
@@ -160,7 +111,7 @@ The polynomial exponent is independent of $d$.
    $$
    The depth is at most $1+8L$. Share weight equally among actual children. By [tree](../1_model/2_machine.md#1_model/2_machine::lem::tree) the number of visits is at most $(2+8L)2^{8C_1L}=(s_0+2)^{O(1)}$. This counts occurrences on the realized tree even if the next request depends on earlier answers. The path sum uses only the logarithms of the counts. No local time allowance enters it.
 
-4. **Total cost.** Each visit costs at most $2^{O(\mathsf F(d))}(s_0+2)^{O(1)}$ apart from the children. Fresh faithful records ensure this bound at all depths. Multiplying by the visit count proves the result. The factor involving the ordinary routine enters this final multiplication once. $\blacksquare$
+4. **Total cost.** Each visit costs at most $2^{O(\mathsf F(d))}(s_0+2)^{O(1)}$ apart from the children. Fresh records as in [faithful_request](2_linear.md#11_bounds/2_linear::def::faithful_request) ensure this bound at all depths. Multiplying by the visit count proves the result. The factor involving the ordinary routine enters this final multiplication once. $\blacksquare$
 
 ---
 
@@ -171,10 +122,10 @@ With the given ordinary implementation, internal intersection and compatible-tab
 $$
                           2^{O(\mathsf F(d))}N^{O(1)}
 $$
-deterministic bit operations. The presenting permutation group may have an arbitrary denominator.
+charged operations. On a presentation $\pi:Y\to G$ with arbitrary denominator, report emptiness or return a lift of a representative $z$ and compressed generators of $\pi^{-1}(K)$ for the answer $Kz$.
 
 **Proof.**
-For a quotient $G$ use [trivial](#11_bounds/4_intersection::lem::trivial) with $\log|G|\le N^2$ by the cover degree. The new faithful degrees are polynomial in $d+2,N$ and the number of calls is polynomial in $N$. Use [faithful](#11_bounds/4_intersection::thm::faithful) on each. Retain all the original maps and denominators for returning the full answer.
+For a quotient $G$ use [small](3_small.md#11_bounds/3_small::thm::small) with $\log|G|\le N^2$ by the cover degree. The new faithful degrees are polynomial in $d+2,N$ and the number of calls is polynomial in $N$. Use [faithful](#11_bounds/4_intersection::thm::faithful) on each. Retain all the original maps and denominators for returning the full answer.
 
 For a table apply [tables](../4_tables/4_match.md#4_tables/4_match::thm::tables) once. Each request lifts to the full short group by [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath). The base belongs to $\widehat\Gamma_d$. The top $W$ is also in this class by [wreath](../2_groups/3_services.md#2_groups/3_services::def::wreath), so [section](../2_groups/1_presentations.md#2_groups/1_presentations::lem::section) applies to the extension. When the number $q$ of blocks exceeds $d$, this uses the actual image supplied by the table construction.
 
@@ -195,7 +146,7 @@ The implied constants and the polynomial exponent are absolute. The answer is em
 
 **Proof.**
 
-Use [mixed](../7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed) in [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary) with $\mathsf F(t)=r_t^2$. The permutation sources required by [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) are supplied by [origin](2_reduction.md#11_bounds/2_reduction::prop::origin) in the structural reduction and by the two-copy section of [small](3_small.md#11_bounds/3_small::thm::small) in the small-order calculation. Use [square_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings) for the short domains. Thus [quotient](#11_bounds/4_intersection::cor::quotient) applies with $\nu=2$ and gives the assertion for intersections and tables.
+Use [mixed](../7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed) in [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary) with $\mathsf F(t)=r_t^2$. The permutation sources required by [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) are supplied by [moving](../10_abelian/1_projections.md#10_abelian/1_projections::lem::moving) for every nonempty row set, and by [paired_source](3_small.md#11_bounds/3_small::lem::paired_source) when the paired coset is tested on a chief factor. Use [square_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings) for the short domains. Thus [quotient](#11_bounds/4_intersection::cor::quotient) applies with $\nu=2$ and gives the assertion for intersections and tables.
 
 Let $a,b$ be strings on $\Lambda$. For each $i\in\Lambda$ use [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift) to compute $G_i$ and representatives $z_{ij}$ with $i^{z_{ij}}=j$ throughout the orbit of $i$. For reachable $j$ with $a_i=b_j$ keep the full entry $G_i z_{ij}$, leaving every other entry empty.
 

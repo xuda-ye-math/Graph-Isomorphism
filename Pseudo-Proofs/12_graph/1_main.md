@@ -8,7 +8,7 @@ imports:
   - ../5_positions/4_ordinary.md
   - ../6_auxiliary/18_algorithm.md
   - ../7_vectors/5_entries.md
-  - ../11_bounds/2_reduction.md
+  - ../10_abelian/1_projections.md
   - ../11_bounds/3_small.md
   - ../11_bounds/4_intersection.md
 ---
@@ -61,7 +61,7 @@ A trial on two rooted connected components of the same order $m\ge1$ returns a r
 
 **Proof.**
 
-Use the layer method of [Luks](../references.md#references::ref::Luks). At radius zero the two roots are nonadjacent. Use the color-preserving subgroup of their symmetric group, which belongs to $\widehat\Gamma_D$. Apply [extension](#12_graph/1_main::lem::extension) to the last nonempty layer. The radius is at most $m-1$. Retain the full final group $L$ with generators. Any element exchanging the roots takes paths from the first root to paths from the second and hence restricts to the desired map. Conversely the map together with its inverse exchanges the rooted copies and preserves degrees. Such a swap exists if and only if some generator swaps the roots.
+Use the layer method of [Luks](../references.md#references::ref::Luks). At radius zero the two roots are nonadjacent. Use the color-preserving subgroup of their symmetric group, which belongs to $\widehat\Gamma_D$. Apply [extension](#12_graph/1_main::lem::extension) successively for every $i$ with $Y_i\ne\varnothing$. The radius is at most $m-1$. Retain the full final group $L$ with generators. Any element exchanging the roots takes paths from the first root to paths from the second and hence restricts to the desired map. Conversely the map together with its inverse exchanges the rooted copies and preserves degrees. Such a swap exists if and only if some generator swaps the roots.
 
 On equal copies compute the **pointwise** stabilizer of the two roots in $L$ by [sift](../2_groups/1_presentations.md#2_groups/1_presentations::lem::sift). Restrict this subgroup to the first component. All its restrictions belong to $\operatorname{Aut}(C)_x$. Every member of $\operatorname{Aut}(C)_x$ extends by the identity on the other copy, so the restricted generators generate exactly this group. Simply ignoring generators that swap the roots could lose products of two swaps. No stabilization is needed for $m=1$. $\blacksquare$
 
@@ -81,7 +81,7 @@ Use [root](#12_graph/1_main::lem::root), retaining the stabilizer from $y=x$. Su
 <a id="12_graph/1_main::lem::copies"></a>`lem::copies` << [1_model/1_target::def::instance](../1_model/1_target.md#1_model/1_target::def::instance)
 
 **Lemma (Components of one isomorphism type).**
-Let $C_1,\ldots,C_k$ be all the components of one type in a graph. Given a representative $C$, maps $\tau_i:C\to C_i$ and generators of $\operatorname{Aut}(C)$, one can generate the full group on their union using polynomial work in the explicit data. The representative need not belong to this graph.
+Let $C_1,\ldots,C_k$ be all the components of one type in a graph. Given a representative $C$, graph isomorphisms $\tau_i:C\to C_i$ and generators of $\operatorname{Aut}(C)$, one can generate the full group on their union using polynomial work in the explicit data. The representative need not belong to this graph.
 
 **Proof.**
 
@@ -144,7 +144,7 @@ bits. Here $v=O((n+2)^2)$ and $t=O((n+2)^4)$, giving $O((n+2)^{10}\log(n+2))$ bi
 <a id="12_graph/1_main::thm::transfer"></a>`thm::transfer` << [1_model/1_target::def::instance](../1_model/1_target.md#1_model/1_target::def::instance), [1_model/1_target::def::words](../1_model/1_target.md#1_model/1_target::def::words), [1_model/1_target::def::uniform](../1_model/1_target.md#1_model/1_target::def::uniform), [2_groups/1_presentations::def::graph_time](../2_groups/1_presentations.md#2_groups/1_presentations::def::graph_time), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes), [7_vectors/5_entries::def::oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle)
 
 **Theorem (From ordinary transport to graphs).**
-Given a fixed deterministic implementation of [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) with exponent $\mathsf F$, a single program on graph words returns the full answer of [instance](../1_model/1_target.md#1_model/1_target::def::instance). With measured degree $\delta$ and $D=\max(5,\delta)$ its charged time is
+Given a fixed deterministic implementation of [oracle](../7_vectors/5_entries.md#7_vectors/5_entries::def::oracle) with exponent $\mathsf F$, a single program on graph words returns the full answer of [instance](../1_model/1_target.md#1_model/1_target::def::instance). With measured degree $\delta$ and $D=\max(5,\delta)$ its bit cost is
 $$
                          2^{O(r_D^2+\mathsf F(D))}(n+2)^{O(1)} .
 $$
@@ -158,7 +158,7 @@ Apply [realization](../1_model/2_machine.md#1_model/2_machine::lem::realization)
 
 ## Three applications of the transfer
 
-The first two applications retain exactly the same coordinate groups. Only the comparison of two spans changes. The third refines some coordinates by rational lines and uses linear covers on the remaining large classical factors. In every application the source bound is supplied by [origin](../11_bounds/2_reduction.md#11_bounds/2_reduction::prop::origin) on a structural pass and by the two-copy section in [small](../11_bounds/3_small.md#11_bounds/3_small::thm::small) in the direct calculation.
+The first two applications retain exactly the same coordinate groups. Only the comparison of two spans changes. The third refines some coordinates by rational lines and uses linear covers on the remaining large classical factors. The permutation source in all three cases comes from [moving](../10_abelian/1_projections.md#10_abelian/1_projections::lem::moving) for the simultaneous row corrections and from [paired_source](../11_bounds/3_small.md#11_bounds/3_small::lem::paired_source) for a chief factor. Both constructions use the original covers and accommodate arbitrary correlations in the retained pair.
 
 <a id="12_graph/1_main::thm::first"></a>`thm::first` << [1_model/1_target::def::instance](../1_model/1_target.md#1_model/1_target::def::instance), [1_model/1_target::def::words](../1_model/1_target.md#1_model/1_target::def::words), [1_model/1_target::def::uniform](../1_model/1_target.md#1_model/1_target::def::uniform), [2_groups/1_presentations::def::graph_time](../2_groups/1_presentations.md#2_groups/1_presentations::def::graph_time), [2_groups/3_services::def::sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes)
 
@@ -170,7 +170,7 @@ $$
 $$
 
 **Proof.**
-Use [elementary_span](../5_positions/4_ordinary.md#5_positions/4_ordinary::lem::elementary_span) on the faithful group of a batch. This gives $L(t)=t\log(t+2)$ on $t$ letters. Apply [entries](../7_vectors/5_entries.md#7_vectors/5_entries::prop::entries) and [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary). Take $\mathsf F(D)=D\log(D+2)$ and use [cubic_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::cubic_strings) for $\nu=3$ in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). A successful batch contributes a single span coset regardless of how many permutations were tested. Thus the factorial cost enters local work alone.
+Use [elementary_span](../5_positions/4_ordinary.md#5_positions/4_ordinary::lem::elementary_span) on the faithful group of a batch. This gives $L(t)=t\log(t+2)$ on $t$ letters. Apply [entries](../7_vectors/5_entries.md#7_vectors/5_entries::prop::entries) and [ordinary](../7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary). Take $\mathsf F(D)=D\log(D+2)$ and use [cubic_strings](../2_groups/1_presentations.md#2_groups/1_presentations::cor::cubic_strings) for $\nu=3$ in [sizes](../2_groups/3_services.md#2_groups/3_services::def::sizes). Each successful branch of an ordered batch pair contributes one combined span coset regardless of how many permutations were tested. Thus the factorial cost enters local work alone.
 
 By [transfer](#12_graph/1_main::thm::transfer) we pay $2^{O(r_D^2+D\log(D+2))}(n+2)^{O(1)}$. Since $D\le\max(5,d)$, [absorb](../2_groups/1_presentations.md#2_groups/1_presentations::lem::absorb) bounds the exponent of two by $O(1+d\log(d+2))$. Absorb the constant into the polynomial factor. The exponent of $n+2$ is independent of $d$. $\blacksquare$
 

@@ -12,7 +12,9 @@ The useful part of a parabolic subgroup is a group of order prime to the coeffic
 <a id="3_algebra/6_unitary::def::parabolic"></a>`def::parabolic` << [3_algebra/5_linear::def::dual](5_linear.md#3_algebra/5_linear::def::dual)
 
 **Definition (One restriction).**
-Use [dual](5_linear.md#3_algebra/5_linear::def::dual) in the unitary or symplectic series. For the matrix formulas and equivariant maps here and in the next module, write left actions on columns, replacing a right action by $g\cdot x=x\rho(g^{-1})$. This preserves equivariance, stabilizers and invariant spaces. Write $G_j$ for the same series in natural dimension $j$ over the same field. For $j\ge20$ remove $a/2$ hyperbolic pairs, leaving the perpendicular complement $B$ of dimension $j-a$. Let $G_{j-a}$ act on $B$ and fix the removed pairs pointwise. We use the following numbers of vectors $b$ in a parameter $z\in B^b$.
+Use [dual](5_linear.md#3_algebra/5_linear::def::dual) in the unitary or symplectic series. For the matrix formulas and equivariant maps here and in the next module, write left actions on columns, replacing a right action by $g\cdot x=x\rho(g^{-1})$. After transposing rows the matrix on columns is $\rho(g^{-1})^{\mathsf T}$. This convention preserves equivariance, stabilizers and invariant spaces. On the natural space the invariant form identifies the dual action with the usual column action as a permutation action, semilinearly in the unitary case.
+
+Write $G_j$ for the same series in natural dimension $j$ over the same field. For $j\ge20$ remove $a/2$ hyperbolic pairs, leaving the perpendicular complement $B$ of dimension $j-a$. Let $G_{j-a}$ act on $B$ and fix the removed pairs pointwise. We use the following numbers of vectors $b$ in a parameter $z\in B^b$.
 
 | Series | $a$ | $b$ | $\lvert B\rvert^{b/2}$ |
 | --- | ---: | ---: | ---: |

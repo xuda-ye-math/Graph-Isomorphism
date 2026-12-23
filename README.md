@@ -2,9 +2,9 @@
 
 **Xuda Ye · Deming Chu · Guang Lin** · Purdue University
 
-[Project page](https://xuda-ye-math.github.io/Graph-Isomorphism/) · [Chinese site](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) · [English overview](#english) · [Chinese overview](#中文)
+[Project page](https://xuda-ye-math.github.io/Graph-Isomorphism/) · [Chinese site](https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html) · [English overview](#english) · [Chinese overview](#中文) · [Recent results](#recent-results)
 
-[Paper (PDF)](Paper/main.pdf) · [Poster (PDF)](Poster/poster.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Interactive proof](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html)
+[Paper (PDF)](Paper/main.pdf) · [Poster (PDF)](Poster/poster.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Proof reader](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html) · [Dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html?graph=1)
 
 [Lean M4](Lean-M4/README.md) · [Joint theorem](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M4/dependencies.html#proof/Main) · [Verification](Lean-M4/README.md#verification) · [Logs](Lean-M4/Logs/README.md) · [Milestones](#lean-milestones)
 
@@ -26,21 +26,30 @@ The two graphs are the only inputs. The exponent of $n$ is independent of $d$, s
 
 If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the coset $\mathrm{Aut}(G)\sigma$ when maps are composed from left to right.
 
+### Recent results
+
+**22 December 2026 · Quantum FPT.** [Arunachalam, Dutt and Schatzki](https://arxiv.org/abs/2612.37693v1) give a bounded-error quantum decision algorithm with the same $d^{O(\log d)}n^{O(1)}$ dependence as our classical bound. Their [Section 5](https://arxiv.org/pdf/2612.37693v1#page=26) suggested a way to simplify our proof. A failed comparison can yield one restriction on the candidates. We keep all matches in a smaller coset and repeat on the same partition.
+
+**23 December 2026 · Unrestricted graphs.** [Hajiaghayi and JafariRaviz](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf) give a deterministic $n^{O(\log n/(\log\log n)^{1/6})}=n^{o(\log n)}$ bound. This improves the dependence on $n$ for general graphs. It does not by itself give fixed-parameter tractability in $d$. Their [Appendix Z](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390) combines the unrestricted result with our Theorem 1 for a degree-sensitive decision bound.
+
+The [timeline on p. 291](Paper/main.pdf#page=302) records the first manuscript on 14 December, the sharper bound and full generating sets on 16 December, and the later revisions. The [23 December revision](Paper/PLAN.md) simplifies the classical proof. The theorem and the scope of Lean M4 are unchanged.
+
 ### Reading the proof
 
-The [359-page manuscript](Paper/main.pdf) has six parts, 24 chapters and three appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=327) describing all 120 isomorphisms. The table uses printed page numbers.
+The [319-page manuscript](Paper/main.pdf) has six parts, 24 chapters and two appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=289) describing all 120 isomorphisms. The table uses printed page numbers.
 
 | Where to start | What to look for |
 | --- | --- |
-| [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–7 | [Theorem 1](Paper/main.pdf#page=13) gives the full output and bit cost. [Table 1.2](Paper/main.pdf#page=16) compares the time bounds. |
-| [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 17–33 | At most $4n^2$ string stabilizations suffice to compare the components and recover both groups. |
-| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 183–191 | [Theorem 12.10](Paper/main.pdf#page=202) separates the number of calls from the cost of one local comparison. [Theorem 12.11](Paper/main.pdf#page=202) gives the first degree factor $2^{O(d\log(d+2))}$. |
-| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 244–252 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=263). |
-| [Part VI](Paper/main.pdf#page=264), Chapters 17–24, pp. 253–317 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=326) concludes on p. 315. |
+| [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–8 | [Theorem 1](Paper/main.pdf#page=13) gives the full output and bit cost. [Table 1.2](Paper/main.pdf#page=16) compares the time bounds. |
+| [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 18–34 | At most $4n^2$ string stabilizations suffice to compare the components and recover both groups. |
+| [Chapters 8–11](Paper/main.pdf#page=138), pp. 127–148 | Find one restriction by extending a map from a root or comparing row corrections modulo a common translation. [Lemma 11.6](Paper/main.pdf#page=156) gives a splitting or a small permutation action with a controlled kernel. |
+| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 149–154 | [One cut at $s^{2/3}$](Paper/main.pdf#page=162) controls the degrees of the recursive calls. [Theorem 12.10](Paper/main.pdf#page=165) transfers the local cost to graphs. [Theorem 12.11](Paper/main.pdf#page=165) gives the first degree factor $2^{O(d\log(d+2))}$. |
+| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 207–215 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=226). |
+| [Part VI](Paper/main.pdf#page=227), Chapters 17–24, pp. 216–279 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=288) concludes on p. 277. |
 
-The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=55) specifies the inputs and outputs used in the paper.
+The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=56) specifies the inputs and outputs used in the paper.
 
-The [proof outline](Pseudo-Proofs/README.md#reading-order) arranges 76 files in twelve chapters. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) and follow its prerequisites. The [offline reader](Pseudo-Proofs/dependencies.html) links 489 mathematical entries and 35 references to the paper. To use it locally, keep `Paper/` and `Pseudo-Proofs/` side by side.
+The [proof outline](Pseudo-Proofs/README.md#reading-order) has 70 numbered files in twelve chapters and a bibliography. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) or use the [offline reader](Pseudo-Proofs/dependencies.html) to search 424 mathematical entries and 35 references. Each entry links to its prerequisites, the results that use it and the corresponding PDF pages. Keep `Paper/` and `Pseudo-Proofs/` side by side for local PDF links.
 
 ### Lean milestones
 
@@ -53,9 +62,11 @@ All four milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean
 | [M3 · Enumeration bound](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) gives $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ with a binary logarithm and absolute constants $a,b$. The bound includes input, execution and output. |
 | [M4 · Single-exponential bound](Lean-M4/README.md) | [2026-12-19](Lean-M4/Logs/README.md) | [`GI.single_exponential_joint_of_cfsg`](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) gives $T(n,d)\le 2^{a d}(n+2)^b$. The same program and absolute constants $a,b$ work for any common degree bound and for the actual maximum degree. |
 
-M4 reaches the degree dependence of [Theorem 16.14](Paper/main.pdf#page=263) for decision and a witness. The [clean build](Lean-M4/Logs/M4-Build.log) covered 11,370 modules. All [495 audits](Lean-M4/Logs/M4-Check.log) passed, and [kernel replay](Lean-M4/Logs/M4-Replay.log) checked all 132,413 theorem bodies across the eight libraries.
+M4 reaches the degree dependence of [Theorem 16.14](Paper/main.pdf#page=226) for decision and a witness. The [clean build](Lean-M4/Logs/M4-Build.log) covered 11,370 modules. All [495 audits](Lean-M4/Logs/M4-Check.log) passed, and [kernel replay](Lean-M4/Logs/M4-Replay.log) checked all 132,413 theorem bodies across the eight libraries.
 
 **The paper is not yet fully formalized in Lean.** The sharper degree factor $d^{O(\log d)}$ and the construction of a generating set for each full automorphism group remain to be formalized.
+
+Some links in the M2 and M3 diagrams refer to the [earlier proof outline](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs). To trace a replaced file, search for its original path in the [reader](Pseudo-Proofs/dependencies.html). The [M4 outline](Lean-M4/Pseudo-Proofs/README.md) is archived with its Lean sources.
 
 Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.edu) (Xuda Ye).
 
@@ -75,21 +86,30 @@ $$
 
 若 $\sigma$ 是从 $G$ 到 $H$ 的一个同构映射，则按从左到右复合映射的约定，从 $G$ 到 $H$ 的所有同构映射恰好组成陪集 $\mathrm{Aut}(G)\sigma$。
 
+### 近期进展
+
+**2026 年 12 月 22 日 · 量子 FPT**　[Arunachalam、Dutt 和 Schatzki](https://arxiv.org/abs/2612.37693v1) 给出了有界错误的量子判定算法，时间界同为 $d^{O(\log d)}n^{O(1)}$。受其[第 5 节](https://arxiv.org/pdf/2612.37693v1#page=26)启发，我们简化了经典证明。每当比较排除了部分候选，只需找到一个包含所有可行解的真子群陪集，就可以在原分块上继续比较。
+
+**2026 年 12 月 23 日 · 一般图同构**　[Hajiaghayi 和 JafariRaviz](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf) 将一般图的确定性时间上界改进为 $n^{O(\log n/(\log\log n)^{1/6})}=n^{o(\log n)}$。该界改善了对顶点数 $n$ 的依赖，本身并不推出以最大度数 $d$ 为参数的 FPT。他们在[附录 Z](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390) 中结合本文定理 1，进一步给出了依赖于度数的判定上界。
+
+论文[第 291 页的时间线](Paper/main.pdf#page=302)记录了 12 月 14 日首稿、16 日给出的更强时间界和两个完整自同构群的生成集，以及后续进展。[12 月 23 日的修订](Paper/PLAN.md)简化了经典证明，主定理和 Lean M4 的验证范围均保持不变。
+
 ### 阅读路线
 
-[论文](Paper/main.pdf)共 359 页，分为六部分、24 章，另有三个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=327)表示全部 120 个同构映射。下表采用正文印刷页码。
+[论文](Paper/main.pdf)共 319 页，分为六部分、24 章，另有两个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=289)表示全部 120 个同构映射。下表采用正文印刷页码。
 
 | 阅读起点 | 主要内容 |
 | --- | --- |
-| [第 1 章](Paper/chapters/01-introduction.tex)，第 1–7 页 | [定理 1](Paper/main.pdf#page=13)给出完整输出和比特复杂度。[表 1.2](Paper/main.pdf#page=16)比较各项时间上界。 |
-| [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 17–33 页 | 如何用至多 $4n^2$ 次字符串稳定子计算比较连通分支，并恢复两个自同构群。 |
-| [第 12 章](Paper/chapters/12-intersection.tex)，第 183–191 页 | [定理 12.10](Paper/main.pdf#page=202)将调用次数和单次局部比较的代价分开估计。[定理 12.11](Paper/main.pdf#page=202)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
-| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 244–252 页 | [定理 16.14](Paper/main.pdf#page=263)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
-| [第六部分](Paper/main.pdf#page=264)，第 17–24 章，第 253–317 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 315 页完成[定理 1 的证明](Paper/main.pdf#page=326)。 |
+| [第 1 章](Paper/chapters/01-introduction.tex)，第 1–8 页 | [定理 1](Paper/main.pdf#page=13)给出完整输出和比特复杂度。[表 1.2](Paper/main.pdf#page=16)比较各项时间上界。 |
+| [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 18–34 页 | 如何用至多 $4n^2$ 次字符串稳定子计算比较连通分支，并恢复两个自同构群。 |
+| [第 8–11 章](Paper/main.pdf#page=138)，第 127–148 页 | 从根延拓映射，或在模去公共平移后比较逐行修正量，以此找出一个限制条件。[引理 11.6](Paper/main.pdf#page=156)给出直和分解，或构造一个作用核可控的小规模置换作用。 |
+| [第 12 章](Paper/chapters/12-intersection.tex)，第 149–154 页 | [在 $s^{2/3}$ 处切分一次](Paper/main.pdf#page=162)即可控制每次递归处理的点数。[定理 12.10](Paper/main.pdf#page=165)把局部开销转化为图同构的时间界。[定理 12.11](Paper/main.pdf#page=165)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
+| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 207–215 页 | [定理 16.14](Paper/main.pdf#page=226)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
+| [第六部分](Paper/main.pdf#page=227)，第 17–24 章，第 216–279 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 277 页完成[定理 1 的证明](Paper/main.pdf#page=288)。 |
 
-最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=55)列出调用该算法时所需的输入与输出。
+最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=56)列出调用该算法时所需的输入与输出。
 
-[证明提纲](Pseudo-Proofs/README.md#reading-order)按依赖顺序编为十二章，共 76 个编号文件。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，逆向查阅所需结论。[离线阅读器](Pseudo-Proofs/dependencies.html)将 489 个数学条目和 35 条文献链接到论文中的相应位置。在本地使用时，保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列即可。
+[证明提纲](Pseudo-Proofs/README.md#reading-order)共十二章、70 个编号文件，另附参考文献。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，也可以用[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)检索 424 个数学条目和 35 条文献，查看每个条目的前置条件、使用它的结论和对应的论文页码。在本地使用 PDF 跳转时，请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列。
 
 ### Lean 形式化里程碑
 
@@ -102,8 +122,10 @@ $$
 | [M3 · 枚举界](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) 给出时间界 $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$，其中对数以 2 为底，$a,b$ 为绝对常数。该界计入读取输入、执行计算和写出答案的全部开销。 |
 | [M4 · 单指数界](Lean-M4/README.md) | [2026-12-19](Lean-M4/Logs/README.md) | [`GI.single_exponential_joint_of_cfsg`](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) 给出时间界 $T(n,d)\le 2^{a d}(n+2)^b$。对任意公共度数上界和实际最大度数，同一程序和同一组绝对常数 $a,b$ 均适用。 |
 
-M4 在同构判定和同构映射构造上达到了[定理 16.14](Paper/main.pdf#page=263) 的度数依赖。[清空项目缓存后的全量编译](Lean-M4/Logs/M4-Build.log)覆盖 11,370 个模块，[495 项检查](Lean-M4/Logs/M4-Check.log)全部通过。[内核重放](Lean-M4/Logs/M4-Replay.log)核验了八个库中的全部 132,413 个定理证明体。
+M4 在同构判定和同构映射构造上达到了[定理 16.14](Paper/main.pdf#page=226) 的度数依赖。[清空项目缓存后的全量编译](Lean-M4/Logs/M4-Build.log)覆盖 11,370 个模块，[495 项检查](Lean-M4/Logs/M4-Check.log)全部通过。[内核重放](Lean-M4/Logs/M4-Replay.log)核验了八个库中的全部 132,413 个定理证明体。
 
 **论文尚未完全通过 Lean 形式化验证。** 更强的度数因子 $d^{O(\log d)}$ 和两个完整自同构群的生成集构造，仍有待形式化。
+
+M2 和 M3 依赖图中的部分链接指向[旧版证明提纲](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs)。如文件已被替换，可在[阅读页](Pseudo-Proofs/dependencies.html?lang=zh)搜索原路径。[M4 的证明提纲](Lean-M4/Pseudo-Proofs/README.md)随 Lean 源码一同归档。
 
 如果您对本项目感兴趣或有修正建议，请联系 Xuda Ye（[ye481@purdue.edu](mailto:ye481@purdue.edu)）。

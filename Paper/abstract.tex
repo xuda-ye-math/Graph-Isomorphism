@@ -1,8 +1,7 @@
-Given two simple undirected graphs on $n$ vertices of maximum degree at most $d$, \ifpartfive we seek\else we give\fi\ a deterministic algorithm that decides isomorphism and returns generators of both automorphism groups. For $n\Ge2$ and $d\Ge1$, \ifpartfive the target bit bound is\else the bit cost is\fi
+For two simple undirected $n$-vertex graphs of maximum degree at most $d$, \ifpartfive we seek\else we give\fi\ a deterministic algorithm that decides isomorphism, returns a generating set for each automorphism group and finds an isomorphism if one exists. For $n\Ge2$ and $d\Ge1$, \ifpartfive the target bit bound is\else the bit cost is\fi
 \begin{equation*}
                 d^{O(\log d)}\,n^{O(1)}.
 \end{equation*}
-On a positive instance it also returns one vertex bijection, which together with either group describes every isomorphism.
 \ifpartfive
 We reduce the computation to at most $4n^2$ string stabilizations in permutation groups whose simple composition factors embed in the symmetric group on $\max(5,d)$ letters.
 \fi
@@ -12,9 +11,9 @@ We reduce the computation to at most $4n^2$ string stabilizations in permutation
 We show how to compare local choices while retaining all the ways to extend a partial match. For $H\Le S_t$ acting projectively over a finite field of characteristic $p$, we compute the coset carrying one subspace to another up to a unit in a commuting algebra, or decide it is empty. Each of at most $t!$ tests has cost polynomial in $p$ and the length of the explicit data. The global group algorithm and the improvements to the degree bound are reserved for later parts.
 \else
 \ifpartthree
-For the resulting coset intersections we track the choices shared by several nonabelian factors and express the discrepancy between two lifts on an abelian section as an affine equation. A height for finite groups measures the decrease in the remaining intersection problems. The global count and the three successive bounds are developed in Parts~IV--VI.
+For the resulting coset intersections we keep the two candidate permutations together. A failed comparison on a quotient restricts the pair. On a nonabelian layer we extend a map from one root in each connected component, and on an elementary abelian layer we compare projected translations. The global count and the three successive bounds are developed in Parts~IV--VI.
 \else
-We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O(1)}$. Two successive reductions of a coset intersection give faithful actions that can be treated directly or have smaller degree. A separate count of the resulting requests permits a factorial search inside one subspace comparison. Parts~V and VI will reduce this local cost.
+We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O(1)}$. A single partition balances the actions inside the blocks against the square of the logarithm of the order of the group on blocks. A separate count of the resulting requests permits a factorial search inside one subspace comparison. Parts~V and VI will reduce this local cost.
 
 \fi
 \fi
@@ -23,6 +22,6 @@ We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O
 \ifpartfive
 Local enumeration gives fixed-parameter tractability, and comparison of subspaces up to a common unit reduces the degree factor to $2^{O(d)}$. Part~VI supplies the last improvement.
 \else
-We obtain the degree bound by separating the cost of a local comparison from the number of recursive calls and by changing the matrix groups acting on its coordinates.
+A single partition controls the degrees of the recursive coset intersections, while comparisons of short lists of vectors and linear forms control the cost of the local actions.
 \fi
 \fi

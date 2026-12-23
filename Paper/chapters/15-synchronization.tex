@@ -482,7 +482,7 @@ Left multiplication by $C_z$ and right multiplication by $C_y$ commute on the un
 
 These tests give a compatible table on the orbit. Indeed, compose two target passes with the same destination, inverting the second. The target identifications cancel at both leaves, giving a source pass by \eqref{eq:leaf-composition}. Composing with a third target pass proves the rectangle law. In particular every nonempty entry is a right coset of the source success subgroup at its starting pair.
 
-Let $J$ stabilize $(z,y)$. The field automorphism group is abelian, so $J'$ fixes $K_i$ pointwise. Above a word representing an element of $J'$, the first leaf representative normalizes $C_z$ and is linear. Its conjugation fixes the subfield scalars in \eqref{eq:subfield-algebra}. By Lemma~\ref{lem:inner-matrix} we can remove this conjugation by an element of $C_z^\times$. What remains centralizes the full span and hence is a scalar. The same argument at $y$ gives another scalar, possibly different.
+Let $J$ stabilize $(z,y)$. The field automorphism group is abelian, so $J'$ fixes $K_i$ pointwise. Above a word representing an element of $J'$, the first leaf representative normalizes $C_z$ and is linear. Its conjugation fixes the subfield scalars in \eqref{eq:subfield-algebra}. By Lemma~\ref{lem:inner-matrix} we can remove this conjugation by an element of $C_z^\times$. The remaining map centralizes the full span and so is scalar. The same argument at $y$ may give a different scalar.
 
 In a commutator of two such words, use these scalar representatives and their inverses at each leaf. Both products are the identity. Products of commutators therefore admit a common witness. Thus every element of $J''$ passes the source test, and two applications of Lemma~\ref{lem:abelian-image} give
 \begin{equation*}
@@ -507,7 +507,7 @@ Otherwise retain the orbit of a pair with $C_z\ne C_y$. Intersect the cosets at 
         \dim_{K_i} K_i(C_z\cap C_y)
         \Le \dim_{K_{0,i}}(C_z\cap C_y)<p^2.
 \end{equation*}
-Enlarge each intersection to its proper span as in Lemma~\ref{lem:subfield-form}. The new kernels absorb the simultaneous scalars, so the cosets descend to permutations. The orbit projects onto every center. An original solution uses its actual center map at every pair over that center, even though the new comparisons allow independent choices.
+Enlarge each intersection to its proper span as in Lemma~\ref{lem:subfield-form}. The new kernels absorb the simultaneous scalars, so the cosets descend to permutations. The orbit projects onto every center. Although the new tests allow independent choices, an original solution uses its actual map at all pairs over a given center.
 \end{proof}
 \fi
 
@@ -660,7 +660,7 @@ Each table has at most $(un)^2$ entries with at most $(u2^s)^2 n$ list requests 
 \begin{proposition}\label{prop:synchronization}
 For any prescribed absolute lower bound on $C$ we can choose $C$ sufficiently large in Definition~\ref{def:sync-budget} to obtain rejection, a proper containing coset of labels, or a full relaxation retaining the simultaneous scalars. Only a non-full answer can use recursive requests. They are exact two-unit requests with genuine actions, in at most one of the following families.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item For a single $2^{Cs}\Le b\Le(uw)^{16/7}$, at most $b^3$ requests on subgroups of $H$, of charged dimension at most $m/b^{1/16}$.
+\item For one $2^{Cs}\Le b\Le(uw)^{16/7}$, up to $b^3$ requests on subgroups of $H$ in charged dimension at most $m/b^{1/16}$.
 \item At most $2^{O(s)}$ requests on groups on at most $3s/4$ letters, of charged dimension at most $2^{O(s)}\ell p^2$.
 \end{enumerate}
 All other work takes $2^{O(s)}N^{O(1)}$ deterministic bit operations.
@@ -701,7 +701,7 @@ For a comparison on $V$ use at most one of these \emph{families of requests}. Al
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
 \item One restriction on a known non-full two-unit problem on $H$ over $F$ in dimension at most $m$.
 \item For one $t\Ge2$, at most $t^2$ exact comparisons on right translates of stabilizers of index $t$ in $H$. On each further translate of a subgroup of the stabilizer with a large alternating series the entry must reduce to one two-unit problem over $F$ in dimension at most $m/\sqrt t$.
-\item For one $b\Ge2^{Cs}$, at most $b^3$ exact two-unit requests on subgroups of $H$ in charged dimension at most $m/b^{1/16}$. The absolute threshold constant $C$ can be required to exceed any prescribed absolute lower bound.
+\item For one $b\Ge2^{Cs}$, at most $b^3$ exact two-unit requests on subgroups of $H$ in charged dimension at most $m/b^{1/16}$. We can take the absolute constant $C$ above any prescribed absolute bound.
 \item At most $2^{O(s)}$ exact requests on groups on at most $3s/4$ letters in charged dimension at most $2^{O(s)}m$.
 \end{enumerate}
 \end{definition}

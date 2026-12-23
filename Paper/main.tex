@@ -83,15 +83,15 @@
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
 \part{The structure of an intersection}\label{part:structure}
 \input{chapters/07-vector-transport}
-\input{chapters/08-height}
-\input{chapters/09-nonabelian-layers}
-\input{chapters/10-abelian-layers}
+\input{chapters/08-block-comparisons}
+\input{chapters/09-root-maps}
+\input{chapters/10-common-translation}
 \fi
 
 \ifpartthree\else
 \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
 \part{A uniform polynomial exponent}\label{part:complexity}
-\input{chapters/11-task-count}
+\input{chapters/11-faithful-images}
 \input{chapters/12-intersection}
 \fi
 
@@ -131,12 +131,13 @@
 \addcontentsline{toc}{part}{Appendices and end matter}
 \ifoutline\OutlineHeading{Supplement}{Appendices and end matter}\fi
 \input{appendices/a-alternating}
-\input{appendices/b-height}
-\input{appendices/c-external}
+\input{appendices/b-external}
 
 \ifoutline
   \addtocontents{toc}{\protect\addvspace{6pt}}
   \OutlineEndMatter{Formal verification}
+  \OutlineEndMatter{Timeline of results and revisions}
+  \OutlineEndMatter{Data and code availability}
   \OutlineEndMatter{Declaration of AI use}
   \OutlineEndMatter{References}
   \OutlineEndMatter{Index of notation}

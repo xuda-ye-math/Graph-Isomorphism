@@ -1,0 +1,240 @@
+\chapter{Local comparisons and faithful actions}\label{ch:faithful-images}
+\ifoutline\else
+How large a permutation domain do we have to send to the next intersection? A block may be small and yet have an enormous group of permutations. Conversely, a group of small order can be given to us on a very long list of points. The two situations occur side by side. One part of a comparison remembers how the blocks move. The other remembers an action within a single block, or on a group controlled by that block.
+
+We first count the comparisons without deciding where to cut the original action into blocks. We then prepare a way of using a bound on the order of a group. The main calculation is on an irreducible linear image of dimension $m$. A direct action on all its vectors could cost exponentially many points. A succession of faithful actions of degree quadratic in $m$, up to short factors, will suffice.
+\fi
+
+\section{One partition for the entire search}\label{sec:localization}
+\ifoutline\else
+Keep the scales of Definition~\ref{def:cost-scales}. Fix an implementation of ordinary transport in Definition~\ref{def:ordinary-kernel} and the pair $(\mathsf F(d),\nu)$ in \eqref{eq:three-exponents}. A first reading can take $\mathsf F(d)=d\log(d+2)$ by Propositions~\ref{prop:elementary-span} and~\ref{prop:ordinary}. In counting the calls we shall keep the choice open.
+
+% PP Pseudo-Proofs/11_bounds/1_local.md#11_bounds/1_local::def::local
+\begin{definition}\label{def:local-groups}
+For $H\Le S_s$ in $\widehat\Gamma_d$ with invariant partition $\cB$, let $P$ be its image on blocks and $L_\alpha$ the full action of $H_\alpha$ on $\alpha$. A \emph{local group} $B$ is one of the groups in Table~\ref{tab:local-groups} with the indicated faithful action. The last row allows any paired cover and any quotient reached during a search.
+\end{definition}
+
+\begin{table}[htbp]
+ \centering
+ \renewcommand{\arraystretch}{1.2}
+ \begin{tabular}{@{}lll@{}}
+ \toprule
+ Group $B$ & Degree at most & Choice of domain\\
+ \midrule
+ $1$ & $1$ & One fixed point\\
+ $L_\alpha^2$ & $2|\alpha|$ & Two disjoint copies of $\alpha$\\
+ $B_D$ on $D=T^r$ & $3rd\log d$ & $r$ copies of $Y(T)$, with $r\Le2\log|L_\alpha|$\\
+ \bottomrule
+ \end{tabular}
+ \caption{Faithful domains in a local comparison. In the last row the block $\alpha$ supplies the bound on $r$. Its stabilizer need not induce $B_D$.}
+ \label{tab:local-groups}
+\end{table}
+
+By Lemmas~\ref{lem:presentations-section} and~\ref{lem:joint-conjugation} each $P\times B$ belongs to $\widehat\Gamma_d$. We may regard a short wreath request over any subgroup $J\Le P\times B$ as one over $P\times B$. In fact $(J\times Z)\wr W$ is a subgroup of $(P\times B\times Z)\wr W$ with the same outer action. A direct intersection in either component is allowed by taking $q=1$ and $Z=W=1$ in \eqref{eq:short-wreath}.
+
+% PP Pseudo-Proofs/11_bounds/1_local.md#11_bounds/1_local::prop::localization
+\begin{proposition}\label{prop:localization}
+For any such partition, $\CI(H)$ reduces to short wreath requests over $P\times B$ as in Definition~\ref{def:local-groups}. Local work, request count and maximum bit length per request are bounded by
+\begin{equation}\label{eq:localization}
+        \bigl(2^{O(\mathsf F(d))}N^{O(1)},\quad (d+s+2)^{O(1)},\quad
+                                      (\mathfrak q_d N)^{O(1)}\bigr).
+\end{equation}
+The constants are uniform over the partitions and the restrictions made during the calculation.
+\end{proposition}
+
+\begin{proof}
+For $s\Le1$ the group is trivial. Otherwise use one intersection in $P$ for agreement on blocks. At the start of each search Lemma~\ref{lem:block-pair} builds the four tables by at most $4s^2$ intersections in the local squares. Retain the whole paired coset and use Proposition~\ref{prop:block-restart} for at most $1+2\log|H|$ searches. Each starts with $R=1$ and its own $P_0,K_0,F_\alpha$, computed in the new paired subgroup on the same partition.
+
+Within a search we prove the restriction assertion by induction on $|K|$ for the data of \eqref{eq:current-group}. Test the identity and generators by Lemma~\ref{lem:arrow-symbols} and return if the comparison is full. If $K=1$, solve the cross table in $G\simeq P_0\Le P$ by Proposition~\ref{prop:short-tables}. Otherwise compute the solvable radical of $K$. Use Proposition~\ref{prop:nonabelian-step} when it is trivial and Proposition~\ref{prop:abelian-step} when it is nontrivial.
+
+Both propositions either finish the search or select one nontrivial $S\trianglelefteq G$ in $K$ and one comparison $A'$ in $G/S$ such that, for $\pi:G\to G/S$,
+\begin{equation}\label{eq:necessary-comparison}
+             \pi\bigl(\cT^{xy}(A)\bigr)\subseteq\cT^{xy}(A')\subsetneq G/S .
+\end{equation}
+The rows are the previous rows, a set $\cD$ of minimal normal subgroups of $K$, or the original blocks. Each action is through $P_0$. Replace $R$ by the preimage of $S$ in $\widetilde G$. The new block kernel is $K/S$, while $P_0,K_0$ and the original $F_\alpha$ stay fixed. By induction we obtain a restriction for $A'$. The strict inclusion in \eqref{eq:necessary-comparison} excludes a full reply. The first inclusion permits us to pull the reply back and return immediately. In particular a search visits at most $1+\log|K_0|$ groups, even when the first inclusion is strict.
+
+\subsection*{Which rows survive a descent}
+
+Put $c=2s\lceil\log(s+2)\rceil$. The log order of any section of the paired cover is at most $c$, since the cover lies in $H^2$. A set $\cD$ has at most $c$ members by the direct product in \eqref{eq:chosen-layer}. Thus every row set passed down has size at most $c$. In the nonabelian case there are at most $4c^2$ entries each for the individual and the root comparisons. A single individual entry uses one table on the old rows. A root entry uses at most $c+1$ tables. There are at most $c^3+c$ edges including loops, each with at most $3cd\log d$ letters. The number of positions of \eqref{eq:root-color} is therefore polynomial in $d+s+2$. Those positions disappear at the end of the round.
+
+The elementary abelian calculation makes at most $1+4s^2$ affine comparisons in dimension at most $c^2$ with a source on at most $2sc$ points. Their groups are $P_0$ or the images in \eqref{eq:affine-joint}. Hence \eqref{eq:short-table-cost} and \eqref{eq:relative-affine} give only $(d+s+2)^{O(1)}$ short requests at each visited group. The number of groups visited over all searches is at most $(c+1)^2$.
+
+\subsection*{What stays on the cover}
+
+Store the persistent cosets by full preimages on the two original domains, with at most $(2s+1)^2$ generators for each subgroup, a representative for each nonempty entry and the permutations on the current rows. These records have polynomial length in $s+2$ by Lemma~\ref{lem:presentations-sift}. Replacing the tables at each descent, even while retaining all the maps needed for the return, keeps this bound polynomial.
+
+Compute new actions on compressed generators by Lemma~\ref{lem:presentations-maps}. Identifying a simple group may cost $(\mathfrak q_d N)^{O(1)}$ operations, but only the compact domains enter the position counts. The paths in the root calculation, the lifts of quotient generators and the generators propagated from the roots all have polynomial counts in $d+s+2$. After a local calculation restore the answer to its original cover and compress it. Thus an increase of the length of a temporary record inside one calculation does not enter the initial length at the next descent. There are only a fixed number of nested substitutions in the local table and affine algorithms. Lemma~\ref{lem:substitution} and \eqref{eq:work-requests}, summed over the visits just counted, give \eqref{eq:localization}.
+\end{proof}
+\fi
+
+\section{What a recursive call receives}\label{sec:faithful-records}
+\ifoutline\else
+The three entries of \eqref{eq:localization} allow a long record and a much smaller number of requests. In the recurrence we pass to a child only the permutations needed for its intersection.
+
+% PP Pseudo-Proofs/11_bounds/2_linear.md#11_bounds/2_linear::def::faithful_request
+\begin{definition}\label{def:faithful-request}
+A \emph{faithful request of degree $v$} asks for internal intersection in $A\Le S_v$, $A\in\widehat\Gamma_d$. It consists of the compressed permutation lists of $A$ and the two subgroups, with the two representatives. Besides the common parameter $d$ this takes $O((v+2)^3\log(v+2))$ bits. The caller retains all previous maps, lifts and kernels.
+\end{definition}
+
+Indeed each list has length at most $(v+1)^2$. On return, for an image map $\pi$ on a coset $Dw$, translate the returned subcoset of $\pi(D)\pi(w)$ by $\pi(w)^{-1}$ on the right, take its full preimage in $D$ and restore $w$. This keeps the whole kernel on $D$. In this chapter write $\sigma=\mathfrak s(d,N)$ for the short scale at the input under consideration.
+
+% PP Pseudo-Proofs/11_bounds/2_linear.md#11_bounds/2_linear::lem::actions
+\begin{lemma}\label{lem:faithful-actions}
+The following conversions take $(\mathfrak q_d N)^{O(1)}$ local work.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Binary string transport in a given action of a group in $\widehat\Gamma_d$ on $t$ points takes $(d+t+2)^{O(1)}$ faithful requests of degree at most $(1+t)\sigma^{O(1)}$.
+\item In a faithful action of $A\in\widehat\Gamma_d$ on $t$ points, testing a given coset of pairs in $A^2$ for equality of its two entries takes one faithful request of degree $2t$.
+\end{enumerate}
+Both conversions restore the full answer.
+\end{lemma}
+\begin{proof}
+In (a) pass to the actual image $A$ on the given points. For equal colors take the whole transporter between the corresponding points, found by an orbit and a point stabilizer. Leave the other entries empty. For $t=0$ return the whole group. Otherwise apply Proposition~\ref{prop:short-tables} to this string table. For a request in a section of $(A\times Z)\wr W$ take full preimages of the two cosets in its defining subgroup. Intersect them in the ambient wreath product on the faithful domain of degree
+\begin{equation}\label{eq:faithful-string}
+             q(t+\deg Z+1)\Le (1+t)\sigma^{O(1)} .
+\end{equation}
+Use $q$ disjoint copies of the two domains and one marker per copy for the outer action. The estimate follows from \eqref{eq:short-wreath}, since record lengths polynomial in $\mathfrak q_d,N$ increase the short scale only to $\sigma^{O(1)}$. The count follows from \eqref{eq:short-table-cost}. Return to the section and finally to the original group, including its kernel on the points.
+
+For (b) intersect the pair coset with $\diag(A)=\{(a,a):a\in A\}$ in $A^2$. Use two disjoint copies of the faithful domain. Lemma~\ref{lem:presentations-section} applies to all the images and products just used.
+\end{proof}
+
+Figure~\ref{fig:square-actions} compares two ways of testing the same equality. For a direct call of the string algorithm in Lemma~\ref{lem:small-domain}, replacing $t$ by $t^2$ costs a constant factor in the logarithm. For a faithful request it would square the size parameter of the next call.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/square-actions}
+  \caption{Two actions of $A^2$ for $t=|E|=5$. On the left $g$ acts on the upper copy and $h$ on the lower copy. On the right the colored points support the diagonal string on $E\times E$.}
+  \label{fig:square-actions}
+\end{figure}
+\fi
+
+\section{Equality in a permuted product}\label{sec:kernel-fibers}
+\ifoutline\else
+To reduce the degree it helps to forget part of an action temporarily. When two elements agree in the smaller action, their difference lies in the kernel. In the application the kernel sits in a product of groups permuted among themselves. We can measure that difference without forming a list of tuples.
+
+% PP Pseudo-Proofs/11_bounds/2_linear.md#11_bounds/2_linear::lem::layers
+\begin{lemma}\label{lem:kernel-fibers}
+Suppose a coset of pairs $(a,b)$ agrees modulo a normal product $J^h$ in a common overgroup. Assume that the coordinate maps are given, that conjugation permutes the factors by known isomorphisms and that the subgroup of pairs belongs to $\widehat\Gamma_d$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For listed $J$, equality of the two entries takes one binary string test on $h|J|$ points.
+\item For cyclic $J$ with prime divisors at most $d$, at most $\log|J|$ binary tests on at most $hd$ points each suffice.
+\end{enumerate}
+All other work is polynomial in the presentations and the lists used. Both procedures return the entire coset of equal pairs, possibly empty.
+\end{lemma}
+
+\begin{proof}
+There is nothing to impose for a trivial product. The pairs agreeing in the quotient form a group containing both the representative and the subgroup of our coset. They act on the kernel by
+\begin{equation}\label{eq:kernel-translation}
+                z^{(a,b)}=a^{-1}zb=z^a e,\qquad e=a^{-1}b .
+\end{equation}
+Here $z^a$ denotes conjugation. Acting next by $(c,f)$ gives $(ac)^{-1}z(bf)$, as required for a right action. The identity of the kernel is fixed precisely when $a=b$.
+
+If $a$ takes factor $i$ to factor $j$, write $\theta_{i,a}$ for its conjugation map. For (a) use the disjoint union of the $h$ copies of $J$, with action
+\begin{equation*}
+                       (i,x)\longmapsto (j,x^{\theta_{i,a}} e_j).
+\end{equation*}
+A tuple is a subset with one point in each fiber. The displayed permutations compose by \eqref{eq:kernel-translation}, since every point occurs in a tuple and the index action composes. Preserving the subset of identity points means $e=1$. Pull this target subset back by the representative and solve the binary string problem for the subgroup of pairs by Lemma~\ref{lem:faithful-actions}(a). Restore the representative on the right. The overgroup supplies the coordinate maps even if only a few of the tuples occur as differences.
+
+For (b), take a prime $\ell$ dividing $|J|$ and replace each copy by its quotient by the subgroup $J_1=\langle x^\ell:x\in J\rangle$ of $\ell$-th powers. The power subgroup is characteristic and the quotient has order $\ell$. Apply (a) to the resulting layer. The surviving pairs now agree modulo $J_1^h$. Repeat there. The order of a single copy drops by a factor of at least two at each test. Trial division through $d$ finds the required prime. Taking powers of the generators generates the power subgroup by commutativity. It suffices to list its cosets in one factor by traversal and membership, which also supplies the maps on the successive fibers.
+\end{proof}
+\fi
+
+\section{A small action on one summand}\label{sec:small-action}
+\ifoutline\else
+Consider a faithful irreducible matrix group. A normal abelian subgroup can contribute many scalars. If it acts with several types, the group permutes the corresponding isotypic components and we have smaller spaces to work on. If it has only one type, its elements lie in a field. We shall let the reduction of Lemma~\ref{lem:kernel-fibers} deal with these scalars and reserve the points of our permutation action for the remaining layers.
+
+% PP Pseudo-Proofs/11_bounds/2_linear.md#11_bounds/2_linear::lem::central
+\begin{lemma}\label{lem:cyclic-split}
+Let a permutation quotient $J\in\widehat\Gamma_d$ act faithfully and irreducibly on $U$ over $\F_p$, with $\dim U=u\Ge1$ and $p\Le d$. In $(\mathfrak q_d N)^{O(1)}$ work without general intersection requests we find one of the following.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item A decomposition into at least two nonzero direct summands permuted transitively by $J$, each irreducible for its stabilizer.
+\item Normal subgroups $A\Le C$ of $J$ with $A$ cyclic and $|C/A|\Le u^2$, and a permutation action of $J$ with kernel $C$ of degree at most
+\begin{equation}\label{eq:direct-letters}
+                     u+u^2+3d(\log d)u^2\log p+1 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with $A=1$. Whenever we enlarge this abelian normal subgroup, use Proposition~\ref{prop:module-factors} to decompose the restriction to $A$. It is semisimple since the $J$-translates of one simple $A$-submodule span $U$. If there is more than one type, the isotypic components are permuted transitively by irreducibility. A nonzero proper submodule of one component under its stabilizer could be transported to every component independently of the choice of transporter. The direct sum would be a nonzero proper $J$-submodule. This proves (a) in this case.
+
+Otherwise the algebra $\mathbb E=\F_p[A]$ in $\End(U)$ is a field. It is commutative and acts on copies of one simple module, so its image is a quotient by one maximal ideal. Thus $A\Le\mathbb E^\times$ is cyclic. Conjugation by $J$ preserves $\mathbb E$, with kernel $D=C_J(A)$ since $A$ generates the algebra. Consequently
+\begin{equation}\label{eq:field-centralizer}
+                   [J:D]\Le|\Aut(\mathbb E)|=[\mathbb E:\F_p]\Le u .
+\end{equation}
+
+\subsection*{Enlarging the abelian subgroup}
+
+For fixed $A$ choose successively a minimal normal subgroup $B_i/A$ of $J/A$ inside
+\begin{equation}\label{eq:available-centralizer}
+                       C_D(B_1\cdots B_{i-1})/A
+\end{equation}
+while this group is nontrivial. The first choice is inside $D/A$. We take the centralizer before passing to the quotient. It is normal in $J$ and contains $A$, so Proposition~\ref{prop:quotient-algorithms} applies. The preimage $B_i$ thus centralizes $A$ and every earlier $B_j$. If $B_i$ is abelian, enlarge $A$ to $B_i$ and start again. Otherwise $Z(B_i)=A$, since the image of this center is a proper normal subgroup of $J/A$ inside $B_i/A$.
+
+A noncentral element of $B_i$ belongs to the current centralizer but leaves the next one. Also $B_i$ meets the product of the preceding groups in a subgroup of $Z(B_i)$ since that product centralizes $B_i$. Hence at termination the $B_i/A$ form a direct product in $D/A$, with $C_D(B_1\cdots B_k)=A$. This includes $D=A$ with no layers. Each restart strictly increases $A$ and each further choice in \eqref{eq:available-centralizer} strictly decreases the available centralizer. There are $O((1+\log|J|)^2)$ selections and tests.
+
+\subsection*{Counting the letters}
+
+For an elementary abelian $B_i/A$, commutation in $B_i$ gives a pairing on $B_i/A$ with values in $A$. It is multiplicative in both variables because the commutators are central, and its radical is trivial since $Z(B_i)=A$. On the product of the elementary layers the pairing has no cross terms. Testing against elements of one layer at a time proves nondegeneracy on the product.
+
+Choose one matrix representative from each class of this product modulo $A$. All lie in $\End_{\mathbb E}(U)$ because they centralize $A$. Conjugation by the lifts acts on each representative by its commutator character with values in $A\Le\mathbb E^\times$. Distinct classes have distinct characters. The matrices are therefore independent over $\mathbb E$. Indeed, in a shortest dependence conjugate by an element distinguishing two of the characters and subtract a scalar multiple of the dependence to cancel one term while retaining the other. It follows that
+\begin{equation}\label{eq:elementary-square}
+              \prod_{i:\,B_i/A\ {\rm elementary}}|B_i/A|
+                       \Le(\dim_{\mathbb E}U)^2\Le u^2 .
+\end{equation}
+For a related use of commutator characters see \citet[proof of Lemma~5.12]{ADS26}. For $B_i/A=T_i^{a_i}$ nonabelian, count the simple factors. Their product lies in $D/A$, so faithfulness on $U$ gives
+\begin{equation}\label{eq:nonabelian-log}
+          \sum_{i:\,B_i/A\ {\rm nonabelian}} a_i
+            \Le \log|J|\Le\log|\GL_u(p)|\Le u^2\log p .
+\end{equation}
+
+Let $J$ act on the cosets $Dh$ by right multiplication and by conjugation on the layers $B_i/A$. For an elementary layer use all its elements. For $T_i^{a_i}$ use $a_i$ copies of $Y(T_i)$ by Lemma~\ref{lem:compact-action}, so both the factor permutation and the individual maps are detected. The sum of the orders of the nontrivial elementary layers is bounded by their product when the list is nonempty. Combining \eqref{eq:field-centralizer}, \eqref{eq:elementary-square} and \eqref{eq:nonabelian-log} gives \eqref{eq:direct-letters}, allowing one spare point.
+
+\subsection*{What the action forgets}
+
+Let $C$ be the kernel on this union. Then $A\Le C\Le D$ since $A$ centralizes the $B_i$ and the kernel on cosets is $D$. For $g\in C$ and $y\in B_i$, the element $y^{-1}y^g$ lies in $A$. It is multiplicative in $y$ by centrality of $A$ in $B_i$ and trivial on $A$. It is multiplicative in $g$ since $C$ fixes $A$ pointwise. We obtain an injection
+\begin{equation}\label{eq:forgotten-kernel}
+          C/A\longrightarrow\prod_i\Hom(B_i/A,A),\qquad
+          gA\longmapsto\bigl(yA\mapsto y^{-1}y^g\bigr)_i .
+\end{equation}
+Indeed the common kernel in $C$ is precisely the final centralizer $A$. A perfect layer contributes only the trivial map. On an elementary layer of order $\ell^a$ there are at most $\ell$ choices per basis vector because $A$ is cyclic. Equations~\eqref{eq:elementary-square} and~\eqref{eq:forgotten-kernel} therefore give $|C/A|\Le u^2$.
+
+All choices use the supplied permutation presentation or its sections. Compute $C$ as a kernel and list $C/A$ by traversal. The elementary layers can be listed by the same method. The nonabelian ones use the identifications of Proposition~\ref{prop:effective-letters} and the compact domains. With $p$ charged by value these calculations fit the asserted bound.
+\end{proof}
+\fi
+
+\section{Returning to the linear image}\label{sec:irreducible-requests}
+\ifoutline\else
+The small action in Lemma~\ref{lem:cyclic-split} can have a kernel, and a splitting can leave us with many summands. We now bring these two alternatives together. The quadratic cost will be paid separately on each summand, so the degree is still at most quadratic in the full dimension apart from short factors.
+
+% PP Pseudo-Proofs/11_bounds/2_linear.md#11_bounds/2_linear::lem::irreducible
+\begin{lemma}\label{lem:direct-linear}
+Let a permutation quotient $\Lambda\in\widehat\Gamma_d$ act faithfully and irreducibly on $\F_p^m$, $m\Ge1$ and $p\Le d$. A short wreath request over $\Lambda$ reduces to $(d+m+2)^{O(1)}$ faithful requests of degree at most
+\begin{equation}\label{eq:direct-dimension}
+                             (1+m)^2\sigma^{O(1)} .
+\end{equation}
+The local work is $(\mathfrak q_d N)^{O(1)}$, with $N$ including the request and the representation.
+\end{lemma}
+
+\begin{proof}
+Start with the whole representation as one summand. Apply Lemma~\ref{lem:cyclic-split} to the actual linear image of the stabilizer of a representative summand, dividing its permutation cover by the linear kernel using Proposition~\ref{prop:quotient-algorithms}. Transport any splitting to the other summands. The decomposition is independent of the transporter since the source stabilizer permutes the pieces. The stabilizer of a smaller summand preserves its parent, as distinct parents have trivial intersection. By Lemma~\ref{lem:cyclic-split}(a) it acts irreducibly on the smaller summand. Each refinement at least halves the summand dimension.
+
+At termination take the $b$ transitively permuted summands of dimension $u$, so $bu=m$. Let $J$ be the final stabilizer image on the first summand. For $r_j$ carrying the first summand to the $j$-th, with $r_1=1$, the transition of $g$ out of $j$ is induced on the first summand by
+\begin{equation*}
+                                r_j g r_{j^g}^{-1}.
+\end{equation*}
+Intermediate transporters cancel under multiplication. Trivial transitions with trivial permutation give the identity on the direct sum, so we have an embedding $\Lambda\hookrightarrow J\wr S_b$. Only actual images of the given groups will enter the requests. In particular we do not require $S_b\in\widehat\Gamma_d$ when $b>d$.
+
+Take full preimages of both operands of the request in \eqref{eq:short-wreath}, now with $H=\Lambda$. In each of the $q$ base coordinates use the $b$ summands and the action of $Z$. Write $A\Le C$ for the subgroups in Lemma~\ref{lem:cyclic-split}(b). Compare on the outer and summand labels, the given domains for $Z$, and $bq$ copies of the action with kernel $C$. The actual permutation image has degree at most
+\begin{equation}\label{eq:linear-image-degree}
+    q\bigl(1+\deg Z+b+b(u+u^2+3d(\log d)u^2\log p+1)\bigr)
+                      \Le (1+m)^2\sigma^{O(1)} .
+\end{equation}
+This gives one faithful request. By Lemma~\ref{lem:presentations-agreement} it returns the entire coset of pairs agreeing in this image, including both kernels.
+
+All remaining differences lie in $C^{bq}$ in the containing wreath product. First impose agreement modulo $A^{bq}$ by Lemma~\ref{lem:kernel-fibers}(a) on the listed copies of $C/A$. Then apply (b) of that lemma on the cyclic copies of $A$. Its prime divisors are at most $d$ by Lemma~\ref{lem:presentations-section}. Conjugation permutes these coordinates by the wreath action. The containing product supplies coordinates while the candidate pairs remain in the original correlated coset. Project the equal pairs to either entry and return to the requested section.
+
+The string domains have sizes at most $bqu^2$ and $bqd$, respectively. As $bu^2\Le m^2$, applying \eqref{eq:faithful-string} to them gives the same bound \eqref{eq:direct-dimension} as for \eqref{eq:linear-image-degree}. The number of tests is polynomial in $d+m+2$ since $q\Le(d+2)^{O(1)}$ and $\log|A|\Le u^2\log p$. The number of faithful requests per test has the same form by Lemma~\ref{lem:faithful-actions}(a). Evaluate the transitions on generators and current representatives and compress on the original covers after each test. The resulting lengths are polynomial in $\mathfrak q_d,N$, so all changes of the short scale cost at most fixed powers of $\sigma$, by the substitution estimate following \eqref{eq:short-absorption}. This proves the work bound.
+\end{proof}
+
+We have used no vector transport to produce the faithful requests of Lemma~\ref{lem:direct-linear}. This will allow us to apply the lemma to the requests made \emph{by} a vector transport algorithm, without starting that algorithm again inside one of its calls.
+\fi

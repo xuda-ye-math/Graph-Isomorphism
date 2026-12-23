@@ -440,7 +440,7 @@ A \emph{short domain} has degree at most $\mathfrak s(d,N)^{O(1)}$. Pair the \em
        (\mathsf F(d),\nu)
           \in\{(d\log(d+2),3),\ (d,3),\ (r_d^2,2)\}.
 \end{equation}
-A calculation with \emph{count parameter} $a$, where $d\Le a\Le N$, has the three bounds of Definition~\ref{def:dialogue} in the form
+For \emph{count parameter} $a$, where $d\Le a\Le N$, the three bounds of Definition~\ref{def:dialogue} are
 \begin{equation}\label{eq:work-requests}
  \bigl(2^{O(\mathsf F(d))}N^{O(1)},\quad (a+2)^{O(1)},\quad
                       (\mathfrak q_d N)^{O(1)}\bigr).
@@ -470,7 +470,7 @@ With $d$ and the pair in \eqref{eq:three-exponents} fixed, a bounded number of s
 \begin{proposition}\label{prop:quotient-algorithms}
 On a permutation presentation of $H$, with arbitrary denominator, the following calculations take deterministic time $N^{O(1)}$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item Compute a chief series, a composition series, the solvable radical and a Sylow subgroup for a specified prime. Normalize a Sylow subgroup of a normal subgroup, in the sense of finding its normalizer in $H$. Compute the kernel of a given linear action and the centralizer of a section normalized by the acting group.
+\item Compute a chief series, a composition series, the solvable radical and a Sylow subgroup for a specified prime. Find the normalizer in $H$ of a Sylow subgroup of a normal subgroup. Compute the kernel of a given linear action and the centralizer of a section normalized by the acting group.
 \item Inside a specified nontrivial normal subgroup find a minimal normal subgroup of $H$. If the solvable radical is trivial, list all minimal normal subgroups and decompose them into simple direct factors.
 \item Given $B\trianglelefteq H$, find $J\Le H$ with $JB=H$ and $J\cap B$ nilpotent. Find a solvable subgroup of $H$ of index at most $\beta(H)$.
 \end{enumerate}
@@ -504,8 +504,8 @@ Finally lift a solvable subgroup down a chief series, starting with the trivial 
 There is a subtlety in the last conclusion. A solvable subgroup of a quotient is given by its full preimage. The preimage in the cover may be nonsolvable. For instance the subgroup of order two in Figure~\ref{fig:quotient} has preimage $S_7\times S_2$. This will matter when we use an algorithm whose class restriction concerns the input permutation group itself.
 
 % PP Pseudo-Proofs/2_groups/3_services.md#2_groups/3_services::lem::basic
-\begin{proposition}\label{prop:effective-letters}
-For a presented nonabelian simple section $T$ in $\Gamma_d$, the action of $T$ and the action of given automorphisms on $\Delta(T)$ can be constructed in $\mathfrak{q}_d^{O(1)}N^{O(1)}$ time. Within the same bound one can identify isomorphic copies, find an isomorphism between them and express a given isomorphism as a bijection of their chosen domains.
+\begin{proposition}
+For a presented nonabelian simple section $T$ in $\Gamma_d$,\label{prop:effective-letters} the action of $T$ and the action of given automorphisms on $\Delta(T)$ can be constructed in $\mathfrak{q}_d^{O(1)}N^{O(1)}$ time. Within the same bound one can identify isomorphic copies, find an isomorphism between them and express a given isomorphism as a bijection of their chosen domains.
 \end{proposition}
 
 \begin{proof}

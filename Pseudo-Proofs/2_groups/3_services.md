@@ -21,7 +21,7 @@ $$
 $$
 For a relative calculation separate local work, the number of external requests and the maximum length of one request, in this order as in [dialogue](../1_model/2_machine.md#1_model/2_machine::def::dialogue). A request is a full coset intersection as in [intersection](1_presentations.md#2_groups/1_presentations::def::intersection) unless a table is specified. Restricting to a section uses full preimages by [cosets](1_presentations.md#2_groups/1_presentations::lem::cosets). Write $\eta=\eta_d$ as in [parameters](1_presentations.md#2_groups/1_presentations::def::parameters) unless a local bound is specified.
 
-Use a fixed local exponent $\mathsf F(d)$ and a supplied algorithm satisfying [string_bound](1_presentations.md#2_groups/1_presentations::def::string_bound). Use [binary](1_presentations.md#2_groups/1_presentations::lem::binary) for full cosets. Take the exponent $\nu$ so that $r_d^\nu=O(\mathsf F(d))$. The pairs used below are
+Use a fixed local exponent $\mathsf F(d)$ and a supplied algorithm satisfying [string_bound](1_presentations.md#2_groups/1_presentations::def::string_bound). Use [binary](1_presentations.md#2_groups/1_presentations::lem::binary) for full cosets. Take the exponent $\nu$ so that $r_d^2+r_d^\nu=O(\mathsf F(d))$. The pairs used below are
 $$
  (\mathsf F(d),\nu)=(d\log(d+2),3),\qquad (d,3),\qquad (r_d^2,2).
 $$
@@ -178,7 +178,7 @@ In lifting over a subgroup $H_1\le H$ with denominator $H_2$, the group $(H_1/H_
 <a id="2_groups/3_services::lem::one"></a>`lem::one` << [def::wreath](#2_groups/3_services::def::wreath), [2_groups/1_presentations::def::table](1_presentations.md#2_groups/1_presentations::def::table)
 
 **Lemma (One intersection for a table).**
-A compatible table on $q\ge1$ rows for $H$ can be solved by a single intersection in $H\wr S_q$ and polynomial work. For $q\le d$ this is a request of short length. One may instead use $H\wr W$ for the actual row image $W$ at polynomial additional cost in the length of a supplied list of $W$. This gives a short request also for $q\le(d+2)^{O(1)}$ when $H\in\widehat\Gamma_d$. Both reductions apply in sections by taking full preimages.
+A compatible table on $q\ge1$ rows for $H$ can be solved by a single intersection in $H\wr S_q$ and polynomial work. For $H\in\widehat\Gamma_d$ and $q\le d$ this is a request of short length. One may instead use $H\wr W$ for the actual row image $W$ at polynomial additional cost in the length of a supplied list of $W$. This gives a short request also for $q\le(d+2)^{O(1)}$ when $H\in\widehat\Gamma_d$. Both reductions apply in sections by taking full preimages.
 
 **Proof.**
 

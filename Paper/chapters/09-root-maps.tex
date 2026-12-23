@@ -1,0 +1,263 @@
+\chapter{Links between nonabelian factors}\label{ch:nonabelian-layers}
+\ifoutline\else
+Suppose that two choices of correction are tied to one another. For example, the freedom in a particular row might be to use the same element of a simple group in two places. Another row may tie the second place to a third, with an automorphism between them. A path now carries a choice from one end to the other. If the path closes, the choice we made at its starting point has to survive the trip.
+
+There are two difficulties in applying this picture to the tables of Chapter~\ref{ch:block-comparisons}. We have to show that the dependencies really are given by links of this kind, and the candidate permutation can move the path itself. Following \citet[Section~5.5]{ADS26}, we first impose all the constraints visible at one factor. We shall see why the residual constraints can be checked by specifying a map at just one vertex of each connected component. The classical table algorithm of Proposition~\ref{prop:short-tables} will carry out the checks.
+\fi
+
+\section{The choice of a normal subgroup}\label{sec:conjugation-images}
+\ifoutline\else
+Use the cover and the current quotient in \eqref{eq:current-group}. In this chapter $K\ne1$ has trivial solvable radical. For a minimal normal subgroup $D$ of $K$, the permutations of its simple factors and the automorphisms between them together describe the action of $K$ on $D$. We select the subgroups on which this action has largest order.
+
+% PP Pseudo-Proofs/9_structure/1_factors.md#9_structure/1_factors::def::layer
+\begin{definition}\label{def:conjugation-layer}
+For each minimal normal subgroup $D$ of $K$ put $C_D=C_K(D)$ and $Q_D=K/C_D$. Take $\cD$ to consist of \emph{all} the subgroups $D$ maximizing $|Q_D|$, and put
+\begin{equation}\label{eq:chosen-layer}
+                     S=\prod_{D\in\cD} D .
+\end{equation}
+Write $g_D:D\to D^g$ for conjugation by $g\in G$. We compose maps from left to right.
+\end{definition}
+
+By Lemma~\ref{lem:chief-shape} each $D$ is a direct product $T^r$ for some nonabelian simple group $T$. The group $K$ is transitive on these $r$ factors, since the product on an orbit is normal in $K$. Distinct minimal normal subgroups commute, and each meets the product of the others in its trivial center. Thus \eqref{eq:chosen-layer} is a direct product. Conjugation by $G$ preserves the orders of the corresponding images and permutes $\cD$, so $S\trianglelefteq G$. As $K$ fixes each $D$, the action on $\cD$ factors through the same $P_0$ as the action on the rows.
+
+The following two facts of \citet[Lemma~5.14]{ADS26} explain the selection. The first controls the cost at one vertex. The second will force the row stabilizers to project onto every vertex.
+
+% PP Pseudo-Proofs/9_structure/1_factors.md#9_structure/1_factors::lem::maximal
+\begin{lemma}\label{lem:maximal-conjugation}
+For every $D\in\cD$ the following assertions hold.
+\begin{enumerate}[(a)]
+\item Some original block $\alpha$ satisfies $F_\alpha\Le\ker(K_0\to K\to Q_D)$. In particular,
+$|D|\Le |Q_D|\Le |L_\alpha|^2$.
+\item There is no surjection $K/S\to Q_D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Identify $Q_D$ with a subgroup of $\Aut(D)$ containing $\Inn(D)$. Every nontrivial normal subgroup of $Q_D$ contains $\Inn(D)$. Indeed a nontrivial intersection with $\Inn(D)$ is the whole of $\Inn(D)$ by minimality of $D$ in $K$. A subgroup normal in $Q_D$ and meeting $\Inn(D)$ trivially centralizes it. An automorphism centralizing all inner automorphisms sends every element to one inducing the same inner automorphism and is therefore the identity, since $Z(D)=1$.
+
+Consequently, under any surjection onto $Q_D$, a nonempty finite family of normal subgroups with trivial intersection has a member with trivial image. Otherwise the images all contain the perfect group $\Inn(D)$. Taking successive commutators still gives an image containing $\Inn(D)$, as in Lemma~\ref{lem:perfect-image}, while the commutator subgroup so obtained lies in the trivial intersection. For a family of one member the assertion is immediate.
+
+Apply this observation to the original kernels in \eqref{eq:block-kernels}. The map onto $Q_D$ factors through $K_0/F_\alpha$ for some $\alpha$. This quotient embeds in $L_\alpha^2$ and $Q_D$ contains a copy of $D$, proving (a).
+
+For (b) use the centralizers $C_E$ of \emph{all} minimal normal subgroups $E$ of $K$. Their intersection is trivial, since otherwise it would contain and centralize some such $E$. A surjection from $K/S$ would give one from $K$ factoring through $Q_E$ for some $E$. Thus $|Q_E|\Ge|Q_D|$, so equality holds and $E\in\cD$. The induced map on $Q_E$ is an isomorphism. Yet $E$ has nontrivial image in $Q_E$ and trivial image in $K/S$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_structure/1_factors.md#9_structure/1_factors::lem::joint
+\begin{lemma}\label{lem:joint-conjugation}
+For $D=T^r$ let $B_D$ be the conjugation image of its stabilizer $G_D$. For some original block $\alpha$,
+\begin{equation}\label{eq:joint-conjugation}
+     G_D/C_D\hookrightarrow P_0\times B_D,\qquad
+     \deg B_D\Le 3rd\log d,\qquad r\Le 2\log |L_\alpha|.
+\end{equation}
+The groups lie in $\widehat\Gamma_d$. All actions, including that on $\cD$, take $(\mathfrak q_d N)^{O(1)}$ time on $N$ input bits.
+\end{lemma}
+
+\begin{proof}
+The joint kernel in $G_D$ is $K\cap C_G(D)=C_D$. The two images belong to $\widehat\Gamma_d$ by Lemma~\ref{lem:presentations-section} applied to the paired cover. The bound on $r$ follows from $2^r\Le |D|$ and Lemma~\ref{lem:maximal-conjugation}(a). We have no need for $G_D$ to stabilize the particular block $\alpha$ giving this estimate.
+
+Proposition~\ref{prop:quotient-algorithms} supplies the minimal normal subgroups, their simple factors and their centralizers. Compute orders and identify conjugates under each generator by Lemma~\ref{lem:presentations-sift}. There are at most $\log|K|$ vertices, so orbits, point stabilizers and transport between vertices take polynomial time. Identify isomorphic copies of each $T$ with one model by Proposition~\ref{prop:effective-letters}. Conjugation permutes the factors of $D$ and acts by isomorphisms between them. Use the disjoint union $Y_D$ of $r$ copies of the domain $Y(T)$ in \eqref{eq:compact-action}. A permutation fixing every letter preserves every factor and acts trivially on each. This gives the faithful action in \eqref{eq:joint-conjugation}. The same identifications represent maps between different vertices by bijections respecting composition and inversion.
+\end{proof}
+
+In particular, $B_D$ is the actual image. The ambient group $\Aut(T)\wr S_r$ may allow more factor permutations than the input, and we have made no assumption on its composition factors.
+\fi
+
+\section{The test at one factor}\label{sec:individual-test}
+\ifoutline\else
+Test the image of the tables $A$ modulo $S$ by Lemma~\ref{lem:arrow-symbols}. If some element fails, descend to that quotient and return the restriction by Lemma~\ref{lem:arrow-images}(a). Henceforth every element passes in the quotient. We would like to choose one correction in $S$ that works throughout the list. For a first test insist on keeping the action on a single $D$, allowing any further adjustment in $K$ that leaves this action unchanged.
+
+% PP Pseudo-Proofs/9_structure/1_factors.md#9_structure/1_factors::def::individual
+\begin{definition}\label{def:individual}
+For $D,D'\in\cD$ the \emph{individual comparison} has entries
+\begin{equation}\label{eq:individual}
+ U^{uv}_{DD'}=\{g\in G:D^g=D',\quad
+          g\in C_D A^{uv}_{i,i^g}\text{ for all }i\in I\}.
+\end{equation}
+The multiplier in $C_D$ can depend on the row.
+\end{definition}
+
+Any match of $A$ passes the individual comparison. Although the definition still mentions every row, we can compute each entry in the group at its source vertex.
+
+% PP Pseudo-Proofs/9_structure/1_factors.md#9_structure/1_factors::lem::individual_tables
+\begin{lemma}\label{lem:individual-tables}
+The four tables $U$ on $\cD$ satisfy \eqref{eq:arrow-laws}. Besides Lemma~\ref{lem:joint-conjugation} and polynomial work, each entry needs at most one compatible table on $|I|$ rows in a subgroup of $P_0\times B_D$.
+\end{lemma}
+
+\begin{proof}
+If $D^g=D'$, then $C_D^g=C_{D'}$. Given successive arrows $g,h$, choose adjustments $c\in C_D$ and $c'\in C_{D'}$ making $cg$ and $c'h$ pass the appropriate successive rows of $A$. The product is $c(gc'g^{-1})gh$ and the first two factors belong to $C_D$. Neither moves the initial row. This proves composition in \eqref{eq:individual}. Inversion uses the same conjugation identity and identities are present. Thus the laws in \eqref{eq:arrow-laws} hold, and each nonempty entry is a coset by the argument of \eqref{eq:ternary}.
+
+Find $z$ carrying $D$ to $D'$ or return the empty entry. Write a candidate as $hz$ with $h\in G_D$. For $\pi:G_D\to G_D/C_D$ use the table
+\begin{equation}\label{eq:individual-table}
+          T_{ij}=\pi\bigl((A^{uv}_{i,j^z}\cap G_Dz)z^{-1}\bigr).
+\end{equation}
+Inside an entry $Bb$ the requirement of sending $D$ to $D'$ is just transport from $D$ to $(D')^{b^{-1}}$ in $B$. Thus an orbit and a point stabilizer suffice for the intersection in the formula. Before projection the entries satisfy the rectangle law by \eqref{eq:restrict-table}. Taking a lift in each of three entries and projecting their product proves the law after projection. The row action is defined on the quotient since $C_D\Le K$.
+
+For $j=i^h$, membership of $\pi(h)$ in \eqref{eq:individual-table} means exactly that $hz\in C_D A^{uv}_{i,i^{hz}}$. Solve the table by Proposition~\ref{prop:short-tables} on the joint image in \eqref{eq:joint-conjugation}, take the preimage including $C_D$, and multiply by $z$ on the right.
+\end{proof}
+
+% PP Pseudo-Proofs/9_structure/1_factors.md#9_structure/1_factors::lem::individual_repair
+\begin{lemma}\label{lem:individual-repair}
+If an element of $G$ fails the cross comparison of $U$, a restriction for $A$ follows either from a single descent to $G/S$ or by recovering the full cross comparison of $U$ directly.
+\end{lemma}
+
+\begin{proof}
+Project the entries of $U$ modulo $S$. A failure there allows one descent and a return by Lemma~\ref{lem:arrow-images}(a), since the projected comparison is necessary. Otherwise fix $g$ and for each $D$ lift its image in $U^{xy}_{D,D^g}$ to $s^{(D)}g$ with $s^{(D)}\in S$. Form $s$ by keeping just the $D$-coordinate of $s^{(D)}$ for each $D$. Then
+\begin{equation*}
+        s(s^{(D)})^{-1}\in\prod_{E\ne D}E\Le C_D ,
+\end{equation*}
+so $sg$ passes all individual tests at once.
+
+For the source stabilizer let $p_D:S\to D$ be the coordinate projection. Again changing any other coordinate has no effect on the test at $D$. It follows that
+\begin{equation*}
+      S\cap\cT^{xx}(U)=\prod_{D\in\cD}p_D(U^{xx}_{DD}\cap S).
+\end{equation*}
+Each intersection on the right is a kernel. Projection in the given direct product is computed by sending generators of $D$ to themselves and those of every other factor to the identity. Lemma~\ref{lem:restore-fibers} now gives the cross answer for $U$. By hypothesis this coset is proper, and it contains every match of $A$.
+\end{proof}
+\fi
+
+\section{The graph of a row stabilizer}\label{sec:row-links}
+\ifoutline\else
+We are left with two fullness assumptions. Every element passes the image of $A$ modulo $S$, and every element of $G$ passes $U$. Lemma~\ref{lem:arrow-symbols} gives both statements in all four directions. We now recover the information lost by allowing the multipliers in \eqref{eq:individual} to vary with the row.
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::def::links
+\begin{definition}\label{def:row-links}
+For a row $i$ of list $u$ put
+\begin{equation}\label{eq:row-groups}
+           K_i^u=K\cap A^{uu}_{ii},\qquad J_i^u=S\cap K_i^u .
+\end{equation}
+On the vertex set $\cD$ draw a \emph{link} $e=(i,D,E)$ from $D$ to $E$, $D\ne E$, when the projection of $J_i^u$ on $D\times E$ is the graph of an isomorphism $\theta_e^u:D\to E$. Take both directions with inverse labels, retaining the row index even for parallel edges. Write $e^g=(i^g,D^g,E^g)$.
+\end{definition}
+
+The notation $J_i^u$ agrees with \eqref{eq:row-repairs}. A vertex can itself be a product of many simple groups. It may therefore seem possible to have some of its simple factors tied to another vertex and the rest free. The two fullness assumptions rule out exactly this possibility.
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::lem::diagonal
+\begin{lemma}\label{lem:row-diagonals}
+Each $J_i^u$ projects onto every $D$. For $D\ne E$ the pair image is full or the graph of a link, and
+\begin{equation}\label{eq:row-diagonals}
+     J_i^u=\{s\in S:p_E(s)=p_D(s)^{\theta_e^u}\text{ for every link }e=(i,D,E)\}.
+\end{equation}
+In particular $N_S(J_i^u)=J_i^u$. The links and their labels can be computed from the given tables.
+\end{lemma}
+
+\begin{proof}
+Fix $i,u,D$. Apply fullness modulo $S$ to the image of $k\in K$ and fullness in \eqref{eq:individual} to $k$ at $D$. As $k$ fixes the row and the vertex, we can adjust $k$ into $K_i^u$ both by an element of $S$ and by an element of $C_D$. Thus
+\begin{equation}\label{eq:two-fullness}
+                   K_i^u S=K,\qquad K_i^u C_D=K .
+\end{equation}
+The second identity maps $K_i^u$ onto $Q_D$. Its normal subgroup $J_i^u$ has image in $\Inn(D)$ because the other factors of $S$ centralize $D$. A trivial image would induce a surjection $K_i^u/J_i^u\simeq K/S\to Q_D$ by the first identity, contrary to Lemma~\ref{lem:maximal-conjugation}(b). The image therefore contains all of $\Inn(D)$ by the proof of that lemma. Since $D$ is centerless, this is full projection on $D$.
+
+Apply Proposition~\ref{prop:diagonals} to the simple direct factors of $S$. No diagonal class contains two simple factors of the same $D$, by the surjectivity just proved. Common classes between the factors of $D$ and those of $E$ therefore give a partial matching. It is invariant under $K_i^u$, which preserves both vertices and normalizes $J_i^u$. By \eqref{eq:two-fullness} its action on the simple factors of $D$ is transitive, and the same holds for $E$. If the matching is nonempty, its two sets of endpoints must be the entire sets. The identifications then give an isomorphism $D\to E$. An empty matching gives the full product. All the links together impose exactly the equalities in the diagonal classes, proving \eqref{eq:row-diagonals}.
+
+If $(a,b)$ normalizes the graph of $\theta:D\to E$, then for every $t\in D$,
+\begin{equation*}
+          (a^\theta)^{-1}t^\theta a^\theta=b^{-1}t^\theta b .
+\end{equation*}
+Thus $b=a^\theta$ since $Z(E)=1$. A normalizer in $S$ has to satisfy every link and hence belongs to $J_i^u$. This includes the case of vertices without links.
+
+Compute the groups in \eqref{eq:row-groups} as kernels and project generators to each pair of vertices. The order distinguishes a graph from the full product. In the graph case lift generators of $D$ within the projected subgroup and read off their unique images in $E$. These maps between products of simple groups act on the domains of Lemma~\ref{lem:joint-conjugation} by the same identifications.
+\end{proof}
+
+For general group actions, carrying the stabilizer of a point to the stabilizer of another need not carry the first point to the second. In our situation we already have a separate correction for each row. The normalizer calculation shows when we can discard every one of them. The following is the right-action form of \citet[Lemma~5.15]{ADS26}.
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::lem::criterion
+\begin{lemma}\label{lem:link-criterion}
+Every $g\in G$ carries the underlying graph for $u$ to that for $v$ by $e\mapsto e^g$, disregarding the isomorphism labels. It belongs to $\cT^{uv}(A)$ precisely when
+\begin{equation}\label{eq:link-criterion}
+                \theta_e^u g_E=g_D\theta_{e^g}^v
+                     \qquad\text{for every }e=(i,D,E).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $s^{(i)}\in S$ with $s^{(i)}g$ passing row $i$, using Lemma~\ref{lem:arrow-images}(b). By \eqref{eq:arrow-laws} and normality of $S$, conjugation by this arrow sends $J_i^u$ into $J_{i^g}^v$, and the inverse arrow gives the reverse inclusion after conjugation back. Thus the arrow carries each pair projection onto its counterpart. Since $S$ fixes the rows and the vertices, this proves the assertion about the underlying graphs. In particular, taking $g=1$ identifies the two edge sets.
+
+Conjugation by $g$ sends a pair on the graph of $\theta_e^u$ to $(t^{g_D},(t^{\theta_e^u})^{g_E})$. By \eqref{eq:row-diagonals} the equations in \eqref{eq:link-criterion} are exactly the assertion that $(J_i^u)^g=J_{i^g}^v$ for every row. A match has this property. Conversely, comparing this equality with the one for $s^{(i)}g$ gives $s^{(i)}\in N_S(J_i^u)=J_i^u$. Removing this source stabilizer leaves $g$ itself passing the row.
+\end{proof}
+\fi
+
+\section{Extending one map}\label{sec:root-tables}
+\ifoutline\else
+On the common graph choose a root $D_0$. Once we know which edges go where, specifying a map at $D_0$ forces a map at the next vertex by \eqref{eq:link-criterion}. The first real test occurs where two paths meet. A path returning to an old vertex is one such meeting, with the path of length zero at that vertex.
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::def::roots
+\begin{definition}\label{def:root-tables}
+Let $\cC$ be the component of $D_0$. Put $g\in V^{uv}_{D_0D_1}$ if $D_0^g=D_1$ and there exist isomorphisms $\phi_D:D\to D^g$ for $D\in\cC$ satisfying
+\begin{equation}\label{eq:root-family}
+    \phi_{D_0}=g_{D_0},\qquad
+    \theta_e^u\phi_E=\phi_D\theta_{e^g}^v\qquad(e=(i,D,E)\text{ in }\cC).
+\end{equation}
+These are the \emph{root tables}. Only the map at $D_0$ is prescribed by conjugation.
+\end{definition}
+
+For example, suppose $g$ fixes the graph pointwise. Around a cycle based at the root let $\Theta^u,\Theta^v$ be the products of the respective labels in traversal order. The root map must satisfy $\Theta^u\phi_{D_0}=\phi_{D_0}\Theta^v$. Even a cycle of length two, using two distinct rows, can impose a nontrivial equation. Figure~\ref{fig:linked-cycle} illustrates the comparison at their common endpoint.
+
+\begin{figure}[htbp]
+ \centering
+ \input{figures/parallel-links}
+ \caption{Two rows link the same vertices. The first edge determines the map at $E$. The second must give the same map. Both comparisons take place on the domain at $E$.}
+ \label{fig:linked-cycle}
+\end{figure}
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::lem::root_tables
+\begin{lemma}\label{lem:root-tables}
+The sets $V^{uv}_{D_0D_1}$ are four transporter tables. Each entry uses at most $|\cD|+1$ applications of Proposition~\ref{prop:short-tables} on subgroups of the joint image of $G_{D_0}/C_{D_0}$ in $P_0\times B_{D_0}$. Their row counts are polynomial in $d,|I|,1+\log|K|$.
+\end{lemma}
+
+\begin{proof}
+If $g,h$ admit extensions $\phi,\psi$ in successive directions, the extension for $gh$ has maps $\phi_D\psi_{D^g}$ by \eqref{eq:root-family}. The identity family works for the identity and the inverse family works for $g^{-1}$. This proves the arrow laws and hence the coset assertion. The extension, when it exists, is unique because a path from the root forces each map. It depends only on the block permutation of $g$ and the root map. In particular, multiplication on the left by $C_{D_0}$ changes neither input.
+
+Find $t$ with $D_0^t=D_1$ or declare the entry empty. We begin with $G_{D_0}t$. Adjoin a loop at each vertex with identity label in both lists, carried to the corresponding loop at its image. Let $\cC_j$ be the ball of radius $j$ about $D_0$. At the beginning of round $j$ the maps on $\cC_j$ are prescribed and the equations for all edges starting at distance less than $j$ hold. For $j=0$ only the root map has been specified. Each edge $e:D\to E$ starting in $\cC_j$ proposes the map
+\begin{equation}\label{eq:proposal}
+                       (\theta_e^u)^{-1}\phi_D\theta_{e^g}^v
+                       \quad\text{on } E .
+\end{equation}
+Require all proposals at the same vertex to agree. The loop at an old vertex proposes the old map itself. The common proposals therefore extend the assignments to $\cC_{j+1}$ and satisfy every equation starting in $\cC_j$. When $\cC_j$ first fills the component, run one last round to check edges within the last sphere.
+
+To impose this condition for every surviving parameter at once, use the domains $Y_D$ in Lemma~\ref{lem:joint-conjugation}. We use the same letters for isomorphisms and the induced bijections. For each edge with tail $D\in\cC_j$ take all pairs $(e,a)$ with $a\in Y_D$. A position of a binary string is an ordered pair of these pairs with a common terminal vertex. Its color in the source is
+\begin{equation}\label{eq:root-color}
+       \mathbf 1\{a^{\theta_e^u}=b^{\theta_f^u}\}
+       \qquad\text{at } \bigl((e,a),(f,b)\bigr).
+\end{equation}
+Use the corresponding ball about $D_1$ and the labels for $v$ in the target. The current maps send $(e,a)$ to $(e^g,a^{\phi_D})$ and hence give a bijection of position sets. For a point $c$ of the common terminal domain take $a,b$ to be its inverse images along $e,f$. Preservation of color one says exactly that the two proposals in \eqref{eq:proposal} agree at $c$. Conversely a common bijection preserves equality and inequality. Faithfulness of the domains now gives equality of the proposed isomorphisms.
+
+It remains to justify the group action used to compare these strings. At each radius, the partial equations are closed under composition and inversion by the same calculation as for the whole component, since the corresponding distances from the roots are preserved. Thus the successful parameters, if any, form a coset $Jt$, now writing $t$ for a surviving representative and $J$ for the subgroup for the source comparison fixing the root. It contains $C_{D_0}$. By uniqueness the partial maps for $J$ act on the source positions, with the action factoring through $J/C_{D_0}$. The assignment for $ht$ is the assignment for $h$ followed by that for $t$.
+
+Compute the maps along paths for the generators and for $t$. Pull the target colors back by the bijection for $t$ and compare with \eqref{eq:root-color} under $J/C_{D_0}$, represented as in \eqref{eq:joint-conjugation}. This is a string instance of Proposition~\ref{prop:short-tables}. On success pull back the subgroup including $C_{D_0}$, lift the representative and multiply it by $t$ on the right. These are precisely the parameters that survive the round, proving the assertion inductively.
+
+There are at most $|I||\cD|^2+|\cD|$ edges including the loops, each contributing at most $3rd\log d$ pairs $(e,a)$, where $r\Le\log|K|$. Squaring their total number bounds the number of positions. There are at most $|\cD|+1$ rounds, and only the rows $\cD$ remain in the resulting root tables.
+\end{proof}
+\fi
+
+\section{Realizing the maps by conjugation}\label{sec:component-repairs}
+\ifoutline\else
+The calculation so far has produced abstract isomorphisms. At the root we can prescribe an actual conjugation by a lift of a quotient element. We still owe a reason why every other map forced by this prescription can be realized by adjusting the same lift. Here the separate row corrections that came for free from the first quotient test have a second use.
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::lem::propagation
+\begin{lemma}\label{lem:root-propagation}
+Fix $g\in G$ and a direction $uv$. Suppose $sg\in V^{uv}_{D_0,D_0^g}$ with $s\in S$. On the component of $D_0$ there is a unique assignment of correction coordinates $p_D(n)$ starting at $p_{D_0}(n)=p_{D_0}(s)$ for which $ng$ satisfies all the link equations there. The assignments on different components are independent.
+\end{lemma}
+
+\begin{proof}
+Use the single-row corrections $s^{(i)}g$ from the proof of Lemma~\ref{lem:link-criterion}. Along $e=(i,D,E)$ set
+\begin{equation}\label{eq:propagate-correction}
+           p_E(n)=\bigl(p_D(n)p_D(s^{(i)})^{-1}\bigr)^{\theta_e^u}p_E(s^{(i)}) .
+\end{equation}
+To check the order of multiplication, $s^{(i)}g$ already carries the graph of $\theta_e^u$ to the required graph. The map $ng$ does so exactly when $n(s^{(i)})^{-1}$ normalizes the source graph in these coordinates. By the calculation in Lemma~\ref{lem:row-diagonals} this says precisely that $p_E(n)p_E(s^{(i)})^{-1}$ is the image of $p_D(n)p_D(s^{(i)})^{-1}$ under $\theta_e^u$.
+
+Take the family in \eqref{eq:root-family} for $sg$ and follow a spanning tree out from the root. At the root conjugation by $ng$ gives the prescribed map, since the other coordinates centralize $D_0$. Whenever it gives the prescribed map at $D$, formula~\eqref{eq:propagate-correction} realizes at $E$ the unique extension along this edge. The coordinate realizing that map is unique since $Z(E)=1$. Thus the conjugations along the tree realize the entire family. Its other edges already satisfy the equations, and neither the path nor the choice of the single-row corrections affects the result. At an isolated root there is nothing further to assign. Coordinates on other components centralize all the vertices just used and leave the block permutation unchanged.
+\end{proof}
+
+% PP Pseudo-Proofs/9_structure/2_links.md#9_structure/2_links::prop::nonabelian
+\begin{proposition}\label{prop:nonabelian-step}
+If $K\ne1$ has trivial solvable radical, a restriction for $A$ can be found with at most one descent to $G/S$, with row set $I$ or $\cD$. Every local application of Proposition~\ref{prop:short-tables} uses a subgroup of one of the joint images in \eqref{eq:joint-conjugation}.
+\end{proposition}
+
+\begin{proof}
+Return immediately on a failure in the image of $A$ by Lemma~\ref{lem:arrow-images}(a). Otherwise construct $U$ by Lemma~\ref{lem:individual-tables}. If $U$ has a cross failure, return by Lemma~\ref{lem:individual-repair}. Only when both comparisons are full do we construct $V$ by Lemma~\ref{lem:root-tables}.
+
+Every match of $A$ belongs to the required root entry at every vertex by Lemma~\ref{lem:link-criterion}, using its actual conjugations for the family. If the image of $V$ modulo $S$ has a cross failure, descend on that comparison and return the lifted restriction. Otherwise fix a coset $Sg$. Choose one root per component and lift the image of $g$ in its root entry by Lemma~\ref{lem:arrow-images}(b). The lift can vary from root to root. Keep only its correction coordinate at the chosen root and apply Lemma~\ref{lem:root-propagation}. Multiplying the corrections on the disjoint components gives a single $ng$ satisfying \eqref{eq:link-criterion} in every row.
+
+For the source stabilizer take $g=1$ and direction $xx$. On each component project $V^{xx}_{D_0D_0}\cap S$ to $D_0$, again calculating the intersection as a kernel. Extend generators of this projection by \eqref{eq:propagate-correction} with identity row corrections and put the identity on other components. Indeed in this case $p_E(n)=p_D(n)^{\theta_e^x}$, so extension is a homomorphism on the allowed root subgroup. Each extended generator is a match. Conversely every homogeneous match projects into this subgroup and is determined on the component by its root. Thus the extensions generate $S\cap\cT^{xx}(A)$. Lemma~\ref{lem:restore-fibers} recovers the full cross comparison.
+
+Each descent is made on a necessary comparison with a known failure, so it returns a restriction and ends this search. The computations of individual and root entries give the asserted groups and leave only the indicated row sets for a descent.
+\end{proof}
+\fi

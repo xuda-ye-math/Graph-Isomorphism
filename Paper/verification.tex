@@ -7,17 +7,67 @@
   \markboth{Formal verification}{}
   \chapter*{Formal verification}\label{note:verification}
 \fi
-The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M4}{fourth Lean milestone (M4)} verifies the single-exponential bound of Theorem~\ref{thm:linear} for deciding isomorphism and finding one isomorphism when it exists. Under the classification hypothesis below, the \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean\#L61}{joint theorem} gives one deterministic bit RAM program and absolute integers $a,b\Ge0$. For all $n,d\Ge0$ the worst-case bit cost of this program satisfies
+The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4}{fourth Lean milestone (M4)} verifies the single-exponential bound of Theorem~\ref{thm:linear} for deciding isomorphism and finding one isomorphism when it exists. Under the classification hypothesis below, the \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean\#L61}{joint theorem} gives one deterministic bit RAM program and absolute integers $a,b\Ge0$. For all $n,d\Ge0$ the worst-case bit cost of this program satisfies
 \begin{equation*}
   T(n,d)\Le 2^{a d}(n+2)^b.
 \end{equation*}
 The program and the two constants are fixed before the graphs, their order $n$, the common degree bound $d$ and the ordering of the adjacency lists are chosen. Only the two graph presentations enter the program.
 
-The sole mathematical hypothesis, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/GITheory/FPT/Classification.lean\#L20}{\texttt{GI.CFSG}}, is the covering direction of the classification. Every finite simple group must be isomorphic to a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six sporadic presentations. The list may have overlaps. The hypothesis makes no separate assertion that every presentation defines a finite simple group.
+The sole mathematical hypothesis, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4/GITheory/FPT/Classification.lean\#L20}{\texttt{GI.CFSG}}, is the covering direction of the classification. Every finite simple group must be isomorphic to a cyclic group of prime order, an alternating group of degree at least five, one of the specified classical or exceptional groups of Lie type, or a group given by one of the twenty-six sporadic presentations. The list may have overlaps. The hypothesis makes no separate assertion that every presentation defines a finite simple group.
 
 The two clauses of the theorem describe the same computation. The first applies to every valid encoding \eqref{eq:input-word} and every common degree bound. The second runs the interpreter on the two lists with $d$ equal to the largest row length $\delta$ in \eqref{eq:working-degree}. The bound includes the input length, transition cost and output length.
 
 The verified output is the initial part of \eqref{eq:graph-output}. On a positive instance it is $1\,P(\sigma)$ for a vertex bijection preserving adjacency in both directions. On a negative instance it is the single bit $0$. The construction of a generating set for each full automorphism group and the sharper time bound of Theorem~\ref{thm:main} remain outside this verification.
+
+\ifpartfive\else
+The distinction also matters for the proof. The formal development gave us a reason to separate quantities that enter the size of a computation from quantities that count its recursive calls. In the present treatment of moving positions, for instance, we count the support on light positions separately from the movement at heavy ones. This distinction leads to the two tests in \eqref{eq:two-movements}. The argument using a single partition in Chapters~\ref{ch:block-comparisons}--\ref{ch:intersection} and the final scalar comparison in Chapter~\ref{ch:degree} belong to the present mathematical proof. They are outside the scope of the archived verification.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{Timeline of results and revisions}
+\markboth{Timeline of results and revisions}{}
+\chapter*{Timeline of results and revisions}\label{note:timeline}
+The dates record preprint submissions and repository updates in 2026. We first submitted our manuscript to GitHub. The dates alone do not establish when the proofs were found.
+
+\medskip
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.13}
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Date & Result or revision\\
+\midrule
+1 November &
+\citet{HJ26} give deterministic bounds $n^{O(\log d)}$ at maximum degree $d\Ge2$ and $n^{O(\log n)}$ in general. We use their string algorithm in Proposition~7.2 of the \href{https://arxiv.org/pdf/2611.01399v2\#page=24}{10 November revision}.\\
+\addlinespace[4pt]
+14 December &
+Our \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/4bf034d7817c1aea6537b0b2294e05ed9259ddf9/Paper/main.pdf}{first manuscript} gives a deterministic classical algorithm with a witness in $2^{O(d)}n^{O(1)}$ bit operations.\\
+\addlinespace[4pt]
+16 December &
+Our \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/50040dcc0284fb032d7931f0fc757a7df9966eab/Paper/main.pdf}{revision} gives $d^{O(\log d)}n^{O(1)}$ and a generating set for each automorphism group in all cases.\\
+\addlinespace[4pt]
+19 December &
+Under \texttt{GI.CFSG}, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4/Logs/README.md}{Lean M4} verifies the single-exponential bound for decision and a witness.\\
+\addlinespace[4pt]
+22 December &
+Anthropic releases Note~178 \citep{Claude178} on the two November bounds. The initial version \href{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000178-graph-isomorphism-n-log-n/tex/refs.tex\#L23}{cites the November preprint}, \href{https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000178-graph-isomorphism-n-log-n/tex/context.tex\#L21}{discusses two shared ideas} and reports an independent derivation with a different recursion.\\
+\addlinespace[3pt]
+& \citet{ADS26} submit a bounded-error quantum decision algorithm with the same degree dependence as our 16 December bound. They report a preliminary draft dated 11 December \citep[p.~9]{ADS26}.\\
+\addlinespace[4pt]
+23 December &
+\citet[Theorem~1.1]{HJSub26} give deterministic $n^{o(\log n)}$ time for general graphs. Their Appendix~Z uses this and our Theorem~\ref{thm:main} for the degree-sensitive decision bound in Section~\ref{sec:previous-approaches}.\\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+\medskip
+
+For decision, a deterministic classical algorithm gives a stronger guarantee than a bounded-error quantum algorithm at the same asymptotic cost. The two accounts differ considerably in scope and length. The first version of \citet{ADS26} has 46 pages, compared with 359 in our \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Paper/main.pdf}{19 December version}. Their Section~5 suggested the simplifications in this revision, especially the search for one restriction, the projections in the affine comparison and the propagation of maps from roots.
+
+\phantomsection
+\addcontentsline{toc}{part}{Data and code availability}
+\section*{Data and code availability}\label{note:availability}
+The \href{https://github.com/xuda-ye-math/Graph-Isomorphism}{project repository} contains the \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Paper}{manuscript sources}, \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Pseudo-Proofs}{proof modules} and \href{https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html}{interactive reader}. The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs}{19 December modules} accompany the dated manuscript above. The \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4}{M4 archive} includes \href{https://github.com/xuda-ye-math/Graph-Isomorphism/blob/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4/README.md\#verification}{reproduction instructions} and the \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/22f5b665fec1e741d6762d219d9b614293ef3d2f/Lean-M4/Logs}{verification logs}. The results require no graph dataset.
+\fi
 
 \ifpartialcopy\else
   \phantomsection

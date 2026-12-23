@@ -1,0 +1,180 @@
+\chapter{A common translation}\label{ch:abelian-layers}
+\ifoutline\else
+Return to the two bits in Section~\ref{sec:projecting-comparisons}. The four possible pairs of changes form the plane $\F_2^2$. Applying the same element to both bits allows precisely the two changes on the diagonal. The sum of the bits vanishes on this diagonal and distinguishes its two cosets. We need only test whether the prescribed change has sum zero.
+
+In a longer list the rows can move and their stabilizers can differ. The diagonal becomes the image of a linear map, and the sum of the bits gives way to a quotient space. We use the affine construction in the proof of \citet[Theorem~A.20]{HJ26} and its application to lists by \citet[Section~5.4]{ADS26}. To use the classical algorithm of Chapter~\ref{ch:vector-transport}, we must realize the linear action by a permutation source. We must also bring the comparison back to the original blocks, since the whole quotient space may involve every row.
+\fi
+
+\section{Independent changes of the rows}\label{sec:row-changes}
+\ifoutline\else
+Suppose now that $K$ in \eqref{eq:current-group} has nontrivial solvable radical. This radical is characteristic in $K$ and hence normal in $G$. Choose inside it a minimal nontrivial normal subgroup $S$ of $G$. By Lemma~\ref{lem:chief-shape}, $S$ is elementary abelian, and its characteristic $p$ is at most $d$ since $G\in\widehat\Gamma_d$. Proposition~\ref{prop:quotient-algorithms} and Lemma~\ref{lem:presentations-maps} give $S$ and its prime-field coordinates. Write $\bar G=G/S$ and $\bar K=K/S$. If the projected cross comparison fails anywhere, return the restriction obtained by a single descent as in Lemma~\ref{lem:arrow-images}(a). In the rest of the construction every element of $\bar G$ passes.
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::def::translations
+\begin{definition}\label{def:row-translations}
+Put $J_i=S\cap A^{xx}_{ii}$. In the space $U$ of \emph{independent corrections} the \emph{common translations} are the image of $\delta$, where
+\begin{equation}\label{eq:common-translations}
+ U=\bigoplus_{i\in I}S/J_i,\qquad
+ \delta:S\longrightarrow U,\quad \sigma\longmapsto(\sigma+J_i)_{i\in I},
+ \qquad W=U/\delta(S).
+\end{equation}
+We use addition in $S$ in vector formulas.
+\end{definition}
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::lem::common
+\begin{lemma}\label{lem:common-translations}
+There are a computable affine action of $\bar G$ on $W$ and a vector $w\in W$ for which
+\begin{equation}\label{eq:common-affine}
+      Sg\cap\cT^{xy}(A)\ne\varnothing
+           \quad\Longleftrightarrow\quad 0^{\bar g}=w,
+           \qquad \bar g=Sg .
+\end{equation}
+If every $\bar g$ satisfies this equation, linear algebra and group lifts recover the full cross answer.
+\end{lemma}
+
+\begin{proof}
+In the action of Lemma~\ref{lem:arrow-symbols} identify $x_i^\sigma$ with $\sigma+J_i$. Given $g\in G$ and $j=i^g$, take $a\in A^{xx}_{ij}\cap Sg$ by Lemma~\ref{lem:arrow-images}(b). Conjugation by $a$ carries $J_i$ onto $J_j$ and agrees with conjugation by $g$ on the abelian group $S$. Since $\sigma g=a(a^{-1}g)(g^{-1}\sigma g)$, the coordinate at $i$ is sent to the coordinate at $j$ by
+\begin{equation}\label{eq:row-affine}
+            \sigma+J_i\longmapsto \sigma^g+(a^{-1}g)+J_j .
+\end{equation}
+A different $a$ changes the offset $a^{-1}g\in S$ by an element of $J_j$. The maps describe the action on the symbol orbits, so they compose and give an affine action on $U$.
+
+An element $\sigma\in S$ acts by translation by $\delta(\sigma)$, and the linear part for $g$ takes $\delta(\sigma)$ to $\delta(\sigma^g)$. Hence the action on $W$ factors through $\bar G$. By the projected identity we can take one representative of $A^{xy}_{ii}\cap S$ for every $i$. Their classes in the respective coordinates give the target $y_*\in U$. Let $w$ be its image in $W$. We can correct $g$ on the right precisely when
+\begin{equation}\label{eq:common-system}
+                     \delta(\sigma)=y_*-0^g\qquad\text{in }U
+\end{equation}
+has a solution, since $0^{g\sigma}=0^g+\delta(\sigma)$. As $gS=Sg$, this proves \eqref{eq:common-affine}.
+
+Use the row lifts in \eqref{eq:row-affine} on generators to compute the matrices and offsets. The identity and generator tests decide whether the comparison is full. In that case solve \eqref{eq:common-system} above the identity and the quotient generators. The kernel of the projection of the source stabilizer is $S\cap\cT^{xx}(A)=\ker\delta$. The conclusion follows from Lemma~\ref{lem:restore-fibers}.
+\end{proof}
+\fi
+
+\section{A permutation source for the moving sum}\label{sec:moving-source}
+\ifoutline\else
+In the linear part of \eqref{eq:row-affine}, $g$ conjugates the value and moves its summand from $i$ to $i^g$. We realize both actions on $|I|$ copies of the paired domain, one per row.
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::lem::moving
+\begin{lemma}\label{lem:moving-source}
+For nonempty $I$ the linear part on $W$ has a permutation source on $2s|I|$ points, where $s$ is the degree of the original faithful action of $H$.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the preimage of $S$ in $\widetilde G$, so $E/R=S$. Write $\Omega$ for the disjoint union of the two original domains. On $I\times\Omega$ let $E^I$ act by independent permutations on the copies of $\Omega$. In addition let $h\in\widetilde G$ act by
+\begin{equation}\label{eq:moving-source}
+                         (i,a)^h=(i^h,a^h).
+\end{equation}
+This gives a copy of $\widetilde G$ since $I$ is nonempty and the paired action is faithful. Let $Y$ be the group generated by this copy and $E^I$. Both $E^I$ and $R^I$ are normal in $Y$, by normality on each copy and the simultaneous permutation of the copies.
+
+Restrict the conjugation action on $E^I/R^I$ to the copy in \eqref{eq:moving-source}. Conjugating an element supported at $i$ moves its support to $i^h$ and conjugates its value by $h$. Thus we have exactly the moving sum $S^I$. Quotient by $\bigoplus_i J_i$ and then by $\delta(S)$ as in \eqref{eq:common-translations}. Both subspaces are invariant at their respective stages by \eqref{eq:row-affine}, and the linear action obtained factors through $\bar G$. All these operations are allowed in Definition~\ref{def:permutation-source}. Only the linear part needs this source.
+\end{proof}
+
+If $I$ is empty, the original comparison is full. Otherwise every subquotient of the linear module just constructed inherits its source. We shall use this observation even when the group acting on the subquotient is presented on a different set of points.
+\fi
+
+\section{Keeping a failed comparison}\label{sec:one-failure}
+\ifoutline\else
+A failure of \eqref{eq:common-affine} gives us a choice that was unavailable in the full transporter calculation of Lemma~\ref{lem:affine-descent}. On finding a failure in a quotient space we may discard the rest of the space. If the quotient test never fails, all the information we need lies in the discarded subspace.
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::lem::failure
+\begin{lemma}\label{lem:simple-failure}
+Assume ordinary transport as in Definition~\ref{def:ordinary-kernel} and suppose that some element fails \eqref{eq:common-affine}. Either we obtain a restriction using at most one relative affine transport over $P_0$, or we obtain a nonzero simple $\F_p\bar G$-module $V$ with representation $\rho$, a cocycle $c$ and a necessary equation
+\begin{equation}\label{eq:failed-cocycle}
+          c(g)=w'\quad(g\in\bar G),\qquad
+          M=\rho(\bar K)\ne1,\qquad
+          c(k)=c_M(\rho(k))\quad(k\in\bar K)
+\end{equation}
+for a cocycle $c_M$ on $M$. A failure remains. All modules inherit the source of Lemma~\ref{lem:moving-source}.
+\end{lemma}
+
+\begin{proof}
+Work over the prime field. While the module is reducible, use Proposition~\ref{prop:module-factors} to find a proper nonzero invariant subspace $X$. Test the image of the affine equation modulo $X$. If it fails somewhere, keep just this quotient equation. If it holds everywhere, the identity puts the target in $X$ and the generators put all offsets there, by the cocycle law. Restrict to $X$. Either way the dimension decreases, all solutions survive and at least one failure remains. We reach a simple module without a change of acting group.
+
+Write the resulting action as $v\mapsto v\rho(g)+c(g)$ for $g\in\bar G$. Compute $Z=\bar K\cap\ker\rho$ as the kernel of the linear action on $\bar K$ by Proposition~\ref{prop:quotient-algorithms}. It is normal in $\bar G$. If $c(Z)\ne0$, Lemma~\ref{lem:translation-kernel} solves this comparison completely by additive corrections. Indeed $c(Z)=V$, so the answer is nonempty. It is proper because some element fails, and its preimage gives a restriction.
+
+If $c(Z)=0$, the affine action descends through $Z$. In particular $c$ on $\bar K$ depends only on its linear image. When $M=1$, the entire action therefore factors through $\bar G/\bar K=P_0$. Apply Proposition~\ref{prop:relative-affine} there and pull the answer back. Otherwise we have \eqref{eq:failed-cocycle}. Passage to invariant subspaces, quotients and acting images with trivial kernel action preserves the stated source throughout.
+\end{proof}
+\fi
+
+\section{Projections from the original blocks}\label{sec:block-projections}
+\ifoutline\else
+The simple module in Lemma~\ref{lem:simple-failure} may be large compared with one block. We shall recover each vector from its projections, one per block. The projections must respect both parts of the affine action, since a trivial linear action can still leave a translation.
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::def::projections
+\begin{definition}\label{def:block-projections}
+Let $M_\alpha$ be the image of $F_\alpha$ under $K_0\to\bar K\xrightarrow{\rho} M$. Put
+\begin{equation}\label{eq:block-subspaces}
+      V_\alpha=V^{M_\alpha},\qquad
+      [V,M_\alpha]=\Span_{\F_p}\{vz-v:v\in V,\ z\in M_\alpha\}.
+\end{equation}
+We call the projection onto $V_\alpha$ along $[V,M_\alpha]$ the \emph{block projection} $\Pi_\alpha$.
+\end{definition}
+
+The groups $M_\alpha$ are normal in $M$. Conjugation by $\rho(g)$ takes $M_\alpha$ to $M_{\alpha^g}$ because the $F_\alpha$ are carried along by the blocks. The next argument, from \citet[Lemma~5.11]{ADS26}, explains why the projection exists even when the characteristic divides $|M_\alpha|$.
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::lem::separate
+\begin{lemma}\label{lem:separate}
+The projections are defined and computable by linear algebra. They satisfy
+\begin{equation}\label{eq:separate}
+  \bigcap_\alpha\ker\Pi_\alpha=0,\qquad
+  \Pi_\alpha\rho(g)=\rho(g)\Pi_{\alpha^g},\qquad
+  c_M(z)\Pi_\alpha=0\quad(z\in M_\alpha).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restriction of a simple module to a normal subgroup is semisimple. Indeed the translates of one simple submodule are simple and together span a nonzero invariant subspace for the whole group. This is the entire module, and a sum of simple submodules is a direct sum of some of them. Apply this observation to $M\trianglelefteq\rho(\bar G)$ and then, on each simple summand, to $M_\alpha\trianglelefteq M$. On a simple $M_\alpha$-summand either the action is trivial or its fixed space is zero and the differences span the summand. The latter assertion follows since their span is a nonzero submodule. Thus
+\begin{equation*}
+                         V=V_\alpha\oplus[V,M_\alpha].
+\end{equation*}
+Generator matrices suffice to compute the two spaces in \eqref{eq:block-subspaces}. For the differences this follows by expanding $v(zz'-1)=vz(z'-1)+v(z-1)$ and using inverses. Conjugation carries both summands to the corresponding ones at $\alpha^g$, giving the middle identity of \eqref{eq:separate}. In particular $\Pi_\alpha$ commutes with $M$.
+
+To see that the projections separate, enumerate the original blocks $\alpha_1,\ldots,\alpha_b$. Start with the preimage $E_0=E$ of $S$ used in Lemma~\ref{lem:moving-source} and put
+\begin{equation}\label{eq:kernel-chain}
+   E_j=E_{j-1}\cap F_{\alpha_j},\qquad
+   [E_{j-1},F_{\alpha_j}]\Le E_j,\qquad E_b=1 .
+\end{equation}
+The commutator inclusion follows from normality in $K_0$, and the last equality from \eqref{eq:block-kernels}. On taking images in $E/R=S$, each successive section of the chain is still centralized by its corresponding $F_{\alpha_j}$. The point of starting \eqref{eq:kernel-chain} on the cover is that no intersection assertion about the images of the $F_\alpha$ is required.
+
+Since $K_0$ fixes the rows, put $U_j=(E_j R/R)^I$ in the moving sum $S^I$. Each simple $M$-summand of $V$ is a simple $K_0$-subquotient $B/C$ of this sum, as $K_0$ maps onto $M$. Consider the induced filtration
+\begin{equation*}
+              \bigl((B\cap U_j)+C\bigr)/C,\qquad 0\Le j\Le b .
+\end{equation*}
+It runs from $B/C$ to zero and has just one nonzero successive quotient by simplicity. If the drop is at $j$, the subgroup $F_{\alpha_j}$ acts trivially on that quotient, since it acts trivially on $U_{j-1}/U_j$. Thus some $M_\alpha$ acts trivially on the given summand. For any $\beta$, the fixed space of $M_\beta$ in this summand is invariant under $M$ and is either the entire summand or zero. Accordingly $\Pi_\beta$ acts there as the identity or zero. Since each summand has at least one identity projection, their direct sum gives the first identity of \eqref{eq:separate}.
+
+Finally take $z\in M_\alpha$ and a minimal normal subgroup $D$ of $M$. If $D\Le M_\alpha$, it fixes $c_M(z)\Pi_\alpha$ by definition. Otherwise $D\cap M_\alpha=1$ and the two normal subgroups commute. For $h\in D$ compare the offsets of $zh$ and $hz$ using \eqref{eq:affine-action}. Commuting the projection with the linear action gives
+\begin{equation*}
+        c_M(z)\Pi_\alpha(h-1)=c_M(h)(z-1)\Pi_\alpha=0 .
+\end{equation*}
+The projection kills the differences, so the last expression vanishes. Thus every minimal normal subgroup fixes the projected offset. Their product $\soc(M)$ is nontrivial and characteristic in $M$, hence normal in $\rho(\bar G)$. By faithfulness its fixed space in the simple module $V$ is zero. This proves the last identity.
+\end{proof}
+\fi
+
+\section{An affine test on one block}\label{sec:affine-block-test}
+\ifoutline\else
+We return to the original blocks as rows. Each carries two vectors in its fixed space. Which group can act on one such space while remembering the movement of all the blocks?
+
+% PP Pseudo-Proofs/10_abelian/1_projections.md#10_abelian/1_projections::prop::abelian
+\begin{proposition}\label{prop:abelian-step}
+Assume ordinary transport as in Definition~\ref{def:ordinary-kernel}. When $K$ has nontrivial solvable radical, a restriction for $A$ can be found with at most one descent to $\bar G=G/S$, on the present rows or on the original blocks. Each relative affine transport uses a subgroup of $P_0$ or of $P_0\times L_\alpha^2$ in prime-field dimension at most $|I|\log|S|$. There are at most $1+4|\cB|^2$ such transports.
+\end{proposition}
+
+\begin{proof}
+The initial comparison modulo $S$ and Lemmas~\ref{lem:common-translations} and~\ref{lem:simple-failure} give the early returns. In the remaining case, for $g\in\bar G$ carrying $\alpha$ to $\beta$ use the map
+\begin{equation}\label{eq:projected-map}
+        V_\alpha\longrightarrow V_\beta,\qquad
+              v\longmapsto v\rho(g)+c(g)\Pi_\beta .
+\end{equation}
+By \eqref{eq:separate} this sends $v\Pi_\alpha$ to $(v\rho(g)+c(g))\Pi_\beta$ for every $v\in V$. The cocycle law gives a right action on the disjoint union of the fixed spaces. Form its four tables for the lists $0$ and $w'\Pi_\alpha$. The cross test asks for $c(g)\Pi_{\alpha^g}=w'\Pi_{\alpha^g}$ on every block. By separation this is equivalent to \eqref{eq:failed-cocycle}, so a failure remains.
+
+For one entry take $t\in\widetilde G$ carrying $\alpha$ to $\beta$, returning the empty set if none exists. Pull the target back using \eqref{eq:projected-map} for the image of $t^{-1}$. On the original cover the map
+\begin{equation}\label{eq:affine-joint}
+    \widetilde G_\alpha\longrightarrow P_0\times L_\alpha^2
+\end{equation}
+has kernel exactly $F_\alpha$. This kernel acts trivially on $V_\alpha$ even for the affine action. Indeed its linear image lies in $M_\alpha$, and its offset projects to zero by \eqref{eq:failed-cocycle} and the last identity of \eqref{eq:separate}.
+
+Read the matrices and offsets on lifts from the image in \eqref{eq:affine-joint}. We need the stabilizer on the original cover because the preimage $E$ of $S$ need not lie in $F_\alpha$, so the joint image need not be a quotient of $\bar G_\alpha$. Both the image and $P_0$ lie in $\widehat\Gamma_d$ by Lemma~\ref{lem:presentations-section}. Restrict the source of Lemma~\ref{lem:moving-source} to the lifted stabilizer and its invariant subspace $V_\alpha$, then pass to the image. The source degree is $2s|I|\Le2N^2$, counting the original degree, rows and matrices in $N$.
+
+Apply Proposition~\ref{prop:relative-affine} on the image. A zero space needs only the block test. Pull back to $\widetilde G_\alpha$, multiply by $t$ on the right and project to $\bar G$. This gives the full entry by \eqref{eq:projected-map}, using at most one transport in dimension at most $\dim U\Le|I|\log|S|$ by \eqref{eq:common-translations}.
+
+Descend once on these tables in $\bar G$. Every match passes and some element fails, so the preimage gives a restriction by Lemma~\ref{lem:arrow-images}.
+\end{proof}
+\fi

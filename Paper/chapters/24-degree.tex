@@ -16,7 +16,7 @@ A \emph{scalar comparison} is a mixed problem as in Definition~\ref{def:mixed-tr
        \mathfrak r&\Ge\max\bigl(\{3,\lambda_u\}\cup\{w_i:i\in\cI\}\bigr).
  \end{aligned}
 \end{equation}
-\phantomsection\label{def:heavy}Call a position \emph{heavy} if $w_i\Ge\lambda_u$ and \emph{light} otherwise. Denote the heavy set by $\cH$. Require $\operatorname{char}E_i=p$ for $i\in\cH$. We ask for the full transporter from $Fx$ to $Fy$ in the actual group $H$.
+\phantomsection\label{def:heavy}Use the heavy set $\cH=\{i:w_i\Ge\lambda_u\}$ and the light set $\cL=\cI\setminus\cH$ of \eqref{eq:weight-split}. Require $\operatorname{char}E_i=p$ at heavy positions. The light fields are arbitrary. We ask for the full transporter from $Fx$ to $Fy$ in the actual group $H$.
 \end{definition}
 
 We keep the explicit data of \eqref{eq:mixed-group}, including the ambient projective action and the commutation on disjoint local supports. In particular $N$ counts all the local group lists and regular domains and the data for the named comparisons in Theorem~\ref{thm:named}. The integer $u$ lets us decide whether a position will be heavy even before we know the exact number of positions. We use the same $u$ on all complements.
@@ -35,19 +35,20 @@ The position image embeds in $S_u$, hence lies in $\Gamma_u$. Definition~\ref{de
 These inequalities include the individual letters. Summing gives the second bound.
 \end{proof}
 
-Put all heavy positions, if any, in one batch. We then compare the spans of the translates under the complementary group. The relations among the heavy positions can wait until we have this span. At first we seek every map between the two spans in the full batch group $M_B$ of Definition~\ref{def:batches}.
+Once we have named the heavy positions, we will use both tests of \eqref{eq:two-movements}. Put all heavy positions in one batch, together with up to $t=12\mathfrak r\lambda_u^2$ light positions. We then compare the spans of the translates under the complementary group. The relations among the heavy positions can wait until we have this span. At first we seek every map between the two spans in the full batch group $M_B$ of Definition~\ref{def:batches}.
 
 % PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::heavy_span
 \begin{lemma}\label{lem:heavy-spans}
-Suppose the heavy positions are fixed individually and have been given separate types. For a nonempty batch $B$ containing $\cH$ and at most $12\mathfrak r$ light positions, the full span coset in \eqref{eq:align-span} can be computed in $2^{O(W+u+\mathfrak r^2)}N^{O(1)}$ bit operations.
+Suppose the heavy positions are fixed individually and have been given separate types. For a nonempty batch $B$ containing $\cH$ and at most $t$ light positions, the full span coset in \eqref{eq:align-span} can be computed in $2^{O(W+u+\mathfrak r^2)}N^{O(1)}$ bit operations.
 \end{lemma}
 \begin{proof}
 Scalars preserve all subspaces. The heavy groups form an independent product in $M_B$. Enumerate the light part, including the permitted permutations on the cut letter sets. By \eqref{eq:linear-order} its log order is at most
 \begin{equation}\label{eq:light-padding}
-    \sum_{i\in B\setminus\cH}\ell_i+12\mathfrak r\log\max(2,k)
-       =O(\mathfrak r\lambda_u^2)=O(\mathfrak r^2+u).
+    \sum_{i\in B\cap\cL}\ell_i+t\log\max(2,k)
+       \Le t(\lambda_u^2+\lambda_u)
+       =O(\mathfrak r\lambda_u^4)=O(\mathfrak r^2+u).
 \end{equation}
-The last estimate uses $2\mathfrak r\lambda_u^2\Le\mathfrak r^2+\lambda_u^4$ and $\lambda_u^4=O(u)$.
+The last estimate uses $2\mathfrak r\lambda_u^4\Le\mathfrak r^2+\lambda_u^8$ and $\lambda_u^8=O(u)$. This is where we use the freedom to spend a term linear in $u$ as well as one quadratic in $\mathfrak r$.
 
 Move the target span back by each of these permutations with its local arrows. Apply Corollary~\ref{cor:named-subspace} to the two spans under the full heavy product, using a trivial solvable factor. All these local fields have characteristic $p$. The parameters in \eqref{eq:iteration-input} are at most $W,\mathfrak r$, respectively. Thus \eqref{eq:named-time} and \eqref{eq:light-padding} give the claimed bound. Append the light representative in each successful branch and merge by Lemma~\ref{lem:presentations-cosets}. This is the full span coset before imposing any of the relations in $H$.
 \end{proof}
@@ -55,91 +56,95 @@ Move the target span back by each of these permutations with its local arrows. A
 \begin{figure}[htbp]
   \centering
   \input{figures/heavy-batch}
-  \caption{The numbers are the weights of ten positions. The four shaded positions are heavy. Underlining selects these four and two light positions for the span comparison. The other four positions form the complement.}
+  \caption{The numbers give the weights. Underlining selects a batch. Only the four shaded positions carry the frame. Every test subgroup fixes the two underlined light positions with their local arrows. The remaining four positions form the complement.}
   \label{fig:heavy-batch}
 \end{figure}
 \fi
 
-\section{Rows on a batch with moving positions}\label{sec:moving-rows}
+\section{Frames on the named positions}\label{sec:moving-rows}
 \ifoutline\else
-A permutation interchanging two summands moves entire spaces. Inside a fixed summand the difference from the identity may have rank one, as in Figure~\ref{fig:shear-frame}. It pays to distinguish these two events when specifying the rows of a table. To stop a local map on a moving summand we may record the image of a point of the regular domain. On a fixed summand it may suffice to record the images of one vector and one linear form.
+The estimate \eqref{eq:light-padding} buys us more than a way to align two spans. It lets us prescribe every light arrow in the batch at once. We can therefore put all the marks of a row on the named positions. To see the distinction, consider the empty row. Every group element fixes it, yet our test for this row will still require the identity on the light part of the batch.
 
 % PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::marks
 \begin{definition}\label{def:moving-marks}
-For a nonempty batch $B$ take $U_B$ from \eqref{eq:batch-spans} and $P_B,s,A_B$ from \eqref{eq:batch-algebra}. Here $A_B=F\,1_{U_B}$. A \emph{marked row} $\xi$ consists of three ordered lists in $B$. Allow all lengths and values subject to the following rules.
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item Choose distinct positions $I$ with $\sum_{i\in I}n_i\Le8\mathfrak r$. For each $i\in I$ mark one point in its regular fiber, or the letter itself if $i$ is a letter.
-\item Outside $I$ mark at most $4\mathfrak r$ vectors or linear forms. Record the position and the choice of space or dual even for a zero entry. Positions in this list may repeat.
-\item Append nothing, at most $1+\lfloor\log|B|\rfloor$ plain position names, or one regular point with its position. Positions used in either earlier list may be used again.
-\end{enumerate}
-The \emph{row stabilizer} $L_\xi\Le P_B$ fixes every recorded position and value. Regular points move by the regular arrows, vectors by the local matrices and linear forms by their duals.
+For a batch $B$ in Lemma~\ref{lem:heavy-spans} take $U_B$ from \eqref{eq:batch-spans} and $P_B,s,A_B$ from \eqref{eq:batch-algebra}. Here $A_B=F\,1_{U_B}$. A \emph{marked row} $\xi$ is a frame of length at most $4\mathfrak r$ on heavy positions. Record position names in order and choose space or dual at each mark. Allow zeros, repetitions and the empty frame.
+
+The \emph{test subgroup} $L_\xi\Le P_B$ fixes all marks of $\xi$ and acts trivially on $B\cap\cL$, including every local arrow. Use the algebras
+\begin{equation*}
+        D_{L_\xi}=\sum_{l\in L_\xi}s(l)A_B,\qquad
+        D_{*,B}=\bigcap_\xi D_{L_\xi}
+\end{equation*}
+in the relaxed entry \eqref{eq:relaxed-entry}.
 \end{definition}
 
-Use these stabilizers in place of the tests in \eqref{eq:batch-intersection}, retaining \eqref{eq:relaxed-entry} for the outer table. Types preserve the costs, the variances and the exclusion in the second list. A map of spans from one batch to another, induced by an allowed group element, consequently identifies the row stabilizers by conjugation. It identifies the row algebras as well, by the lift law \eqref{eq:lift-law}. Thus the composition and inverse argument of Lemma~\ref{lem:relaxation} applies. In particular every exact line transport passes the relaxed tests.
+A label $h$ inducing an allowed map of spans fixes the heavy names, acts on the marks by local matrices and their duals, and carries the light part of the source batch onto the light part of the target batch. Thus it identifies the test subgroups by conjugation. It identifies their algebras as well, by the lift law \eqref{eq:lift-law}. The composition and inverse argument of Lemma~\ref{lem:relaxation} proves compatibility, and every exact line transport passes the relaxed tests. This argument requires equivariance of the test subgroups. It works even when $L_\xi$ is strictly smaller than the stabilizer of $\xi$.
 
 % PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::rows
 \begin{lemma}\label{lem:marked-rows}
-Given the span coset for one branch of a batch pair, its relaxed entry can be computed with $2^{O(\mathfrak r^2)}$ complementary mixed comparisons and $2^{O(k+\mathfrak r^2)}N^{O(1)}$ other bit operations.
+Given the span coset for one branch of a batch pair, its relaxed entry can be computed with $2^{O(u+\mathfrak r^2)}$ complementary mixed comparisons and $2^{O(u+\mathfrak r^2)}N^{O(1)}$ other bit operations.
 \end{lemma}
 \begin{proof}
-The bit length of the first list is at most a constant times
-\begin{equation*}
-      |I|\lambda_u+\sum_{i\in I}\lceil\ell_i\rceil
-        \Le |I|(\lambda_u+1)+\mathfrak r\sum_{i\in I} n_i
-        =O(\mathfrak r^2),
-\end{equation*}
-by \eqref{eq:linear-order} and \eqref{eq:scalar-parameters}. Each vector or form costs $O(\lambda_u+\mathfrak r)$ bits including the position. The last test costs $O(\lambda_u^2+\mathfrak r^2)$ bits. Thus the numbers of rows, prefixes and ordered pairs of either kind are all $2^{O(\mathfrak r^2)}$. We can compute all the orbits, transporters and stabilizers by applying the generators to the marks. The auxiliary vector domains alone take at most $2^{O(\mathfrak r)}N^{O(1)}$ bits.
+In a branch $H_B^\circ h_0$ of \eqref{eq:batch-sign} reject an empty span coset. Otherwise write it as $P_Bg_0$ and put $U=U_B$, $z=y\rho(h_0)^{-1}\rho(g_0)^{-1}$. We can take $c_0=1$ in \eqref{eq:align-span}. Work first in the independent product $P_B\times Y_B$.
 
-Fix a branch $H_B^\circ h_0$ of \eqref{eq:batch-sign}. Reject an empty span coset. Otherwise write the coset as $P_Bg_0$ and put $U=U_B$, $z=y\rho(h_0)^{-1}\rho(g_0)^{-1}$. We can take $c_0=1$ in \eqref{eq:align-span}. For the moment use the independent product $P_B\times Y_B$. As in \eqref{eq:inner-row}, the entry for a row pair $\xi,\eta$ requires
+By Lemma~\ref{lem:frame-generation} there are $2^{O(\mathfrak r^2)}$ frames including all prefixes. To compute $L_\xi$ fix the marks and, in each light position of $B$, the identity point of its regular fiber or the letter itself. The index $[P_B:L_\xi]$ is at most the number of images of the frame times the order of the light part in \eqref{eq:light-padding}. Thus the number of rows together with a choice of coset of their test subgroup is at most $2^{O(u+\mathfrak r^2)}$.
+
+As in \eqref{eq:inner-row}, the entry for a row pair $\xi,\eta$ requires
 \begin{equation}\label{eq:marked-entry}
          \xi^g=\eta,\qquad (xD_{L_\xi})s(g)\rho(v)=zD_{L_\eta},
                     \qquad (g,v)\in P_B\times Y_B .
 \end{equation}
-For fixed $\eta$ enumerate the left cosets $g_1L_\eta$ in $P_B$. There are at most as many cosets as rows, and each determines the source $\xi=\eta^{g_1^{-1}}$. For the entire coset the comparison on the complement is
+Conjugation transports the algebras and complementary lifts commute with them. Transport of a row and its cyclic subspace thus satisfies the rectangle law as in Lemma~\ref{lem:inner-batch}.
+
+Fix the target row $\eta$ and enumerate the left cosets $g_1L_\eta$ in $P_B$. Each determines a source $\xi=\eta^{g_1^{-1}}$ because $L_\eta$ fixes $\eta$. On this coset the second condition of \eqref{eq:marked-entry} becomes
 \begin{equation}\label{eq:marked-call}
                xs(g_1)\rho(v)f=z,\qquad v\in Y_B,\quad
                                     f\in D_{L_\eta}^\times .
 \end{equation}
-Indeed $s(g_1 l)\in s(g_1)D_{L_\eta}^\times$ for $l\in L_\eta$, and this algebra commutes with the complementary lifts. Construct it by closing $A_B$ and the lifts of stabilizer generators under linear combinations and products, using \eqref{eq:lift-law}. By \eqref{eq:cyclic-units}, one mixed call on $U$ with the ambient complement $\widehat Y_B$ gives all possible $v$. Pair the result with $g_1L_\eta=L_\xi g_1$ and store the entry. These are all the calls. The entries in \eqref{eq:marked-entry} satisfy the rectangle law by composition on the row labels and the cyclic spaces, exactly as in Lemma~\ref{lem:inner-batch}.
-
-The table could have many more rows than positions. We describe how to impose all its tests without an exponential dependence on the number of rows. Separate by the lengths of the lists, the choice in the third list and the ordered choices of space or dual. Each such pattern is invariant. Within a pattern store for each pair of prefixes the coset carrying the first prefix to the second and satisfying \eqref{eq:marked-entry} for every complete row extending the first. Compute from longer prefixes to shorter ones. Complete prefixes have their stored entries.
-
-At an internal pair first require the indicated transport of prefixes. This sends the permissible next positions bijectively onto the corresponding target positions. The remaining dimension allowance, the used names of the first list and all exclusions are preserved. We may allow a prefix with no completion, on which there is no further test. For a proposed image $j$ of a single next position $i$, try each allowed local arrow $i\to j$ by prescribing the image of a regular point. It determines the images of \emph{every} possible next value at $i$. For this one arrow intersect the stored answers for all those extensions, then merge the successful pieces over the arrows. There are at most $|G_i|$ choices and at most $|G_i|+2^{w_i+1}+1$ values to scan for any choice. At a letter the group is trivial.
-
-Halve the set of allowed source positions and try all subsets of the required size as images of the first half. Intersect the answers on the two halves and merge over the images. More explicitly, a state with subsets $D,D'$ requires the prefix transport, the image $D\mapsto D'$ and the extension conditions at every position of $D$. These conditions are closed under the product of a match, an inverse match and a match. Indeed the first carries all values above $D$ bijectively to those above $D'$, the inverse returns them to those above $D$, and the last carries them forward again. The rectangle law applies at the completed rows. Hence every nonempty union we merge is a coset. There are $2^{O(k)}$ subset pairs per prefix pair, and each uses at most $2^{O(k+\mathfrak r^2)}$ operations up to polynomial factors. Subset images are found by orbit search. Intersections, including those over patterns, use Lemma~\ref{lem:position-intersection} on the original regular and letter domains. All prefixes are computed once.
-
-For a surviving $(g,v)$ the complementary translates of $xs(g)\rho(v)$ span $U$. The units supplied by \eqref{eq:marked-entry} all commute with the complementary matrices and give the same value $z$ on this vector, so they agree on $U$ by \eqref{eq:common-coefficient}. Every target row occurs. Thus both the common matrix and its inverse lie in every target row algebra. Conversely a unit in their intersection which solves the aligned equation serves for all rows. If $Q$ is the independent answer, restore the branch as
+Indeed \eqref{eq:cyclic-units} converts the subspace equality to a unit condition, and \eqref{eq:one-test-coset} makes it independent of the representative. Construct the algebra by closing $A_B$ and the lifts of test subgroup generators and their inverses under linear combinations and products. Make one mixed call on $U$ with ambient complement $\widehat Y_B$. A nonempty answer $A v_0$ supplies the piece
 \begin{equation*}
-                      \bigl((Qg_0)\cap H_B^\circ\bigr)h_0,
+        (g_1L_\eta)\times(A v_0)=(L_\xi\times A)(g_1,v_0).
 \end{equation*}
-by \eqref{eq:restore-inner}. This imposes all the original relations and completes the cost calculation.
+Different choices of light arrows can give the same ordered row pair. Merge \emph{all} its pieces by Lemma~\ref{lem:presentations-cosets}, using the rectangle law just proved. This finishes the complementary calls.
+
+It remains to impose all the entries together. Fix the ordered names and the choice of space or dual at every mark. These data are invariant. For each pair of prefixes of the same length store the set of pairs $(g,v)$ carrying the first prefix to the second and satisfying \eqref{eq:marked-entry} for every complete row extending the first. At full length these are the entries already computed. At a shorter pair impose the prefix images by point constraints. The next position $i$ is already known. Try each of its local matrices by prescribing the image of the identity point of its regular fiber. The matrix supplies a bijection of the next values, using the dual action for a linear form. For each possible value intersect with the stored answer for that extension and its prescribed image.
+
+Merge the successes over the matrices. Indeed, for a product of a match, an inverse match and a match at the prefix pair, any complete extension follows these same three prefix images. The rectangle law at full length proves closure under this product. Thus each nonempty prefix answer is a coset. Intersect the empty-prefix answers over all choices of names and spaces. There are $2^{O(\mathfrak r^2)}$ prefix pairs in total, at most $2^{\mathfrak r^2}$ matrices per next name and at most $2^{\mathfrak r}$ values per matrix. Compute each prefix pair only once and use Lemma~\ref{lem:position-intersection} on the original $k\Le u$ positions for the intersections.
+
+For a surviving $(g,v)$ the complementary translates of $xs(g)\rho(v)$ span $U$. The units supplied by \eqref{eq:marked-entry} all commute with the complementary matrices and give the same value $z$ on this vector, so they agree on $U$ by \eqref{eq:common-coefficient}. Every target row occurs. Thus both the common matrix and its inverse lie in every target row algebra. Conversely a unit of their intersection solving the aligned equation serves for all rows. If $Q$ is the independent answer, return
+\begin{equation*}
+                      \bigl((Qg_0)\cap H_B^\circ\bigr)h_0
+\end{equation*}
+by \eqref{eq:restore-inner}. The intersection restores exactly the original relations between the batch and its complement.
 \end{proof}
 \fi
 
 \section{Recovering the line transporter}\label{sec:scalar-transport}
 \ifoutline\else
-The test on a single row allows a correction on the whole span. To remove the correction we will find, for each eligible subgroup, one row whose stabilizer commutes with it. The last few marks of Definition~\ref{def:moving-marks} will allow us to apply the separation argument of Chapter~\ref{ch:tables}.
+The correction on each span is still an arbitrary unit of an intersection of algebras. At this outer comparison the original algebra consists of scalars. This gives us a short way to remove the correction. We will find one test algebra that both contains the lifts of a given perfect subgroup and commutes with them.
 
 % PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::detect
 \begin{lemma}\label{lem:covering-batch}
 Let $Sz$ be a nonempty simultaneous answer for the relaxed entries using the marked rows. If an eligible $Y\Le S$ in Definition~\ref{def:induced-movement} is supported in a batch $B$ of this table, then $Y$ stabilizes $Fx$.
 \end{lemma}
 \begin{proof}
-Every $a\in S$ satisfies the relaxed source-to-source conditions, since $a=(az)z^{-1}$. Each element of $Y$ acts trivially off $B$ and preserves each cut letter set. Its sign on the batch part is trivial since the sign gives a character of the perfect group $Y$. Thus $Y\Le M_B$, even for a cut with a discarded short complement. The span condition gives $Y\Le P_B$. By the argument of \eqref{eq:cyclic-fix}, for each $a\in Y$ there is $f\in D_{*,B}^\times$ with
-\begin{equation*}
-                          x s(a) f=x .
-\end{equation*}
-Indeed $s(a)$ normalizes the intersection, and a scalar can be included in $f$. Both factors commute with the ambient complement, whose translates of $x$ span $U_B$. Hence $s(a)=f^{-1}$ on $U_B$. In particular all $s(Y)$ belong to every row algebra.
+Every $a\in S$ satisfies the relaxed source-to-source conditions, since $a=(az)z^{-1}$. Each element of $Y$ acts trivially off $B$ and preserves each cut letter set. Its sign on each batch piece is trivial since the sign gives a character of the perfect group $Y$. Thus $Y\Le M_B$, even for a cut with a discarded short complement. The span condition gives $Y\Le P_B$. By the argument of \eqref{eq:cyclic-fix}, for each $a\in Y$ there is $f\in D_{*,B}^\times$ with $x s(a)f=x$. Indeed $s(a)$ normalizes the intersection, and a scalar can be included in $f$. Both factors commute with the ambient complement, whose translates of $x$ span $U_B$. Hence $s(a)=f^{-1}$ on $U_B$. In particular all $s(Y)$ belong to every row algebra.
 
-Choose $I=\cM(Y)$ in the first list and mark a regular point at each such position. In the second list, at each other position record bases of $[V_i,Y]$ and of the annihilator of $V_i^Y$. These are permitted by the two bounds in \eqref{eq:two-movements} and the definition \eqref{eq:movement}. Use the empty last test and let $L$ be the stabilizer of this row in $P_B$. It is trivial on the moved positions. At each remaining position where $Y$ acts nontrivially, $L$ fixes the name. For $a\in Y$, $l\in L$ the primal and dual marks give
+On the heavy positions mark bases of $[V_i,Y]$ and of the annihilator of $V_i^Y$. The first bound of \eqref{eq:two-movements} permits this frame. Let $L$ be its test subgroup. For $a\in Y$ and $l\in L$ the primal and dual marks give
 \begin{equation*}
       V_i(a_i-1)\subseteq V_i^{\langle l_i\rangle},\qquad
       V_i(l_i-1)\subseteq V_i^Y .
 \end{equation*}
-Both products of the differences vanish as in Lemma~\ref{lem:frame-separation}. The unmarked positions can move among themselves, but $Y$ is trivial there. Consequently $[Y,L]=1$.
+Thus both products of the differences vanish as in Lemma~\ref{lem:frame-separation}. On the light part of $B$ the entire action of $L$ is trivial. Consequently $[Y,L]=1$.
 
-Let $\cL$ consist of the subgroups obtained by varying the last test with these first two lists fixed. This includes $L$. Suppose a subgroup of $L$ maps onto a nonabelian simple group. If the map kills the kernel on positions, apply \eqref{eq:short-points} in the position image. At most $1+\lfloor\log |B|\rfloor$ plain names make the image proper. Otherwise use the second case in the proof of Lemma~\ref{lem:slot-points}. Fixing a single regular point forces the local arrow to be trivial at the required position. These are precisely the alternatives needed for $\cL$ in Lemma~\ref{lem:perfect-orbit}. Apply Proposition~\ref{prop:algebra-separation} with $\Pi=P_B$ and perfect group $Y$. By \eqref{eq:algebra-separation} all $s(Y)$ lie in $A_B^\times$. Here these are scalars on $U_B$, which contains $x$.
+For fixed $l\in L$, the defect in \eqref{eq:lift-law} is scalar, so
+\begin{equation*}
+                 s(l)^{-1}s(a)s(l)=\chi_l(a)s(a),\qquad
+                 \chi_l(a)\in F^\times .
+\end{equation*}
+Substitute $s(a_1)s(a_2)$ in this identity. The scalar relating the product to $s(a_1a_2)$ cancels on the two sides, so $\chi_l$ is a homomorphism. Perfection of $Y$ makes it trivial. Thus $s(Y)$ centralizes the span $D_L$ of the $s(l)$, and we have already proved $s(Y)\subseteq D_L$. Its matrices commute with one another. The image of $Y$ in $\PGL(U_B)$ is both abelian and perfect, hence trivial. Since $x\in U_B$, the group $Y$ fixes $Fx$.
 \end{proof}
+
+This use of scalar defects is confined to the outer comparison. The commuting algebras in \eqref{eq:marked-call} can be nonscalar, which is why we retained the full mixed problem on the complement.
 
 % PP Pseudo-Proofs/6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::thm::scalar
 \begin{theorem}\label{thm:scalar}
@@ -153,14 +158,14 @@ Handle zero vectors or an empty position set directly. Find the orbit under $H$ 
 
 Otherwise use the invariant family of batches
 \begin{equation}\label{eq:heavy-batches}
-           B=\cH\cup I,\qquad I\subseteq\cI\setminus\cH,\quad
-                                          |I|\Le12\mathfrak r .
+           B=\cH\cup I,\qquad I\subseteq\cL,\qquad
+                 |I|\Le t=12\mathfrak r\lambda_u^2 .
 \end{equation}
 Include $I=\varnothing$. Figure~\ref{fig:heavy-batch} illustrates a choice with $|I|=2$. For every ordered pair in the same orbit take all the branches of Lemma~\ref{lem:batch-products}, retaining the signs and freezing the short complements as there. By \eqref{eq:batch-sign} at most $2^{2k}48^k$ branches occur over all pairs. Apply Lemmas~\ref{lem:heavy-spans} and~\ref{lem:marked-rows}. Every complementary call in \eqref{eq:marked-call} has only light positions. It uses the restricted matrices on a subspace of the original module and a basis of a commuting algebra on this subspace. Lemma~\ref{lem:light-only} applies with the original $u$, and on the empty complement only a unit test is required. Compress the generators on the original domains. The input lengths of these calls are bounded by a fixed polynomial in $N$.
 
-The outer entries satisfy the rectangle law and include all exact answers. Solve the resulting subset table by Lemma~\ref{lem:subset-rows}, with Lemma~\ref{lem:position-intersection} for the intersections. Write any nonempty result as $Sz$. Every eligible perfect subgroup of $S$ is supported on at most $12\mathfrak r$ positions by Lemma~\ref{lem:moving-join}. Its support lies in one of \eqref{eq:heavy-batches}, so Lemma~\ref{lem:covering-batch} makes the normal join $K$ of all these subgroups stabilize $Fx$.
+The outer entries satisfy the rectangle law and include all exact answers. Solve the resulting subset table by Lemma~\ref{lem:subset-rows}, with Lemma~\ref{lem:position-intersection} for the intersections. Write any nonempty result as $Sz$. By \eqref{eq:two-movements} an eligible perfect subgroup of $S$ uses at most $t$ light positions. Every batch contains all heavy positions. Thus one of the batches in \eqref{eq:heavy-batches} contains its entire support, so Lemma~\ref{lem:covering-batch} makes the normal join $K$ of all these subgroups stabilize $Fx$.
 
-By Proposition~\ref{prop:linear-index} construct $K$ and the solvable subgroup $J_0$ of \eqref{eq:linear-solvable}. For each branch $KJ_0rz$ compare under $J_0$ the two lines
+By Proposition~\ref{prop:linear-index} construct $K$ and the solvable subgroup $J_0$ of \eqref{eq:linear-solvable}. Enumerate the right cosets $KJ_0r$ in $S$ by generator search. In each branch $KJ_0rz$ compare under $J_0$ the two lines
 \begin{equation*}
                      Fx\quad\text{and}\quad(Fy)\rho(rz)^{-1}.
 \end{equation*}
@@ -314,7 +319,7 @@ Let $L\Le S_v$ and $D\trianglelefteq L$ be given by generators, with quotient ma
 Here $B$ is the total input length in bits, including the generators, their images on $\Lambda$ and the given cosets, table or strings. Take $\Lambda=\varnothing$ for intersection. A nonempty answer $Kz$ is given by a lift of $z$ and at most $(v+1)^2$ generators of $\pi^{-1}(K)$. For strings $K$ is the full source stabilizer.
 \end{corollary}
 \begin{proof}
-Apply Proposition~\ref{prop:all-quotients} with Theorem~\ref{thm:sharp-ordinary} and $\nu=2$ from Proposition~\ref{prop:string-exponents}. Proposition~\ref{prop:structural-source} and \eqref{eq:direct-source} supply the sources. For strings $a,b$, use Lemma~\ref{lem:presentations-sift} to form $T_{ij}=\{g\in G:i^g=j\}$ in polynomial time when $a(i)=b(j)$, leaving all other entries empty. Equality of colors gives the rectangle law. If $a^z=b$, then $hz$ solves the table exactly when $a^h=a$. Apply Lemma~\ref{lem:realization} once to the whole calculation.
+Apply Proposition~\ref{prop:all-quotients} with Theorem~\ref{thm:sharp-ordinary} and $\nu=2$ from Proposition~\ref{prop:string-exponents}. Lemmas~\ref{lem:moving-source} and~\ref{lem:paired-source} supply the permutation sources for the moving rows and the elementary abelian chief factors, respectively. For strings $a,b$, use Lemma~\ref{lem:presentations-sift} to form $T_{ij}=\{g\in G:i^g=j\}$ in polynomial time when $a(i)=b(j)$, leaving all other entries empty. Equality of colors gives the rectangle law. If $a^z=b$, then $hz$ solves the table exactly when $a^h=a$. Apply Lemma~\ref{lem:realization} once to the whole calculation.
 \end{proof}
 \fi
 

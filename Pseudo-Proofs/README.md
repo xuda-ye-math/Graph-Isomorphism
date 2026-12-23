@@ -2,7 +2,7 @@
 
 **Xuda Ye, Deming Chu and Guang Lin**
 
-Given two simple undirected graphs $G,H$ of order $n$, how much remains to be learned after finding one isomorphism? Every other match is obtained by composing it with an automorphism. The [main theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives a deterministic algorithm that returns **generators of both full automorphism groups**, even when the two graphs are not isomorphic. It also gives the decision bit and, on success, one isomorphism. For maximum degree at most $d$ its worst-case bit cost is
+Given two simple undirected graphs $G,H$ of order $n$, how much remains to be learned after finding one isomorphism? Every other match is obtained by composing it with an automorphism. The [main theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives a deterministic algorithm that returns **a generating set for each full automorphism group**, even when the two graphs are not isomorphic. It also gives the decision bit and, on success, one isomorphism. For maximum degree at most $d$ its worst-case bit cost is
 
 $$
              T(n,d)\le C\,2^{a\lceil\log(d+2)\rceil^2}(n+2)^b
@@ -11,9 +11,9 @@ $$
 
 For $n\ge2$ and $d\ge1$ the equivalent bound is $d^{O(\log d)}n^{O(1)}$. The constants are absolute. The program measures the degree from the adjacency lists and accepts disconnected graphs. The [polynomial range](12_graph/1_main.md#12_graph/1_main::cor::window) includes $\log(d+2)=O(\sqrt{\log(n+2)})$.
 
-[Interactive proof](dependencies.html) · [Reading order](#reading-order) · [File overview](#file-overview) · [Dependencies](#dependencies) · [Sources](references.md)
+[Proof reader](dependencies.html) · [Interactive graph](dependencies.html?graph=1) · [Reading order](#reading-order) · [File overview](#file-overview) · [Dependencies](#dependencies) · [Sources](references.md)
 
-The [paper](../Paper/main.pdf) and this outline give the same three bounds and the same output. Theorem 1 is [stated on p. 2](../Paper/main.pdf#page=13) and [proved on p. 315](../Paper/main.pdf#page=326). The [reading guide](../Paper/README.md) follows the 24 chapters of the paper.
+The [paper](../Paper/main.pdf) and this outline give the same three bounds and the same output. Theorem 1 is [stated on p. 2](../Paper/main.pdf#page=13) and [proved on p. 277](../Paper/main.pdf#page=288). Both proofs use [one restriction at a time](../Paper/main.pdf#page=138), a [single cut in the block trees](../Paper/main.pdf#page=162) and [separate tests on heavy and light positions](../Paper/main.pdf#page=239). The LaTeX source comments give the corresponding outline entries.
 
 ## Three bounds from the same reduction
 
@@ -46,19 +46,27 @@ The five stars of pairs containing a specified letter are exactly the independen
 
 The maps induced by $(0\,1)$ and $(0\,1\,2\,3\,4)$ generate the group, since conjugating the transposition by powers of the cycle supplies the adjacent transpositions. A root stabilizer has order $2!\,3!=12$, and there are ten possible root images. One map between two drawings therefore represents all 120 isomorphisms with these generators. On the second drawing use $\sigma^{-1}g\sigma$ for each source generator $g$.
 
+## One restriction at a time
+
+Suppose two cosets agree on the block permutation. A pair of elements with this property can still disagree inside a block. The [four tables](8_restriction/1_tables.md#8_restriction/1_tables::def::arrows) record all comparisons between the two lists of block bijections. A search can stop as soon as it finds one proper coset containing every possible answer. We [restart](8_restriction/1_tables.md#8_restriction/1_tables::prop::restart) inside that coset, preserving the relation between the two elements. Each restart at least halves the order of the group of pairs.
+
+Inside one search we pass to a quotient only when we have a failing element there. Otherwise every row can be repaired separately. For a product of nonabelian simple groups, [propagation from a root](9_structure/2_links.md#9_structure/2_links::lem::propagation) decides which repairs agree along all links. For an elementary abelian layer, [projection to fixed spaces](10_abelian/1_projections.md#10_abelian/1_projections::def::projections) tests for a common translation. The search has a single chain of quotient calls. The number of restarts and the length of a chain multiply just once.
+
+This argument adapts ideas from [Arunachalam, Dutt and Schatzki, Section 5](references.md#references::ref::ADS), including the affine construction they trace to [Hajiaghayi and JafariRaviz](references.md#references::ref::HJ). All actions and costs here are classical. The [local reduction](11_bounds/1_local.md#11_bounds/1_local::prop::localization) uses the deterministic table and vector algorithms in Chapters 4 and 7.
+
 ## How to check the bound
 
 1. **Count the questions.** A large explicit group list can be used locally. Sending a new recursive question for each element could change the exponent. The [coset tree](4_tables/3_chains.md#4_tables/3_chains::thm::chain) has polynomially many leaves in the number of rows. At each star [table matching](4_tables/4_match.md#4_tables/4_match::thm::tables) uses the actual permutation image. This distinction matters when a star has more than $d$ children.
-2. **Trace each source.** The [structural reduction](11_bounds/2_reduction.md#11_bounds/2_reduction::prop::origin) and [small-order calculation](11_bounds/3_small.md#11_bounds/3_small::thm::small) each supply a permutation source. The [source estimate](7_vectors/4_sources.md#7_vectors/4_sources::thm::cost) counts the slots in the original module before forming any tensor power.
-3. **Keep the action on the actual subgroup.** The [movement estimate](5_positions/7_movement.md#5_positions/7_movement::thm::simultaneous) and [supplement index](5_positions/8_supplement.md#5_positions/8_supplement::thm::supplement_index) limit the cost after the frame tests. Follow the [two representations](5_positions/15_actions.md#5_positions/15_actions::thm::two) and [iteration](5_positions/16_iteration.md#5_positions/16_iteration::thm::named_transport) to see why the input polynomial does not get raised to a new power at each level.
+2. **Trace each source.** Both [moving rows](10_abelian/1_projections.md#10_abelian/1_projections::lem::moving) and [pairs over a chief factor](11_bounds/3_small.md#11_bounds/3_small::lem::paired_source) supply a permutation source. The [source estimate](7_vectors/4_sources.md#7_vectors/4_sources::thm::cost) counts the slots in the original module before forming any tensor power.
+3. **Use the same subgroup on both sides.** The [movement estimate](5_positions/7_movement.md#5_positions/7_movement::thm::simultaneous) counts commuting blocks with their multiplicities. The [index bound](5_positions/8_supplement.md#5_positions/8_supplement::thm::supplement_index) measures the same perfect lifts on heavy and light positions. Follow the [two representations](5_positions/15_actions.md#5_positions/15_actions::thm::two) and [iteration](5_positions/16_iteration.md#5_positions/16_iteration::thm::named_transport) for the cost of handling the fixed names.
 4. **Restore the scalars.** The [rational lines](3_algebra/8_orthogonal.md#3_algebra/8_orthogonal::cor::fourth) refine the fourth tensor power into [coordinates](7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::refined). One [scalar layer](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::thm::scalar) names the heavy positions. Pull the entire answer back before requiring equality of the [coordinate vectors](7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::coordinate). After the table match, test equality again in the [original vector space](7_vectors/5_entries.md#7_vectors/5_entries::prop::leaf).
-5. **Sum the work.** The [two structural reductions](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::candidates) use the degrees of the compressed covers for their call counts. In the [faithful recurrence](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful), the log counts along a branch have a geometric sum. Multiply the number of visits by the maximum local cost only after this sum.
+5. **Sum the work.** The [cut at $s^{2/3}$](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::cut) balances the local degree against the [square of the log order](11_bounds/3_small.md#11_bounds/3_small::thm::small) of the action on blocks, up to powers of $d$ and $\log(s+2)$. In the [faithful recurrence](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful), only the logarithms of the call counts enter the geometric sum along a branch. Multiply by the maximum local cost after bounding all visits.
 
-**Choosing a route in the graph.** In the statement view open [enumeration](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Afirst), [single-exponential time](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Alinear) or [the main bound](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain) and select **Prerequisites**. The three views use the same [criterion for coordinates](7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::projections). Only the third calls for a refinement.
+**Choosing a route in the graph.** In the statement view open [enumeration](dependencies.html?graph=1#12_graph%2F1_main%3A%3Athm%3A%3Afirst), [single-exponential time](dependencies.html?graph=1#12_graph%2F1_main%3A%3Athm%3A%3Alinear) or [the main bound](dependencies.html?graph=1#12_graph%2F1_main%3A%3Athm%3A%3Amain) and select **Prerequisites**. The three views use the same [criterion for coordinates](7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::projections). Only the third calls for a refinement.
 
 **String algorithms.** For the first two bounds the [cubic string bound](2_groups/1_presentations.md#2_groups/1_presentations::cor::cubic_strings) uses [Babai](references.md#references::ref::Babai) with the cubic logarithmic estimate of [Helfgott](references.md#references::ref::Helfgott). The last uses the [squared logarithm](2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings) for arbitrary permutation groups from [Hajiaghayi and JafariRaviz, version 2](references.md#references::ref::HJ). In particular the routine must supply generators for the full color stabilizer. Their bounded-degree graph theorem enters only the comparison in [12·1](12_graph/1_main.md#12_graph/1_main::cor::window).
 
-The arguments on classical graph isomorphism draw on the Pharos research material. The numbered files give the proofs and identify the external inputs. All logarithms are binary.
+The numbered files give the proofs and identify the external inputs. All logarithms are binary.
 
 ## Notation
 
@@ -74,7 +82,9 @@ All actions on the graph and on the transport cosets are on the right. The group
 | $\operatorname{mov}_{\mathcal I}(Y),\ K^{\mathrm{lin}}_{\mathfrak r}(S)$ | Sum of the dimensions of the difference spaces and the codimensions of the fixed spaces, and the group generated by [perfect subgroups of movement at most $4\mathfrak r$](5_positions/5_frames.md#5_positions/5_frames::def::linear_positions). |
 | $\Sigma,\ \rho_*$ | Sum of log minimum indices on the original slots and the first cutoff for [retaining letters](7_vectors/3_coordinates.md#7_vectors/3_coordinates::def::profile). |
 | $s,\ v,\ \mathsf R_{d,\mathsf F}(s)$ | Current faithful degree, proposed child degree and [recursive cost](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful) for the chosen ordinary routine. Recurse when $s>d$ and $v^4\le s^3$. |
-| $\varpi(T),\ \tau(G),\ \beta(G)$ | A [height price](8_height/1_prices.md#8_height/1_prices::def::price), an [additive mass](2_groups/4_mass.md#2_groups/4_mass::def::mass) and a [product of nonabelian factor orders](2_groups/1_presentations.md#2_groups/1_presentations::def::parameters). |
+| $P,\ L_\alpha,\ \widetilde G$ | Block image, action within a block and [group of pairs](8_restriction/1_tables.md#8_restriction/1_tables::def::cover) with the same block permutation. |
+| $g_H(Y),\ a_L(Y)$ | [Movement on the heavy positions and support size on the light positions](5_positions/5_frames.md#5_positions/5_frames::def::induced). |
+| $\tau(G),\ \beta(G)$ | [Additive mass](2_groups/4_mass.md#2_groups/4_mass::def::mass) and [product of nonabelian factor orders](2_groups/1_presentations.md#2_groups/1_presentations::def::parameters). |
 | $u_\star,\ \lambda_\star$ | Bound on the position count and the cutoff for [light positions](7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::reduce) in the refined construction. |
 | $W_c,\ U_c$ | Inherited total width and the decreasing [quadratic weight](5_positions/16_iteration.md#5_positions/16_iteration::def::iteration) in the two representations. |
 
@@ -84,10 +94,10 @@ Read [12·1](12_graph/1_main.md) first for the graph problem, then follow the fi
 
 - **1·1–2·5** specify the computation, the quotient and table operations, and compact actions.
 - **3·1–3·4** develop the algebraic and affine reductions. **3·5–3·8** handle representations in a different characteristic. **4·1–4·4** control the number of table requests.
-- **5·1–5·4** develop the batch comparison. **5·5–5·8** detect perfect groups of small movement. **5·9–5·16** solve transport on fixed matrix positions.
+- **5·1–5·4** develop the batch comparison. **5·5–5·8** detect perfect groups using frames and light support. **5·9–5·16** solve transport on fixed matrix positions.
 - **6·1–6·18** give the single-exponential subspace algorithm. **6·19–6·20** give the mixed and scalar comparisons.
-- **7·1–7·6** build the ordinary and affine vector algorithms. **8·1–8·3** establish the height estimates. **9·1–10·3** perform the structural reductions.
-- **11·1–11·4** close the recursion. **12·1** specializes the bound to graphs and recovers all the groups.
+- **7·1–7·6** build the ordinary and affine vector algorithms. **8·1** reduces intersection to one restriction. **9·1–9·2** and **10·1** give the nonabelian and abelian steps.
+- **11·1–11·4** balance the two degree estimates and close the recursion. **12·1** specializes the bound to graphs and recovers both groups.
 
 **A shorter route to FPT.** Start with [enumeration](5_positions/4_ordinary.md#5_positions/4_ordinary::lem::elementary_span) and [mixed batches](6_auxiliary/19_light.md#6_auxiliary/19_light::prop::mixed). Use the [first restriction](7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::initial) and [width sum](7_vectors/4_sources.md#7_vectors/4_sources::lem::width_sum) in [ordinary transport](7_vectors/5_entries.md#7_vectors/5_entries::prop::entries). Keep the alternating quotients and the coset tree. This proof can skip **3·5–3·8**, **5·5–5·16**, **6·1–6·18**, **6·20** and the refinement in **7·3**. The second bound adds **6·1–6·18**. The final bound uses both the refined coordinates and the fixed-position algorithm.
 
@@ -95,7 +105,7 @@ Read [12·1](12_graph/1_main.md) first for the graph problem, then follow the fi
 
 | ID | File | Role | Key tags |
 |:--|:--|:--|:--|
-| R | [references](references.md) | Locate the external statements and the versions used here. | [`ref::LM`](references.md#references::ref::LM), [`ref::HJ`](references.md#references::ref::HJ), [`ref::AB`](references.md#references::ref::AB), [`ref::HLM`](references.md#references::ref::HLM), [`ref::Collins`](references.md#references::ref::Collins), [`ref::Nguyen`](references.md#references::ref::Nguyen) |
+| R | [references](references.md) | Locate the external statements and the versions used here. | [`ref::HJ`](references.md#references::ref::HJ), [`ref::ADS`](references.md#references::ref::ADS), [`ref::Babai`](references.md#references::ref::Babai), [`ref::Helfgott`](references.md#references::ref::Helfgott), [`ref::KL`](references.md#references::ref::KL), [`ref::LM`](references.md#references::ref::LM), [`ref::HLM`](references.md#references::ref::HLM) |
 | 1·1 | [1_model/1_target](1_model/1_target.md) | Specify the two input graphs and encode both automorphism groups on every reply. | [`def::instance`](1_model/1_target.md#1_model/1_target::def::instance), [`def::words`](1_model/1_target.md#1_model/1_target::def::words), [`def::uniform`](1_model/1_target.md#1_model/1_target::def::uniform), [`lem::padding`](1_model/1_target.md#1_model/1_target::lem::padding) |
 | 1·2 | [1_model/2_machine](1_model/2_machine.md) | Account for local work, calls and input and output on one bit machine. | [`def::dialogue`](1_model/2_machine.md#1_model/2_machine::def::dialogue), [`lem::substitution`](1_model/2_machine.md#1_model/2_machine::lem::substitution), [`lem::tree`](1_model/2_machine.md#1_model/2_machine::lem::tree), [`lem::realization`](1_model/2_machine.md#1_model/2_machine::lem::realization) |
 | 2·1 | [2_groups/1_presentations](2_groups/1_presentations.md) | Retain full cosets on covers and state the two string algorithms separately. | [`def::composition`](2_groups/1_presentations.md#2_groups/1_presentations::def::composition), [`lem::cosets`](2_groups/1_presentations.md#2_groups/1_presentations::lem::cosets), [`lem::binary`](2_groups/1_presentations.md#2_groups/1_presentations::lem::binary), [`cor::cubic_strings`](2_groups/1_presentations.md#2_groups/1_presentations::cor::cubic_strings), [`cor::square_strings`](2_groups/1_presentations.md#2_groups/1_presentations::cor::square_strings), [`lem::product`](2_groups/1_presentations.md#2_groups/1_presentations::lem::product) |
@@ -119,10 +129,10 @@ Read [12·1](12_graph/1_main.md) first for the graph problem, then follow the fi
 | 5·2 | [5_positions/2_lifts](5_positions/2_lifts.md) | Identify the correction algebra and separate commuting lifts. | [`lem::commuting_orbits`](5_positions/2_lifts.md#5_positions/2_lifts::lem::commuting_orbits), [`lem::unit_test`](5_positions/2_lifts.md#5_positions/2_lifts::lem::unit_test), [`lem::commuting_lifts`](5_positions/2_lifts.md#5_positions/2_lifts::lem::commuting_lifts), [`thm::separate`](5_positions/2_lifts.md#5_positions/2_lifts::thm::separate) |
 | 5·3 | [5_positions/3_batches](5_positions/3_batches.md) | Align a cyclic span, reuse a child answer and restore exact transport. | [`def::mixed`](5_positions/3_batches.md#5_positions/3_batches::def::mixed), [`lem::entry_coset`](5_positions/3_batches.md#5_positions/3_batches::lem::entry_coset), [`prop::exact`](5_positions/3_batches.md#5_positions/3_batches::prop::exact) |
 | 5·4 | [5_positions/4_ordinary](5_positions/4_ordinary.md) | Compute one span coset by enumeration and solve local batches. | [`def::tasks`](5_positions/4_ordinary.md#5_positions/4_ordinary::def::tasks), [`lem::elementary_span`](5_positions/4_ordinary.md#5_positions/4_ordinary::lem::elementary_span), [`lem::equalizer`](5_positions/4_ordinary.md#5_positions/4_ordinary::lem::equalizer), [`thm::local`](5_positions/4_ordinary.md#5_positions/4_ordinary::thm::local) |
-| 5·5 | [5_positions/5_frames](5_positions/5_frames.md) | Detect a simple quotient with at most fourteen vectors and construct the join for moving positions. | [`def::frames`](5_positions/5_frames.md#5_positions/5_frames::def::frames), [`lem::fourteen`](5_positions/5_frames.md#5_positions/5_frames::lem::fourteen), [`thm::frame_separation`](5_positions/5_frames.md#5_positions/5_frames::thm::frame_separation), [`def::induced`](5_positions/5_frames.md#5_positions/5_frames::def::induced), [`lem::mobile`](5_positions/5_frames.md#5_positions/5_frames::lem::mobile) |
+| 5·5 | [5_positions/5_frames](5_positions/5_frames.md) | Use vector and dual marks on fixed positions and count the support on the light ones. | [`def::frames`](5_positions/5_frames.md#5_positions/5_frames::def::frames), [`lem::frame_join`](5_positions/5_frames.md#5_positions/5_frames::lem::frame_join), [`lem::fourteen`](5_positions/5_frames.md#5_positions/5_frames::lem::fourteen), [`thm::frame_separation`](5_positions/5_frames.md#5_positions/5_frames::thm::frame_separation), [`def::induced`](5_positions/5_frames.md#5_positions/5_frames::def::induced), [`lem::mobile`](5_positions/5_frames.md#5_positions/5_frames::lem::mobile) |
 | 5·6 | [5_positions/6_components](5_positions/6_components.md) | Bound simultaneous simple quotients using dimension and the original field. | [`def::rank`](5_positions/6_components.md#5_positions/6_components::def::rank), [`thm::linear_rank`](5_positions/6_components.md#5_positions/6_components::thm::linear_rank), [`lem::degree`](5_positions/6_components.md#5_positions/6_components::lem::degree), [`thm::field_rank`](5_positions/6_components.md#5_positions/6_components::thm::field_rank) |
-| 5·7 | [5_positions/7_movement](5_positions/7_movement.md) | Lift perfect groups with simultaneous bounds on movement and weighted movement. | [`def::contribution`](5_positions/7_movement.md#5_positions/7_movement::def::contribution), [`lem::two_generators`](5_positions/7_movement.md#5_positions/7_movement::lem::two_generators), [`thm::simultaneous`](5_positions/7_movement.md#5_positions/7_movement::thm::simultaneous), [`lem::alternating`](5_positions/7_movement.md#5_positions/7_movement::lem::alternating) |
-| 5·8 | [5_positions/8_supplement](5_positions/8_supplement.md) | Control the index remaining after small perfect actions on fixed or moving positions. | [`lem::fixed`](5_positions/8_supplement.md#5_positions/8_supplement::lem::fixed), [`lem::localize`](5_positions/8_supplement.md#5_positions/8_supplement::lem::localize), [`lem::moving`](5_positions/8_supplement.md#5_positions/8_supplement::lem::moving), [`thm::supplement_index`](5_positions/8_supplement.md#5_positions/8_supplement::thm::supplement_index) |
+| 5·7 | [5_positions/7_movement](5_positions/7_movement.md) | Choose perfect lifts once and retain the multiplicity of the blocks in every module. | [`def::contribution`](5_positions/7_movement.md#5_positions/7_movement::def::contribution), [`lem::movement`](5_positions/7_movement.md#5_positions/7_movement::lem::movement), [`thm::simultaneous`](5_positions/7_movement.md#5_positions/7_movement::thm::simultaneous), [`lem::alternating`](5_positions/7_movement.md#5_positions/7_movement::lem::alternating) |
+| 5·8 | [5_positions/8_supplement](5_positions/8_supplement.md) | Estimate the light kernel and the heavy image of the same supplement. | [`lem::supplement`](5_positions/8_supplement.md#5_positions/8_supplement::lem::supplement), [`lem::upper_action`](5_positions/8_supplement.md#5_positions/8_supplement::lem::upper_action), [`lem::light_charge`](5_positions/8_supplement.md#5_positions/8_supplement::lem::light_charge), [`thm::supplement_index`](5_positions/8_supplement.md#5_positions/8_supplement::thm::supplement_index) |
 | 5·9 | [5_positions/9_named](5_positions/9_named.md) | Compare cyclic spaces with a joint label and charge dimension in prime-field units. | [`def::named`](5_positions/9_named.md#5_positions/9_named::def::named), [`lem::operations`](5_positions/9_named.md#5_positions/9_named::lem::operations), [`lem::stack`](5_positions/9_named.md#5_positions/9_named::lem::stack), [`def::fiber`](5_positions/9_named.md#5_positions/9_named::def::fiber), [`thm::dimension`](5_positions/9_named.md#5_positions/9_named::thm::dimension) |
 | 5·10 | [5_positions/10_kernels](5_positions/10_kernels.md) | Pass to an image while accounting for scalar commutators, eigenvalues and translates. | [`def::image`](5_positions/10_kernels.md#5_positions/10_kernels::def::image), [`lem::commutators`](5_positions/10_kernels.md#5_positions/10_kernels::lem::commutators), [`lem::eigenvalues`](5_positions/10_kernels.md#5_positions/10_kernels::lem::eigenvalues), [`thm::kernel`](5_positions/10_kernels.md#5_positions/10_kernels::thm::kernel) |
 | 5·11 | [5_positions/11_rows](5_positions/11_rows.md) | Reuse one comparison per block pair and center identification under the outside kernel. | [`def::batch`](5_positions/11_rows.md#5_positions/11_rows::def::batch), [`lem::corrected`](5_positions/11_rows.md#5_positions/11_rows::lem::corrected), [`def::rows`](5_positions/11_rows.md#5_positions/11_rows::def::rows), [`lem::blocks`](5_positions/11_rows.md#5_positions/11_rows::lem::blocks), [`thm::row`](5_positions/11_rows.md#5_positions/11_rows::thm::row) |
@@ -150,52 +160,46 @@ Read [12·1](12_graph/1_main.md) first for the graph problem, then follow the fi
 | 6·17 | [6_auxiliary/17_recursion](6_auxiliary/17_recursion.md) | Count exact requests, normalization splits and proper continuations together. | [`def::contract`](6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::def::contract), [`lem::count`](6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::lem::count), [`thm::recursion`](6_auxiliary/17_recursion.md#6_auxiliary/17_recursion::thm::recursion) |
 | 6·18 | [6_auxiliary/18_algorithm](6_auxiliary/18_algorithm.md) | Transport one subspace by two commuting algebras, then treat tuples with one common correction. | [`thm::vectors`](6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::thm::vectors), [`lem::span`](6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::lem::span), [`thm::auxiliary`](6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::thm::auxiliary), [`cor::ordinary`](6_auxiliary/18_algorithm.md#6_auxiliary/18_algorithm::cor::ordinary) |
 | 6·19 | [6_auxiliary/19_light](6_auxiliary/19_light.md) | Control the width of each batch and charge complementary calls under either subspace algorithm. | [`lem::supports`](6_auxiliary/19_light.md#6_auxiliary/19_light::lem::supports), [`def::widths`](6_auxiliary/19_light.md#6_auxiliary/19_light::def::widths), [`lem::choose`](6_auxiliary/19_light.md#6_auxiliary/19_light::lem::choose), [`prop::mixed`](6_auxiliary/19_light.md#6_auxiliary/19_light::prop::mixed), [`thm::light_transport`](6_auxiliary/19_light.md#6_auxiliary/19_light::thm::light_transport) |
-| 6·20 | [6_auxiliary/20_scalar](6_auxiliary/20_scalar.md) | Name heavy positions once, cover movement by marks and restore the actual line transporter. | [`def::linear_mixed`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::linear_mixed), [`lem::heavy_span`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::heavy_span), [`def::marks`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::marks), [`lem::rows`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::rows), [`lem::detect`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::detect), [`thm::scalar`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::thm::scalar) |
+| 6·20 | [6_auxiliary/20_scalar](6_auxiliary/20_scalar.md) | Match frames at fixed heavy names and use scalar commutators to detect a perfect subgroup. | [`def::linear_mixed`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::linear_mixed), [`lem::heavy_span`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::heavy_span), [`def::marks`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::def::marks), [`lem::rows`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::rows), [`lem::detect`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::lem::detect), [`thm::scalar`](6_auxiliary/20_scalar.md#6_auxiliary/20_scalar::thm::scalar) |
 | 7·1 | [7_vectors/1_slots](7_vectors/1_slots.md) | Split centers and turn elementary chief factors into lines on a fourth tensor power. | [`lem::chief_split`](7_vectors/1_slots.md#7_vectors/1_slots::lem::chief_split), [`prop::simple_slots`](7_vectors/1_slots.md#7_vectors/1_slots::prop::simple_slots), [`lem::isotropic_plane`](7_vectors/1_slots.md#7_vectors/1_slots::lem::isotropic_plane) |
 | 7·2 | [7_vectors/2_alternating](7_vectors/2_alternating.md) | Use disjoint five-letter blocks to find a dual line and a family of small quotients. Check the estimate independently by linearization. | [`prop::short`](7_vectors/2_alternating.md#7_vectors/2_alternating::prop::short), [`cor::quotients`](7_vectors/2_alternating.md#7_vectors/2_alternating::cor::quotients), [`lem::second_bound`](7_vectors/2_alternating.md#7_vectors/2_alternating::lem::second_bound) |
 | 7·3 | [7_vectors/3_coordinates](7_vectors/3_coordinates.md) | Construct both fourth-power families and lift the actual stabilizer to the required models. | [`lem::labels`](7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::labels), [`lem::refined`](7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::refined), [`lem::formal`](7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::formal), [`prop::initial`](7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::initial), [`prop::reduce`](7_vectors/3_coordinates.md#7_vectors/3_coordinates::prop::reduce), [`lem::coordinate`](7_vectors/3_coordinates.md#7_vectors/3_coordinates::lem::coordinate) |
 | 7·4 | [7_vectors/4_sources](7_vectors/4_sources.md) | Trace the original module to one source and bound all slot weights and indices together. | [`def::source`](7_vectors/4_sources.md#7_vectors/4_sources::def::source), [`lem::inherit`](7_vectors/4_sources.md#7_vectors/4_sources::lem::inherit), [`thm::cost`](7_vectors/4_sources.md#7_vectors/4_sources::thm::cost), [`lem::width_sum`](7_vectors/4_sources.md#7_vectors/4_sources::lem::width_sum), [`lem::weights`](7_vectors/4_sources.md#7_vectors/4_sources::lem::weights) |
 | 7·5 | [7_vectors/5_entries](7_vectors/5_entries.md) | Choose an exact entry algorithm and restore both scalar conditions on the original group. | [`def::oracle`](7_vectors/5_entries.md#7_vectors/5_entries::def::oracle), [`prop::entries`](7_vectors/5_entries.md#7_vectors/5_entries::prop::entries), [`prop::mixed`](7_vectors/5_entries.md#7_vectors/5_entries::prop::mixed), [`prop::leaf`](7_vectors/5_entries.md#7_vectors/5_entries::prop::leaf), [`thm::ordinary`](7_vectors/5_entries.md#7_vectors/5_entries::thm::ordinary), [`cor::requests`](7_vectors/5_entries.md#7_vectors/5_entries::cor::requests) |
 | 7·6 | [7_vectors/6_affine](7_vectors/6_affine.md) | Compare displacements on a conjugacy orbit and count only the short requests. | [`lem::local_affine`](7_vectors/6_affine.md#7_vectors/6_affine::lem::local_affine), [`def::displacement`](7_vectors/6_affine.md#7_vectors/6_affine::def::displacement), [`lem::conjugates`](7_vectors/6_affine.md#7_vectors/6_affine::lem::conjugates), [`prop::affine_table`](7_vectors/6_affine.md#7_vectors/6_affine::prop::affine_table), [`thm::vector`](7_vectors/6_affine.md#7_vectors/6_affine::thm::vector) |
-| 8·1 | [8_height/1_prices](8_height/1_prices.md) | Define integer prices, the two action conditions and the inductive range. | [`def::price`](8_height/1_prices.md#8_height/1_prices::def::price), [`lem::dyadic`](8_height/1_prices.md#8_height/1_prices::lem::dyadic), [`lem::nonalternating`](8_height/1_prices.md#8_height/1_prices::lem::nonalternating), [`def::height_data`](8_height/1_prices.md#8_height/1_prices::def::height_data), [`def::induction`](8_height/1_prices.md#8_height/1_prices::def::induction) |
-| 8·2 | [8_height/2_linear](8_height/2_linear.md) | Bound height by group order and prove the strict drops for proper projections. | [`lem::coarse`](8_height/2_linear.md#8_height/2_linear::lem::coarse), [`lem::below`](8_height/2_linear.md#8_height/2_linear::lem::below), [`lem::proper_nonalt`](8_height/2_linear.md#8_height/2_linear::lem::proper_nonalt), [`lem::proper_alt`](8_height/2_linear.md#8_height/2_linear::lem::proper_alt) |
-| 8·3 | [8_height/3_closure](8_height/3_closure.md) | Prove section closure and compute characteristic witnesses. | [`lem::sections`](8_height/3_closure.md#8_height/3_closure::lem::sections), [`thm::height`](8_height/3_closure.md#8_height/3_closure::thm::height), [`thm::compute`](8_height/3_closure.md#8_height/3_closure::thm::compute) |
-| 9·1 | [9_structure/1_matching](9_structure/1_matching.md) | Retain both sets of row constraints and propagate each proposed root map through a whole component. | [`def::ordinary`](9_structure/1_matching.md#9_structure/1_matching::def::ordinary), [`lem::propagate`](9_structure/1_matching.md#9_structure/1_matching::lem::propagate), [`thm::diagonal`](9_structure/1_matching.md#9_structure/1_matching::thm::diagonal) |
-| 9·2 | [9_structure/2_layers](9_structure/2_layers.md) | Match the first nonabelian rows and restore their correlations. | [`def::schedule`](9_structure/2_layers.md#9_structure/2_layers::def::schedule), [`prop::layer`](9_structure/2_layers.md#9_structure/2_layers::prop::layer), [`prop::first`](9_structure/2_layers.md#9_structure/2_layers::prop::first) |
-| 9·3 | [9_structure/3_alignment](9_structure/3_alignment.md) | Align the two projections while retaining their original links. | [`lem::alternative`](9_structure/3_alignment.md#9_structure/3_alignment::lem::alternative), [`prop::expand`](9_structure/3_alignment.md#9_structure/3_alignment::prop::expand), [`prop::align`](9_structure/3_alignment.md#9_structure/3_alignment::prop::align) |
-| 9·4 | [9_structure/4_common](9_structure/4_common.md) | Recover the intersection from the distinguished actions and count the children of both stages. | [`prop::propagation`](9_structure/4_common.md#9_structure/4_common::prop::propagation), [`lem::pure`](9_structure/4_common.md#9_structure/4_common::lem::pure), [`thm::second`](9_structure/4_common.md#9_structure/4_common::thm::second), [`lem::children`](9_structure/4_common.md#9_structure/4_common::lem::children) |
-| 10·1 | [10_abelian/1_equations](10_abelian/1_equations.md) | Pull back one entry, correlate independent copies and solve the nonprincipal equations. | [`lem::entry`](10_abelian/1_equations.md#10_abelian/1_equations::lem::entry), [`lem::copies`](10_abelian/1_equations.md#10_abelian/1_equations::lem::copies), [`prop::equation`](10_abelian/1_equations.md#10_abelian/1_equations::prop::equation), [`prop::nonprincipal`](10_abelian/1_equations.md#10_abelian/1_equations::prop::nonprincipal) |
-| 10·2 | [10_abelian/2_homogeneous](10_abelian/2_homogeneous.md) | Count the supporters of a simple type and split the vector task. | [`lem::support`](10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::support), [`lem::cyclic`](10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::lem::cyclic), [`prop::split`](10_abelian/2_homogeneous.md#10_abelian/2_homogeneous::prop::split) |
-| 10·3 | [10_abelian/3_preliminary](10_abelian/3_preliminary.md) | Identify the large factor intrinsically and restore direct and split inputs. | [`lem::dominant`](10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::dominant), [`thm::heavy`](10_abelian/3_preliminary.md#10_abelian/3_preliminary::thm::heavy), [`lem::direct`](10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::direct), [`lem::aggregate`](10_abelian/3_preliminary.md#10_abelian/3_preliminary::lem::aggregate), [`cor::charges`](10_abelian/3_preliminary.md#10_abelian/3_preliminary::cor::charges) |
-| 11·1 | [11_bounds/1_tasks](11_bounds/1_tasks.md) | Give a decreasing rank, sum the fourth powers of task masses and build covers. | [`lem::path`](11_bounds/1_tasks.md#11_bounds/1_tasks::lem::path), [`lem::transitions`](11_bounds/1_tasks.md#11_bounds/1_tasks::lem::transitions), [`lem::count`](11_bounds/1_tasks.md#11_bounds/1_tasks::lem::count), [`lem::covers`](11_bounds/1_tasks.md#11_bounds/1_tasks::lem::covers) |
-| 11·2 | [11_bounds/2_reduction](11_bounds/2_reduction.md) | Bound the covers and the number of requests independently of the long local lists. | [`def::pass`](11_bounds/2_reduction.md#11_bounds/2_reduction::def::pass), [`lem::data`](11_bounds/2_reduction.md#11_bounds/2_reduction::lem::data), [`prop::origin`](11_bounds/2_reduction.md#11_bounds/2_reduction::prop::origin), [`prop::pass`](11_bounds/2_reduction.md#11_bounds/2_reduction::prop::pass) |
-| 11·3 | [11_bounds/3_small](11_bounds/3_small.md) | Solve elementary and cyclic extensions with the actual wreath top and explicit sources. | [`lem::layers`](11_bounds/3_small.md#11_bounds/3_small::lem::layers), [`lem::irreducible`](11_bounds/3_small.md#11_bounds/3_small::lem::irreducible), [`thm::small`](11_bounds/3_small.md#11_bounds/3_small::thm::small) |
-| 11·4 | [11_bounds/4_intersection](11_bounds/4_intersection.md) | Bound the faithful recursion and derive transport in explicit actions. | [`lem::trivial`](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::trivial), [`lem::cut`](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::cut), [`lem::candidates`](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::candidates), [`thm::faithful`](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful), [`cor::quotient`](11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient), [`cor::explicit`](11_bounds/4_intersection.md#11_bounds/4_intersection::cor::explicit) |
+| 8·1 | [8_restriction/1_tables](8_restriction/1_tables.md) | Rebuild four transporter tables after restricting a correlated coset of pairs. | [`def::arrows`](8_restriction/1_tables.md#8_restriction/1_tables::def::arrows), [`lem::symbols`](8_restriction/1_tables.md#8_restriction/1_tables::lem::symbols), [`lem::images`](8_restriction/1_tables.md#8_restriction/1_tables::lem::images), [`lem::fibers`](8_restriction/1_tables.md#8_restriction/1_tables::lem::fibers), [`def::cover`](8_restriction/1_tables.md#8_restriction/1_tables::def::cover), [`lem::pair`](8_restriction/1_tables.md#8_restriction/1_tables::lem::pair), [`prop::restart`](8_restriction/1_tables.md#8_restriction/1_tables::prop::restart) |
+| 9·1 | [9_structure/1_factors](9_structure/1_factors.md) | Determine the separate conjugation constraints and how to repair them. | [`def::layer`](9_structure/1_factors.md#9_structure/1_factors::def::layer), [`lem::maximal`](9_structure/1_factors.md#9_structure/1_factors::lem::maximal), [`lem::joint`](9_structure/1_factors.md#9_structure/1_factors::lem::joint), [`def::individual`](9_structure/1_factors.md#9_structure/1_factors::def::individual), [`lem::individual_tables`](9_structure/1_factors.md#9_structure/1_factors::lem::individual_tables), [`lem::individual_repair`](9_structure/1_factors.md#9_structure/1_factors::lem::individual_repair) |
+| 9·2 | [9_structure/2_links](9_structure/2_links.md) | Test diagonal links and propagate a root map through every component. | [`def::links`](9_structure/2_links.md#9_structure/2_links::def::links), [`lem::criterion`](9_structure/2_links.md#9_structure/2_links::lem::criterion), [`def::roots`](9_structure/2_links.md#9_structure/2_links::def::roots), [`lem::root_tables`](9_structure/2_links.md#9_structure/2_links::lem::root_tables), [`lem::propagation`](9_structure/2_links.md#9_structure/2_links::lem::propagation), [`prop::nonabelian`](9_structure/2_links.md#9_structure/2_links::prop::nonabelian) |
+| 10·1 | [10_abelian/1_projections](10_abelian/1_projections.md) | Compare common translations and project them to the fixed spaces of the block kernels. | [`def::translations`](10_abelian/1_projections.md#10_abelian/1_projections::def::translations), [`lem::common`](10_abelian/1_projections.md#10_abelian/1_projections::lem::common), [`lem::moving`](10_abelian/1_projections.md#10_abelian/1_projections::lem::moving), [`lem::failure`](10_abelian/1_projections.md#10_abelian/1_projections::lem::failure), [`def::projections`](10_abelian/1_projections.md#10_abelian/1_projections::def::projections), [`lem::separate`](10_abelian/1_projections.md#10_abelian/1_projections::lem::separate), [`prop::abelian`](10_abelian/1_projections.md#10_abelian/1_projections::prop::abelian) |
+| 11·1 | [11_bounds/1_local](11_bounds/1_local.md) | Count the work and the requests in each search and over all restarts. | [`def::local`](11_bounds/1_local.md#11_bounds/1_local::def::local), [`prop::localization`](11_bounds/1_local.md#11_bounds/1_local::prop::localization) |
+| 11·2 | [11_bounds/2_linear](11_bounds/2_linear.md) | Construct small faithful actions for the linear images needed on chief factors. | [`def::faithful_request`](11_bounds/2_linear.md#11_bounds/2_linear::def::faithful_request), [`lem::actions`](11_bounds/2_linear.md#11_bounds/2_linear::lem::actions), [`lem::layers`](11_bounds/2_linear.md#11_bounds/2_linear::lem::layers), [`lem::central`](11_bounds/2_linear.md#11_bounds/2_linear::lem::central), [`lem::irreducible`](11_bounds/2_linear.md#11_bounds/2_linear::lem::irreducible) |
+| 11·3 | [11_bounds/3_small](11_bounds/3_small.md) | Use the square of the log order of a quotient to bound the degrees of faithful requests. | [`def::pair_layer`](11_bounds/3_small.md#11_bounds/3_small::def::pair_layer), [`lem::paired_source`](11_bounds/3_small.md#11_bounds/3_small::lem::paired_source), [`lem::chief`](11_bounds/3_small.md#11_bounds/3_small::lem::chief), [`thm::small`](11_bounds/3_small.md#11_bounds/3_small::thm::small) |
+| 11·4 | [11_bounds/4_intersection](11_bounds/4_intersection.md) | Cut a block tree once along each path, sum the recursion and lift to explicit actions. | [`lem::cut`](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::cut), [`lem::candidates`](11_bounds/4_intersection.md#11_bounds/4_intersection::lem::candidates), [`thm::faithful`](11_bounds/4_intersection.md#11_bounds/4_intersection::thm::faithful), [`cor::quotient`](11_bounds/4_intersection.md#11_bounds/4_intersection::cor::quotient), [`cor::explicit`](11_bounds/4_intersection.md#11_bounds/4_intersection::cor::explicit) |
 | 12·1 | [12_graph/1_main](12_graph/1_main.md) | Recover both automorphism groups, assemble all isomorphisms and prove the three bounds. | [`lem::root`](12_graph/1_main.md#12_graph/1_main::lem::root), [`lem::copies`](12_graph/1_main.md#12_graph/1_main::lem::copies), [`thm::flags`](12_graph/1_main.md#12_graph/1_main::thm::flags), [`thm::transfer`](12_graph/1_main.md#12_graph/1_main::thm::transfer), [`thm::first`](12_graph/1_main.md#12_graph/1_main::thm::first), [`thm::linear`](12_graph/1_main.md#12_graph/1_main::thm::linear), [`thm::main`](12_graph/1_main.md#12_graph/1_main::thm::main), [`cor::window`](12_graph/1_main.md#12_graph/1_main::cor::window), [`lem::recovery`](12_graph/1_main.md#12_graph/1_main::lem::recovery) |
 
 ## Dependencies
 
-Read from bottom to top. An arrow $A\to B$ means that $B$ uses $A$. The static diagram keeps one node per file and omits edges implied by longer paths. The [interactive graph](dependencies.html) includes 76 numbered files with 489 mathematical entries and a bibliography with 35 references.
+Read from bottom to top. An arrow $A\to B$ means that $B$ uses $A$. The diagram omits edges implied by longer paths. The [interactive graph](dependencies.html?graph=1) includes 70 numbered files with 424 mathematical entries and a bibliography with 35 references.
 
-Start with the [main theorem](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain) or the [fixed-position algorithm](dependencies.html#5_positions%2F16_iteration%3A%3Athm%3A%3Anamed_transport). Search by ID (`5·16`), tag (`thm::scalar`) or path. **Read** opens an offline copy of the text and formulas. Each entry links to the relevant pages of the paper. Search by printed page (e.g. `p. 315`), PDF page (`PDF 326`) or result (`Theorem 1`). File links record imports and citations. Statement links include explicit references to definitions, proofs and sources. A link in a file introduction counts only at file level.
+Open the [reader](dependencies.html#overview) to follow the proof file by file or use the [dependency table](dependencies.html#dependencies) to see which files each one uses. The text and formulas work offline. Keep `Paper/` and `Pseudo-Proofs/` side by side for the PDF links.
+
+Start with the [main theorem](dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain), [one restriction](dependencies.html#8_restriction%2F1_tables%3A%3Aprop%3A%3Arestart) or the [scalar comparison](dependencies.html#6_auxiliary%2F20_scalar%3A%3Athm%3A%3Ascalar). Expand the links under a statement to see what it uses and what depends on it.
+
+Press `/` to search by ID (`5·16`), tag (`thm::scalar`), path, printed page (`p. 277`), PDF page (`PDF 288`) or result (`Theorem 1`). The graph distinguishes imports, citations and references within proofs. A link in a file introduction counts only at file level.
+
+For a path from the [earlier edition](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs), enter the full path in the reader, for example `8_height/1_prices.md`. When the file has been replaced, the reader links to the archived text and to related material in this edition. A number alone always selects the current file if one exists.
 
 ```mermaid
 flowchart BT
     m12_1["12·1  Graph isomorphism"]
-    m11_4["11·4  Faithful descent"]
-    m11_3["11·3  Small quotients"]
-    m11_2["11·2  One reduction"]
-    m11_1["11·1  Tasks and covers"]
-    m10_3["10·3  Preliminary tasks"]
-    m10_2["10·2  Homogeneous tasks"]
-    m10_1["10·1  Affine equations"]
-    m9_4["9·4  Pure diagonals"]
-    m9_3["9·3  Main supports"]
-    m9_2["9·2  First projections"]
-    m9_1["9·1  Linked rows"]
-    m8_3["8·3  Characteristic layers"]
-    m8_2["8·2  Proper projections"]
-    m8_1["8·1  Prices and height"]
+    m11_4["11·4  One cut"]
+    m11_3["11·3  Quotient order"]
+    m11_2["11·2  Linear images"]
+    m11_1["11·1  One partition"]
+    m10_1["10·1  Common translations"]
+    m9_2["9·2  Root maps"]
+    m9_1["9·1  Simple factors"]
+    m8_1["8·1  One restriction"]
     m7_6["7·6  Affine transport"]
     m7_5["7·5  Ordinary transport"]
     m7_4["7·4  Permutation sources"]
@@ -230,8 +234,8 @@ flowchart BT
     m5_11["5·11  Frame rows"]
     m5_10["5·10  Central kernels"]
     m5_9["5·9  Named positions"]
-    m5_8["5·8  Supplement index"]
-    m5_7["5·7  Movement"]
+    m5_8["5·8  Heavy and light"]
+    m5_7["5·7  Weighted movement"]
     m5_6["5·6  Simple quotients"]
     m5_5["5·5  Short frames"]
     m5_4["5·4  One subspace"]
@@ -260,24 +264,18 @@ flowchart BT
     R["R  Sources"]
     m11_4 --> m12_1
     m11_3 --> m11_4
-    m11_2 --> m11_4
-    m10_2 --> m11_3
-    m11_1 --> m11_2
-    m10_3 --> m11_1
-    m10_2 --> m10_3
-    m9_4 --> m10_3
-    m10_1 --> m10_2
-    m9_2 --> m10_1
-    m9_3 --> m9_4
-    m9_2 --> m9_3
+    m11_1 --> m11_4
+    m11_2 --> m11_3
+    m7_6 --> m11_3
+    m4_4 --> m11_2
+    m10_1 --> m11_1
+    m9_2 --> m11_1
+    m8_1 --> m10_1
+    m7_6 --> m10_1
     m9_1 --> m9_2
-    m8_3 --> m9_2
-    m7_6 --> m9_1
-    m8_2 --> m8_3
-    m8_1 --> m8_2
-    m3_1 --> m8_2
-    m2_4 --> m8_1
-    m2_3 --> m8_1
+    m8_1 --> m9_1
+    m4_4 --> m9_1
+    m2_1 --> m8_1
     m7_5 --> m7_6
     m7_4 --> m7_5
     m4_4 --> m7_5
@@ -314,8 +312,8 @@ flowchart BT
     m6_4 --> m6_5
     m6_3 --> m6_5
     m6_2 --> m6_4
-    m2_4 --> m6_4
     m6_1 --> m6_4
+    m2_4 --> m6_4
     m3_1 --> m6_3
     m2_2 --> m6_3
     m5_4 --> m6_2

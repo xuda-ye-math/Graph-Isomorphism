@@ -1,0 +1,163 @@
+\chapter{One restriction at a time}\label{ch:block-comparisons}
+\ifoutline\else
+Two permutations can agree on the destination of every block and still disagree at every point. To make them agree inside a particular block we may have several choices of correction. If one correction works throughout the partition we have found a common permutation. What can we learn from one failed choice?
+
+For instance, a disagreement between two blocks may exclude half the candidates, while the other blocks have yet to be examined. If the candidates left to us form a coset, we can keep them all and begin again. The number of fresh starts is then bounded by the logarithm of the group order. This is the restriction argument of \citet[Definition~5.2 and Lemma~5.3]{ADS26}. We adapt their comparison of lists to internal coset intersection, using the right actions of Chapter~\ref{ch:graph-reduction}. There are two points to settle. We need a form of local information that survives passage to a quotient, and a way to start again without having to solve the original intersection in the course of changing groups.
+\fi
+
+\section{Four tables of transporters}\label{sec:four-tables}
+\ifoutline\else
+Consider two lists $x,y$ indexed by a common set $I$. An element of a group $G$ can both move a row and change its contents. When a match carries the first list to the second, the difference between two choices of the match carries the first list to itself. Keeping both comparisons, as well as their reverses, lets us express this observation for individual rows.
+
+% PP Pseudo-Proofs/references.md#references::ref::ADS
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::def::arrows
+\begin{definition}\label{def:four-tables}
+Let a permutation quotient $G$ act on a finite set $I$. For $u,v\in\{x,y\}$ and $i,j\in I$ give a set $A^{uv}_{ij}\subseteq G$, empty or a right coset. Its members are the \emph{arrows} from $u_i$ to $v_j$. The four \emph{transporter tables} $A$ satisfy, for all indicated rows and $u,v,w\in\{x,y\}$,
+\begin{equation}\label{eq:arrow-laws}
+ \begin{aligned}
+     g\in A^{uv}_{ij}&\ \Longrightarrow\ i^g=j, &
+     1&\in A^{uu}_{ii},\\
+     (A^{uv}_{ij})^{-1}&=A^{vu}_{ji}, &
+     A^{uv}_{ij}A^{vw}_{jk}&\subseteq A^{uw}_{ik}.
+ \end{aligned}
+\end{equation}
+Write $\cT^{uv}(A)=\{g\in G:g\in A^{uv}_{i,i^g}\text{ for every }i\in I\}$. We seek the \emph{cross comparison} $\cT^{xy}(A)$. A \emph{restriction} either certifies that this set is empty or all of $G$, or gives a coset of a proper subgroup of $G$ containing it.
+\end{definition}
+
+The coset in the last alternative may contain elements that fail the comparison. It may even be returned when there are no matches. The possibility of returning with incomplete information will be especially useful when several comparisons have to be made in succession.
+
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::lem::symbols
+\begin{lemma}\label{lem:arrow-symbols}
+There is a right action in which the given entries are precisely the transporters of the symbols $u_i$. Each table is compatible. For any $a\in\cT^{xy}(A)$,
+\begin{equation}\label{eq:cross-answer}
+                  \cT^{xy}(A)=\cT^{xx}(A)a .
+\end{equation}
+The cross comparison is all of $G$ if and only if the identity and every generator pass it. In this case all four comparisons are all of $G$.
+\end{lemma}
+
+\begin{proof}
+Allow formal symbols $(u,i,g)$ for $g\in G$ and identify two of them by
+\begin{equation*}
+            (u,i,g)\sim(v,j,h)\quad\Longleftrightarrow\quad gh^{-1}\in A^{uv}_{ij}.
+\end{equation*}
+The identity, inverse and product laws in \eqref{eq:arrow-laws} give an equivalence relation. Equivalent symbols have $i^g=j^h$, so each class has a well-defined row. Right multiplication of the last coordinate preserves equivalence. Taking $u_i$ to be the class of $(u,i,1)$ gives $u_i^g=v_j$ precisely for the specified arrows.
+
+A path of three arrows, forward, backward and forward, gives the rectangle inclusion in \eqref{eq:table-law}. The same composition of matches works for whole lists since each intermediate permutation visits every row. In particular, multiplying a match by $a^{-1}$ on the right gives a source stabilizer, and every source stabilizer followed by $a$ is a match. If the identity passes, then $x_i=y_i$ for every $i$. All comparisons are now the same subgroup, which is $G$ as soon as it contains the generators.
+\end{proof}
+
+The symbols in this proof can be useful even when the action is too large to construct. Every test in the lemma is a row lookup and a membership test in a coset, available by Lemma~\ref{lem:presentations-sift}. Thus one can always exhibit an element that fails a nonfull comparison without finding a single match.
+\fi
+
+\section{A test in a quotient}\label{sec:projecting-comparisons}
+\ifoutline\else
+Suppose $S\trianglelefteq G$ fixes the rows pointwise. Forgetting the action of $S$ on the contents of the rows amounts to allowing a separate correction from $S$ at each row. The effect can be seen in a list of two bits. Let $S=G$ have order two, with its generator flipping both bits. Then $(0,0)$ cannot be carried to $(0,1)$, although each target bit can be attained separately. On taking images of the entries modulo $S$, even the identity passes. Only the implication from a match to a projected match is automatic.
+
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::lem::images
+\begin{lemma}\label{lem:arrow-images}
+Let $\bar A$ consist of the images of all entries in $G/S$, leaving empty entries empty. These are transporter tables on $I$.
+\begin{enumerate}[(a)]
+\item If some element of $G/S$ fails the projected cross comparison, any restriction for that comparison pulls back to a restriction for $A$.
+\item If every element passes, fix $g\in G$, a row $i$ and a direction $uv$. One can find $s_i\in S$ with $s_i g\in A^{uv}_{i,i^g}$. The set of all such corrections is
+\begin{equation}\label{eq:row-repairs}
+       J_i^u s_i,\qquad J_i^u=S\cap A^{uu}_{ii}.
+\end{equation}
+\end{enumerate}
+The tests, lifts and kernel computations outside the search for the projected restriction take polynomial time on the given presentations and tables.
+\end{lemma}
+
+\begin{proof}
+The action on $I$ factors through $G/S$, and the remaining laws in \eqref{eq:arrow-laws} survive application of the quotient map. Every match projects to a match. In (a) a full answer is impossible. Rejection therefore proves emptiness upstairs, and a proper coset has a preimage of the same index. Lift a representative and generators, adjoining the whole kernel by Lemma~\ref{lem:presentations-maps}. This pullback works for any necessary comparison $B$ in $G/S$, even on different rows, provided the image of $\cT^{xy}(A)$ lies in $\cT^{xy}(B)$ and some element of $G/S$ fails $B$.
+
+In (b) Lemma~\ref{lem:arrow-symbols} applies to all four directions. If $A^{uv}_{i,i^g}=Bz$, lift the image of $gz^{-1}$ inside $B$, obtaining $b$. Then $bz=s_i g$ for $s_i=bzg^{-1}\in S$. A second correction $s$ works exactly when $s s_i^{-1}\in J_i^u$, by composing the corresponding arrows. The group in \eqref{eq:row-repairs} is $\ker(A^{uu}_{ii}\to G/S)$, computed on the stabilizer of the symbol $u_i$. In particular its computation calls for no general coset intersection.
+\end{proof}
+
+Case (a) will lead to a single descent to a smaller group. In case (b) we must ask whether one $s$ works in every row. For a fixed $g$, this is the question whether the cosets in \eqref{eq:row-repairs} have a common element. We can recover the whole answer even if we find only one correction at a time.
+
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::lem::fibers
+\begin{lemma}\label{lem:restore-fibers}
+Suppose we can find a cross match above any prescribed element of $G/S$ and generate $S\cap\cT^{xx}(A)$. A match above the identity and one above each quotient generator suffice to recover the full cross comparison.
+\end{lemma}
+
+\begin{proof}
+Take a match $a$ above the identity and a match $a_q$ above each generator $q$. By \eqref{eq:cross-answer}, $a_q a^{-1}$ fixes the source and has image $q$. From any source stabilizer remove a word in these lifts with the same image. The remainder belongs to the supplied kernel. Thus the lifts and kernel generators give all of $\cT^{xx}(A)$, and its translate by $a$ is the required answer.
+\end{proof}
+\fi
+
+\section{Pairs of block bijections}\label{sec:block-bijections}
+\ifoutline\else
+We now construct the lists from the two cosets in $\CI(H)$. Let $H\in\widehat\Gamma_d$ act faithfully on $s$ points, and fix an $H$-invariant partition $\cB$. Write $P$ for the permutation group induced on $\cB$ and $L_\alpha$ for the action on a block $\alpha$ of its setwise stabilizer $H_\alpha$. The choice of the partition can wait. For now the question is which groups besides $P$ and the $L_\alpha$ we shall have to use.
+
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::def::cover
+\begin{definition}\label{def:block-cover}
+A \emph{paired cover} is a subgroup $\widetilde G\Le H^2$ whose coordinates induce the same permutation of $\cB$. Let $P_0\Le P$ be the common image and $K_0$ the kernel on blocks. For $\alpha\in\cB$ put
+\begin{equation}\label{eq:block-kernels}
+         F_\alpha=\ker(K_0\longrightarrow L_\alpha^2),\qquad
+         \bigcap_{\alpha\in\cB}F_\alpha=1 .
+\end{equation}
+During one search the \emph{current group} $G$ and its block kernel $K$ have the form
+\begin{equation}\label{eq:current-group}
+ G=\widetilde G/R,\qquad K=K_0/R,\qquad
+ R\trianglelefteq\widetilde G,\quad R\Le K_0,\qquad G/K\simeq P_0 .
+\end{equation}
+The rows of the current tables carry an action through $P_0$.
+\end{definition}
+
+Indeed, a member of every $F_\alpha$ fixes all points in both coordinates. Each $F_\alpha$ is normal in $K_0$ and $F_\alpha^g=F_{\alpha^g}$ for $g\in\widetilde G$, where $D^g=g^{-1}Dg$. The original blocks, their kernels and the two copies of the faithful domain stay available throughout the search. The row set $I$ can change. In particular, when passing to a quotient we shall use the trivial intersection in \eqref{eq:block-kernels} on the original cover. The images of the kernels in a quotient need not have trivial intersection.
+
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::lem::pair
+\begin{lemma}\label{lem:block-pair}
+One call to $\CI(P)$ and polynomial work either reject an instance of $\CI(H)$ or reduce it to
+\begin{equation}\label{eq:block-pair}
+           a^{-1}b=z,\qquad (a,b)\in\widetilde G,
+           \qquad z\in H\ \text{fixing every block setwise}.
+\end{equation}
+For any paired cover and any such $z$, the equation is a cross comparison on $\cB$ with $R=1$. Each entry in the four tables costs at most one call to $\CI(L_\alpha^2)$ for its source block $\alpha$ and polynomial work on the original permutation data.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:presentations-agreement} to the two input cosets with the map to $P$. If agreement is possible, retain the entire coset $\widetilde G(u_0,v_0)$ of pairs in \eqref{eq:paired-coset}. Its two entries $au_0,bv_0$ are equal just when $a^{-1}b=u_0v_0^{-1}$. The representatives have identical block permutations, so $z=u_0v_0^{-1}$ fixes every block.
+
+For an arbitrary paired cover take $x_\alpha=1_\alpha$ and $y_\alpha=z|_\alpha$, bijections of $\alpha$ to itself. The pair $(a,b)$ sends a bijection $c$ on $\alpha$ to $a^{-1}cb$ on the common image block, using the appropriate restrictions. The map first returns to $\alpha$ along $a^{-1}$ and leaves along $b$. Following it by the action of $(a',b')$ gives $(aa')^{-1}c(bb')$. Thus we have a right action, its transporters obey \eqref{eq:arrow-laws}, and comparing the two lists is exactly \eqref{eq:block-pair}.
+
+To compute an entry from $\alpha$ to $\beta$, find a pair $t$ taking $\alpha$ to $\beta$ by orbit search. If none exists the entry is empty. Otherwise pull the target on $\beta$ back by $t^{-1}$. The source $c$ and the resulting target $c'$ belong to $L_\alpha$, since both are restrictions of elements of $H$ returning $\alpha$ to itself. Map $\widetilde G_\alpha$ to its joint image in $L_\alpha^2$. Write $\diag(L_\alpha)=\{(h,h):h\in L_\alpha\}$. On this image the test on the local coordinates is
+\begin{equation}\label{eq:local-diagonal}
+       a^{-1}cb=c'
+       \quad\Longleftrightarrow\quad
+       (a,b)\in(c,1)\diag(L_\alpha)(c'^{-1},1).
+\end{equation}
+Indeed the elements on the right are $(chc'^{-1},h)$ for $h\in L_\alpha$. This set is a right coset of the conjugate $(c,1)\diag(L_\alpha)(c^{-1},1)$ of the diagonal. Intersect with the joint image, take the full preimage in $\widetilde G_\alpha$ and restore $t$ on the right. Lemma~\ref{lem:presentations-maps} retains the entire kernel of the local action.
+\end{proof}
+
+The two copies of a block in \eqref{eq:local-diagonal} have a simple purpose. The diagonal uses a single $h$ to prescribe both coordinates. A common element of the two projected images, with unrelated lifts in the two coordinates, would lose this information.
+\fi
+
+\section{Returning to the original blocks}\label{sec:block-restarts}
+\ifoutline\else
+If we have just found a necessary condition on a pair, we might try to impose it separately in every old entry. Formula~\eqref{eq:restrict-table} would then ask us to solve intersections in the group of pairs on the full domain. There is a less expensive way to use the condition. The new subgroup still acts by pairs of block bijections, so we can build its tables afresh.
+
+% PP Pseudo-Proofs/8_restriction/1_tables.md#8_restriction/1_tables::prop::restart
+\begin{proposition}\label{prop:block-restart}
+Fix $\cB$. Suppose one can find a restriction for the block comparison in Lemma~\ref{lem:block-pair} for every paired cover and every block-fixing $z\in H$. After agreement in $P$, at most $1+\lfloor 2\log|H|\rfloor$ searches for a restriction suffice to compute the full intersection in $H$.
+\end{proposition}
+
+\begin{proof}
+Retain the candidate coset $\widetilde G(u_0,v_0)$ with $z=u_0v_0^{-1}$. Rejection ends the calculation. If all pairs pass, projection to either coordinate gives the intersection, since every pair now has equal entries and every common element is still represented. Project the representative and compress the projected generators on the original $s$ points.
+
+Otherwise the restriction has the form $C(a_*,b_*)$ with $C<\widetilde G$. Replace the coset and target by
+\begin{equation}\label{eq:restart}
+           C(a_*u_0,b_*v_0),\qquad z'=a_*z b_*^{-1}.
+\end{equation}
+For $(a,b)\in C$ the equation $(aa_*)^{-1}bb_*=z$ is equivalent to $a^{-1}b=z'$. Thus no match is lost, and $z'$ fixes every block because $a_*$ and $b_*$ agree there. Even if $C$ relates the two coordinates within the kernel on blocks, Lemma~\ref{lem:block-pair} applies with the same $H,\cB$ and $L_\alpha$. Take $C$ as the new paired cover, set $R=1$ and recompute $P_0,K_0$ and the $F_\alpha$. Construct the tables in $C$ and search again.
+
+Each update in \eqref{eq:restart} at least halves the subgroup order, initially at most $|H|^2$. At order one the comparison is empty or full. This gives the count. Compress by Lemma~\ref{lem:presentations-sift} after each update.
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \input{figures/restriction}
+ \caption{A search can pass through several quotients. The first proper coset found in any of them returns to the paired cover. Only there do we start another search.}
+ \label{fig:restriction}
+\end{figure}
+
+If a quotient comparison fails somewhere, we pull back just one restriction, as in Figure~\ref{fig:restriction}. When a projected comparison is full, we instead have to reconcile the corrections in \eqref{eq:row-repairs}. When the nontrivial block kernel $K$ has trivial solvable radical, we shall extend a conjugation map from one minimal normal subgroup of $K$ in each connected component. For a nontrivial radical we use an elementary abelian layer to test a vector of row corrections modulo common translations.
+\fi

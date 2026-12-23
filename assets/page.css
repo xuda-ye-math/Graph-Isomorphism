@@ -182,3 +182,18 @@ html:lang(zh-CN) .label { font-size:15px; letter-spacing:.04em }
   .bounds td.b { font-size:15px }
   .stages a { padding:12px 5px; column-gap:5px }
 }
+/* The two preprints are listed separately from the comparison of classical degree bounds. */
+.recent h2 { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 20px; justify-content:space-between; margin-bottom:10px }
+.recent h2 a,.recent time { font:600 14px/1.5 var(--sans) }
+.recent time { color:var(--quiet); font-variant-numeric:tabular-nums; padding-top:.21em }
+.recent > div { display:grid; grid-template-columns:7.2rem minmax(0,1fr); column-gap:16px; padding:16px 0; border-top:1px solid var(--edge) }
+.recent > div:last-child { border-bottom:1px solid var(--edge) }
+.recent p { margin:0; text-wrap:pretty }
+.math-end { white-space:nowrap }
+/* Keep the visually hidden MathML accessible without widening the last line. */
+mjx-assistive-mml { width:1px!important; height:1px!important }
+html:lang(zh-CN) .recent > div { grid-template-columns:9.2rem minmax(0,1fr) }
+@media (max-width:740px) {
+  .recent > div,html:lang(zh-CN) .recent > div { grid-template-columns:1fr; row-gap:4px; padding:12px 0 16px }
+  .recent time,.recent h2 a { font-size:13px }
+}

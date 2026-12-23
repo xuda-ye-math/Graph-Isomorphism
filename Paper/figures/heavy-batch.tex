@@ -10,11 +10,11 @@
   \foreach \j in {0,1,2,3,5,6} {
     \draw[draw=Accent, line width=1pt] (1.13*\j,-.15)--++(.93,0);}
   \node[at={(5.55,1.1)}] {$k=u=10,\quad \lambda_u=4,\quad \mathfrak r=6$};
-  \node[box] (batch) at (2.2,-1.35) {All four named positions\\and two light positions};
-  \node[box] (comp) at (8.95,-1.35) {Four light positions\\with the row algebra};
+  \node[box] (batch) at (2.2,-1.35) {Four names for the frame\\Two light actions fixed};
+  \node[box] (comp) at (8.95,-1.35) {Four light positions\\with the test algebra};
   \draw[gi arrow] (2.2,-.31)--(batch.north);
   \draw[gi arrow] (8.95,-.31)--(comp.north);
-  \draw[gi arrow] (batch.east)--node[above] {$P_Bg_0$}node[below,font=\footnotesize] {one coset}(comp.west);
-  \node at (2.2,-2.4) {Span comparison};
+  \draw[gi arrow] (batch.east)--node[above] {$D_{L_\eta}$}node[below,font=\footnotesize] {one test}(comp.west);
+  \node at (2.2,-2.4) {Test subgroup in $P_B$};
   \node at (8.95,-2.4) {Complementary calls};
 \end{tikzpicture}

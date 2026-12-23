@@ -53,23 +53,21 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{\bar g,f(g)}{Linear part and translation in an affine action}{eq:affine-target}
 \Notation{M_i,A_i}{Chief factor and algebra spanned at that stage of the series}{eq:chief-algebras}
 \Notation{j,h,u}{Alternating degree, module dimension and retained set size}{eq:alternating-letters}
-\Notation{a_v,\omega(S)}{Rounded local size and sum of position weights}{eq:position-weight}
-\IndexBlock{Height and the reduction of an intersection}
-\Notation{\alpha_T(G,F_T)}{Recorded action on the copies of the simple group $T$}{eq:recorded-action}
-\Notation{\cC_j,h(G)}{Class at level $j$ and first level containing $G$}{def:height}
-\Notation{\cI(j)}{Induction hypothesis through level $j-1$}{def:height-induction}
-\Notation{\varpi(T),C_*,C_{\rm alt}}{Price of a simple type and the two scale constants}{def:height-prices}
-\Notation{\chi(t),B(t)}{Interpolated binary logarithm and alternating price cap}{eq:binary-scale}
-\Notation{\lambda,\lambda_2}{Thresholds for large alternating supports}{eq:price-constants}
-\Notation{p(G),\mathcal L(G)}{Largest factor price and coarse upper estimate for height}{eq:coarse-height}
-\Notation{D_i(G)}{Height residual at level $i$}{eq:height-residual}
-\Notation{Q_H,S_H,P_i}{Top, kernel and local factors of an ordinary task}{eq:ordinary}
-\Notation{M_0}{Largest log order of an initial local factor}{eq:local-limit}
-\Notation{\varphi(X),\Phi,m_{\rm C}}{Group potential, maximum potential and ordinary task mass}{def:ordinary-potential}
-\Notation{F_a,F_b,F_{\rm ab}}{The two nonabelian stages and the remaining abelian layer}{eq:two-stages}
-\Notation{D^\circ,\cE,m_{\rm R}}{Joint image, enlargement and mass in a preliminary intersection}{def:preliminary}
-\Notation{u,\ell,m_{\rm V}}{Simple dimension, multiplicity and homogeneous task mass}{eq:homogeneous-task}
-\Notation{\mathrm C,\mathrm R,\mathrm V}{Ordinary, preliminary and homogeneous tasks in a reduction}{def:structural-tree}
+\Notation{a_v,\omega(S)}{Rounded log order of a local group and sum of position weights}{eq:position-weight}
+\IndexBlock{One restriction and the return to a faithful action}
+\Notation{A^{uv}_{ij},\cT^{uv}(A)}{Arrows between two rows and simultaneous matches of the two lists}{def:four-tables}
+\Notation{\cB,P,L_\alpha}{Block partition, action on blocks and local action at $\alpha$}{sec:block-bijections}
+\Notation{\widetilde G,K_0,F_\alpha}{Paired cover, kernel on blocks and kernel of the two actions at $\alpha$ within $K_0$}{eq:block-kernels}
+\Notation{G,K,R,P_0}{Current quotient, block kernel, denominator and common block image}{eq:current-group}
+\Notation{C_D,Q_D,\cD}{Centralizer of $D$ in $K$, conjugation image and family maximizing the image order}{def:conjugation-layer}
+\Notation{B_D,Y_D}{Conjugation image of $G_D$ and its faithful domain}{eq:joint-conjugation}
+\Notation{U^{uv}_{DD'}}{Comparison at one minimal normal subgroup}{eq:individual}
+\Notation{J_i^u,\theta_e^u}{Stabilizer of $u_i$ in $S$ and isomorphism labeling a link}{def:row-links}
+\Notation{V^{uv}_{D_0D_1},\phi_D}{Root entry and map at a vertex in the component}{def:root-tables}
+\Notation{U,\delta(S),W}{Independent corrections, common translations and the quotient by them}{eq:common-translations}
+\Notation{M_\alpha,V_\alpha,\Pi_\alpha}{Image of $F_\alpha$, fixed space and projection onto it}{def:block-projections}
+\Notation{A,C}{Cyclic subgroup and kernel of the small permutation action on one summand}{lem:cyclic-split}
+\Notation{\ell,v}{Rounded log order and degree of a faithful request}{eq:small-order}
 \Notation{s,\mathsf{R}_{d,\mathsf F}(s)}{Faithful degree and recursive cost for a fixed $d$ and local exponent $\mathsf F$}{eq:faithful-recurrence}
 \end{NotationList}
 
@@ -105,9 +103,11 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \begin{NotationList}
 \IndexBlock{The degree bound and the two coordinate calculations}
 \Notation{Y(T)}{Compact domain for the full automorphism group of $T$}{lem:compact-action}
-\Notation{a,u,m}{Permutation source degree, original prime dimension and leaf dimension}{def:ordinary-kernel}
+\Notation{a,u}{Permutation source degree and original dimension over the prime field}{def:ordinary-kernel}
+\Notation{m}{Dimension of a homogeneous leaf}{lem:fourth-coordinates}
 \Notation{\pi_\alpha,D_{\alpha,g}}{Coordinate of a fourth power and its genuine transition map}{eq:genuine-transitions}
-\Notation{P_\alpha,A_\alpha}{Formal group at a coordinate and image of its stabilizer}{def:formal-group}
+\Notation{P_\alpha}{Formal group at a coordinate}{def:formal-group}
+\Notation{A_\alpha}{Image of the stabilizer of $\alpha$ in the formal group}{prop:mixed-coordinate}
 \Notation{\rho_*,u}{Cutoff for retained letters and local degree bound}{eq:slot-cutoff}
 \Notation{P_\alpha^0,A_\alpha^0}{First restriction of the formal group and corresponding actual subgroup}{prop:mixed-coordinate}
 \Notation{\Sigma}{Sum of log minimum indices of the original simple slots}{eq:original-price}
@@ -119,7 +119,7 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{\operatorname{mov}_X(Y)}{Dimension of the difference space plus codimension of the fixed space}{eq:movement}
 \Notation{K^{\mathrm{lin}}_{\mathfrak r}(S)}{Join of perfect subgroups of small movement}{eq:linear-join}
 \Notation{\xi,S[\xi],L_\xi(S)}{A frame, the group supported on its two spans and its pointwise stabilizer}{eq:frame-action}
-\Notation{g(Y),\cM(Y)}{Movement on induced modules and set of moved positions}{def:induced-movement}
+\Notation{g_H(Y),g_L(Y),a_L(Y)}{Heavy movement, induced light movement and size of the light support}{def:induced-movement}
 \Notation{P,G_i,H}{Solvable factor, listed groups and actual label group at named positions}{eq:named-product}
 \Notation{xC}{Cyclic space generated by $x$ under the correcting algebra}{eq:named-task}
 \Notation{u(B),b(B)}{Sums on a batch from group orders and maximum element orders}{eq:batch-log-sizes}
@@ -141,16 +141,15 @@ Symbols are grouped by the argument in which they are used. A page number takes 
 \Notation{\cQ,B}{Quadratic form and its polar form on the natural space}{eq:orthogonal-map}
 \Notation{U_e(w),H(V)}{Elementary isometry and group generated by these isometries}{eq:orthogonal-map}
 \Notation{F(v),L(v)}{Commutator of lifts and additive lift after the quadratic correction}{eq:quadratic-correction}
-\Notation{\cH,u,\lambda_u}{Heavy positions, fixed size bound and weight cutoff}{def:scalar-input}
-\Notation{L_\xi}{Pointwise stabilizer of the three lists of a marked row}{def:moving-marks}
+\Notation{\cH,\cL,u,\lambda_u}{Heavy and light positions, fixed size bound and weight cutoff}{eq:weight-split}
+\Notation{t,K}{Light support cutoff and join of the eligible subgroups}{eq:two-movements}
+\Notation{L_\xi}{Subgroup fixing the heavy frame and acting trivially on every light position of the batch}{def:moving-marks}
 \Notation{u_\star,\lambda_\star}{Size bound and cutoff for a refined coordinate}{eq:scalar-cutoff}
 \Notation{\chi,\lambda}{Character and required multiplier at a fixed label}{eq:first-scalar}
 
-\IndexBlock{The supplementary estimates}
+\IndexBlock{Tableaux and the retained set}
 \Notation{\lambda,\{t\},C_t}{Partition, tabloid and column group of a tableau}{def:tabloid}
 \Notation{\kappa_t,e_t,S^\lambda}{Column alternation, polytabloid and Specht module}{eq:polytabloid}
 \Notation{D^\lambda}{Specht module modulo the radical of the restricted form}{eq:tabloid-quotient}
 \Notation{r,\nu}{Number of boxes below the first row and their partition}{lem:row-pairings}
-\Notation{\beta(x,y)}{Alternating form from scalar commutators of lifts}{eq:commutator-pair}
-\Notation{B_D}{Height bound for a linear group of specified degree}{eq:matrix-height}
 \end{NotationList}

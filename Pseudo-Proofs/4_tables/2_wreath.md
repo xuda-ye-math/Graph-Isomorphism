@@ -77,7 +77,7 @@ It is found in polynomial time in the natural action, and is carried to the corr
 
 2. **Small orbits.** If all orbits of $U$ have size at most $3v/4$, some union of orbits has size between $v/4$ and $3v/4$. Take one such orbit or accumulate smaller orbits until reaching $v/4$. Its stabilizer has index at least $2^{v/4}$ in $A_v$, by the binomial coefficient bound for the smaller side. This suffices.
 
-3. **A large orbit.** Suppose there is an orbit of size $w>3v/4$. If its action is imprimitive, take a system of $b$ blocks of size $c$, both at least two. The block stabilizer in $S_w$ has index at least
+3. **A large orbit.** Suppose there is an orbit of size $w>3v/4$. If its action is imprimitive, take a system of $b$ blocks of size $c$, both at least two. The setwise stabilizer of this partition in $S_w$ has index at least
 
    $$
                      \left(\frac{\binom{2c}{c}}{2}\right)^{\lfloor b/2\rfloor}

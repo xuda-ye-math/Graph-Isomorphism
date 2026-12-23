@@ -16,7 +16,7 @@ Use a model of [classical](3_models.md#3_algebra/3_models::def::classical) with 
 $$
                  T=\operatorname{Inn}(T)\le J\le\operatorname{Aut}(T).
 $$
-Supply the groups by explicit lists with the identifications. Give a projective action of $J$ by evaluable lifts on a space $X$ of dimension $h\ge2$ over an explicit finite field $E$ of characteristic $p\ne\ell$. Its restriction to $T$ is projectively faithful and absolutely irreducible. Put $K=\overline E$ and $X_K=K\otimes_E X$.
+Supply the groups by explicit lists with the identifications. Give a projective action of $J$ by matrix lifts evaluable in polynomial time on the listed elements on a space $X$ of dimension $h\ge2$ over an explicit finite field $E$ of characteristic $p\ne\ell$. Its restriction to $T$ is projectively faithful and absolutely irreducible. Put $K=\overline E$ and $X_K=K\otimes_E X$.
 
 For the right action use the dual arrow $\varphi\mapsto(x\mapsto\varphi(xg^{-1}))$. A family of degree $a$ is a $J$-invariant list of $E$-lines spanning $(X^*)^{\otimes a}$, with representatives over $E$. Require size $(h+2)^{O(1)}$ and deterministic construction in time polynomial in the explicit lists and [field_data](1_fields.md#3_algebra/1_fields::def::field_data). Constants are absolute. Ranks with $16\le s<20$ may always be priced by the bounded-rank argument of [families](3_models.md#3_algebra/3_models::lem::families).
 

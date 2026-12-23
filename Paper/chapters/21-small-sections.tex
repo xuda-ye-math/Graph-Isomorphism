@@ -8,7 +8,7 @@ A direct sum of several copies of one natural module illustrates what a change o
 \section{Which simple coordinates to retain}\label{sec:retained-coordinates}
 \ifoutline\else
 % PP Pseudo-Proofs/5_positions/13_products.md#5_positions/13_products::def::change
-Let $J$ be a residual label group as in Definition~\ref{def:movement-gap}. Take every listed position active, leaving just the solvable permutation group $P$ passive. The matrix actions in \eqref{eq:active-width} have central kernels and $Q_i$ is a power of the characteristic $p$ of the cyclic comparison. For this change of group put
+Let $J$ be a residual label group as in Definition~\ref{def:movement-gap}, with $\mathfrak r_0,t$ as in Definition~\ref{def:frame-tree}. Take every listed position active, leaving just the solvable permutation group $P$ passive. The matrix actions in \eqref{eq:active-width} have central kernels and $Q_i$ is a power of the characteristic $p$ of the cyclic comparison. For this change of group put
 \begin{equation}\label{eq:residual-sizes}
 \begin{aligned}
    w_i&=n_i\lceil\log Q_i\rceil,&
@@ -31,11 +31,11 @@ Write $R=\rad(J)$ for the solvable radical, let $\soc(J/R)=\prod_{j=1}^k T_j$ be
 One can retain nonalternating coordinates with $\mu(T_j)>(\mathfrak r_0+2)^{16}$ and a large classical model for each, with total log order $O(W(1+\lambda^3/t))$ for the discarded coordinates.
 \end{lemma}
 \begin{proof}
-Apply Proposition~\ref{prop:joint-movement} to $L\to\prod_j T_j$. The same perfect subgroups work in all the matrix actions. Each has nontrivial image, so its movement exceeds $4t$. Summing \eqref{eq:plain-movement} and \eqref{eq:joint-movement} gives
-\begin{equation*}
-        4tk\Le28\sum_i n_i\log n_i,\qquad
+Apply Proposition~\ref{prop:joint-movement} to $L\to\prod_j T_j$. Use the families of Lemma~\ref{lem:perfect-blocks}, taking $b_j=\lfloor a_j/5\rfloor$ disjoint five-letter blocks whenever $T_j=A_{a_j}$. The same perfect subgroups work in all the matrix actions. Each has nontrivial image in the socle, so its movement exceeds $4t$. Since $b_j\Ge1$, summing \eqref{eq:plain-movement} and \eqref{eq:joint-movement} gives
+\begin{equation}\label{eq:retained-blocks}
+        4tk\Le4t\sum_j b_j\Le28\sum_i n_i\log n_i,\qquad
         4t\sum_j\log|T_j|\Le C_1 U .
-\end{equation*}
+\end{equation}
 This proves \eqref{eq:retained-orders}.
 
 Take an $L$-composition series at each position over its given field. For a factor $X$ let $J_X$ be the set of coordinates on which the action kernel in $L$ projects trivially. The kernel image in the socle is a normal subproduct. Each $j$ belongs to some $J_X$. Otherwise every kernel would map onto $T_j$, and so would their intersection by Lemma~\ref{lem:perfect-image}. Yet the common kernel acts by unitriangular matrices along the series and has solvable kernel on all the matrices.
@@ -49,12 +49,7 @@ The factor preceding the dimension is bounded. Add over the composition series. 
 
 For the top group use the proof of Lemma~\ref{lem:upper-action} with a solvable common matrix kernel. On each whole position the kernel in $L$ is normal in $J$. At least one such kernel projects trivially on any given $T_j$ and therefore on its entire $J$-orbit. Thus the sum of the log orders in one orbit is at most $\mathfrak r_0^2$. Permuting the factors costs at most $2k\log\mathfrak r_0$ in log order. The kernel on their indices modulo the socle embeds in the product of the outer automorphism groups. By \eqref{eq:compact-action} each has order at most $3\log\mu(T_j)\Le3\mathfrak r_0$. This bounds the full index in \eqref{eq:retained-top}, including the solvable part.
 
-The alternating coordinates require a finer count than that of $k$. For $T_j=A_{a_j}$ a detecting position and Lemma~\ref{lem:alternating-lift} give $a_j\Le63\mathfrak r_0$. In the proof of Proposition~\ref{prop:joint-movement} retain \emph{all} the lifts $Y_{jl}$ of the disjoint five-letter groups in these coordinates. Each lift is perfect with nontrivial image, so its movement exceeds $4t$. On each simple factor of dimension $f$ in that proof at most $7\log f$ blocks are active across all coordinates. The same proof of \eqref{eq:plain-movement}, now summing over these blocks, gives
-\begin{equation*}
-                 4t\sum_{j:T_j=A_{a_j}}\lfloor a_j/5\rfloor
-                                 \Le28\sum_i n_i\log n_i .
-\end{equation*}
-Since $a_j\Le9\lfloor a_j/5\rfloor$, the alternating coordinates have total log order $O(W\lambda^2/t)$.
+The multiplicities in \eqref{eq:retained-blocks} now allow us to discard all alternating coordinates. For $T_j=A_{a_j}$ a detecting position and Lemma~\ref{lem:alternating-lift} give $a_j\Le63\mathfrak r_0$. Since $a_j\Le9b_j$, we have $\log|A_{a_j}|\Le a_j\log a_j=O(b_j\lambda)$. The total log order of these coordinates is therefore $O(W\lambda^2/t)$.
 
 For every other simple group \eqref{eq:simple-order} gives $\log|T|=O(\log^2\mu(T))$. The coordinates at or below the index cutoff cost $O(k\lambda^2)$. Apply Proposition~\ref{prop:linear-model} to the others. If it certifies $\log|T|=O(\log\mu(T))$, discard this coordinate as well. Those discarded in the last step cost $O(W)$ by \eqref{eq:retained-index}. For all these tests the individual groups have order at most $2^{\mathfrak r_0^2}$ by the orbit argument. On a table one tests alternating types by identifying generating pairs, and finds a subgroup of least index by the four-generator search in Lemma~\ref{lem:compact-action}. This gives the stated selection.
 \end{proof}
@@ -185,7 +180,7 @@ Fix the threshold $B_\star$ in \eqref{eq:small-threshold}.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-As in Lemma~\ref{lem:local-five}, a simple section of an extension is a section of the kernel or the quotient. Iterate down a composition series and use that taking sections cannot increase order. Conversely every composition factor is itself a section. This proves the closure assertions.
+Suppose $N\trianglelefteq G$ and a subgroup $H\Le G$ maps onto a nonabelian simple group $T$. The image of $H\cap N$ is normal in $T$. If it is all of $T$, then $T$ is a section of $N$. Otherwise the map factors through $HN/N$, so $T$ is a section of $G/N$. Iterate down a composition series and use that taking sections cannot increase order. Conversely every composition factor is itself a section. This proves the closure assertions.
 
 For the algorithm encode a subspace $X\Le V$ by
 \begin{equation*}
@@ -233,7 +228,7 @@ In particular the initial exponent $15/8$ for $e$ leaves exactly $1/8$ for $t$. 
 A small-section comparison can be solved, with its full coset and correcting unit on success, in $2^{O(W+\mathfrak r^2)}N^{O(1)}$ deterministic bit operations.
 \end{proposition}
 \begin{proof}
-In a tree with incoming prime dimension $m>0$ take $c_i=2b_i$ and $c_0=0$ in \eqref{eq:frame-weight}. By Lemma~\ref{lem:small-parameters}(a) the sum of the $b_i$ is $O(W)$. Every positive node has weight at least one. Thus \eqref{eq:frame-sum} bounds their number by
+In a tree with incoming prime dimension $m>0$ take $c_i=2b_i$ and $c_0=0$ in \eqref{eq:frame-weight}. Here $b_i$ is the logarithm of the maximum element order in \eqref{eq:batch-log-sizes}. Its sum is $O(W)$ by Lemma~\ref{lem:small-parameters}(a) and the bound $b_i=O(w_i)$. Every positive node has weight at least one. Thus \eqref{eq:frame-sum} bounds their number by
 \begin{equation*}
                      m^2\,2^{O(W+v+Av/M_0)}
                          \Le m^2\,2^{O(W+\mathfrak r^2)} .

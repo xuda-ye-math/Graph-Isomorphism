@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+   data/.style={draw=Ink!65,rounded corners=2pt,align=center,minimum height=.93cm,inner xsep=7pt},
+   coverbox/.style={data,draw=Accent!90,fill=Accent!6},
+   note/.style={font=\footnotesize,text=Accent,fill=white,inner sep=2pt}]
+ \node[coverbox] (cover) at (0,0) {Paired cover\\$\widetilde G$};
+ \node[data] (first) at (4.25,0) {Current tables\\$G=\widetilde G/R$};
+ \node[data] (next) at (8.6,0) {Necessary test\\in $G/S$};
+ \node[coverbox] (new) at (0,-1.94) {Rebuild on $\cB$\\in $C<\widetilde G$};
+ \node[data] (coset) at (8.6,-1.94) {A proper coset\\in a quotient};
+ \draw[gi arrow] (cover) -- node[note,above] {$R=1$} (first);
+ \draw[gi arrow] (first) -- node[note,above] {project} (next);
+ \draw[gi arrow] (next) -- node[note,right] {one descent} (coset);
+ \draw[gi arrow] (coset) -- node[note,above] {take the full preimage} (new);
+ \draw[gi arrow] (new) -- node[note,right] {restart} (cover);
+\end{tikzpicture}

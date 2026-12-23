@@ -9,11 +9,11 @@ This observation will let us apply Theorem~\ref{thm:named} when some groups are 
 \ifoutline\else
 % PP Pseudo-Proofs/3_algebra/5_linear.md#3_algebra/5_linear::def::dual
 \begin{definition}\label{def:rational-lines}
-Take a large classical model of Definition~\ref{def:large-classical} with natural space $A$ of dimension $s\Ge20$, field parameter $q$ of characteristic $\ell$, matrix field of size $Q\in\{q,q^2\}$ and group $G=\widetilde T$ with simple scalar quotient $T$. Let
+Take a large classical model (Definition~\ref{def:large-classical}) with natural space $A$ of dimension $s\Ge20$, parameter $q$ in characteristic $\ell$, matrix field size $Q\in\{q,q^2\}$ and simple scalar quotient $T$ of $G=\widetilde T$. Let
 \begin{equation*}
                        T=\Inn(T)\Le J\Le\Aut(T).
 \end{equation*}
-Give these groups by lists and identifications. Suppose $J$ acts projectively by evaluable lifts on an $h$-dimensional space $X$ over a finite field $E$ of characteristic $p\ne\ell$, with $h\Ge2$. Assume projective faithfulness and absolute irreducibility on $T$. Write $K=\overline E$ and $X_K=K\otimes_E X$.
+Give these groups by lists and identifications. Suppose $J$ acts projectively on an $h$-dimensional space $X$ over an explicit finite field $E$ of characteristic $p\ne\ell$, with $h\Ge2$. We can evaluate a matrix lift for each listed element of $J$ in time polynomial in the explicit data. Assume projective faithfulness and absolute irreducibility on $T$. Write $K=\overline E$ and $X_K=K\otimes_E X$.
 
 A \emph{rational family of degree $a$} is a $J$-invariant set of $E$-lines spanning $(X^*)^{\otimes a}$. We require representatives over $E$, at most $(h+2)^{O(1)}$ lines and a deterministic construction polynomial in the explicit group lists and matrix data, with the field conventions of Proposition~\ref{prop:algebra-cost}.
 \end{definition}
@@ -120,7 +120,7 @@ since $q^j-1\Le(q^{j-1}-1)^2$ for $j\Ge3$. The dimension ratios telescope. A fin
 % PP Pseudo-Proofs/3_algebra/6_unitary.md#3_algebra/6_unitary::def::parabolic
 For the unitary and symplectic groups we will construct the embedding \eqref{eq:rational-embedding}. We use the idea of the parabolic arguments in \citet[proofs of Theorems~3.5 and~3.6]{GLT19}. We give the maps on modules explicitly, since restriction to a smaller classical group need not be semisimple over $K$.
 
-For the matrix formulas and module maps in these calculations we use left actions on columns, replacing a right module by $g\cdot x=x\rho(g^{-1})$. This changes neither equivariance nor the fixed spaces. Write $G_j$ for the same classical series in natural dimension $j$. At $j\Ge20$ remove $a/2$ hyperbolic pairs, retaining their perpendicular complement $B$ of dimension $j-a$. The group $G_{j-a}$ acts there and fixes the removed pairs pointwise. The local integer $a$ now counts the dimensions removed. For the parameter $z\in B^b$ use the following choices.
+For the matrix formulas and module maps in these calculations we use left actions on columns. A right action on rows gives the left action $g\cdot x=x\rho(g^{-1})$, with matrix $\rho(g^{-1})^{\mathsf T}$ after transposing the rows. This preserves equivariance and fixed spaces. On the natural space the invariant form identifies this dual action with the usual column action as a permutation action. In the unitary case the identification is semilinear. Write $G_j$ for the same classical series in natural dimension $j$. At $j\Ge20$ remove $a/2$ hyperbolic pairs, retaining their perpendicular complement $B$ of dimension $j-a$. The group $G_{j-a}$ acts there and fixes the removed pairs pointwise. The local integer $a$ now counts the dimensions removed. For the parameter $z\in B^b$ use the following choices.
 \begin{equation}\label{eq:parabolic-parameters}
  \begin{array}{lccc}
            &a&b& |B|^{b/2}\\ \hline

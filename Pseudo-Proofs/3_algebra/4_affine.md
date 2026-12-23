@@ -33,7 +33,7 @@ One affine vector instance reduces to a sequence of simple-module cocycle equati
 
 **Proof.**
 
-1. **Moving the origin.** Translate the source $x$ to zero by replacing the cocycle by $x\bar g+f(g)-x$ and subtracting $x$ from the target. Write the resulting equation as $f(g)=w$. A zero-dimensional problem is immediate. Otherwise choose an invariant subspace $W$ such that $V/W$ is simple, using [module_factors](1_fields.md#3_algebra/1_fields::prop::module_factors). Impose the equation modulo $W$. On a nonempty answer $Sh$ the image $f(S)$ lies in $W$, and
+1. **Moving the origin.** First write the matrices and vectors in a basis over the prime field. Translate the source $x$ to zero by replacing the cocycle by $x\bar g+f(g)-x$ and subtracting $x$ from the target. Write the resulting equation as $f(g)=w$. A zero-dimensional problem is immediate. Otherwise choose an invariant subspace $W$ such that $V/W$ is simple, using [module_factors](1_fields.md#3_algebra/1_fields::prop::module_factors). Impose the equation modulo $W$. On a nonempty answer $Sh$ the image $f(S)$ lies in $W$, and
 
    $$
            f(sh)=w\quad\Longleftrightarrow\quad

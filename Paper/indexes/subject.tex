@@ -5,8 +5,8 @@
 \begin{multicols}{2}
 \raggedcolumns
 \SubjectLetter{A}
-\Topic{Abelian discrepancy}{def:discrepancy-layer}
 \TopicPair{Abelian factors, product of orders}{lem:primitive-bounds}{sec:finite-simple-groups-and-primitive-actions}
+\TopicPair{Abelian layer}{def:row-translations}{prop:abelian-step}
 \TopicPair{Absolute polynomial exponent}{sec:xp-and-fpt}{thm:transfer}
 \Topic{Active chief factor}{def:active-chief}
 \Topic{Active set of a label}{def:label-state}
@@ -20,30 +20,28 @@
 \TopicPair{Algebra, radical}{def:radical}{def:radical-layer}
 \TopicPair{Algebra, semisimple quotient}{lem:semisimple}{prop:module-factors}
 \Topic{Algebra, units on a subspace}{prop:unit-test}
-\TopicPair{Alignment of projections}{prop:common-projections}{lem:stable-projections}
 \Topic{Alternating group, automorphisms}{lem:outer}
 \TopicPair{Alternating group, dual line}{prop:alternating-line}{prop:second-line}
-\TopicPair{Alternating group, price}{def:height-prices}{lem:alternating-gap}
 \TopicPair{Alternating group, projective lifts}{lem:alternating-scalars}{lem:seven-lifts}
 \Topic{Alternating group, quotient maps}{lem:alternating-coordinates}
-\Topic{Alternating group, small index}{lem:small-index-alternating}
-\TopicPair{Alternating group, supports}{def:large-support}{prop:support-cases}
 \Topic{Alternating series, large}{def:alternating-series}
 \Topic{Arrow batch}{def:arrow-batch}
+\TopicPair{Arrows between rows}{def:four-tables}{lem:arrow-symbols}
 \TopicPair{Automorphism groups of graphs}{eq:all-graph-maps}{prop:flags}
 \Topic{Automorphisms of equal components}{lem:equal-copies}
 \Topic{Automorphisms, outer}{lem:outer}
-\Topic{Available top}{def:available-top}
 
 \SubjectLetter{B}
 \TopicPair{Base of a permutation group}{lem:double-base}{lem:bottom-color}
 \Topic{Batch, named positions}{def:named-batch}
 \TopicPair{Batch, positions}{def:batches}{lem:inner-batch}
 \Topic{Batch, relaxed entry}{def:relaxed-entry}
-\TopicPair{Binary scale}{eq:binary-scale}{fig:binary-scale}
+\Topic{Bijections between blocks}{lem:block-pair}
 \Topic{Bipartite table}{lem:bipartite}
 \TopicPair{Bit cost}{def:bit-model}{prop:algebra-cost}
+\TopicPair{Block kernels}{def:block-cover}{def:block-projections}
 \Topic{Block motion}{def:block-motion}
+\TopicPair{Block projections}{def:block-projections}{lem:separate}
 \TopicPair{Blocks of imprimitivity}{lem:presentations-blocks}{lem:faithful-cut}
 \TopicPair{Bounded maximum degree}{thm:main}{cor:window}
 \Topic{Budget for synchronization}{def:sync-budget}
@@ -53,66 +51,67 @@
 \TopicPair{Central kernel}{eq:central-kernel}{prop:kernel-dimension}
 \Topic{Character space, rational}{eq:rational-weight}
 \TopicPair{Characteristic of a field}{def:field-data}{prop:algebra-cost}
-\TopicPair{Characteristic witness}{prop:height}{prop:effective-height}
 \Topic{Chief factor, active}{def:active-chief}
 \TopicPair{Chief series}{def:chief}{def:chief-algebras}
+\Topic{Chief series, agreement of pairs}{def:chief-pair}
 \Topic{Classical groups, linear cover}{lem:classical-row}
 \TopicPair{Classification of simple groups}{prop:cfsg}{sec:finite-simple-groups-and-primitive-actions}
 \TopicPair{Cluster of letters}{sec:sparse-labels}{prop:sparse-labels}
-\TopicPair{Cocycle, nonprincipal}{lem:nonprincipal-minimal}{prop:nonprincipal-children}
-\TopicPair{Cocycle, principal}{def:principal}{prop:principal-children}
-\TopicPair{Cocycle, target equation}{eq:affine-target}{prop:pair-equations}
+\TopicPair{Cocycle, nonprincipal}{lem:nonprincipal-minimal}{prop:affine-components}
+\TopicPair{Cocycle, principal}{def:principal}{lem:cocycle-tests}
+\TopicPair{Cocycle, target equation}{eq:affine-target}{eq:failed-cocycle}
 \TopicPair{Color stabilizer}{eq:flag-color}{lem:flag-service}
 \Topic{Column group}{def:tabloid}
 \TopicPair{Common algebra}{eq:common-equation}{def:history}
 \Topic{Common neighbor}{fig:common-neighbor}
-\Topic{Common projection}{def:common-projections}
+\Topic{Common translation}{lem:common-translations}
 \Topic{Common unit for a list}{thm:common-unit}
-\Topic{Commutator form}{eq:commutator-pair}
+\Topic{Commutator characters}{eq:elementary-square}
 \TopicPair{Commuting corrections}{def:two-units}{thm:two-units}
 \TopicPair{Compact domain}{lem:compact-action}{eq:direct-letters}
 \TopicTriple{Compatible table}{def:presentations-table}{prop:short-tables}{prop:all-quotients}
 \Topic{Component matching in graphs}{prop:flags}
-\Topic{Component of linked rows}{lem:component-table}
+\Topic{Component of linked factors}{def:root-tables}
 \TopicPair{Composition factors}{def:presentations-composition}{def:presentations-parameters}
 \Topic{Composition length}{lem:primitive-bounds}
 \Topic{Compression of generators}{lem:presentations-sift}
 \Topic{Congruence, first}{lem:first-congruence}
+\TopicPair{Conjugation image}{def:conjugation-layer}{lem:joint-conjugation}
 \TopicPair{Coordinate cover}{prop:coordinate-cover}{prop:exact-coordinate}
 \Topic{Coordinate projections}{def:permitted-projections}
+\Topic{Corrections on one row}{eq:row-repairs}
 \TopicPair{Coset chain}{def:refinement}{thm:coset-chain}
 \TopicTriple{Coset intersection}{def:presentations-intersection}{prop:all-quotients}{cor:explicit-transport}
-\Topic{Cover of a child task}{lem:child-covers}
+\Topic{Cross comparison}{def:four-tables}
 \TopicPair{Cubic logarithm}{eq:short-absorption}{sec:further-questions}
 \Topic{Cut in the forest}{def:normalized}
-\Topic{Cyclic kernel}{prop:direct-cyclic}
+\Topic{Cyclic kernel, successive powers}{lem:kernel-fibers}
 \TopicPair{Cyclic space}{def:named-comparison}{prop:prime-dimension}
 
 \SubjectLetter{D}
+\Topic{Degree of a faithful request}{def:faithful-request}
 \TopicPair{Degree parameter}{sec:main-statement}{eq:working-degree}
 \TopicPair{Degrees, three bounds}{tab:stages}{sec:further-questions}
 \TopicPair{Denominator of a quotient}{def:presentations-presentation}{prop:all-quotients}
-\Topic{Depth of a reduction}{lem:structural-depth}
-\TopicPair{Diagonal subgroup}{prop:diagonals}{def:local-diagonal}
-\Topic{Discrepancy of lifts}{def:discrepancy-layer}
+\TopicPair{Diagonal subgroup}{prop:diagonals}{eq:local-diagonal}
+\Topic{Disjoint copies of an action}{fig:square-actions}
 \TopicPair{Displacements}{eq:displacement}{lem:displacement-table}
-\TopicPair{Distinguished orbit}{def:distinguished}{prop:distinguished-link}
 \Topic{Doubly transitive group}{lem:double-base}
 \TopicPair{Dual line}{prop:alternating-line}{prop:second-line}
 \Topic{Dual module, permutation embedding}{lem:dual-descent}
 
 \SubjectLetter{E}
-\Topic{Elementary abelian rank}{lem:projective-rank}
+\Topic{Elementary layers in a centralizer}{eq:elementary-square}
 \Topic{Eligible subgroup}{def:induced-movement}
 \TopicPair{Encoding of graphs and replies}{eq:input-word}{eq:graph-output}
 \Topic{Endomorphisms, image in a subspace}{eq:subspace-encoding}
-\Topic{Enlargement of projections}{prop:main-expansion}
-\Topic{Exceptional preliminary task}{prop:preliminary-children}
 \Topic{Extension of a rooted group}{lem:flag-extension}
 \TopicPair{External algorithms}{prop:quotient-algorithms}{sec:permutation-group-algorithms}
 
 \SubjectLetter{F}
 \TopicPair{Faithful action, smaller degree}{lem:faithful-cut}{prop:faithful}
+\TopicPair{Faithful image, linear case}{lem:cyclic-split}{lem:direct-linear}
+\Topic{Fibers, recovery from lifts}{lem:restore-fibers}
 \Topic{Field, extension and norm}{lem:field-extension}
 \Topic{Field, prime subfield cost}{def:field-data}
 \TopicPair{Finite simple groups}{sec:the-classification-theorem}{sec:finite-simple-groups-and-primitive-actions}
@@ -123,7 +122,7 @@
 \TopicPair{Forest, persistent}{sec:a-persistent-forest}{prop:normalization}
 \Topic{Formal group of coordinates}{def:formal-group}
 \Topic{Formal verification}{note:verification}
-\Topic{Fourth powers of task masses}{prop:fourth-power}
+\Topic{Four transporter tables}{def:four-tables}
 \TopicPair{Fourth tensor power}{lem:fourth-coordinates}{thm:sharp-ordinary}
 \Topic{Frame tree}{prop:frame-tree}
 \TopicPair{Frames}{def:frames}{lem:frame-generation}
@@ -134,64 +133,58 @@
 \TopicPair{Generators of graph symmetries}{eq:root-cosets}{eq:petersen-output}
 \Topic{Generators, compression}{lem:presentations-sift}
 \TopicTriple{Graph isomorphism}{thm:main}{prop:graph-transfer}{proof:main}
-\TopicPair{Group order, small logarithm}{lem:small-domain}{prop:direct-cyclic}
+\TopicPair{Group order, small logarithm}{prop:small-order}{eq:top-log}
 
 \SubjectLetter{H}
-\TopicPair{Heavy positions}{def:heavy}{eq:heavy-batches}
-\TopicPair{Height, characteristic witness}{prop:height}{prop:effective-height}
-\TopicPair{Height, definition and induction}{def:height}{def:height-induction}
-\Topic{Height, linear groups}{prop:matrix-height}
-\Topic{Height, residual}{def:height-residual}
-\Topic{Height, sections and products}{prop:height-closure}
+\TopicPair{Heavy positions}{eq:weight-split}{eq:heavy-batches}
 \Topic{History, spanning}{prop:spanning-history}
-\TopicPair{Homogeneous task}{def:homogeneous-task}{prop:homogeneous-split}
+\Topic{Homogeneous corrections at the root}{prop:nonabelian-step}
 \Topic{Homomorphism, image and kernel}{lem:presentations-maps}
 
 \SubjectLetter{I}
 \Topic{Ideal cut}{lem:ideal-cut}
 \Topic{Images of the root}{eq:root-cosets}
 \Topic{Independent projections}{def:independent-sides}
-\Topic{Index of a subgroup of $A_v$}{lem:small-index-alternating}
+\Topic{Individual test on a factor}{def:individual}
 \TopicPair{Inherited width}{def:two-representations}{lem:inherited-split}
 \TopicPair{Intertwiners}{eq:intertwiners}{prop:module-isomorphism}
 \Topic{Isotropic lines}{lem:isotropic-lines}
 
 \SubjectLetter{J}
 \TopicPair{Jacobson radical}{def:radical}{lem:radical}
+\TopicPair{Joint image}{eq:joint-conjugation}{eq:affine-joint}
 \Topic{Joint movement}{prop:joint-movement}
 
 \SubjectLetter{K}
-\Topic{Kernel, cyclic}{prop:direct-cyclic}
+\Topic{Kernel of a paired cover}{def:block-cover}
+\Topic{Kernel, products}{lem:kernel-fibers}
 \Topic{Kernel, translations}{lem:translation-kernel}
 \Topic{Kernels of a history}{lem:history-kernels}
 
 \SubjectLetter{L}
 \Topic{Label, restricted injections}{def:label-state}
 \Topic{Label, two-unit problem}{def:two-units}
-\Topic{Large factor test}{def:large-test}
-\Topic{Large support}{def:large-support}
 \Topic{Leaf cosets}{def:leaf-cosets}
 \Topic{Lean, classification hypothesis}{note:verification}
 \Topic{Lift algebra}{def:lift-algebra}
-\Topic{Light positions}{lem:light-only}
+\TopicPair{Light positions}{eq:weight-split}{lem:light-only}
+\TopicPair{Light support}{eq:two-movements}{lem:light-charge}
 \Topic{Line orbit, orthogonal groups}{prop:rational-orthogonal}
-\Topic{Linear normalizer}{lem:dual-bounds}
 \TopicPair{Linear positions}{def:linear-positions}{thm:named}
-\TopicPair{Linked rows}{def:linked-rows}{prop:linked-intersection}
+\TopicPair{Links between factors}{def:row-links}{lem:link-criterion}
 \Topic{Listed factors, merging}{lem:listed-merge}
+\TopicPair{Local groups}{tab:local-groups}{lem:candidates}
 \TopicPair{Local position}{def:positions}{prop:local-transport}
 \Topic{Logarithmic degree window}{cor:window}
 
 \SubjectLetter{M}
-\Topic{Main link}{def:main-links}
 \TopicPair{Marked rows}{def:moving-marks}{lem:marked-rows}
 \TopicPair{Mass, group}{def:mass}{prop:mass}
-\TopicPair{Mass, task}{def:ordinary-potential}{prop:fourth-power}
 \TopicPair{Matrix blocks}{prop:module-factors}{def:edge-data}
 \Topic{Matrix lists}{cor:matrix-list}
 \Topic{Maximum degree}{sec:main-statement}
 \TopicPair{Minimal normal subgroup}{lem:chief-shape}{lem:nonprincipal-minimal}
-\TopicPair{Minimum permutation degree}{eq:min-index}{lem:small-index-alternating}
+\TopicPair{Minimum permutation degree}{eq:min-index}{eq:retained-index}
 \TopicPair{Mixed transport}{def:mixed-transport}{prop:mixed-time}
 \Topic{Module, decomposition}{prop:module-factors}
 \Topic{Module, isomorphism}{prop:module-isomorphism}
@@ -204,14 +197,13 @@
 \TopicPair{Named positions}{def:linear-positions}{thm:named}
 \TopicPair{Named subspaces}{lem:named-stack}{cor:named-subspace}
 \Topic{Neighborhood, rooted}{sec:rooted-neighborhoods}
-\TopicPair{Nonabelian layers}{prop:paired-upper}{prop:ordinary-children}
+\TopicPair{Nonabelian layer}{def:conjugation-layer}{prop:nonabelian-step}
 \Topic{Norm preimage}{lem:norm-preimage}
 \TopicPair{Normalization after cuts}{def:normalized}{prop:normalization}
 
 \SubjectLetter{O}
 \Topic{Orbit cut}{lem:faithful-cut}
 \Topic{Orbit partition, detecting set}{prop:detect-orbits}
-\Topic{Ordinary task}{def:ordinary}
 \TopicTriple{Ordinary transport}{def:ordinary-kernel}{prop:ordinary}{thm:sharp-ordinary}
 \Topic{Oriented color}{def:oriented-color}
 \Topic{Orthogonal groups, elementary maps}{eq:orthogonal-map}
@@ -219,27 +211,27 @@
 
 \SubjectLetter{P}
 \Topic{Padding}{lem:padding}
+\TopicPair{Paired coset}{eq:paired-coset}{def:chief-pair}
+\TopicPair{Paired cover}{def:block-cover}{prop:block-restart}
+\Topic{Parallel links}{fig:linked-cycle}
 \Topic{Partition, $p$-regular}{def:tabloid}
 \TopicPair{Paths of matrix components}{def:edge-data}{prop:path-comparison}
 \Topic{Perfect subgroup, support}{def:positions}
 \TopicPair{Permutation embedding}{lem:permutation-power}{lem:induced-embedding}
 \TopicPair{Permutation group algorithms}{lem:presentations-sift}{sec:permutation-group-algorithms}
 \TopicPair{Permutation presentation}{def:presentations-presentation}{prop:quotient-algorithms}
-\TopicPair{Permutation source}{def:permutation-source}{prop:structural-source}
+\TopicTriple{Permutation source}{def:permutation-source}{lem:moving-source}{lem:paired-source}
 \TopicPair{Petersen graph}{fig:petersen}{ex:petersen-output}
 \Topic{Pointwise stabilizer}{lem:presentations-sift}
 \Topic{Polynomial range}{cor:window}
 \Topic{Polynomial time, unrestricted problem}{sec:further-questions}
 \Topic{Polytabloid}{eq:polytabloid}
-\TopicPair{Potential, drop}{def:ordinary-potential}{prop:second-children}
-\TopicPair{Preliminary intersection}{def:preliminary}{prop:preliminary-children}
 \Topic{Prescribed map}{prop:proper-relaxation}
 \TopicPair{Prescribed scalars}{def:scalar-query}{prop:prescribed-character}
-\TopicPair{Price of a simple group}{def:height-prices}{lem:projective-rank}
 \TopicPair{Primitive permutation group}{lem:primitive-order}{sec:finite-simple-groups-and-primitive-actions}
-\Topic{Principal equation}{sec:principal-equations}
-\TopicTriple{Projective action}{def:projective}{sec:prescribed-scalars}{sec:projective-degrees}
-\Topic{Projective degree}{lem:projective-rank}
+\TopicPair{Projected tables}{lem:arrow-images}{lem:individual-tables}
+\TopicTriple{Projective action}{def:projective}{lem:projective-chief}{sec:prescribed-scalars}
+\Topic{Propagation along links}{lem:root-propagation}
 
 \SubjectLetter{Q}
 \Topic{Quadratic weight}{eq:inherited-width}
@@ -255,11 +247,13 @@
 \Topic{Recurrence, faithful actions}{prop:faithful}
 \Topic{Recursion, dimension and letters}{lem:restriction-count}
 \Topic{Relaxed table entry}{def:relaxed-entry}
-\TopicPair{Request, number and length}{def:dialogue}{prop:structural-reduction}
-\Topic{Residual, height}{def:height-residual}
+\TopicPair{Request, number and length}{def:dialogue}{prop:localization}
+\TopicPair{Restart after a restriction}{prop:block-restart}{fig:restriction}
 \TopicPair{Restriction of labels}{def:restriction}{prop:normalized-restriction}
 \TopicPair{Retained set}{eq:alternating-letters}{sec:the-retained-set-estimate}
+\Topic{Retained socle}{lem:retained-socle}
 \Topic{Right action}{sec:orbits-and-transporters}
+\TopicPair{Root map}{def:root-tables}{lem:root-propagation}
 \TopicPair{Root stabilizer}{lem:root-trial}{eq:root-cosets}
 \Topic{Row pairing}{lem:row-pairings}
 
@@ -273,21 +267,24 @@
 \Topic{Semilinear motion}{prop:motion}
 \Topic{Semisimple comparison}{prop:semisimple-comparison}
 \Topic{Shared endpoint}{fig:shared-endpoint}
+\Topic{Short tests on two sets of positions}{eq:two-movements}
 \TopicPair{Short wreath request}{def:short-wreath}{prop:short-tables}
 \Topic{Simple quotient rank}{def:ss-rank}
 \Topic{Simple slots}{prop:simple-slots}
 \TopicPair{Single subspace}{def:subspace-task}{prop:sharp-span}
 \TopicPair{Single-exponential bound}{prop:sharp-span}{proof:linear}
+\TopicPair{Small permutation action}{lem:cyclic-split}{eq:linear-image-degree}
 \TopicPair{Small simple sections}{def:small-sections}{prop:small-terminal}
 \Topic{Solvable supplement}{prop:linear-index}
 \TopicPair{Solvable transport}{prop:solvable-transport}{prop:exact-batches}
 \TopicPair{Source, size estimate}{prop:active-weight}{cor:source-price}
 \Topic{Specht module}{eq:polytabloid}
 \Topic{Special linear group, dual orbit}{prop:rational-linear}
+\Topic{Square of the log order}{prop:small-order}
 \Topic{Squared dimensions}{prop:row-squares}
 \Topic{Stabilizer, pointwise}{lem:presentations-sift}
 \TopicTriple{String isomorphism}{lem:string-recovery}{cor:explicit-transport}{sec:external-strings}
-\TopicPair{Structural reduction}{def:structural-reduction}{prop:structural-reduction}
+\TopicPair{String on a Cartesian square}{lem:small-domain}{fig:square-actions}
 \Topic{Subfield reduction}{prop:subfield-reduction}
 \TopicPair{Subspace transport, list}{lem:tuple-units}{thm:common-unit}
 \TopicPair{Support, short}{def:positions}{prop:short-support}
@@ -297,14 +294,16 @@
 \SubjectLetter{T}
 \TopicTriple{Table, compatible}{def:presentations-table}{prop:short-tables}{cor:explicit-transport}
 \Topic{Tabloid}{def:tabloid}
-\TopicPair{Task tree}{def:structural-tree}{prop:fourth-power}
 \TopicPair{Tensor coordinates}{lem:chief-tensor}{prop:simple-slots}
 \Topic{Ternary closure}{sec:ternary-closure}
+\Topic{Test subgroup of a marked row}{def:moving-marks}
 \Topic{Three-cycle presentation}{eq:three-presentation}
-\Topic{Top, available}{def:available-top}
+\Topic{Timeline of results}{note:timeline}
 \Topic{Transfer to graphs}{thm:transfer}
+\Topic{Translation after projection}{eq:separate}
 \TopicPair{Transporter, full coset}{eq:transporter}{lem:presentations-solution-coset}
 \Topic{Tree of visits}{lem:tree}
+\Topic{Two projections of a request}{eq:split-wreath}
 \Topic{Two representations}{prop:two-change}
 \TopicPair{Two-unit problem}{def:two-units}{thm:two-units}
 

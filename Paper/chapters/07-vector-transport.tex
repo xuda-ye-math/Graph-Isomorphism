@@ -101,7 +101,7 @@ Write $x_\lambda,y_\lambda$ for the components of the given vectors. A transport
 \begin{equation*}
         \{k\in H_\lambda:x_\lambda\rho(k)=y_\mu\rho(t_{\lambda\mu})^{-1}\}.
 \end{equation*}
-Compute this set recursively. Entries come from actual transport on pairs consisting of a summand and a vector in it, so they satisfy the compatibility laws of Chapter~\ref{ch:tables}. Use Proposition~\ref{prop:short-tables} to impose them simultaneously. Equality in every summand of \eqref{eq:central-pieces} is equivalent to equality in $V_D$, and scalar extension is injective on the original vectors. This proves exactness over $E$.
+Compute this set recursively. Entries come from actual transport on pairs consisting of a summand and a vector in it, so they satisfy the compatibility laws of Chapter~\ref{ch:tables}. Submit this one table on $z$ rows in the current group. Proposition~\ref{prop:short-tables} will convert it to short requests when needed. Equality in every summand of \eqref{eq:central-pieces} is equivalent to equality in $V_D$, and scalar extension is injective on the original vectors. This proves exactness over $E$.
 \end{proof}
 
 % PP Pseudo-Proofs/7_vectors/1_slots.md#7_vectors/1_slots::cor::split_cost
@@ -449,7 +449,7 @@ The identity at an uncompressed slot may leave a large space on which we still h
 \begin{definition}\label{def:permitted-projections}
 A \emph{family of coordinate projections} at a homogeneous leaf may be the family of Lemma~\ref{lem:fourth-coordinates}. On whole types of uncompressed slots we also allow the identity on the fourth power of the slot to be replaced by surjections onto lines. Use one surjection per distinct kernel. At each such slot the kernels must intersect in zero, and all slot arrows, including those between copies, must carry the kernels onto the corresponding family. Keep all the other local maps and take all products of the local labels.
 
-The family must have at most $(m+2)^{O(1)}$ labels, including any whose output on the input vector is zero. We require the projections, linear sections and generator actions on the labels in $(\mathfrak q_d N)^{O(1)}$ bit operations.
+Allow at most $(m+2)^{O(1)}$ labels, counting those that send the input vector to zero. We require the projections, linear sections and generator actions on the labels in $(\mathfrak q_d N)^{O(1)}$ bit operations.
 \end{definition}
 
 Multiplying a lift by a scalar does not change which kernel it carries to which. The labels therefore have a group action. Each local map into the sum of its outputs is injective by the kernel condition. Tensoring left inverses as in \eqref{eq:fourth-coordinates} proves joint injectivity of the product family. Each individual projection remains onto. Thus the same argument with a section gives \eqref{eq:genuine-transitions} for this family, with the scalar fixed by the original linear action. For the moment we work with the first family. The count of rows at the end of the chapter will use only Definition~\ref{def:permitted-projections}.
@@ -631,7 +631,7 @@ Let $Q$ denote the resulting independent answer, with the two coordinates identi
 \begin{equation}\label{eq:restore-inner}
                               \bigl((Qg_0)\cap H_B^\circ\bigr)h_0 .
 \end{equation}
-Here $g_0$ commutes with $Y_B$. The intersection is taken in $M_B\times Y_B$ after removing the common right factor $h_0$, and imposes precisely the original relation between the coordinates. Use Lemma~\ref{lem:position-intersection} for this intersection and for those in the table on $P_B\times Y_B$. They have at most $D$ positions, using regular domains already included in $N$. The triples are subsets of three disjoint copies of the position set. Thus the subset table costs $2^{O(D)}$ times a polynomial in the data and the lengths of the lists bounded by \eqref{eq:inner-jobs}. This proves the additional work bound.
+Here $g_0$ commutes with $Y_B$. With the common right factor $h_0$ removed, the intersection in $M_B\times Y_B$ restores the original relation between the coordinates. Use Lemma~\ref{lem:position-intersection} for this intersection and for those in the table on $P_B\times Y_B$. They have at most $D$ positions, using regular domains already included in $N$. The triples are subsets of three disjoint copies of the position set. Thus the subset table costs $2^{O(D)}$ times a polynomial in the data and the lengths of the lists bounded by \eqref{eq:inner-jobs}. This proves the additional work bound.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -733,7 +733,7 @@ Suppose one uniform deterministic algorithm constructs a family as in Definition
 \begin{proof}
 Pass to the endomorphism field by Proposition~\ref{prop:module-factors} and iterate Lemma~\ref{lem:chief-split}. At each split use the stabilizer of a summand and translate the target back from the desired summand. At a homogeneous leaf apply Proposition~\ref{prop:homogeneous-leaf}. Each step before the construction of the fourth power preserves the original source by Definition~\ref{def:permutation-source}. The spaces in the fourth power need no such hypothesis.
 
-By the dimension calculation following \eqref{eq:central-pieces} there are at most $2u^3$ nodes. A split gives a single table on $z\Le u$ rows. Its $z^2$ comparisons are the child problems. A leaf gives at most one table with $(m+2)^{O(1)}$ rows and $m\Le u$. In particular no enumeration inside an entry multiplies the number of tables. Store generators on the starting cover and compute fresh matrices on each current basis. Before entering a leaf the field degree times the dimension is at most $u$. The common field and the fourth power are constructed only within the leaf. Thus the records are bounded by $(\mathfrak q_d N)^{O(1)}$ after each compression, and the sum of the local times gives \eqref{eq:ordinary-budget}.
+The dimension count after \eqref{eq:central-pieces} gives at most $2u^3$ nodes. A split gives one table on $z\Le u$ rows. Its $z^2$ comparisons are the child problems. A leaf gives at most one table with $(m+2)^{O(1)}$ rows and $m\Le u$. In particular no enumeration inside an entry multiplies the number of tables. Store generators on the starting cover and compute fresh matrices on each current basis. Before entering a leaf the field degree times the dimension is at most $u$. The common field and the fourth power are constructed only within the leaf. Thus the records are bounded by $(\mathfrak q_d N)^{O(1)}$ after each compression, and the sum of the local times gives \eqref{eq:ordinary-budget}.
 \end{proof}
 
 % PP Pseudo-Proofs/7_vectors/5_entries.md#7_vectors/5_entries::cor::requests
@@ -791,10 +791,8 @@ The group is nontrivial. For any nontrivial normal $A$ the space $V^A$ is invari
 An abelian minimal normal subgroup is elementary abelian. If it is a $p$-group, counting its orbits on the vectors shows that the number of fixed vectors is divisible by $p$. It already fixes zero, so it fixes a nonzero vector. If its order is prime to $p$, average the affine images of zero over the subgroup. The average $w_0$ is fixed, giving $f(a)=w_0-w_0\bar a$ on the subgroup. Both alternatives are impossible.
 \end{proof}
 
-The conclusion gives a product of simple groups. A tensor product representation might have many of them acting together on a single constituent. Here the nonprincipal class rules out exactly that possibility. The following argument is the direct-product restriction argument for first cohomology, related to \citet[Lemmas~3.10 and~5.2]{GKKL07}. We include it to specify the subspaces on which we actually compute.
-
 % PP Pseudo-Proofs/3_algebra/4_affine.md#3_algebra/4_affine::lem::listed_image
-One consequence of uniqueness will also be useful for a group of matrices. A representation may have been given only on a subgroup of a product. Even in that case one coordinate will suffice for the following nonprincipal equation.
+One consequence of uniqueness will be useful for a group of matrices. A representation may have been given only on a subgroup of a product. Even in that case one coordinate will suffice for the following nonprincipal equation.
 
 \begin{lemma}\label{lem:listed-affine-image}
 Suppose $H\Le S\times\prod_{i=1}^k D_i$ with $S$ solvable. Suppose its affine action on a simple prime-field module descends to its linear image $L$ and the descended cocycle is nonprincipal. The affine action factors through one of the projections onto the image in a $D_i$. With the groups $D_i$ listed, its transporter can be computed in polynomial time in the explicit data.
@@ -811,6 +809,8 @@ Compute these kernels on the given cover and test the images of their generators
 \end{proof}
 
 For a permutation source, an alternating factor can have far too many elements for a scan. We first separate the contributions of the simple factors, so that a scan is made only where it is affordable.
+
+The subgroup $M$ of Lemma~\ref{lem:nonprincipal-minimal} is a product of simple groups. A tensor product representation might have many of them acting together on a single constituent. Here the nonprincipal class rules out exactly that possibility. We use a restriction argument for the first cohomology of a direct product, related to \citet[Lemmas~3.10 and~5.2]{GKKL07}. We give the subspaces explicitly.
 
 % PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::lem::local_affine
 \begin{proposition}\label{prop:affine-components}
@@ -836,7 +836,7 @@ If $f_j|_{T_j}$ had defining vector $v$, projection to $V_k$ for $a\in T_j$ woul
 Finally $C=C_{L_j}(T_j)$ is normal in $L_j$. If it acted nontrivially on $V_j$ its fixed space would be zero and the restriction semisimple by simplicity for $L_j$. Part (ii) of Lemma~\ref{lem:cocycle-tests} would contradict the preceding paragraph. Thus $C$ acts linearly as the identity. By \eqref{eq:commuting-cocycle} we also have $f_j(C)\subseteq V_j^{T_j}=0$. The affine action factors through $L_j/C\Le\Aut(T_j)$, giving the order bound by \eqref{eq:automorphism-order}.
 \end{proof}
 
-This description of the components will be needed when a normal subgroup is supplied by a pair of lifts in Chapter~\ref{ch:abelian-layers}. For the present problem we have another choice to make. One way to remember the translation term is to add the extra coordinate in \eqref{eq:affine-linear}. For instance, on $V_j\oplus\F_p$ we have
+We can now work one component at a time. For a large alternating factor, however, even a single component can have too many possible conjugating permutations to list. How can we compare its affine points with the ordinary linear comparisons already available? One way to remember the translation term is to add the extra coordinate in \eqref{eq:affine-linear}. For instance, on $V_j\oplus\F_p$ we have
 \begin{equation}\label{eq:point-as-line}
        (x,1)\begin{pmatrix}\bar g|_{V_j}&0\\ f_j(g)&1\end{pmatrix}
                        =(x\bar g+f_j(g),1)\qquad(g\in L_j).
@@ -902,7 +902,7 @@ Choose a transporter from $i$ to $j$ and move $y_j$ back by its inverse arrow. W
 \end{equation*}
 Evaluate the affine comparison on those lifts. Proposition~\ref{prop:affine-components} makes the result independent of the lift. Combine the successes into one coset and take its preimage with all of $C_{L_i}(T_i)$. No external request is made during this scan. For a natural alternating factor use Lemma~\ref{lem:short-conjugacy} in $L_i$ itself. The same centralizer acts trivially on both the cycles and the summand, so this answer also retains the full kernel. Restore the chosen transporter on the right.
 
-There are at most $u$ nonzero summands and at most $u^2$ comparisons. A natural comparison uses at most $(2\binom d3)^2$ ordinary calls and one cycle table. Each ordinary call acts on a simple module of dimension at most $u$ inheriting the given permutation source, and has the bounds \eqref{eq:ordinary-budget}. Add one table for \eqref{eq:affine-arrow}. This proves the polynomial bounds independently of the lengths of the lists of the $J_i$. Compress each answer on the original cover. The number of terms in the sum of the local costs is polynomial in $N$, proving the remaining assertion.
+There are at most $u$ nonzero summands and at most $u^2$ comparisons. A natural comparison uses at most $(2\binom d3)^2$ ordinary calls and one cycle table. Each ordinary call acts on a simple module of dimension at most $u$ inheriting the given permutation source, and has the bounds \eqref{eq:ordinary-budget}. Add one table for \eqref{eq:affine-arrow}. This proves the polynomial bounds independently of the lengths of the lists of the $J_i$. Compress each answer on the original cover. The sum of the local costs has polynomially many terms in $N$, proving the remaining assertion.
 \end{proof}
 
 % PP Pseudo-Proofs/7_vectors/6_affine.md#7_vectors/6_affine::thm::vector
@@ -914,11 +914,11 @@ Suppose ordinary transport is available with local exponent $\mathsf F(d)$. In D
 \end{equation}
 \end{proposition}
 \begin{proof}
-Use Lemma~\ref{lem:affine-descent}. On each simple quotient compute the linear kernel by Proposition~\ref{prop:quotient-algorithms} and apply Lemma~\ref{lem:translation-kernel}. If the equation persists, pass to the faithful linear image $L$ on the same permutation cover. Test \eqref{eq:principal} by linear equations on generators. In the principal case use ordinary transport of $v$ to $v+w$. Otherwise use Lemma~\ref{lem:displacement-table} with source zero and target $w$. The ordinary calls take place on the simple module for $L$ or on a simple summand for its stabilizer. Pull the entire answer back with the kernel.
+Use Lemma~\ref{lem:affine-descent}. On each simple quotient compute the linear kernel by Proposition~\ref{prop:quotient-algorithms} and apply Lemma~\ref{lem:translation-kernel}. If the equation persists, pass to the faithful linear image $L$ on the same permutation cover. Test \eqref{eq:principal} by linear equations on generators. In the principal case use ordinary transport of $v$ to $v+w$. Otherwise use Lemma~\ref{lem:displacement-table} with source zero and target $w$. The ordinary calls take place on the simple module for $L$ or on a simple summand for its stabilizer. In the descended case pull the entire answer back with the linear kernel. In the translation case Lemma~\ref{lem:translation-kernel} has already imposed the equation inside that kernel.
 
 Each simple quotient leaves just one continuation, in the subgroup part of the returned coset with target as in \eqref{eq:affine-descent}. The dimensions sum to at most the original prime-field dimension. Changing the origin leaves the linear part unchanged. Restricting the group, taking the next quotient and passing to the faithful image preserve the source by Definition~\ref{def:permutation-source}. Passing to the displacements in \eqref{eq:displacement} changes only the vectors. Retain the original size bound when the new input is smaller.
 
-At most $u$ simple quotient steps have occurred. By Lemma~\ref{lem:displacement-table} and \eqref{eq:ordinary-budget} they require a total of $(d+u+2)^{O(1)}$ tables, each with $(d+u+2)^{O(1)}$ rows. In dimension zero there is no table. Substitute Proposition~\ref{prop:short-tables} once in each table, taking full preimages in sections by \eqref{eq:wreath-quotient}. The two polynomial counts multiply to give the middle entry in \eqref{eq:relative-affine}. Every subgroup answer is compressed on the original cover by \eqref{eq:reply-size}. The substitution estimate following \eqref{eq:short-absorption} gives the length and local time bounds.
+At most $u$ simple quotient steps have occurred. By Lemma~\ref{lem:displacement-table} and \eqref{eq:ordinary-budget} they require a total of $(d+u+2)^{O(1)}$ tables, each with $(d+u+2)^{O(1)}$ rows. In dimension zero there is no table. Substitute Proposition~\ref{prop:short-tables} once in each table, taking full preimages in sections by \eqref{eq:wreath-quotient}. In particular, for an alternating factor $A_v$ with $v\Ge7$ the auxiliary group $Z$ of a nonabelian merge has the short faithful domain of \eqref{eq:short-label-domain}, however many labels it acts on. The two polynomial counts multiply to give the middle entry in \eqref{eq:relative-affine}. Every subgroup answer is compressed on the original cover by \eqref{eq:reply-size}. The substitution estimate following \eqref{eq:short-absorption} gives the length and local time bounds.
 \end{proof}
 
 \subsection*{An affine action with no fixed point}
@@ -928,11 +928,11 @@ A concrete equation shows why the nonprincipal alternative cannot be omitted. Le
         W=\biggl\{x:\sum_{i=1}^{10}x_i=0\biggr\},\qquad
         V=W/\langle\mathbf 1\rangle,\qquad f(g)=[e_{1^g}+e_1] .
 \end{equation*}
-The module $V$ has dimension eight. Every nonzero class has a representative with two unequal entries. Adding its image under the transposition of those entries gives the class of a pair $e_i+e_j$. The pairs form one orbit and span $W$, so $V$ is simple. The action is faithful since distinct pairs have distinct classes and fixing every pair fixes every letter.
+The module $V$ has dimension eight. Every nonzero class has a representative with two unequal entries. Adding its image under the transposition of those entries gives the class of a pair $e_i+e_j$. The pairs form one orbit and span $W$, so $V$ is simple. The action is faithful since distinct pairs have distinct classes and fixing every pair fixes every letter. It also has a permutation source on twenty points. Take ten pairs of letters. The independent exchanges within the pairs form the normal elementary abelian base of $C_2\wr S_{10}$. Conjugation by the permutations of the pairs gives the ten-dimensional module above, from which we obtain $V$ by taking a subspace and a quotient.
 
 The formula for $f$ resembles \eqref{eq:principal}. Yet $e_1$ has odd weight and cannot supply a vector of $V$. To see why no substitute works, identify $[x]\in V$ with the odd class $[e_1+x]$. In these coordinates the affine action is ordinary permutation of odd subsets, with a subset and its complement identified. This proves the cocycle law. A fixed point would be an odd subset carried by every permutation to itself or its complement. Interchanging a member and a nonmember changes exactly two letters, so achieves neither. The action has no fixed point.
 
 Zero corresponds to the singleton $\{1\}$. Its orbit consists of the ten singleton classes. For instance the answer to $f(g)=[e_1+e_2]$ is the whole coset $\Stab_{S_{10}}(1)(1\,2)$, whereas $f(g)=[e_2+e_3]$ has no solution, since its target corresponds to a triple. Here $\cU$ can consist of the three-cycles. For $t=(1\,2\,3)$ the displacement at zero is $[e_1+e_2]$, while at the point represented by the odd set $\{1,2,3\}$ it is zero. In general it is the class of the symmetric difference of the odd set and its image. Thus every test in \eqref{eq:displacement-test} is a comparison in the original eight-dimensional space.
 
-We now know how to work on an elementary abelian section with its permutation source, provided we can afford the short intersections it produces. How often can such sections recur? In a direct product the same calculation may be needed at many coordinates, yet we should be able to remove all those coordinates at once. To measure the number of successive layers we turn to a different property of the acting group.
+We can now solve an affine equation with a permutation source, provided we can afford the short intersections it produces. When an equation describes the choices at many blocks at once, a full solution can ask for intersections almost as large as the one we started with. A disagreement at just one part of the equation may be enough to restrict the choices everywhere. We turn to the question of finding such a restriction and using it without losing the relations between the blocks.
 \fi

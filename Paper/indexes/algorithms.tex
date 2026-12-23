@@ -55,22 +55,24 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 
 \clearpage
 \begin{ProcedureList}
-\AlgorithmBlock{Nonabelian and abelian layers}
-\Procedure{Height}{A permutation quotient in $\widehat\Gamma_d$}{Height and, for a nontrivial group, a characteristic witness}{prop:effective-height}
-\Procedure{Row propagation}{A connected system of linked rows}{Feasible top values and lifts of assignments}{prop:row-propagation}
-\Procedure{Linked intersection}{Two systems of rows over an available top}{Their intersection by component tables}{prop:linked-intersection}
-\Procedure{First projection}{An ordinary intersection at its first stage}{Linked rows and at most two projected children}{prop:first-children}
-\Procedure{Common projections}{The two expanded sides}{An aligned pair with common projections, or failure}{prop:common-projections}
-\Procedure{Second projection}{The second nonabelian stage}{At most three projected children and reconstruction}{prop:second-children}
-\Procedure{Discrepancy}{Pairs of lifts agreeing above an abelian layer}{Successive equations on simple modules}{prop:pair-equations}
-\Procedure{Homogeneous splitting}{A homogeneous vector problem}{A terminal calculation or smaller problems and a possible intersection}{prop:homogeneous-split}
-\Procedure{Large factor test}{A local group with the bounds on its two actions}{A distinguished perfect subgroup or a mass bound}{prop:large-alternative}
-\Procedure{Preliminary intersection}{Correlated local images and their enlargement}{A conversion to an ordinary task or a reduction with smaller potential}{prop:preliminary-children}
-\AlgorithmBlock{One reduction and the return to a faithful action}
-\Procedure{Structural reduction}{An ordinary task with specified top}{Its solution using requests over the top}{prop:structural-reduction}
-\Procedure{Linear case}{A small faithful irreducible representation}{Short wreath answers by direct calculation}{lem:direct-linear}
-\Procedure{Cyclic kernel}{A cyclic normal subgroup with small quotient}{Intersection and short wreath answers}{prop:direct-cyclic}
-\Procedure{Orbit cut}{A faithful action on $s$ points}{An embedding with bounds on the top and local orders}{lem:faithful-cut}
+\AlgorithmBlock{A restriction for the comparison of two lists}
+\Procedure{Row corrections}{Four tables and a normal subgroup fixing the rows}{Projected tables and, on success, cosets of individual corrections}{lem:arrow-images}
+\Procedure{Block bijections}{Two cosets and a partition into blocks}{A paired cover and a comparison on the blocks, or failure}{lem:block-pair}
+\Procedure{Restart}{A procedure that finds a restriction for each cover}{The full coset intersection on the original points}{prop:block-restart}
+\Procedure{Individual test}{One pair of minimal normal subgroups}{A table entry for the conjugation action}{lem:individual-tables}
+\Procedure{Root comparison}{Two roots in the graph of links}{All labels allowing an extension of the root map}{lem:root-tables}
+\Procedure{Propagation}{A candidate label and an admissible root correction}{Unique corrections on the component}{lem:root-propagation}
+\Procedure{Nonabelian layer}{A nontrivial block kernel with trivial solvable radical}{A restriction by at most one descent in the quotient}{prop:nonabelian-step}
+\Procedure{Common translation}{Independent row corrections in an elementary abelian layer}{One affine comparison modulo common translations}{lem:common-translations}
+\Procedure{Block projections}{A simple module with a residual cocycle}{Separating projections with vanishing local translations}{lem:separate}
+\Procedure{Abelian layer}{A block kernel with nontrivial solvable radical}{A restriction using relative affine transport and at most one descent}{prop:abelian-step}
+\AlgorithmBlock{Local images and the faithful recursion}
+\Procedure{Localization}{An intersection and any invariant partition}{A reduction to short requests over the block and local groups}{prop:localization}
+\Procedure{Product kernel}{A pair coset agreeing modulo a listed or cyclic product}{All equal pairs by binary string tests}{lem:kernel-fibers}
+\Procedure{Irreducible image}{A short wreath request over a faithful irreducible group}{Faithful requests of degree quadratic in the dimension up to short factors}{lem:direct-linear}
+\Procedure{Small log order}{An intersection in a permutation quotient}{Faithful requests of degree bounded as in \eqref{eq:small-order}}{prop:small-order}
+\Procedure{Orbit cut}{A faithful action on $s$ points}{An invariant partition with separate order and degree bounds}{lem:faithful-cut}
+\Procedure{Two projections}{A faithful request of degree $s>d$}{Requests of degree bounded as in \eqref{eq:candidate-degree}}{lem:candidates}
 \Procedure{Faithful recursion}{Two cosets on a compressed faithful domain}{Their intersection}{prop:faithful}
 \Procedure{Quotient recursion}{Cosets or a table on a permutation quotient}{The answer lifted to the given presentation}{prop:all-quotients}
 \Procedure{Graph transfer}{Ordinary transport with local exponent $\mathsf F$}{A graph algorithm with both groups and the degree bound}{thm:transfer}
@@ -109,7 +111,7 @@ A transporter or intersection can be empty. In a nonempty answer the group in a 
 \Procedure{Conjugate displacements}{A nonprincipal cocycle in the minimal normal case}{A table on displacements of three-cycles}{lem:displacement-table}
 \Procedure{Linear model}{A listed simple group outside the natural alternating family}{A classical cover or a bound in terms of the minimum index}{prop:linear-model}
 \Procedure{Frames}{A subgroup on named linear positions}{The join generated by perfect groups of small movement}{lem:frame-generation}
-\Procedure{Moving positions}{An action permuting linear positions}{Generators of the join of all eligible groups}{lem:moving-join}
+\Procedure{Moving positions}{An action fixing heavy names and permuting light positions}{Generators of the join of all eligible groups}{lem:moving-join}
 \Procedure{Solvable subgroup}{A subgroup on linear positions}{The join and a solvable subgroup with bounded joint index}{prop:linear-index}
 \AlgorithmBlock{Cyclic spaces on named positions}
 \Procedure{Prescribed label}{A cyclic comparison and a fixed group element}{A correcting unit or failure}{lem:named-operations}

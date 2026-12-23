@@ -51,21 +51,19 @@ E. M. Luks and T. Miyazaki, [Polynomial-time normalizers](https://dmtcs.episcien
 
 <a id="references::ref::GMP"></a>`ref::GMP`
 
-R. M. Guralnick, A. Maróti and L. Pyber, [Normalizers of primitive permutation groups](https://arxiv.org/abs/1603.00187), version 2. Use the [subdirect product lemma](https://arxiv.org/pdf/1603.00187v2#page=7) (Lem. 2.2), the [abelian-factor bound](https://arxiv.org/pdf/1603.00187v2#page=15) (Cor. 6.7), and the [index bound for an irreducible normal subgroup](https://arxiv.org/pdf/1603.00187v2#page=27) (Thm. 10.4).
-
-For the corollary choose a prime divisor of the permutation degree. In the theorem the normal subgroup must act irreducibly over the indicated field, and the vector space must have more than $3^{16}$ elements. Smaller spaces are treated separately.
+R. M. Guralnick, A. Maróti and L. Pyber, [Normalizers of primitive permutation groups](https://arxiv.org/abs/1603.00187), version 2. In the [abelian-factor bound](https://arxiv.org/pdf/1603.00187v2#page=15) (Cor. 6.7) choose a prime divisor of the degree of the primitive permutation group. This gives the bound on the product of the orders of the abelian composition factors.
 
 ---
 
 <a id="references::ref::Babai"></a>`ref::Babai`
 
-L. Babai, [Graph isomorphism in quasipolynomial time](https://arxiv.org/abs/1512.03547), *STOC* (2016). The references here are to the author's [revision 2.5](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=5), dated 2 November 2018. Thm. 1.1.1 gives quasipolynomial time for string isomorphism with a permutation group specified by generators. See Section 1.1.2 and [Section 11.1](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=79) for the coset formulation. The cubic logarithmic exponent needed for the sharper degree dependence is the one in the analysis by Helfgott below.
+L. Babai, [Graph isomorphism in quasipolynomial time](https://arxiv.org/abs/1512.03547), *STOC* (2016). The references here are to the author's [revision 2.5](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=5), dated 2 November 2018. Thm. 1.1.1 gives quasipolynomial time for string isomorphism with a permutation group specified by generators. See Section 1.1.2 and [Section 11.1](https://people.cs.uchicago.edu/~laci/quasi25.pdf#page=79) for the coset formulation. The cubic logarithmic exponent used for the first two degree bounds comes from the analysis by Helfgott below.
 
 ---
 
 <a id="references::ref::Helfgott"></a>`ref::Helfgott`
 
-H. A. Helfgott, [Graph isomorphisms in quasi-polynomial time](https://arxiv.org/pdf/1710.04574#page=1), Séminaire Bourbaki, exposé 1125 (2017), English version with Appendix B and translation by J. Bajpai and D. Donà. Thm. 1.1 and the opening conventions specify the string problem and the coset output. The refined analysis in [Appendix A.2](https://arxiv.org/pdf/1710.04574#page=40), especially (13)–(14) and the conclusion on p. 42, gives the exponent $O(\log^3 n)$ for that version of the algorithm.
+H. A. Helfgott, [Graph isomorphisms in quasi-polynomial time](https://arxiv.org/pdf/1710.04574#page=1), Séminaire Bourbaki, exposé 1125 (2017), English version with Appendix B and translation by J. Bajpai and D. Donà. Thm. 1.1 and the opening conventions specify the string problem and the coset output. The refined analysis in [Appendix A.2](https://arxiv.org/pdf/1710.04574#page=39), especially (13)–(14) and the conclusion on p. 42, gives the exponent $O(\log^3 n)$ for that version of the algorithm.
 
 ---
 
@@ -96,12 +94,6 @@ D. Gross, S. Nezami and M. Walter, [Schur–Weyl duality for the Clifford group 
 <a id="references::ref::GKKL"></a>`ref::GKKL`
 
 R. M. Guralnick, W. M. Kantor, M. Kassabov and A. Lubotzky, [Presentations of finite simple groups: profinite and cohomological approaches](https://ems.press/content/serial-article-files/29485), *Groups, Geometry, and Dynamics* **1** (2007), 469–523. [Lem. 3.10](https://ems.press/content/serial-article-files/29485#page=9) treats cohomology of direct products with external tensor product coefficients. [Lem. 5.2](https://ems.press/content/serial-article-files/29485#page=15) treats a faithful irreducible module with nonzero positive-degree cohomology. We give a direct argument for degree one.
-
----
-
-<a id="references::ref::Grizzard"></a>`ref::Grizzard`
-
-R. Grizzard, [Minimal degrees of finite simple groups of Lie type](https://sites.lafayette.edu/grizzarr/files/2017/10/table.pdf#page=2). Table 1b gives background on the exceptional families. The price and height estimates here require no classification by Lie rank or tabulation of exceptional orders.
 
 ---
 
@@ -179,7 +171,19 @@ N. Gill, L. Pyber and E. Szabó, [A generalization of a theorem of Rodgers and S
 
 <a id="references::ref::HJ"></a>`ref::HJ`
 
-M. Hajiaghayi and M. JafariRaviz, [Deterministic $n^{O(\log n)}$ graph isomorphism algorithm via inherited decompositions](https://arxiv.org/abs/2611.01399v2), preprint, version 2 (2026). We use [Prop. 7.2](https://arxiv.org/pdf/2611.01399v2#page=24) for arbitrary permutation groups by generators, including the subgroup in the answer and the polynomial in the description length. The bounded-degree result [Thm. 1.1](https://arxiv.org/pdf/2611.01399v2#page=2) is used only for comparison.
+M. Hajiaghayi and M. JafariRaviz, [Deterministic $n^{O(\log n)}$ graph isomorphism algorithm via inherited decompositions](https://arxiv.org/abs/2611.01399v2), preprint, version 2 (2026). We use [Prop. 7.2](https://arxiv.org/pdf/2611.01399v2#page=24) for arbitrary permutation groups by generators, including the subgroup in the answer and the polynomial in the description length. The bounded-degree result [Thm. 1.1](https://arxiv.org/pdf/2611.01399v2#page=2) is used only for comparison. For the earlier construction of the quotient by common translations see the [proof of Thm. A.20, pp. 66–68](https://arxiv.org/pdf/2611.01399v2#page=67). The theorem there concerns solvable implicit multicoset transport.
+
+---
+
+<a id="references::ref::ADS"></a>`ref::ADS`
+
+S. Arunachalam, A. Dutt and L. Schatzki, [Graph Isomorphism in Parameterized Quantum Polynomial Time](https://arxiv.org/abs/2612.37693v1), preprint, version 1 (22 December 2026). Their bounded-error quantum algorithm achieves quasipolynomial dependence on the maximum degree and polynomial dependence on graph order. We adapt the following parts of their proof to right actions and deterministic classical computation.
+
+- [Def. 5.2 and Lem. 5.3](https://arxiv.org/pdf/2612.37693v1#page=26) and [Sects. 5.2–5.3](https://arxiv.org/pdf/2612.37693v1#page=31) reduce the task to finding one restriction and organize the comparison by lists of transporters.
+- [Sect. 5.4 and Lem. 5.11](https://arxiv.org/pdf/2612.37693v1#page=35) give the affine compatibility test and the projections onto fixed spaces. The authors credit Hajiaghayi and JafariRaviz for the affine construction.
+- [Sect. 5.5, Lems. 5.14–5.15 and Eqs. (11)–(13)](https://arxiv.org/pdf/2612.37693v1#page=39) select maximal conjugation images, describe diagonal constraints and extend a map from one root in each connected component.
+
+We give the classical implementations and their costs below the individual statements. No quantum subroutine or bound on its cost is assumed.
 
 ---
 

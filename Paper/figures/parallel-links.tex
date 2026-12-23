@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small,text=Ink,x=1cm,y=1cm,
+  group/.style={draw=Ink,fill=white,circle,minimum size=9mm,inner sep=2pt},
+  alt/.style={gi arrow,dashed,draw=Ink},
+  tag/.style={font=\footnotesize,align=center,text=Ink,inner sep=2pt}]
+  \node[group,fill=Accent!9] (d) at (0,2.15) {$D_0$};
+  \node[group] (e) at (4.18,2.15) {$E$};
+  \node[group,fill=Accent!9] (dg) at (0,0) {$D_1$};
+  \node[group] (eg) at (4.18,0) {$E^g$};
+  \draw[gi arrow] (d) to[bend left=17] node[above] {$\theta_e^u$} (e);
+  \draw[alt] (d) to[bend right=17] node[below] {$\theta_f^u$} (e);
+  \draw[gi arrow] (dg) to[bend left=17] node[above] {$\theta_{e^g}^v$} (eg);
+  \draw[alt] (dg) to[bend right=17] node[below] {$\theta_{f^g}^v$} (eg);
+  \draw[gi arrow] (d) -- node[left] {$g_{D_0}$} (dg);
+  \draw[gi arrow] (e) -- node[right] {$\phi_E$} (eg);
+  \node[tag] at (8.7,2.14) {Proposals at the common endpoint};
+  \node[align=center,draw=Accent!65,fill=Accent!5,rounded corners=2pt,inner sep=8pt] at (8.7,.83)
+     {$(\theta_e^u)^{-1}g_{D_0}\theta_{e^g}^v$\\[4pt]$\stackrel{?}{=}$\\[4pt]$(\theta_f^u)^{-1}g_{D_0}\theta_{f^g}^v$};
+\end{tikzpicture}

@@ -53,9 +53,9 @@ One can retain some nonalternating coordinates with $\mu(T_j)>(\mathfrak r_0+2)^
 
 **Proof.**
 
-1. **Using the gap.** Apply [simultaneous](7_movement.md#5_positions/7_movement::thm::simultaneous) to $L\to\prod_j T_j$ and use the same groups in all matrix actions. Each is perfect, projects nontrivially and must have total movement greater than $4t$. Sum the unweighted and weighted estimates over all positions to obtain
+1. **Using the gap.** Apply [simultaneous](7_movement.md#5_positions/7_movement::thm::simultaneous) to $L\to\prod_j T_j$ and use the same groups in all matrix actions. Each is perfect, projects nontrivially and must have total movement greater than $4t$. Use the families of [small_blocks](../3_algebra/3_models.md#3_algebra/3_models::lem::small_blocks) with $b_j=\lfloor a_j/5\rfloor$ disjoint five-letter blocks whenever $T_j=A_{a_j}$. Keep the multiplicities when summing over all positions to obtain
    $$
-        4tk\le28\sum_i n_i\log n_i,\qquad
+        4tk\le4t\sum_j b_j\le28\sum_i n_i\log n_i,\qquad
         4t\sum_j\log|T_j|\le C_1 U .
    $$
    This proves the first line.
@@ -73,12 +73,7 @@ One can retain some nonalternating coordinates with $\mu(T_j)>(\mathfrak r_0+2)^
 
    The sum of log orders in that orbit is at most $\mathfrak r_0^2$. Thus permuting all coordinates costs at most $2k\log\mathfrak r_0$ in log order. The kernel of the permutation action modulo the socle embeds in the product of the outer groups by the trivial centralizer of the socle. Each has order at most $3\log\mu(T_j)$ by [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action). This bounds the full index $[J:L]$, including its solvable part.
 
-4. **Discarding coordinates.** For $T_j=A_a$ use the rank argument of [alternating](7_movement.md#5_positions/7_movement::lem::alternating) on a detecting position to obtain $a\le63\mathfrak r_0$. A count just of $k$ would not suffice to pay for $a!$. Instead in the proof of [simultaneous](7_movement.md#5_positions/7_movement::thm::simultaneous) keep **all** the lifts of the disjoint five-letter blocks for each alternating coordinate. On a constituent of dimension $e$ at most $7\log e$ of all blocks are active. The proof of the unweighted bound thus gives
-   $$
-             4t\sum_{j:T_j=A_a}\lfloor a/5\rfloor
-                    \le28\sum_i n_i\log n_i .
-   $$
-   These coordinates cost $O(W\lambda^2/t)$ in total log order since $a\le9\lfloor a/5\rfloor$.
+4. **Discarding coordinates.** For $T_j=A_{a_j}$ use [alternating](7_movement.md#5_positions/7_movement::lem::alternating) on a detecting position to obtain $a_j\le63\mathfrak r_0$. Since $a_j\le9 b_j$, we have $\log |A_{a_j}|\le a_j\log a_j=O(b_j\lambda)$. Part 1 therefore bounds the total log order of all alternating coordinates by $O(W\lambda^2/t)$.
 
    For every other simple group [models](../3_algebra/3_models.md#3_algebra/3_models::prop::models) and [hyperbolic](../3_algebra/3_models.md#3_algebra/3_models::lem::hyperbolic) give $\log|T|\le C_3\log^2\mu(T)$. Discarding those below or at the index cutoff costs $O(k\lambda^2)$. Use [models](../3_algebra/3_models.md#3_algebra/3_models::prop::models) on the rest and discard those for which it certifies $\log|T|=O(\log\mu(T))$ instead of producing a model. Their total is $O(W)$ by step 2. All searches here use tables of order at most $2^{\mathfrak r_0^2}$. For a nonalternating table one computes the least index by the four-generator search of [small_action](../2_groups/5_compact.md#2_groups/5_compact::lem::small_action). $\blacksquare$
 
