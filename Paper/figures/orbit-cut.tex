@@ -1,11 +1,12 @@
 \begin{tikzpicture}[x=.35cm,y=1cm,font=\small,text=Ink,
   unit/.style={draw=Ink,line width=.65pt,fill=white},
+  parent/.style={draw=Accent,line width=.85pt,dash pattern=on 3pt off 1.8pt,fill=white},
   leaf/.style={draw=Accent,line width=.8pt,fill=Accent!10}]
   \foreach \i in {0,1}{
     \draw[gi edge] (12,2.54)--({12*\i+6},1.52);
     \foreach \j in {2,6,10}
       \draw[gi edge] ({12*\i+6},1.52)--({12*\i+\j},.30);
-    \draw[unit] ({12*\i+2.6},1.27) rectangle ({12*\i+9.4},1.77);
+    \draw[parent] ({12*\i+2.6},1.27) rectangle ({12*\i+9.4},1.77);
     \node at ({12*\i+6},1.52) {$12$};
   }
   \foreach \i in {0,...,5}{
@@ -22,7 +23,7 @@
       \fill[Ink] ({26+6*\i+.8*\j},1.31) circle[radius=1.45pt];
   }
   \draw[unit] (6,2.29) rectangle (18,2.79);
-  \draw[unit] (27,2.29) rectangle (35,2.79);
+  \draw[parent] (27,2.29) rectangle (35,2.79);
   \node at (12,2.54) {$24$};
   \node at (31,2.54) {$12$};
 \end{tikzpicture}

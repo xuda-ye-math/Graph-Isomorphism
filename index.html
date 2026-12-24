@@ -25,7 +25,7 @@
 <meta property="og:title" content="Graph Isomorphism at Bounded Maximum Degree is FPT">
 <meta property="og:description" content="A deterministic graph isomorphism algorithm with quasipolynomial dependence on the maximum degree. It returns a generating set for each graph’s full automorphism group.">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/">
-<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg?v=20261223">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg?v=20261224">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ScholarlyArticle",
  "headline":"Graph Isomorphism at Bounded Maximum Degree is FPT",
@@ -76,7 +76,7 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="Project resources">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 319 pages</small></a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 320 pages</small></a>
     <a class="poster" href="Poster/poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M8 6h8M8 10h3v4H8zM14 10h2m-2 4h2M8 18h8"/></svg>Poster <small>PDF · A0</small></a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof outline</a>
     <a href="Lean-M5/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M5 proof</a>
@@ -87,7 +87,7 @@ window.MathJax = {
 
 <main>
 <section class="thm" aria-labelledby="statement">
-  <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=13">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=288">Proof · p. 277</a></span></h2>
+  <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=13">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=289">Proof · p. 278</a></span></h2>
   <p>Suppose two simple undirected graphs each have $n$ vertices and maximum degree at most $d$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns <strong>a generating set for each graph’s full automorphism group</strong>. For $n\ge 2$ and $d\ge 1$, the worst-case number of bit operations satisfies</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
   <p>The two graphs are the only inputs. The exponent of $n$ is independent of $d$, so $d\le 2^{O(\sqrt{\log n})}$ suffices for <a href="Paper/main.pdf#page=15">polynomial time</a>. The algorithm also works for disconnected graphs.</p>
@@ -95,11 +95,11 @@ window.MathJax = {
 
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean 4 · M5 complete <a href="#lean">Verify M5 ↓</a></h2>
-  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies <a href="Paper/main.pdf#page=301">all of Theorem 1</a>, including the $d^{O(\log d)}n^{O(1)}$ bit bound, the decision and an isomorphism whenever one exists. <strong>Even on a negative answer, the program returns both generating sets.</strong></p>
+  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies <a href="Paper/main.pdf#page=302">all of Theorem 1</a>, including the $d^{O(\log d)}n^{O(1)}$ bit bound, the decision and an isomorphism whenever one exists. <strong>Even on a negative answer, the program returns both generating sets.</strong></p>
 </section>
 
 <section class="recent" aria-labelledby="recent">
-  <h2 id="recent">Recent results <a href="Paper/main.pdf#page=302">Full timeline · p. 291</a></h2>
+  <h2 id="recent">Recent results <a href="Paper/main.pdf#page=303">Full timeline · p. 292</a></h2>
   <div>
     <time datetime="2026-12-22">22 Dec 2026</time>
     <p><strong>Quantum FPT.</strong> <a href="https://arxiv.org/abs/2612.37693v1">Arunachalam, Dutt and Schatzki</a> give a bounded-error quantum decision algorithm in $d^{O(\log d)}n^{O(1)}$ time. Following an idea from their <a href="https://arxiv.org/pdf/2612.37693v1#page=26">Section 5</a>, we simplified our classical proof by imposing <a href="Paper/main.pdf#page=138">one restriction at a time</a> on the same partition.</p>
@@ -115,7 +115,7 @@ window.MathJax = {
 </section>
 
 <h2 id="guide">A guide to the proof</h2>
-<p>How much does one isomorphism tell us? Composing it with the symmetries of the first graph gives every match. In <a href="Paper/main.pdf#page=14">two drawings of the Petersen graph</a>, the image of a chosen vertex has ten possibilities. Each allows twelve matches. The <a href="Paper/main.pdf#page=289">387-bit answer</a> describes all 120 with one map and two generators on each side.</p>
+<p>How much does one isomorphism tell us? Composing it with the symmetries of the first graph gives every match. In <a href="Paper/main.pdf#page=14">two drawings of the Petersen graph</a>, the image of a chosen vertex has ten possibilities. Each allows twelve matches. The <a href="Paper/main.pdf#page=290">387-bit answer</a> describes all 120 with one map and two generators on each side.</p>
 <nav class="reading" aria-label="The six parts of the paper">
   <a href="Paper/main.pdf#page=12">
     <span class="part">Part I<small>Ch. 1–3</small></span>
@@ -134,29 +134,29 @@ window.MathJax = {
   </a>
   <a href="Paper/main.pdf#page=153">
     <span class="part">Part IV<small>Ch. 11–12</small></span>
-    <span><strong>A uniform polynomial exponent</strong>On $s$ points, stop splitting a block once its size is at most <span class="math-end">$s^{2/3}$.</span> Recurse only on actions of degree at most <span class="math-end">$s^{3/4}$.</span></span>
-    <span class="pages">pp. 142–154</span>
+    <span><strong>A uniform polynomial exponent</strong>On $s$ points, stop splitting at $\sqrt{s}$ and group the terminal blocks by parent. Recurse only on actions of degree at most <span class="math-end">$s^{3/4}$.</span></span>
+    <span class="pages">pp. 142–155</span>
   </a>
-  <a href="Paper/main.pdf#page=166">
+  <a href="Paper/main.pdf#page=167">
     <span class="part">Part V<small>Ch. 13–16</small></span>
     <span><strong>Single-exponential transport</strong>Compare subspaces up to one common change of coordinates. Restricting the permutation group avoids a factorial search.</span>
-    <span class="pages">pp. 155–215</span>
+    <span class="pages">pp. 156–216</span>
   </a>
-  <a href="Paper/main.pdf#page=227">
+  <a href="Paper/main.pdf#page=228">
     <span class="part">Part VI<small>Ch. 17–24</small></span>
     <span><strong>Quasipolynomial dependence on the degree</strong>Refine the coordinates and reduce the matrix groups acting on them. Recover the scalar conditions and return to the original graphs.</span>
-    <span class="pages">pp. 216–279</span>
+    <span class="pages">pp. 217–280</span>
   </a>
 </nav>
-<p class="fine supplement"><a href="Paper/main.pdf#page=2">Preface</a> · <a href="Paper/main.pdf#page=4">Contents</a> · <a href="Paper/main.pdf#page=291">Appendices A–B</a> · <a href="Paper/main.pdf#page=301">Formal verification</a> · <a href="Paper/main.pdf#page=302">Timeline, data and AI use</a> · <a href="Paper/main.pdf#page=303">References</a></p>
-<p class="fine supplement">Indexes · <a href="Paper/main.pdf#page=306">Notation</a> · <a href="Paper/main.pdf#page=311">Algorithms</a> · <a href="Paper/main.pdf#page=317">Subjects</a></p>
+<p class="fine supplement"><a href="Paper/main.pdf#page=2">Preface</a> · <a href="Paper/main.pdf#page=4">Contents</a> · <a href="Paper/main.pdf#page=292">Appendices A–B</a> · <a href="Paper/main.pdf#page=302">Formal verification</a> · <a href="Paper/main.pdf#page=303">Timeline, data and AI use</a> · <a href="Paper/main.pdf#page=304">References</a></p>
+<p class="fine supplement">Indexes · <a href="Paper/main.pdf#page=307">Notation</a> · <a href="Paper/main.pdf#page=312">Algorithms</a> · <a href="Paper/main.pdf#page=318">Subjects</a></p>
 
 <h2 id="stages">Three bounds, one output</h2>
-<p>Part IV already proves fixed-parameter tractability. <a href="Paper/main.pdf#page=165">Theorem 12.10</a> lets us improve the cost of a local comparison without changing the graph algorithm. The three rows of <a href="Paper/main.pdf#page=14">Table 1.1</a> give the following degree factors, each multiplied by a fixed polynomial in $n$.</p>
+<p>Part IV already proves fixed-parameter tractability. <a href="Paper/main.pdf#page=166">Theorem 12.10</a> lets us improve the cost of a local comparison without changing the graph algorithm. The three rows of <a href="Paper/main.pdf#page=14">Table 1.1</a> give the following degree factors, each multiplied by a fixed polynomial in $n$.</p>
 <nav class="stages" aria-label="Proofs of the three degree bounds">
-  <a href="Paper/main.pdf#page=165"><strong>Enumerate a batch</strong><span>$2^{O(d\log(d+2))}$</span><small>Theorem 12.11 · p. 154</small></a>
-  <a href="Paper/main.pdf#page=226"><strong>Compare subspaces</strong><span>$2^{O(d)}$</span><small>Theorem 16.14 · p. 215</small></a>
-  <a href="Paper/main.pdf#page=288"><strong>Refine coordinates</strong><span>$d^{O(\log d)}$</span><small>Theorem 1 · p. 277</small></a>
+  <a href="Paper/main.pdf#page=166"><strong>Enumerate a batch</strong><span>$2^{O(d\log(d+2))}$</span><small>Theorem 12.11 · p. 155</small></a>
+  <a href="Paper/main.pdf#page=227"><strong>Compare subspaces</strong><span>$2^{O(d)}$</span><small>Theorem 16.14 · p. 216</small></a>
+  <a href="Paper/main.pdf#page=289"><strong>Refine coordinates</strong><span>$d^{O(\log d)}$</span><small>Theorem 1 · p. 278</small></a>
 </nav>
 
 <h2 id="compare">How the bound compares</h2>
@@ -171,14 +171,14 @@ window.MathJax = {
   <tr class="ours"><td><a href="Paper/main.pdf#page=13">Theorem 1</a></td><td class="b">$d^{O(\log d)}\,n^{O(1)}$</td></tr>
   </tbody>
 </table>
-<p class="fine">On small domains, the last step uses the <a href="https://arxiv.org/pdf/2611.01399v2#page=24">string isomorphism algorithm in Proposition 7.2</a> of the preprint. The graph bound from that preprint appears here for comparison. See <a href="Paper/main.pdf#page=56">Proposition 4.15</a> for the string algorithm we use and <a href="Paper/main.pdf#page=289">§24.8</a> for the remaining gap to polynomial time on unrestricted graphs.</p>
+<p class="fine">On small domains, the last step uses the <a href="https://arxiv.org/pdf/2611.01399v2#page=24">string isomorphism algorithm in Proposition 7.2</a> of the preprint. The graph bound from that preprint appears here for comparison. See <a href="Paper/main.pdf#page=56">Proposition 4.15</a> for the string algorithm we use and <a href="Paper/main.pdf#page=290">§24.8</a> for the remaining gap to polynomial time on unrestricted graphs.</p>
 
 <h2 id="explore">Explore the proofs</h2>
 <p>The <a href="Pseudo-Proofs/dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain">proof outline</a> follows dependencies in twelve chapters. The paper develops the argument in 24 chapters. Choose an entry in the reader to open its page in the paper, or follow the arrows in the <a href="Pseudo-Proofs/dependencies.html?graph=1">interactive graph</a> from each prerequisite to the results that use it.</p>
 <div class="cards">
   <a class="card" href="Pseudo-Proofs/dependencies.html">
-    <img src="assets/proof-graph.webp?v=20261223" width="936" height="622" alt="Proof reader with a searchable index and links to the paper" loading="lazy">
-    <div><strong>Interactive proof outline</strong><span>Search 424 mathematical entries and 35 references by title, tag or page. All 70 numbered files are available offline.</span></div>
+    <img src="assets/proof-graph.webp?v=20261224" width="936" height="622" alt="Proof reader with a searchable index and links to the paper" loading="lazy">
+    <div><strong>Interactive proof outline</strong><span>Search 425 mathematical entries and 35 references by title, tag or page. All 70 numbered files are available offline.</span></div>
   </a>
   <a class="card" href="Lean-M5/dependencies.html#proof/Main">
     <img src="assets/lean-graph.webp?v=m5" width="936" height="622" alt="Dependency graph of the Lean M5 proof" loading="lazy">

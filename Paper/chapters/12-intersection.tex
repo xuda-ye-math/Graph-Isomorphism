@@ -1,6 +1,6 @@
-\chapter{One cut and the FPT theorem}\label{ch:intersection}
+\chapter{A square-root cut and the FPT theorem}\label{ch:intersection}
 \ifoutline\else
-Imagine cutting a tree of blocks just above its leaves. The comparisons within a final block are cheap, but the group permuting the blocks may remember nearly the whole action. Cut near the root and the difficulty moves inside the blocks. The balance depends on how we measure the two groups. For the group on blocks we shall use the square of its logarithmic order. For the group within a block we can use the number of points itself. These two costs meet at a block size of $s^{2/3}$ in an action on $s$ points.
+A subdivision into small blocks can leave us with a large permutation group on the blocks themselves. In the extreme case every point becomes a block of its own. To decide what to do with these labels, look back one generation in the tree. The children of a single parent carry a primitive action, for which we can bound the logarithm of the group order. We first find out how small that logarithm has to be for us to complete a comparison locally.
 \fi
 
 \section{Agreement on one chief factor}\label{sec:small-logarithmic-order}
@@ -72,72 +72,104 @@ There are at most $\ell$ factors and each has $k\Le\ell$. Compress after each re
 \end{proof}
 \fi
 
-\section{Cutting the orbits}\label{sec:cutting-orbits}
+\section{Terminal blocks and their parents}\label{sec:cutting-orbits}
 \ifoutline\else
-We can now explain the exponent in the cut. If we stop on reaching a block of size at most $s^\lambda$, every block we subdivide contains more than $s^\lambda$ points. At any one depth there can be at most $s^{1-\lambda}$ such blocks. The cost in log order of the permutations induced at each subdivision is small by primitivity. Consequently \eqref{eq:small-order} will give the power $2(1-\lambda)$ of $s$ for the block action. Within a block we can use the degree itself, with power $\lambda$. Equating the two powers gives $\lambda=2/3$.
+A primitive action shows why we must distinguish the number of blocks from their sizes. Its first subdivision can give $s$ singletons. The whole action then appears on the block labels. Yet all those labels have the same parent, and the group acting on its children has small logarithmic order by \eqref{eq:primitive-bounds}. We shall use Proposition~\ref{prop:small-order} on groups of this kind.
 
-Consider the orbits in Figure~\ref{fig:orbit-cut}. There are $36$ points in all, so the stopping size is $\lfloor36^{2/3}\rfloor=10$. Split the larger orbit into two blocks of twelve and each of these into three blocks of four. The other orbit splits just once, into two blocks of six. In bounding the order of the group that permutes the final blocks we count the four places where we \emph{split}, including the two roots. There may be many more blocks where we stop.
+In Figure~\ref{fig:orbit-cut} we stop at size $\sqrt{36}=6$. One orbit splits into two blocks of twelve and each of these into three blocks of four. The other orbit splits into two blocks of six. There are eight terminal blocks, already more than six, but they fall into three families of siblings. Their parents are the three blocks of size twelve, at two different depths.
 
 \begin{figure}[htbp]
   \centering
   \input{figures/orbit-cut}
-  \caption{Primitive subdivisions of orbits of sizes $24$ and $12$. Numbers give block sizes. The shaded blocks form the cut at $36^{2/3}$, with one dot for each point.}
+  \caption{Primitive subdivisions of orbits of sizes $24$ and $12$. Shading marks the terminal blocks and dashed outlines mark their parents. Each dot represents one point.}
   \label{fig:orbit-cut}
 \end{figure}
 
 % PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::lem::cut
 \begin{lemma}\label{lem:faithful-cut}
-Let $H\Le S_s$ belong to $\widehat\Gamma_d$, with $s\Ge2$, and put $x=\log(s+2)$. In polynomial time on its permutation data we can construct an invariant partition $\cB$ with
+Let $H\Le S_s$ belong to $\widehat\Gamma_d$, with $s\Ge2$, and put $x=\log(s+2)$. From the permutations we can construct in polynomial time an $H$-invariant forest of blocks rooted at the orbits. Write $\cB$ for the leaf partition, $\cP$ for the parents of nonroot leaves and $P,L_\alpha$ as in Definition~\ref{def:local-groups}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For every $\alpha\in\cB$ we have $|\alpha|\Le\sqrt{s}$ and $\log|L_\alpha|\Le\sqrt{s}\,x$.
+\item On deleting the labels of whole orbits, $P$ acts faithfully on the remaining labels and permutes the sets $C_\beta$ of children of $\beta\in\cP$. If $R_\beta$ is the group induced on $C_\beta$ by its setwise stabilizer in $P$, then
 \begin{equation}\label{eq:cut-orders}
-    |\alpha|\Le s^{2/3},\qquad
-    \log |L_\alpha|\Le s^{2/3}x,\qquad
-    \log |P|\Le 14\eta_d s^{1/3}(1+\log s)x ,
+                  |\cP|\Le\sqrt{s},\qquad \log|R_\beta|\Le14\eta_d x .
 \end{equation}
-where $P,L_\alpha$ are as in Definition~\ref{def:local-groups}.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-Start with all orbits. Keep a block $\alpha$ as soon as $|\alpha|^3\Le s^2$, including an entire orbit that satisfies this test. On any larger block use Lemma~\ref{lem:presentations-blocks} for a primitive subdivision under the setwise stabilizer. This stabilizer is transitive on the block, since an element carrying a point to another point of the same block must preserve the block. Transport the subdivision to all its translates. The choice of transporter makes no difference by invariance under the stabilizer. Every split at least halves the size along a path. The trees have at most $s$ leaves and fewer than $s$ internal vertices, so all stabilizers and transporters can be found in polynomial time.
+Keep a block $\alpha$ as soon as $|\alpha|^2\Le s$. On any larger block the setwise stabilizer is transitive, since an element carrying one of its points to another preserves the block. Compute this stabilizer as a point stabilizer on the at most $s$ distinct translates of the block. Use Lemma~\ref{lem:presentations-blocks} for a primitive subdivision and transport it to all translates. The choice of transporter makes no difference by invariance under the stabilizer. Each child has at most half the size of its parent. The forest has at most $s$ leaves and fewer than $s$ internal vertices, so the construction takes polynomial time. At a leaf use $|L_\alpha|\Le|\alpha|!$ to obtain (a).
 
-Fix successive levels, retaining earlier terminal blocks. The kernel fixing a level acts on the children of its internal blocks through a subgroup of the product of their primitive images. The kernel on those children is precisely the next level kernel. At the end we have the kernel on the terminal blocks, since each earlier block is the union of its terminal descendants.
+All children of the same block have equal size. As soon as one is a leaf they all are. Thus no member of $\cP$ can be an ancestor of another. The members are disjoint, and each contains more than $\sqrt{s}$ points. This proves the first bound in \eqref{eq:cut-orders}.
 
-At a fixed depth the internal blocks are disjoint and each has more than $s^{2/3}$ points. Hence there are at most $s^{1/3}$ of them. Each primitive image is a section of $H$, so Lemma~\ref{lem:presentations-section} and \eqref{eq:primitive-bounds} bound its log order by $14\eta_d x$. Sum over at most $1+\log s$ levels. Finally $L_\alpha$ acts on at most $s^{2/3}$ points, so the bound on its log order follows from $|\alpha|!$.
+Every deleted label is fixed by $H$, so the remaining labels still give a faithful action of $P$. They form the disjoint union of the $C_\beta$. Since the children of $\beta$ have union $\beta$, the preimage in $H$ of the stabilizer of $C_\beta$ is exactly $H_\beta$. Its image $R_\beta$ is primitive by construction. Apply Lemma~\ref{lem:presentations-section} and \eqref{eq:primitive-bounds} to this image to finish (b). If no orbit splits then $P=1$ and the remaining domain is empty.
 \end{proof}
 \fi
 
-\section{The two projections of a request}\label{sec:request-projections}
+\section{A second localization}\label{sec:request-projections}
 \ifoutline\else
-One projection remembers the movement of all the blocks. In the other we can afford two disjoint copies of a local domain. These projections share an outer permutation, and the input cosets can impose further relations between them. The comparison on the first projection must therefore give us the coset of agreeing \emph{pairs} for the second.
+The first use of Proposition~\ref{prop:localization} leaves us with two kinds of points. A terminal block contributes one label to the action of $P$, while a local action may use every point inside one such block. We keep the two actions together. In each copy we group the labels by parent and leave each of the other points in a singleton. This gives the partition for a second use of the same proposition.
 
 % PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::lem::candidates
 \begin{lemma}\label{lem:candidates}
-For a faithful request of degree $s>d$, put $x=\log(s+2)$. We can propose at most $(s+2)^{O(1)}$ faithful requests of the same class, each of degree $v$ satisfying
+Let $s>d$ and put $x=\log(s+2)$. A faithful request of degree $s$ reduces to at most $(s+2)^{O(1)}$ faithful requests of the same class, each of degree $v$ satisfying
 \begin{equation}\label{eq:candidate-degree}
-                       v\Le s^{2/3}(d+2)^C(1+x)^C
+                       v\Le\sqrt{s}\,(d+2)^C(1+x)^C
 \end{equation}
 for an absolute constant $C$. The local work outside the proposals takes $2^{O(\mathsf F(d))}(s+2)^{O(1)}$ operations.
 \end{lemma}
 \begin{proof}
-Use Lemma~\ref{lem:faithful-cut} and Proposition~\ref{prop:localization} with $N=(s+2)^{O(1)}$, since $d<s$ and we have the compressed data of Definition~\ref{def:faithful-request}. Put $\sigma=\mathfrak s(d,N)$. In each short request take full preimages of the two operands in the defining subgroup. These are cosets in
-\begin{equation}\label{eq:split-wreath}
-                         (P\times B\times Z)\wr W
-\end{equation}
-for $B$ in Table~\ref{tab:local-groups}. Apply Lemma~\ref{lem:wreath-pair} to $P$ and $B\times Z$ with the same $W\Le S_q$. By \eqref{eq:localization} the request has length at most $(\mathfrak q_d(s+2))^{O(1)}$ and short scale at most $\sigma^{O(1)}$.
+Apply Proposition~\ref{prop:localization} to the partition $\cB$ of Lemma~\ref{lem:faithful-cut}. The input of Definition~\ref{def:faithful-request} has size $N=(s+2)^{O(1)}$ since $d<s$. Put $\sigma=\mathfrak s(d,N)$. For each short request take full preimages of both cosets in the subgroup defining its section. We may intersect these cosets in
+\begin{equation*}
+                  G=(P\times B\times Z)\wr W,\qquad W\Le S_q ,
+\end{equation*}
+since both cosets lie in the defining subgroup. Here $B$ is one of the groups in Table~\ref{tab:local-groups}. By Definition~\ref{def:short-wreath} and Lemma~\ref{lem:presentations-section}, $G\in\widehat\Gamma_d$ and $q\Le(d+2)^{O(1)}$.
 
-First impose agreement in $P\wr W$. Use \eqref{eq:cut-orders} with $q\Le(d+2)^{O(1)}$ and $\eta_d\Le(d+2)^2$ to get
+Using disjoint domains, put $m=\deg B+\deg Z$. For $L_\alpha^2$ take two copies of $\alpha$. For $B_D$ use $r\Le2\log|L_\alpha|$ and degree at most $3rd\log d$. Since $Z$ has a short domain, Lemma~\ref{lem:faithful-cut}(a) gives $m\Le\sqrt{s}\,\sigma^{O(1)}$. Use $q$ copies of the remaining block labels and the $m$ points, with one marker in each copy to detect $W$ even when no label remains. The resulting faithful degree $t$ of $G$ is at most $q(s+m+1)$, polynomial in $s+2$.
+
+In each copy take the child sets $C_\beta$ of Lemma~\ref{lem:faithful-cut}(b) and $m+1$ singletons. The singletons may move. The partition $\cC$ is $G$-invariant since $P$ permutes the child sets and $W$ permutes the copies. Write $Q$ for the image on $\cC$ and $L'_\gamma$ for the action of $G_\gamma$ on $\gamma\in\cC$. By \eqref{eq:cut-orders},
 \begin{equation}\label{eq:top-log}
-  \ell=\lceil\log|P\wr W|\rceil
-     \Le 1+q\log|P|+q\log(q+1)\Le s^{1/3}\sigma^{O(1)} .
+       b=|\cC|=q\bigl(|\cP|+m+1\bigr)\Le\sqrt{s}\,\sigma^{O(1)},
+             \qquad \log|L'_\gamma|\Le14\eta_d x .
 \end{equation}
-Apply Proposition~\ref{prop:small-order}. The resulting degrees are at most $(1+\ell)^2\sigma^{O(1)}\Le s^{2/3}\sigma^{O(1)}$. The original action of $P$ may use all the terminal blocks. We need that domain only to prepare the comparison and lift the answer.
+Indeed a singleton has trivial internal action. Stabilizing a copy of $C_\beta$ forces its position to be fixed and induces an element of $R_\beta$ there.
 
-Retain the paired coset of Lemma~\ref{lem:presentations-agreement} and project it to $((B\times Z)\wr W)^2$. By Table~\ref{tab:local-groups} each $B$ has a faithful action of degree at most $s^{2/3}\sigma^{O(1)}$. For $B_D$ this follows from $r\Le2\log|L_\alpha|$ and \eqref{eq:cut-orders}. Test the diagonal by Lemma~\ref{lem:faithful-actions}(b) with two disjoint copies and one marker per block in each copy. Its degree is at most
+Apply Proposition~\ref{prop:localization} to the intersection in $G$ with the partition $\cC$. Each new request is in a section of
+\begin{equation}\label{eq:split-wreath}
+                  (Q\times B'\times Z')\wr W',\qquad W'\Le S_{q'} .
+\end{equation}
+By \eqref{eq:localization} and the substitution estimate following \eqref{eq:short-absorption}, we may take a common bound $N_*\Ge N$ on the input lengths of this second calculation and its projections, polynomial in $\mathfrak q_d,N$. Thus $\sigma\Le\mathfrak s(d,N_*)\Le\sigma^{O(1)}$.
+
+The group $B'$ can still act on many points. If $B'=(L'_\gamma)^2$, however, its log order is at most $28\eta_d x$ by \eqref{eq:top-log}. In the last row of Table~\ref{tab:local-groups} we have $r\Le2\log|L'_\gamma|$, so $B'_D$ has a short faithful domain. The trivial group and $Z'$ have short domains as well. A permutation group of degree $u$ has log order at most $u\log(u+2)$. Hence for $J=(B'\times Z')\wr W'$ we obtain
+\begin{equation*}
+         \log |J|\Le q'\bigl(\log|B'|+\log|Z'|+\log(q'+1)\bigr)
+                     \Le\sigma^{O(1)}
+\end{equation*}
+since $q'\Le(d+2)^{O(1)}$ and $\eta_d\Le(d+2)^2$.
+
+Take full preimages in the subgroup defining the section of \eqref{eq:split-wreath}. Apply Lemma~\ref{lem:wreath-pair} with $B'\times Z'$ first. Proposition~\ref{prop:small-order} solves the intersection in $J$ locally. If it succeeds, retain the coset of all pairs agreeing in $J$ by Lemma~\ref{lem:presentations-agreement}. Project this coset to $(Q\wr W')^2$ and test the diagonal by Lemma~\ref{lem:faithful-actions}(b). On two disjoint copies, with one marker per position in each, this gives one faithful request of degree
 \begin{equation}\label{eq:two-disjoint}
-                     2q(\deg B+\deg Z+1)\Le s^{2/3}\sigma^{O(1)} .
+                         v=2q'(b+1)\Le\sqrt{s}\,\sigma^{O(1)} .
 \end{equation}
-Pull the answer back inside the paired coset. By the injection underlying \eqref{eq:split-wreath}, imposing both equalities gives precisely the equal pairs. Project to either entry and return to the requested section.
+The two projections share the outer permutation in $W'$ and together are injective. Pull the answer back inside the paired coset with the whole kernel on its subgroup. Exactly the equal pairs survive. Project to either entry and return to the section. Throughout we use the supplied $W$ and $W'$, including when their degrees exceed $d$.
 
-There are $(s+2)^{O(1)}$ short requests by \eqref{eq:localization}. Each gives at most $(d+\ell+2)^{O(1)}$ requests from the first projection and one from the second. The log order in \eqref{eq:top-log} is polynomial in $s+2$. Thus the factor $\mathfrak q_d$ allowed in the length of a record has never entered the number of proposals. The square of the bound in \eqref{eq:top-log} and the degree in \eqref{eq:two-disjoint}, up to short factors, give \eqref{eq:candidate-degree} after increasing $C$. Compress each proposed request on its own points. The fixed number of substitutions, including the returning lifts, fits the asserted local bound by Lemma~\ref{lem:substitution} and the estimates following \eqref{eq:short-absorption}.
+The two applications of \eqref{eq:localization} give at most $(d+s+2)^{O(1)}$ requests and at most $(d+t+2)^{O(1)}$ per first request. Each second request gives at most one proposal satisfying \eqref{eq:two-disjoint}. The product of the counts is polynomial in $s+2$, even when the record lengths contain powers of $\mathfrak q_d$. Compress each proposal on its own domain. Lemma~\ref{lem:substitution} covers the two reductions and the returning lifts, proving the work bound.
 \end{proof}
+
+% PP Pseudo-Proofs/11_bounds/4_intersection.md#11_bounds/4_intersection::cor::linear_order
+\subsection*{Linear dependence on logarithmic order}
+
+Taking a square root now removes the square in \eqref{eq:small-order}. For a permutation quotient $G\in\widehat\Gamma_d$ with a cover of degree $a\Ge1$, put $\ell=\lceil\log|G|\rceil$. Internal intersection in $G$ takes $(d+a+2)^{O(1)}$ faithful requests of degrees
+\begin{equation}\label{eq:linear-log-order}
+                       v\Le(1+\ell)\mathfrak s(d,N)^{O(1)}
+\end{equation}
+and $2^{O(\mathsf F(d))}N^{O(1)}$ local work. Indeed, compress the lists for the cover, denominator and lifted subgroups, retaining the representatives and the return maps. The new length $N_0$ is polynomial in $d+a+2$. Apply Proposition~\ref{prop:small-order} at this length. Since $\ell\Le a^2$, the count and the degrees $v_0$ are polynomial in $d+a+2$. With $\sigma=\mathfrak s(d,N)$ we have $v_0\Le(1+\ell)^2\sigma^{O(1)}$.
+
+Keep the requests of degree at most $d$. On each larger one use Lemma~\ref{lem:candidates} once. Both $\mathfrak s(d,N_0)$ and $1+\log(v_0+2)$ are polynomial in $\sigma$. Thus \eqref{eq:candidate-degree} gives
+\begin{equation*}
+                     v\Le\sqrt{v_0}\,\sigma^{O(1)}
+                       \Le(1+\ell)\sigma^{O(1)} .
+\end{equation*}
+The counts multiply to a polynomial in $d+a+2$ and the local costs sum as before. This proves \eqref{eq:linear-log-order} without using the recurrence. The second localization used only the case of Proposition~\ref{prop:small-order} in which every request is answered locally.
 \fi
 
 \section{The recurrence}\label{sec:the-recurrence}
@@ -158,14 +190,14 @@ For $s\Le1$ the group is trivial. Up to $s\Le d$ use Lemma~\ref{lem:small-domain
              \text{recurse if }v^4\Le s^3,\qquad
              \text{solve directly if }v^4>s^3 .
 \end{equation}
-Some requests at one vertex may be solved directly while others lead to further reductions. The tests require only integer comparisons. Every recursive degree decreases strictly. The pullbacks in the two projections therefore prove correctness by induction on $s$.
+Some requests at one vertex may be solved directly while others lead to further reductions. The tests require only integer comparisons. Every recursive degree decreases strictly. The two localizations and the pullback inside the coset of pairs therefore give correctness by induction on $s$.
 
-To charge the second alternative of \eqref{eq:recurse-test}, put $x=\log(s+2)$. Taking logarithms in \eqref{eq:candidate-degree} and using $v>s^{3/4}$ gives absolute constants $C_1,C_2,C_3$ with
+To charge the second alternative of \eqref{eq:recurse-test}, put $x=\log(s+2)$ and $M=(d+2)^C(1+x)^C$ with $C$ from \eqref{eq:candidate-degree}. A rejected proposal satisfies $s^3<v^4\Le s^2M^4$, so $s<M^4$. Taking logarithms gives
 \begin{equation*}
-              \frac{x-1}{12}\Le\frac{\log s}{12}
-                     \Le C_1r_d+C_2\log(1+x)+C_3 .
+              \frac{x-1}{4}\Le\frac{\log s}{4}
+                     \Le Cr_d+C\log(1+x).
 \end{equation*}
-By \eqref{eq:absorb} the term $C_2\log(1+x)$ is at most $x/24+C_4$. Hence $x=O(r_d)$. A second use of \eqref{eq:candidate-degree} gives $\log(v+2)=O(r_d)$. Even a binary test on the square of this domain costs $2^{O(r_d^\nu)}$ up to polynomial preparation by \eqref{eq:binary-cost}. This fits $2^{O(\mathsf F(d))}$. The initial stop at $s\Le d$ has the same property. Stopping as soon as $s\Le\mathfrak q_d$ would allow $r_d^{2\nu}$ in the exponent of a direct test.
+By \eqref{eq:absorb} we have $C\log(1+x)\Le x/8+C'$ for an absolute $C'$. Hence $x=O(r_d)$. A second use of \eqref{eq:candidate-degree} gives $\log(v+2)=O(r_d)$. Even a binary test on the square of this domain costs $2^{O(r_d^\nu)}$ up to polynomial preparation by \eqref{eq:binary-cost}. This fits $2^{O(\mathsf F(d))}$. The initial stop at $s\Le d$ has the same property. Stopping as soon as $s\Le\mathfrak q_d$ would allow $r_d^{2\nu}$ in the exponent of a direct test.
 
 Let $\mathsf R_{d,\mathsf F}(s)$ be the worst cost on at most $s$ points. A child receives just the new record of Definition~\ref{def:faithful-request}, with no history of the presentations that led to it. Including the directly solved proposals in the first term, we have for $s>d$
 \begin{equation}\label{eq:faithful-recurrence}
@@ -179,7 +211,6 @@ Let $\mathsf R_{d,\mathsf F}(s)$ be the worst cost on at most $s$ points. A chil
 The multiplier counts only the proposals that actually pass \eqref{eq:recurse-test} for recursion. Projection, lifting and all later preparation at the parent are local work.
 
 Apply Proposition~\ref{prop:degree-tree} to the actual recursive calls. The second line of \eqref{eq:faithful-recurrence} gives a polynomial number of children. They satisfy \eqref{eq:child-degree} by the integer test \eqref{eq:recurse-test}. The first line supplies the allowance $A=2^{O(\mathsf F(d))}$ of \eqref{eq:tree-local}, with the same constant covering terminal calls. A visit may use a temporary list of length $\mathfrak q_d$, but the number of visits stays polynomial in $s+2$. A child receives only the data of Definition~\ref{def:faithful-request}.
-
 \end{proof}
 
 The degree of a group presenting a quotient may have no useful relation to the least faithful degree of that quotient. This causes no problem at the entrance to the calculation. The log order of the quotient is bounded by the log order of the cover, and we can afford a polynomial dependence on the original input size there.
@@ -193,9 +224,14 @@ Given the same ordinary algorithm, internal coset intersection and compatible-ta
 The denominator is arbitrary. On a presentation $\pi:Y\to G$, report emptiness or, for an answer $Kz$, a lift of $z$ and compressed generators of $\pi^{-1}(K)$.
 \end{proposition}
 \begin{proof}
-For intersection use Proposition~\ref{prop:small-order} with $\ell=\lceil\log|G|\rceil\Le N^2$, since the cover has degree at most $N$. There are polynomially many requests in $N$, each of degree polynomial in $d+2$ and $N$. Apply Proposition~\ref{prop:faithful} to each. Since $\log\mathfrak q_d=r_d^2$, substitution and summation preserve the bound. Only $G$ and its sections need the class assumption. We handle the denominator on the cover.
+Let $Y$ act on $a$ points. Then $\ell=\lceil\log|G|\rceil\Le a^2\Le N^2$. By \eqref{eq:linear-log-order} intersection takes polynomially many faithful requests of degrees polynomial in $d+2,N$. Apply Proposition~\ref{prop:faithful} to each, keeping the maps back to $Y$. Since $\log\mathfrak q_d=r_d^2$, substitution and summation preserve the bound.
 
-For a table apply Proposition~\ref{prop:short-tables} once. Its short wreath requests are intersections in the class by \eqref{eq:wreath-quotient} and Lemma~\ref{lem:presentations-section}. Here the top group $W$ belongs to $\widehat\Gamma_d$ by Definition~\ref{def:short-wreath}, even for $q>d$. A polynomial bound on $q$ alone would not justify replacing $W$ by $S_q$. Use the intersection algorithm just proved on the given quotient presentations. Substitute into \eqref{eq:short-table-cost} and pull back all the answers, retaining the kernels. This proves the estimate for tables as well.
+For a table apply Proposition~\ref{prop:short-tables} once. Lift each request to the full short wreath product. With $D=\ker\pi$, the componentwise quotient in \eqref{eq:wreath-quotient} gives
+\begin{equation*}
+        (G\times Z)\wr W\simeq
+        \bigl((Y\times Z)\wr W\bigr)/(D\times 1)^q .
+\end{equation*}
+The cover uses $q(a+\deg Z+1)$ points. We need the class assumption only on the quotient. Its base and the supplied top $W$ belong to $\widehat\Gamma_d$ by Definition~\ref{def:short-wreath} and Lemma~\ref{lem:presentations-section}, even for $q>d$. A polynomial bound on $q$ alone would not justify replacing $W$ by $S_q$. Use the intersection algorithm just proved, substitute into \eqref{eq:short-table-cost} and pull back the answers with their kernels.
 \end{proof}
 \fi
 
@@ -212,6 +248,7 @@ Apply Proposition~\ref{prop:all-quotients} to the table \eqref{eq:flag-table} in
 \end{proof}
 
 % PP Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::transfer
+\Needspace{15\baselineskip}
 \begin{theorem}\label{thm:transfer}
 Suppose a uniform deterministic implementation of ordinary transport meets Definition~\ref{def:ordinary-kernel} for each working bound $D\Ge5$. Then a single deterministic algorithm on the words \eqref{eq:input-word} returns \eqref{eq:graph-output}. This includes generators of both automorphism groups on either outcome and an isomorphism whenever one exists. If $\delta$ is the actual maximum degree of the pair and $D=\max(5,\delta)$, the number of bit operations is at most
 \begin{equation}\label{eq:transfer-time}

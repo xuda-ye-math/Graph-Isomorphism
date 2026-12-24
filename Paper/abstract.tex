@@ -13,7 +13,7 @@ We show how to compare local choices while retaining all the ways to extend a pa
 \ifpartthree
 For the resulting coset intersections we keep the two candidate permutations together. A failed comparison on a quotient restricts the pair. On a nonabelian layer we extend a map from one root in each connected component, and on an elementary abelian layer we compare projected translations. The global count and the three successive bounds are developed in Parts~IV--VI.
 \else
-We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O(1)}$. A single partition balances the actions inside the blocks against the square of the logarithm of the order of the group on blocks. A separate count of the resulting requests permits a factorial search inside one subspace comparison. Parts~V and VI will reduce this local cost.
+We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O(1)}$. On $s$ points we split the orbits into blocks of size at most $\sqrt{s}$ and group the resulting labels by parent. A separate count of the resulting requests permits a factorial search inside one subspace comparison. Parts~V and VI will reduce this local cost.
 
 \fi
 \fi
@@ -22,6 +22,6 @@ We prove fixed-parameter tractability with a bound of $2^{O(d\log(d+2))}(n+2)^{O
 \ifpartfive
 Local enumeration gives fixed-parameter tractability, and comparison of subspaces up to a common unit reduces the degree factor to $2^{O(d)}$. Part~VI supplies the last improvement.
 \else
-A single partition controls the degrees of the recursive coset intersections, while comparisons of short lists of vectors and linear forms control the cost of the local actions.
+A square-root cut in the block trees controls the degrees of the recursive coset intersections. Comparisons of short lists of vectors and linear forms control the cost of the local actions.
 \fi
 \fi

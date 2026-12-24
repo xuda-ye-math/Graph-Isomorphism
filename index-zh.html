@@ -19,7 +19,7 @@
 <meta property="og:title" content="以最大度为参数的图同构问题属于 FPT">
 <meta property="og:description" content="确定性图同构算法的运行时间关于最大度数为拟多项式，关于顶点数为固定次多项式。无论两图是否同构，算法都为每个图输出完整自同构群的一个生成集。">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">
-<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg?v=20261223">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Isomorphism/assets/card.jpg?v=20261224">
 <link rel="stylesheet" href="assets/page.css?v=20261223">
 <script>
 window.MathJax = {
@@ -56,7 +56,7 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="项目资料">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 319 页</small></a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 320 页</small></a>
     <a class="poster" href="Poster/poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M8 6h8M8 10h3v4H8zM14 10h2m-2 4h2M8 18h8"/></svg>海报 <small>PDF · A0</small></a>
     <a href="Pseudo-Proofs/dependencies.html?lang=zh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
     <a href="Lean-M5/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M5 证明</a>
@@ -67,7 +67,7 @@ window.MathJax = {
 
 <main>
 <section class="thm" aria-labelledby="statement">
-  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=13">定理 1 · 第 2 页</a> <a href="Paper/main.pdf#page=288">证明 · 第 277 页</a></span></h2>
+  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=13">定理 1 · 第 2 页</a> <a href="Paper/main.pdf#page=289">证明 · 第 278 页</a></span></h2>
   <p>设两个简单无向图各有 $n$ 个顶点，且最大度数均不超过 $d$。本文的确定性算法判定两图是否同构，并在同构时给出一个同构映射。无论结果如何，算法都为每个图输出<strong>完整自同构群的一个生成集</strong>。当 $n\ge 2$ 且 $d\ge 1$ 时，最坏情形下的比特操作次数满足</p>
   <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
   <p>只需输入两个图，无需给出 $d$。$n$ 的指数与 $d$ 无关。只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=15">多项式时间</a>内完成。算法也适用于非连通图。</p>
@@ -75,11 +75,11 @@ window.MathJax = {
 
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean 4 · M5 已完成 <a href="#lean">复验 M5 ↓</a></h2>
-  <p>在有限单群分类定理（CFSG）的前提下，Lean 已验证<a href="Paper/main.pdf#page=301">定理 1 的完整结论</a>，包括 $d^{O(\log d)}n^{O(1)}$ 的时间界、同构判定和同构映射构造。<strong>即使两图不同构，程序仍分别给出两个完整自同构群的生成集。</strong></p>
+  <p>在有限单群分类定理（CFSG）的前提下，Lean 已验证<a href="Paper/main.pdf#page=302">定理 1 的完整结论</a>，包括 $d^{O(\log d)}n^{O(1)}$ 的时间界、同构判定和同构映射构造。<strong>即使两图不同构，程序仍分别给出两个完整自同构群的生成集。</strong></p>
 </section>
 
 <section class="recent" aria-labelledby="recent">
-  <h2 id="recent">近期进展 <a href="Paper/main.pdf#page=302">完整时间线 · 第 291 页</a></h2>
+  <h2 id="recent">近期进展 <a href="Paper/main.pdf#page=303">完整时间线 · 第 292 页</a></h2>
   <div>
     <time datetime="2026-12-22">2026 年 12 月 22 日</time>
     <p><strong>量子 FPT</strong>　<a href="https://arxiv.org/abs/2612.37693v1">Arunachalam、Dutt 和 Schatzki</a> 给出了时间为 $d^{O(\log d)}n^{O(1)}$ 的有界错误量子判定算法。受其<a href="https://arxiv.org/pdf/2612.37693v1#page=26">第 5 节</a>启发，我们简化了经典证明。在同一分块上，<a href="Paper/main.pdf#page=138">每次只需找出一个限制条件</a>，就能缩小候选范围。</p>
@@ -95,7 +95,7 @@ window.MathJax = {
 </section>
 
 <h2 id="guide">证明导读</h2>
-<p>找到一个同构后，把它与第一张图的自同构复合，就能得到全部同构。对 <a href="Paper/main.pdf#page=14">Petersen 图的两种画法</a>，一个指定顶点的像有十种选择，每种选择对应十二个同构。只用一个映射和两边各两个生成元，<a href="Paper/main.pdf#page=289">387 比特的输出</a>就描述了全部 120 个同构。</p>
+<p>找到一个同构后，把它与第一张图的自同构复合，就能得到全部同构。对 <a href="Paper/main.pdf#page=14">Petersen 图的两种画法</a>，一个指定顶点的像有十种选择，每种选择对应十二个同构。只用一个映射和两边各两个生成元，<a href="Paper/main.pdf#page=290">387 比特的输出</a>就描述了全部 120 个同构。</p>
 <nav class="reading" aria-label="论文的六个部分">
   <a href="Paper/main.pdf#page=12">
     <span class="part">第一部分<small>第 1–3 章</small></span>
@@ -114,29 +114,29 @@ window.MathJax = {
   </a>
   <a href="Paper/main.pdf#page=153">
     <span class="part">第四部分<small>第 11–12 章</small></span>
-    <span><strong>统一的多项式次数</strong>对 $s$ 个点的作用，以 $s^{2/3}$ 为阈值切分各棵分块树。只对作用点数不超过 $s^{3/4}$ 的子问题递归。</span>
-    <span class="pages">第 142–154 页</span>
+    <span><strong>统一的多项式次数</strong>对 $s$ 个点的作用，将各轨道切分成大小不超过 $\sqrt{s}$ 的块，再按父块分组。只对作用点数不超过 $s^{3/4}$ 的子问题递归。</span>
+    <span class="pages">第 142–155 页</span>
   </a>
-  <a href="Paper/main.pdf#page=166">
+  <a href="Paper/main.pdf#page=167">
     <span class="part">第五部分<small>第 13–16 章</small></span>
     <span><strong>单指数时间的子空间输运</strong>允许一次共同的坐标变换来比较子空间。逐步限制置换群，便可避免阶乘规模的搜索。</span>
-    <span class="pages">第 155–215 页</span>
+    <span class="pages">第 156–216 页</span>
   </a>
-  <a href="Paper/main.pdf#page=227">
+  <a href="Paper/main.pdf#page=228">
     <span class="part">第六部分<small>第 17–24 章</small></span>
     <span><strong>关于最大度数的拟多项式界</strong>细化坐标，缩小作用在这些坐标上的矩阵群。恢复标量约束后，把求得的解还原到原图上。</span>
-    <span class="pages">第 216–279 页</span>
+    <span class="pages">第 217–280 页</span>
   </a>
 </nav>
-<p class="fine supplement"><a href="Paper/main.pdf#page=2">前言</a> · <a href="Paper/main.pdf#page=4">目录</a> · <a href="Paper/main.pdf#page=291">附录 A–B</a> · <a href="Paper/main.pdf#page=301">形式化验证</a> · <a href="Paper/main.pdf#page=302">时间线、数据与 AI 使用声明</a> · <a href="Paper/main.pdf#page=303">参考文献</a></p>
-<p class="fine supplement">索引 · <a href="Paper/main.pdf#page=306">记号</a> · <a href="Paper/main.pdf#page=311">算法</a> · <a href="Paper/main.pdf#page=317">主题</a></p>
+<p class="fine supplement"><a href="Paper/main.pdf#page=2">前言</a> · <a href="Paper/main.pdf#page=4">目录</a> · <a href="Paper/main.pdf#page=292">附录 A–B</a> · <a href="Paper/main.pdf#page=302">形式化验证</a> · <a href="Paper/main.pdf#page=303">时间线、数据与 AI 使用声明</a> · <a href="Paper/main.pdf#page=304">参考文献</a></p>
+<p class="fine supplement">索引 · <a href="Paper/main.pdf#page=307">记号</a> · <a href="Paper/main.pdf#page=312">算法</a> · <a href="Paper/main.pdf#page=318">主题</a></p>
 
 <h2 id="stages">相同的输出，逐步改进的时间界</h2>
-<p>读到第四部分就能看到 FPT 的证明。根据<a href="Paper/main.pdf#page=165">定理 12.10</a>，保留图上的算法，只需降低局部比较的代价，就可以改进总时间界。<a href="Paper/main.pdf#page=14">表 1.1</a> 中的三个度数因子分别如下，乘上关于 $n$ 的固定次多项式即为相应的时间界。</p>
+<p>读到第四部分就能看到 FPT 的证明。根据<a href="Paper/main.pdf#page=166">定理 12.10</a>，保留图上的算法，只需降低局部比较的代价，就可以改进总时间界。<a href="Paper/main.pdf#page=14">表 1.1</a> 中的三个度数因子分别如下，乘上关于 $n$ 的固定次多项式即为相应的时间界。</p>
 <nav class="stages" aria-label="三个度数因子及其证明">
-  <a href="Paper/main.pdf#page=165"><strong>枚举一批局部置换</strong><span>$2^{O(d\log(d+2))}$</span><small>定理 12.11 · 第 154 页</small></a>
-  <a href="Paper/main.pdf#page=226"><strong>比较子空间</strong><span>$2^{O(d)}$</span><small>定理 16.14 · 第 215 页</small></a>
-  <a href="Paper/main.pdf#page=288"><strong>细化坐标</strong><span>$d^{O(\log d)}$</span><small>定理 1 · 第 277 页</small></a>
+  <a href="Paper/main.pdf#page=166"><strong>枚举一批局部置换</strong><span>$2^{O(d\log(d+2))}$</span><small>定理 12.11 · 第 155 页</small></a>
+  <a href="Paper/main.pdf#page=227"><strong>比较子空间</strong><span>$2^{O(d)}$</span><small>定理 16.14 · 第 216 页</small></a>
+  <a href="Paper/main.pdf#page=289"><strong>细化坐标</strong><span>$d^{O(\log d)}$</span><small>定理 1 · 第 278 页</small></a>
 </nav>
 
 <h2 id="compare">与已有时间界的比较</h2>
@@ -151,14 +151,14 @@ window.MathJax = {
   <tr class="ours"><td><a href="Paper/main.pdf#page=13">本文定理 1</a></td><td class="b">$d^{O(\log d)}\,n^{O(1)}$</td></tr>
   </tbody>
 </table>
-<p class="fine">最后一步在小规模作用域上使用了该预印本<a href="https://arxiv.org/pdf/2611.01399v2#page=24">命题 7.2 的字符串同构算法</a>。预印本的图同构界仅用于比较。字符串算法的具体输入和输出见<a href="Paper/main.pdf#page=56">命题 4.15</a>。从这里到一般图同构的多项式时间算法还有多远，见<a href="Paper/main.pdf#page=289">第 24.8 节</a>。</p>
+<p class="fine">最后一步在小规模作用域上使用了该预印本<a href="https://arxiv.org/pdf/2611.01399v2#page=24">命题 7.2 的字符串同构算法</a>。预印本的图同构界仅用于比较。字符串算法的具体输入和输出见<a href="Paper/main.pdf#page=56">命题 4.15</a>。从这里到一般图同构的多项式时间算法还有多远，见<a href="Paper/main.pdf#page=290">第 24.8 节</a>。</p>
 
 <h2 id="explore">查阅证明</h2>
 <p><a href="Pseudo-Proofs/dependencies.html?lang=zh#12_graph%2F1_main%3A%3Athm%3A%3Amain">证明提纲</a>按依赖关系编为十二章，论文正文共二十四章。可以在目录中查找条目，跳转到论文对应的页面，或在<a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1">交互式依赖图</a>中沿箭头从前置条件读到结论。</p>
 <div class="cards">
   <a class="card" href="Pseudo-Proofs/dependencies.html?lang=zh">
-    <img src="assets/proof-graph-zh.webp?v=20261223" width="936" height="622" alt="带有章节目录和论文链接的证明阅读器" loading="lazy">
-    <div><strong>交互式证明提纲</strong><span>70 个编号文件、424 个数学条目和 35 条参考文献。可按标题、编号或论文页码检索，在本地离线阅读。</span></div>
+    <img src="assets/proof-graph-zh.webp?v=20261224" width="936" height="622" alt="带有章节目录和论文链接的证明阅读器" loading="lazy">
+    <div><strong>交互式证明提纲</strong><span>70 个编号文件、425 个数学条目和 35 条参考文献。可按标题、编号或论文页码检索，在本地离线阅读。</span></div>
   </a>
   <a class="card" href="Lean-M5/dependencies.html#proof/Main">
     <img src="assets/lean-graph.webp?v=m5" width="936" height="622" alt="Lean M5 证明的依赖图" loading="lazy">

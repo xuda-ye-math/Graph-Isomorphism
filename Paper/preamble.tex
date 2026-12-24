@@ -1,6 +1,10 @@
 \usepackage[letterpaper, margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+% Preserve large delimiters and operators when copying formulas from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmr.tex}{}{}
+\fi
 \usepackage{amsmath,amssymb,mathrsfs}
 \usepackage{booktabs,tabularx,array}
 \usepackage[shortlabels]{enumitem}

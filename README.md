@@ -32,24 +32,24 @@ If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the co
 
 **23 December 2026 · Unrestricted graphs.** [Hajiaghayi and JafariRaviz](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf) give a deterministic $n^{O(\log n/(\log\log n)^{1/6})}=n^{o(\log n)}$ bound. This improves the dependence on $n$ for general graphs. It does not by itself give fixed-parameter tractability in $d$. Their [Appendix Z](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390) combines the unrestricted result with our Theorem 1 for a degree-sensitive decision bound.
 
-**24 December 2026 · Lean M5.** Under the classification of finite simple groups, [M5](#lean-milestones) verifies the bound and all outputs of Theorem 1. The [timeline on p. 291](Paper/main.pdf#page=302) traces the first manuscript on 14 December, the stronger theorem on 16 December and the [simplified proof](Paper/PLAN.md) of 23 December.
+**24 December 2026 · Lean M5.** Under the classification of finite simple groups, [M5](#lean-milestones) verifies the bound and all outputs of Theorem 1. The [timeline on p. 292](Paper/main.pdf#page=303) traces the first manuscript on 14 December, the stronger theorem on 16 December and the [simplified proof](Paper/PLAN.md) of 23 December.
 
 ### Reading the proof
 
-The [319-page manuscript](Paper/main.pdf) has six parts, 24 chapters and two appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=289) describing all 120 isomorphisms. The table uses printed page numbers.
+The [320-page manuscript](Paper/main.pdf) has six parts, 24 chapters and two appendices. For a concrete example, compare the [two drawings of the Petersen graph](Paper/main.pdf#page=14) with the [387-bit output](Paper/main.pdf#page=290) describing all 120 isomorphisms. The table uses printed page numbers.
 
 | Where to start | What to look for |
 | --- | --- |
 | [Chapter 1](Paper/chapters/01-introduction.tex), pp. 1–8 | [Theorem 1](Paper/main.pdf#page=13) gives the full output and bit cost. [Table 1.2](Paper/main.pdf#page=16) compares the time bounds. |
 | [Chapter 3](Paper/chapters/03-graph-reduction.tex), pp. 18–34 | At most $4n^2$ string stabilizations suffice to compare the components and recover both groups. |
 | [Chapters 8–11](Paper/main.pdf#page=138), pp. 127–148 | Find one restriction by extending a map from a root or comparing row corrections modulo a common translation. [Lemma 11.6](Paper/main.pdf#page=156) gives a splitting or a small permutation action with a controlled kernel. |
-| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 149–154 | [One cut at $s^{2/3}$](Paper/main.pdf#page=162) controls the degrees of the recursive calls. [Theorem 12.10](Paper/main.pdf#page=165) transfers the local cost to graphs. [Theorem 12.11](Paper/main.pdf#page=165) gives the first degree factor $2^{O(d\log(d+2))}$. |
-| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 207–215 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=226). |
-| [Part VI](Paper/main.pdf#page=227), Chapters 17–24, pp. 216–279 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=288) concludes on p. 277. |
+| [Chapter 12](Paper/chapters/12-intersection.tex), pp. 149–155 | [Cut at $\sqrt{s}$](Paper/main.pdf#page=162) and [group the blocks by parent](Paper/main.pdf#page=163) to bound the recursive degrees. [Theorem 12.10](Paper/main.pdf#page=166) transfers the local cost to graphs. [Theorem 12.11](Paper/main.pdf#page=166) gives the first degree factor $2^{O(d\log(d+2))}$. |
+| [Chapter 16](Paper/chapters/16-radical-lifting.tex), pp. 208–216 | Comparing subspaces brings the factor down to $2^{O(d)}$ in [Theorem 16.14](Paper/main.pdf#page=227). |
+| [Part VI](Paper/main.pdf#page=228), Chapters 17–24, pp. 217–280 | Refining coordinates and changing groups give the factor $d^{O(\log d)}$. The [proof of Theorem 1](Paper/main.pdf#page=289) concludes on p. 278. |
 
 The last step uses the string isomorphism algorithm of Hajiaghayi and JafariRaviz, [preprint v2, Proposition 7.2](https://arxiv.org/pdf/2611.01399v2#page=24). [Proposition 4.15](Paper/main.pdf#page=56) specifies the inputs and outputs used in the paper.
 
-The [proof outline](Pseudo-Proofs/README.md#reading-order) has 70 numbered files in twelve chapters and a bibliography. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) or use the [offline reader](Pseudo-Proofs/dependencies.html) to search 424 mathematical entries and 35 references. Each entry links to its prerequisites, the results that use it and the corresponding PDF pages. Keep `Paper/` and `Pseudo-Proofs/` side by side for local PDF links.
+The [proof outline](Pseudo-Proofs/README.md#reading-order) has 70 numbered files in twelve chapters and a bibliography. Start at the [graph theorem](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main) or use the [offline reader](Pseudo-Proofs/dependencies.html) to search 425 mathematical entries and 35 references. Each entry links to its prerequisites, the results that use it and the corresponding PDF pages. Keep `Paper/` and `Pseudo-Proofs/` side by side for local PDF links.
 
 ### Lean milestones
 
@@ -93,24 +93,24 @@ $$
 
 **2026 年 12 月 23 日 · 一般图同构**　[Hajiaghayi 和 JafariRaviz](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf) 将一般图的确定性时间上界改进为 $n^{O(\log n/(\log\log n)^{1/6})}=n^{o(\log n)}$。该界改善了对顶点数 $n$ 的依赖，本身并不推出以最大度数 $d$ 为参数的 FPT。他们在[附录 Z](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390) 中结合本文定理 1，进一步给出了依赖于度数的判定上界。
 
-**2026 年 12 月 24 日 · Lean M5**　在有限单群分类定理的前提下，[M5](#lean-形式化里程碑) 已验证定理 1 的时间界和全部输出要求。论文[第 291 页的时间线](Paper/main.pdf#page=302)记录了 12 月 14 日的首稿、16 日给出的更强结论和 23 日的[证明简化](Paper/PLAN.md)。
+**2026 年 12 月 24 日 · Lean M5**　在有限单群分类定理的前提下，[M5](#lean-形式化里程碑) 已验证定理 1 的时间界和全部输出要求。论文[第 292 页的时间线](Paper/main.pdf#page=303)记录了 12 月 14 日的首稿、16 日给出的更强结论和 23 日的[证明简化](Paper/PLAN.md)。
 
 ### 阅读路线
 
-[论文](Paper/main.pdf)共 319 页，分为六部分、24 章，另有两个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=289)表示全部 120 个同构映射。下表采用正文印刷页码。
+[论文](Paper/main.pdf)共 320 页，分为六部分、24 章，另有两个附录。可以先看 [Petersen 图的两种画法](Paper/main.pdf#page=14)，再看算法如何用 [387 个比特](Paper/main.pdf#page=290)表示全部 120 个同构映射。下表采用正文印刷页码。
 
 | 阅读起点 | 主要内容 |
 | --- | --- |
 | [第 1 章](Paper/chapters/01-introduction.tex)，第 1–8 页 | [定理 1](Paper/main.pdf#page=13)给出完整输出和比特复杂度。[表 1.2](Paper/main.pdf#page=16)比较各项时间上界。 |
 | [第 3 章](Paper/chapters/03-graph-reduction.tex)，第 18–34 页 | 如何用至多 $4n^2$ 次字符串稳定子计算比较连通分支，并恢复两个自同构群。 |
 | [第 8–11 章](Paper/main.pdf#page=138)，第 127–148 页 | 从根延拓映射，或在模去公共平移后比较逐行修正量，以此找出一个限制条件。[引理 11.6](Paper/main.pdf#page=156)给出直和分解，或构造一个作用核可控的小规模置换作用。 |
-| [第 12 章](Paper/chapters/12-intersection.tex)，第 149–154 页 | [在 $s^{2/3}$ 处切分一次](Paper/main.pdf#page=162)即可控制每次递归处理的点数。[定理 12.10](Paper/main.pdf#page=165)把局部开销转化为图同构的时间界。[定理 12.11](Paper/main.pdf#page=165)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
-| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 207–215 页 | [定理 16.14](Paper/main.pdf#page=226)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
-| [第六部分](Paper/main.pdf#page=227)，第 17–24 章，第 216–279 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 277 页完成[定理 1 的证明](Paper/main.pdf#page=288)。 |
+| [第 12 章](Paper/chapters/12-intersection.tex)，第 149–155 页 | [在 $\sqrt{s}$ 处停止切分](Paper/main.pdf#page=162)，再[按父块对终端块分组](Paper/main.pdf#page=163)，控制递归处理的点数。[定理 12.10](Paper/main.pdf#page=166)把局部开销转化为图同构的时间界。[定理 12.11](Paper/main.pdf#page=166)给出第一个参数因子 $2^{O(d\log(d+2))}$。 |
+| [第 16 章](Paper/chapters/16-radical-lifting.tex)，第 208–216 页 | [定理 16.14](Paper/main.pdf#page=227)通过比较子空间，将参数因子降至 $2^{O(d)}$。 |
+| [第六部分](Paper/main.pdf#page=228)，第 17–24 章，第 217–280 页 | 细分坐标并更换作用群，将参数因子降至 $d^{O(\log d)}$。第 278 页完成[定理 1 的证明](Paper/main.pdf#page=289)。 |
 
 最后一步使用了 Hajiaghayi 和 JafariRaviz 在[预印本第 2 版命题 7.2](https://arxiv.org/pdf/2611.01399v2#page=24)中给出的字符串同构算法。本文的[命题 4.15](Paper/main.pdf#page=56)列出调用该算法时所需的输入与输出。
 
-[证明提纲](Pseudo-Proofs/README.md#reading-order)共十二章、70 个编号文件，另附参考文献。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，也可以用[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)检索 424 个数学条目和 35 条文献，查看每个条目的前置条件、使用它的结论和对应的论文页码。在本地使用 PDF 跳转时，请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列。
+[证明提纲](Pseudo-Proofs/README.md#reading-order)共十二章、70 个编号文件，另附参考文献。可以从[图同构主定理](Pseudo-Proofs/12_graph/1_main.md#12_graph/1_main::thm::main)出发，也可以用[离线阅读器](Pseudo-Proofs/dependencies.html?lang=zh)检索 425 个数学条目和 35 条文献，查看每个条目的前置条件、使用它的结论和对应的论文页码。在本地使用 PDF 跳转时，请保持 `Paper/` 和 `Pseudo-Proofs/` 两个目录并列。
 
 ### Lean 形式化里程碑
 
