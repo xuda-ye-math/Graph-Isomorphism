@@ -1,0 +1,54 @@
+{
+  "checked": "2026-12-24T20:13:13+00:00",
+  "context": {
+    "checker": "1ba5c966814040cc9fa27a6d5fa763e56b48938d711dab4fa9c07155e205ccfe",
+    "count": 320,
+    "executable": "52243724dde6a3ab56d0bd1872091074310f5cedef9ffb84a580d1ddbf8c6723",
+    "foundation": "8baf43521984e26ba7582eaf5ca00a041cef94850fa6c5fd9ffb390f4f028498",
+    "graph": "d84660ded8ffa5101532f8df410bf036ebc1a373f7578ed5e5ada89d52b82b35",
+    "kernel": "ea3987a958d67ac24ff89743d348764b96939dde42ab8941cdcc8f820b9a7625",
+    "kind": "source",
+    "plan": "5acd41f34ef1a4b0ca581ab605a897d73c27a76d5b57818bbf1ef68099e5e207",
+    "products": "11175d5bdaea89eae2984445c2b3148e63310c45d4ba09d066a524ad1179e1af",
+    "search": [
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/m5-isolated/lib",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/Cli/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/batteries/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/Qq/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/aesop/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/importGraph/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/plausible/.lake/build/lib/lean",
+      "/data/projects/Graph-Isomorphism-Lean/Lean/.lake/packages/mathlib/.lake/build/lib/lean",
+      "/home/xuda/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean"
+    ],
+    "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "layers": [
+    {
+      "aliases": 115,
+      "declarations": 17078,
+      "log": "dbdb9061591203edf816ac645639bb62a39d2ce2c6290ee62d06fb35960d13c9",
+      "modules": 219,
+      "omitted": 100,
+      "theorems": 12454
+    },
+    {
+      "aliases": 6,
+      "declarations": 9739,
+      "log": "1f6080d2a0f80c08ef22665fa96789393212c162291d06f6a8c638cffcd28fe1",
+      "modules": 101,
+      "omitted": 7,
+      "theorems": 7985
+    }
+  ],
+  "started": "2026-12-24T20:12:05+00:00",
+  "totals": {
+    "aliases": 121,
+    "declarations": 26817,
+    "modules": 320,
+    "omitted": 107,
+    "theorems": 20439
+  }
+}

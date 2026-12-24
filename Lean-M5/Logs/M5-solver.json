@@ -1,0 +1,41 @@
+{
+  "checked": "2026-12-24T16:01:03+00:00",
+  "counts": {
+    "Maroti": 95,
+    "Workspace": 2358
+  },
+  "graph": "9b681298069f6ecf9e7455660f395a86610bc7f75199289cdaab771f6c37d60e",
+  "local": {
+    "cfsg-check": {
+      "result": "Checked 11 CFSG modules and 38 data files against b74053fde8c09f763d5537cedc5270ef8a8676b0.",
+      "tool": "cf2f95a77148d7e019c25a4283cdd0439c878045392af6216a8f3de1807113d2"
+    },
+    "compiler": "16080ba79f1c10060398e31f7722a41a9074fab0fc69fd929a3b34f6930b52c4",
+    "graphiso-check": {
+      "result": "Verified 299 upstream digests and the GraphIso import closure.",
+      "tool": "1e918341eb0c406d1e1717f15c80cf9bf5c6f9c5dde5be0558343cd17b808263"
+    },
+    "tauceti-check": {
+      "result": "Verified 38 Tau Ceti source digests, license and import closure.",
+      "tool": "5b71fd597496a0a1fccdfd3190545fd560f141fe5a008223855d5280cdff6e79"
+    }
+  },
+  "modules": 2453,
+  "patch": "7c3e9cd74c34ce93b10fa1269745dfd0dddaae386a4a4128fc24ec40f9763e70",
+  "patchInput": "2c9481a6ea7356cad21a45db6cdb8a0f0f7f58ce1d9419e2748f3b0b9ebebd00",
+  "patchOutput": "570ae8aee8a81f0e269d59243fc9acd807e73de4414b53cad08b0b8d8967d46f",
+  "products": "7b7328840bd050e37373a567da298dee185d069d17c5543d7afbe6824febfc81",
+  "sources": {
+    "Maroti": "024b9e6b063e6f74f60025cf52f70a0578f1eca0",
+    "Workspace": "e8619b6f6d1ec3be87b79aa1de09359e856e51aa"
+  },
+  "started": "2026-12-24T16:00:56+00:00",
+  "suffixes": [
+    ".olean",
+    ".olean.server",
+    ".olean.private",
+    ".ir",
+    ".ir.sig"
+  ],
+  "warnings": 4274
+}

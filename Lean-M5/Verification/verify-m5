@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Compare this checkout with the M5 evidence. No Lean or native cache required."""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+root = Path(__file__).resolve().parents[1]
+os.chdir(root)
+sys.path.insert(0, str(root / 'Integration/LogSquared'))
+from lean_source import code_only
+from m5_foundation import CACHE, PATCH, REV, local_checks
+from m5_receipt import TARGETS, validate_log
+from m5_status import AUDIT, acceptance, digest, proof_page, require, source
+from module_adapter import convert
+
+logs = Path('Logs')
+imports = re.compile(r'^(?:(?:public|meta|private) )*import (?:all )?([\w.]+)', re.M)
+local = {'GIModel', 'GITheory', 'GIReduce', 'GIMachine', 'Isomorphism',
+         'Integration', 'Verification', 'GraphIso'}
+
+
+def record(label):
+    return json.loads((logs / f'M5-{label}.json').read_text())
+
+
+# The compiler manifest covers 27 files. Bind that manifest, its two
+# companion files and the project configuration to this release as well.
+release = {
+    'Logs/M5-Checksums.sha256': '2e8915647d8416451d2fd3b50115659200d26eaaa67d7484096818cb34c98fd6',
+    'Logs/M5-Outline.log': '399ce6cad4f181396e24bd54d950eb27167929ffec26968d060647374ed1ca3d',
+    'Logs/M5-README.md': 'c064998b64fcb283f1798aecee221617b54e4455201921f1712481886723a9c4',
+    'lean-toolchain': '582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a',
+    'lakefile.toml': '26c5a692382e7c9940dc86c41c7185a6aa516a9146de3b5c943bc530fe63fbfe',
+    'lake-manifest.json': '8461069db655b621b731abe854ce46209fec48f30db5d7097637c004df109aef',
+}
+
+
+def check_record(summary):
+    binding, solver, archives = map(record, ('bind', 'solver', 'archives'))
+    require(binding['checked'] == summary['completedUTC'] and
+            binding['sources'] == {k: digest(logs / f'M5-{k}.json') for k in ('solver', 'archives')},
+            'Wrong foundation record')
+    require(archives['counts'] == summary['libraryArchiveComparison'] and
+            archives['indexes'] == CACHE and solver['sources'] == REV and
+            solver['patch'] == digest(PATCH) and solver['local'] == local_checks(),
+            'Changed external sources, patch or archive inventory')
+    for label, part in [('replayed', 'project'), ('source-kernel', 'source'), ('solver-kernel', 'solver')]:
+        stages = record(label)['layers']
+        for field, count in summary[part].items():
+            require(sum(row[field] for row in stages) == count, f'Wrong {part} total for {field}')
+    require(summary['signatureReports'] == len(TARGETS), 'Incorrect axiom report count')
+    for name, report in [(AUDIT, 'Axioms'), ('Verification.M5Interface', 'Interface')]:
+        path = source(name)
+        error = validate_log(name, path, path.read_text(), (logs / f'M5-{report}.log').read_text())
+        require(not error, error)
+    print(f"Checked the saved reports for {len(TARGETS)} signatures and the external source inventories.", flush=True)
+
+
+def check_sources(summary):
+    graph = record('graph')
+    manifest = (logs / 'M5-sources.tsv').read_text()
+    rows = manifest.splitlines()[1:]
+    require(len(rows) == len(graph) == summary['buildModules'], 'Wrong module count')
+    visited = set()
+    pending = [AUDIT]
+    while pending:
+        name = pending.pop()
+        if name not in visited:
+            visited.add(name)
+            pending.extend(graph[name])
+    require(visited == graph.keys(), 'The graph is not the import closure of the joint audit')
+    for row in rows:
+        name, original, adapted = row.split('\t')
+        path = source(name)
+        data = path.read_bytes()
+        require(sha256(data).hexdigest() == original, f'Changed Lean source: {path}')
+        text = convert(name, data.decode('utf-8'))
+        require(sha256(text.encode('utf-8')).hexdigest() == adapted, f'Changed module copy: {name}')
+        links = [d for d in imports.findall(code_only(text))
+                 if d.split('.')[0] in local or d.startswith('Workspace.Turing.')]
+        require(list(dict.fromkeys(links)) == graph[name], f'Changed imports: {name}')
+    page = proof_page(graph, manifest, summary['completedUTC'], True)
+    require(page == Path('dependencies.html').read_text(), 'Stale viewer. Run Verification/status.')
+    subprocess.run([sys.executable, '-B', 'Verification/coverage', '--check'], check=True)
+
+
+if __name__ == '__main__':
+    try:
+        for file, expected in release.items():
+            require(digest(Path(file)) == expected, f'Changed release file: {file}')
+        summary, same = acceptance(logs)
+        require(same, 'The verification tools or interface clients have changed')
+        check_record(summary)
+        check_sources(summary)
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(f'M5 check failed: {error}')
+    print('M5 sources and records agree. This check did not run Lean or replay the kernel.')

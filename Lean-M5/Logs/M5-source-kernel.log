@@ -1,0 +1,14 @@
+Reading the external foundation, 219 local modules collected.
+Fresh foundation of 4630 imported modules.
+Replaying 17178 declarations from 219 modules, including 12454 theorems.
+Repeated theorem bodies assigned fresh names: 115.
+Verified 17078 declarations, including all 12454 theorem bodies.
+Standard replay omitted 100 unsafe or partial non-theorems.
+SOURCES layer 0 modules 219 verified 17078 proofs 12454 omitted 100 aliases 115
+Reading the external foundation, 101 local modules collected.
+Fresh foundation of 4795 imported modules.
+Replaying 9746 declarations from 101 modules, including 7985 theorems.
+Repeated theorem bodies assigned fresh names: 6.
+Verified 9739 declarations, including all 7985 theorem bodies.
+Standard replay omitted 7 unsafe or partial non-theorems.
+SOURCES layer 1 modules 101 verified 9739 proofs 7985 omitted 7 aliases 6

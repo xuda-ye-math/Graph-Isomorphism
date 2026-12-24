@@ -1,0 +1,269 @@
+Lean verification root Verification.M5Audit
+First recorded module event 2026-12-24T13:25:01+00:00
+Final build receipt 2026-12-24T20:11:42+00:00
+Final pass 18116 modules, 18094 cached, 22 compiled
+Distinct source modules by library {'GIMachine': 1531, 'GIModel': 16, 'GIReduce': 5374, 'GITheory': 2812, 'GraphIso': 299, 'Integration': 12, 'Isomorphism': 8048, 'Verification': 3, 'Workspace': 21}
+The compilation table retains all attempts. The final pass occupies its last 18116 entries.
+Every module has a compilation event after the last compilation of every direct local import.
+Compiler messages from the accepted products follow in dependency order.
+The final axiom reports are also available separately in M5-Axioms.log.
+
+Integration.LogSquared.StringInterface
+'GI.Faithful.Window.HJ.strings_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Integration.LogSquared.StringProvider
+'GI.Faithful.Window.HJ.provider' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GITheory.Group.Height.Outer.Geck.Mixed.Paths
+Try this:
+  [apply] abel_nf
+
+GITheory.LogSquared.Models.Volume
+Try this:
+  [apply] rwa [lists_size]
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.rwaSuggestion false`
+
+Integration.LogSquared.Covers
+'GI.LogSquared.Classical.Twist.Data.symplectic_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.su_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.symplectic_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.su_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.sp_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.su_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.symplectic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.sp_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.sp_odd_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.su_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.sp_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.su_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.sp_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.sp_two_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Classical.Twist.Data.su_two_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Integration.LogSquared.Polar
+'GI.LogSquared.Models.via_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.cyclic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.plus_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.native_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.native_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.native_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.native_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Integration.LogSquared.Selected
+@[expose] def GI.LogSquared.Models.Ready : {T : Type} →
+  [Group T] → [DecidableEq T] → {u : List T} → (∀ (x : T), x ∈ u) → Answer u.length → Prop :=
+fun {T} [Group T] [DecidableEq T] {u} hu a =>
+  have this := ⋯;
+  have this_1 := ⋯;
+  have x := PowerCode.build (↑a.fst).p (↑a.fst).a;
+  Verified u a.fst a.snd ∧
+    ScalarModel hu (PowerCode.elements (↑a.fst).p (↑a.fst).a) (↑a.fst) a.snd ∧ CrossLines T (↑a.fst).p
+@[expose] def GI.LogSquared.Models.CrossLines : (T : Type) → [Group T] → ℕ → Prop :=
+fun T [Group T] p =>
+  ∀ (E K X : Type) [inst_1 : Field E] [DecidableEq E] [inst_3 : Field K] [inst_4 : Algebra E K] [IsAlgClosed K]
+    [inst_6 : AddCommGroup X] [inst_7 : Module E X] [FiniteDimensional E X] {J : Subgroup (MulAut T)}
+    (hJ : Simple.inner T ≤ J) (Q : FiniteAlgebra.ProjectiveRight E (↥J) X),
+    ↑p ≠ 0 →
+      Absolute K Q (innerAction hJ) →
+        2 ≤ Module.finrank E X →
+          ∀ {v : List X},
+            Classical.Spans E v →
+              ∀ {forms : List (Module.Dual E X)},
+                Classical.Spans E forms → ∀ {s : List ↥J}, listGroup s = ⊤ → HasLines Q
+GI.LogSquared.Models.selected_model {T : Type} [Group T] [DecidableEq T] [Finite T] [IsSimpleGroup T]
+  [Group.IsPerfect T] {u : List T} (main : CFSG) (ha : ¬Simple.NaturalAlternating T) (hu : ∀ (x : T), x ∈ u)
+  (hun : u.length = Nat.card T) :
+  match scan u with
+  | none => Cheap T
+  | some a => Ready hu a
+'GI.LogSquared.Models.native_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.selected_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Models.Ready.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.nonmodular_path {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  [DecidableEq P] (main : CFSG) (R : N.Restriction) (D : R.child.Chief) {δ k t : ℕ} (e : D.activeSlots → ℕ)
+  (hd : ∏ i, e i ≤ δ) (hi : ∀ (i : D.activeSlots), Simple.minIndex (D.movingType i) ≤ (e i ^ 2) ^ k) (ht : 0 < t)
+  (q : ℕ) (hp : ¬p ∣ Nat.card ↥N.action.left.range) (x : R.child.VectorPair) :
+  have x_1 := ⋯;
+  have x_2 := Fintype.ofFinite (Whole D native_covers main (orbits D));
+  let A := joined D native_covers main;
+  ∀ (B : Nonmodular.Tests D native_covers main e hd hi t q),
+    have L :=
+      Nonmodular.entries D native_covers main e hd hi t q ht ⋯ (Nonmodular.reuse D native_covers main e hd hi t q B);
+    MatchTable.entryWork A x L ≤ (2 * N.dimension + δ + 3) ^ Nonmodular.power k t q ∧
+      ∀ (z : Tables.Answer R.child.G),
+        (MatchTable.input A x L).Good (Fintype.card P) z → x.Good (Frame.Coordinate.finish ⋯ x z)
+'GI.LogSquared.Coordinates.Native.nonmodular_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.nonmodular_table {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P]
+  {N : Frame p P d} (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) {δ k t : ℕ} (e : C.activeSlots → ℕ)
+  (hd : ∏ i, e i ≤ δ) (hi : ∀ (i : C.activeSlots), Simple.minIndex (C.movingType i) ≤ (e i ^ 2) ^ k) (ht : 0 < t)
+  (q : ℕ) (hp : ¬p ∣ Nat.card ↥N.action.left.range) (x : N.VectorPair) :
+  have x_1 := Fintype.ofFinite (kept C main);
+  let A := joined C native_covers main;
+  ∀ (B : Nonmodular.Tests C native_covers main e hd hi t q),
+    have L :=
+      Nonmodular.entries C native_covers main e hd hi t q ht hp (Nonmodular.reuse C native_covers main e hd hi t q B);
+    MatchTable.entryWork A x L ≤ (N.action.weight + N.dimension + δ + 3) ^ Nonmodular.power k t q ∧
+      ∀ (z : Tables.Answer N.G),
+        (MatchTable.input A x L).Good (Fintype.card P) z → x.Good (Frame.Coordinate.finish ⋯ x z)
+'GI.LogSquared.Coordinates.Native.nonmodular_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.mixed_table {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) {H X : Type} [Group H] [Finite X]
+  (S : Vector.Source.Origin H N.action) (π : H →* Equiv.Perm X) (hπ : Function.Injective ⇑π) {n t : ℕ}
+  (hn : Nat.card X ≤ n) (hd : N.dimension ≤ n) (ht : 0 < t) (q : ℕ) (x : N.VectorPair) :
+  have x_1 := Fintype.ofFinite (kept C main);
+  let A := joined C native_covers main;
+  let T := supplied C native_covers main S π hπ hn;
+  ∀ (B : Requests C native_covers main S π hπ hn t q),
+    have L := entries C native_covers main S π hπ hn hd t q ht T B;
+    MatchTable.entryWork A x L ≤ correctedBudget d N.action.weight n t q ∧
+      ∀ (z : Tables.Answer N.G),
+        (MatchTable.input A x L).Good (Fintype.card P) z → x.Good (Frame.Coordinate.finish ⋯ x z)
+'GI.LogSquared.Coordinates.Native.mixed_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.extensionAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.SlotModel.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.matches_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.Row.above_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.Row.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.Row.exactBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.positions_checked {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P]
+  {N : Frame p P d} (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) {H X : Type} [Group H] [Finite X]
+  (S : Vector.Source.Origin H N.action) (π : H →* Equiv.Perm X) (hπ : Function.Injective ⇑π)
+  (a : (joined C native_covers main).I) :
+  have x := Fintype.ofFinite (kept C main);
+  have R := original C native_covers main a;
+  let O := orbits C;
+  Fintype.card (R.Positions native_covers main O) ≤ Cutoff.slots N.action.weight ∧
+    (∀ (x : R.Positions native_covers main O), R.weight native_covers main O x ≤ Cutoff.width d N.action.weight) ∧
+      (∀ (x : R.Positions native_covers main O),
+          Cutoff.threshold N.action.weight ≤ R.weight native_covers main O x → R.HeavyCover native_covers main O x) ∧
+        (N.action.left.comp R.group.subtype).ker ≤ R.limit native_covers main O ∧
+          (R.limit native_covers main O).index * 2 ^ R.scalarCharge native_covers main O ≤
+            LogSquaredBudget 1024 Row.polynomialPower (N.action.weight + Nat.card X) d
+'GI.LogSquared.Coordinates.Native.positions_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.searched {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (c : CoverFacts) (main : CFSG) (a : (joined C c main).I)
+  [Fintype (Whole C c main (orbits C))] {H X : Type} [Group H] [Finite X] (S : Vector.Source.Origin H N.action)
+  (π : H →* Equiv.Perm X) (hπ : Function.Injective ⇑π) {n : ℕ} (hn : Nat.card X ≤ n) :
+  RightCosets.Output (cut C c main a) (representativesAt C c main a n) (generatorsAt C c main a n) ∧
+    (representativesAt C c main a n).length = (cut C c main a).index ∧
+      (generatorsAt C c main a n).length ≤
+        cap N.action.weight n * (2 * (N.action.weight ^ (132 + widthPower) * (2 * N.gens.length)))
+'GI.LogSquared.Coordinates.Native.searched' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.leaf {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (c : CoverFacts) (main : CFSG) {H X : Type} [Group H] [Finite X]
+  (S : Vector.Source.Origin H N.action) (π : H →* Equiv.Perm X) (hπ : Function.Injective ⇑π) {n : ℕ}
+  (hn : Nat.card X ≤ n) {t : ℕ} (ht : 0 < t) (x : N.VectorPair)
+  (B :
+    have x := Fintype.ofFinite (Whole C c main (orbits C));
+    (j : (joined C c main).I) → BranchSolver C c main j t) :
+  let x_1 := Fintype.ofFinite (Whole C c main (orbits C));
+  let A := joined C c main;
+  have L := localEntries C c main S π hπ hn ht B;
+  MatchTable.entryWork A x L ≤ cellBudget d N.action.weight n t ∧
+    ∀ (z : Tables.Answer N.G), (MatchTable.input A x L).Good (Fintype.card P) z → x.Good (Frame.Coordinate.finish ⋯ x z)
+'GI.LogSquared.Coordinates.Native.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.correlated_bound {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P]
+  {N : Frame p P d} (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) {B H X : Type} [Group B] [Group H]
+  [Finite X] (f : B →* N.G) (S : Vector.Source.Origin H N.action) (π : H →* Equiv.Perm X) (hπ : Function.Injective ⇑π)
+  [Fintype (kept C main)] :
+  have L := allowed C native_covers main (orbits C) f;
+  (N.action.left.comp f).ker ≤ L ∧
+    L.index * 2 ^ ∑ x, localWeight C (orbits C) (localKind C native_covers main (orbits C) x) ≤ Nat.card X ^ sourcePower
+'GI.LogSquared.Coordinates.Native.correlated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.retained_bound {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) {H X : Type} [Group H] [Finite X]
+  (S : Vector.Source.Origin H N.action) (π : H →* Equiv.Perm X) (hπ : Function.Injective ⇑π) [Fintype (kept C main)] :
+  (∏ x, (restriction C (↑x) (orbits C)).index) * 2 ^ ∑ x, weightAt C (↑x) (orbits C) ≤ Nat.card X ^ sourcePower
+'GI.LogSquared.Coordinates.Native.retained_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Coordinates.Native.family_bounds {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) :
+  let A := joined C native_covers main;
+  Fintype.card A.I ≤ N.action.weight ^ (132 + widthPower) ∧
+    ∑ i, finrank N.powerBase.K (A.W i) ≤ N.action.weight ^ (132 + widthPower + 4) ∧
+      Fintype.card (A.I × A.I) ≤ N.action.weight ^ ((132 + widthPower) * 2)
+GI.LogSquared.Coordinates.Native.whole_slot {p d : ℕ} [Fact (Nat.Prime p)] {P : Type} [Fintype P] {N : Frame p P d}
+  (C : N.Chief) [Nontrivial N.V] [DecidableEq P] (main : CFSG) (x : C.activeSlots) (hx : ¬compress C x)
+  (hr : (refined C native_covers main).rows x = none) : Residual C ((orbits C).embed ((orbits C).kind x))
+'GI.LogSquared.Coordinates.Native.family_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Coordinates.Native.whole_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Integration.LogSquared.Heavy
+GI.LogSquared.Wide.Wire.native_programs (main : CFSG) {R : Lang.Program} {s : ℕ}
+  (win : Faithful.Window.HJ.Strings R s) : (∃ p a b, FullBound p a b ∧ Measured p a b) ∧ Explicit.Uniform
+'GI.LogSquared.Wide.Wire.native_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+GI.LogSquared.Wide.Wire.native_renders (main : CFSG) : RecoveryPlay.Renders
+'GI.LogSquared.Wide.Wire.native_renders' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verification.M5Audit
+'GI.Verification.M5.signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_full_joint_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_recount_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_ranges_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.advertised_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.window_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_explicit_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_services_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Piece.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Piece.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Piece.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Piece.lands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Abelian.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Abelian.values_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Abelian.matrix_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Morphism.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Piece.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Orders.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Calculus.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Calculus.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Dispatch.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.Morphism.forward_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.StraightLine.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Seven.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Seven.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Seven.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Elements.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Elements.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.NaturalModel.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.NaturalModel.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Elements.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Alphabet.Elements.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ModuleTest.Action.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ModuleTest.Positive.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ModuleTest.Action.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ShortDual.SlotInput.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ShortDual.SlotInput.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ShortDual.SlotInput.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ShortDual.SlotInput.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.ShortDual.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.InnerRAM.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.MinimalRAM.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.QuotientChief.sylow_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.StraightLine.replace' depends on axioms: [propext]
+'GI.LogSquared.StraightLine.Evaluate.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_vectors_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.log_squared_all_vectors_of_cfsg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Wide.Wire.LeafPlay.Root.survey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Wide.Wire.LeafPlay.Root.tensorProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Wide.Wire.LeafPlay.Root.exactProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Wide.Wire.LeafPlay.Root.liftedBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.Wide.Wire.LeafPlay.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.LogSquared.double_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.classification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.literal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.order_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.zero_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.degree_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.repeated_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.trailing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.missing_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GI.Verification.M5.strict_charge' depends on axioms: [propext, Quot.sound]
+'GI.Verification.M5.memory_charge' depends on axioms: [propext]
+'GI.Verification.M5.checked' depends on axioms: [propext, Classical.choice, Quot.sound]

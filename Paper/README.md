@@ -48,7 +48,7 @@ The 319-page PDF opens with the title page and abstract, a [preface](main.pdf#pa
 
 ## Formal verification
 
-The [verification note](main.pdf#page=301) on p. 290 describes [Lean M4](../Lean-M4/README.md#verification). Assuming the [covering direction of the classification of finite simple groups](../Lean-M4/GITheory/FPT/Classification.lean#L20), [the joint theorem](../Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) gives one deterministic program with bit cost $T(n,d)\le 2^{a d}(n+2)^b$ for absolute constants $a,b$. This matches [Theorem 16.14](main.pdf#page=226) for deciding isomorphism and returning one isomorphism when it exists. The sharper bound of Theorem 1 and the construction of a generating set for each full automorphism group remain outside this formalization.
+The [verification note](main.pdf#page=301) on p. 290 describes [Lean M5](../Lean-M5/README.md#verification), completed on 24 December 2026. Assuming the [covering direction of the classification of finite simple groups](../Lean-M5/GITheory/FPT/Classification.lean#L20), the [joint theorem](../Lean-M5/Integration/LogSquared/Main.lean#L30) verifies [Theorem 1](main.pdf#page=13) with $T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b$. One deterministic program returns a generating set for each full automorphism group on every valid input and an isomorphism whenever one exists. The [cost audit](../Lean-M5/Verification/RECOUNT.md) checks the same run with a second interpreter. The [timeline](main.pdf#page=302) on p. 291 records the milestones.
 
 ## Building the paper
 

@@ -1,0 +1,63 @@
+Column 1: GI.log_squared_full_joint_of_cfsg
+Column 2: GI.log_squared_recount_of_cfsg
+Column 3: GI.log_squared_explicit_of_cfsg
+Column 4: GI.log_squared_vectors_of_cfsg
+Column 5: GI.log_squared_all_vectors_of_cfsg
+Column 6: GI.Verification.M5.checked
+Column 7: GI.log_squared_ranges_of_cfsg
+Column 8: GI.log_squared_services_of_cfsg
+Column 9: GI.Verification.M5.signatures
+A plus marks a path through declaration values. A dot means no path was recorded.
+A joint theorem can supply a path via a different conclusion.
++ + + + + + + + +  GI.Degree.stringSolver_final
++ + + + + + + + +  GI.Faithful.Window.HJ.provider
++ + + + + + + + +  GI.LogSquared.Models.native_covers
++ + + + + + + + +  GI.LogSquared.Models.native_polar
++ + + + + + + + +  GI.RAM.LogSquaredWindow.cyclic
++ + + + + + + + +  GI.LogSquared.PartitionRAM.install
++ + + + + + + + +  GI.LogSquared.FrameRAM.Node.Cascade.uniform
++ + + + + + + + +  GI.LogSquared.FrameRAM.Node.PassiveView.numberedSolver
++ + + + + + + + +  GI.LogSquared.Wide.Wire.CoordinatePlay.StackRead.ProductRead.Query.renderClassified
++ + + + + + + + +  GI.LogSquared.Wide.Wire.LinearPlay.from_screens
++ + + + + + + + +  GI.LogSquared.Wide.Wire.LinearPlay.graph_and_child
++ + + + + + + + +  GI.Recovery.Service.joint
++ + + + + + + + +  GI.Recovery.Service.compile
++ + + + + + + + +  GI.RAM.Recovery.Transcript.compile
++ + + + + + + + +  GI.Recovery.listing_generates
++ + + + + + + + +  GI.Recovery.ExactTrials.generate
++ + + + + + + + +  GI.LogSquared.Expansion.Priced.cost
++ + + + + + + + +  GI.LogSquared.Expansion.Priced.tree
++ + + + + + + + +  GI.LogSquared.Positions.Mixed.Passive.DualAxis.RootFamily.trace_price
++ + + + + + + + +  GI.LogSquared.Wide.Wire.TablesRun.installed_tables
++ + + + + + + + +  GI.SingleExponential.installedSolver_physical
++ + + . . + + + +  GI.LogSquared.Wide.Wire.LinearPlay.graph_and_explicit
++ + + . . + + + +  GI.LogSquared.Explicit.Wire.uniform
+. . . + + . . . +  GI.LogSquared.Wide.Wire.LeafPlay.vectors
+. . . + + . . . +  GI.LogSquared.Wide.Wire.LeafPlay.all_vectors
+. . . + + . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Pair.play
+. . . + + . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Pair.exactness
+. . . + + . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Pair.child
+. . . . . . . + +  GI.LogSquared.Wide.Wire.LeafPlay.install
+. . . . . . + . +  GI.LogSquared.ranges
+. . . . . . + . +  GI.LogSquared.consequences
+. . . . . . + . +  GI.LogSquared.advertised_cost
+. . . . . . + . +  GI.LogSquared.window_cost
+. . . . . . + . +  GI.LogSquared.unrestricted_cost
+. . . . . . + . +  GI.LogSquared.shifted_cost
+. + . . . + . . +  GI.LogSquared.Recount.sameRun
+. + . . . + . . +  GI.LogSquared.Recount.recount_iff
+. . . . . + . . +  GI.Verification.M5.literal_iff
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.reach
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.tensorProgram
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.embeddedRead
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.liftedBasis
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.exactProduct
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.survey
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.actRead
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.Root.extraRead
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.AlternatingRow.Access.dualInput
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.AlternatingRow.Access.encode
+. . . . . . . . +  GI.LogSquared.Wide.Wire.LeafPlay.AlternatingRow.Access.natural
+. . . . . . . . +  GI.LogSquared.Alphabet.Seven.flag
+. . . . . . . . +  GI.LogSquared.Alphabet.Seven.fullTable
+Checked 9 roots and 51 selected dependencies.

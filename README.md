@@ -6,7 +6,7 @@
 
 [Paper (PDF)](Paper/main.pdf) · [Poster (PDF)](Poster/poster.pdf) · [LaTeX source](Paper/main.tex) · [Reading guide](Paper/README.md) · [Proof outline](Pseudo-Proofs/README.md) · [Proof reader](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html) · [Dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Pseudo-Proofs/dependencies.html?graph=1)
 
-[Lean M4](Lean-M4/README.md) · [Joint theorem](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M4/dependencies.html#proof/Main) · [Verification](Lean-M4/README.md#verification) · [Logs](Lean-M4/Logs/README.md) · [Milestones](#lean-milestones)
+[Lean M5](Lean-M5/README.md) · [Joint theorem](Lean-M5/Integration/LogSquared/Main.lean#L30) · [Lean dependency graph](https://xuda-ye-math.github.io/Graph-Isomorphism/Lean-M5/dependencies.html#proof/Main) · [Verification](Lean-M5/README.md#verification) · [Logs](Lean-M5/Logs/M5-README.md) · [Milestones](#lean-milestones)
 
 **Related project** · [Graph Isomorphism with an Excluded Topological Minor](https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude) · [English site](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/) · [中文主页](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html)
 
@@ -32,7 +32,7 @@ If $\sigma$ is an isomorphism from $G$ to $H$, all such isomorphisms form the co
 
 **23 December 2026 · Unrestricted graphs.** [Hajiaghayi and JafariRaviz](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf) give a deterministic $n^{O(\log n/(\log\log n)^{1/6})}=n^{o(\log n)}$ bound. This improves the dependence on $n$ for general graphs. It does not by itself give fixed-parameter tractability in $d$. Their [Appendix Z](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390) combines the unrestricted result with our Theorem 1 for a degree-sensitive decision bound.
 
-The [timeline on p. 291](Paper/main.pdf#page=302) records the first manuscript on 14 December, the sharper bound and full generating sets on 16 December, and the later revisions. The [23 December revision](Paper/PLAN.md) simplifies the classical proof. The theorem and the scope of Lean M4 are unchanged.
+**24 December 2026 · Lean M5.** Under the classification of finite simple groups, [M5](#lean-milestones) verifies the bound and all outputs of Theorem 1. The [timeline on p. 291](Paper/main.pdf#page=302) traces the first manuscript on 14 December, the stronger theorem on 16 December and the [simplified proof](Paper/PLAN.md) of 23 December.
 
 ### Reading the proof
 
@@ -53,7 +53,7 @@ The [proof outline](Pseudo-Proofs/README.md#reading-order) has 70 numbered files
 
 ### Lean milestones
 
-All four milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean-M4/GITheory/FPT/Classification.lean#L20). It states that every finite simple group is isomorphic to a group on the specified list. Each milestone gives a single deterministic program that decides isomorphism for all valid inputs and returns a vertex bijection whenever the graphs are isomorphic.
+All five milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean-M5/GITheory/FPT/Classification.lean#L20). It states that every finite simple group is isomorphic to a group on the specified list. Each milestone gives a single deterministic program that decides isomorphism for all valid inputs and returns a vertex bijection whenever the graphs are isomorphic.
 
 | Milestone | Completed | Verified statement |
 | --- | --- | --- |
@@ -61,12 +61,13 @@ All four milestones are complete under one explicit hypothesis, [`GI.CFSG`](Lean
 | [M2 · Explicit degree dependence](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) gives $2^{a d^4}(n+2)^b$ with the same program and absolute constants $a,b$ for the graph specification and the bit RAM interpreter. |
 | [M3 · Enumeration bound](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) gives $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$ with a binary logarithm and absolute constants $a,b$. The bound includes input, execution and output. |
 | [M4 · Single-exponential bound](Lean-M4/README.md) | [2026-12-19](Lean-M4/Logs/README.md) | [`GI.single_exponential_joint_of_cfsg`](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) gives $T(n,d)\le 2^{a d}(n+2)^b$. The same program and absolute constants $a,b$ work for any common degree bound and for the actual maximum degree. |
+| [M5 · Quasipolynomial dependence on degree](Lean-M5/README.md) | [2026-12-24](Lean-M5/Logs/M5-Summary.json) | [`GI.log_squared_full_joint_of_cfsg`](Lean-M5/Integration/LogSquared/Main.lean#L30) gives $T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b$ and a generating set for each full automorphism group on every input. |
 
-M4 reaches the degree dependence of [Theorem 16.14](Paper/main.pdf#page=226) for decision and a witness. The [clean build](Lean-M4/Logs/M4-Build.log) covered 11,370 modules. All [495 audits](Lean-M4/Logs/M4-Check.log) passed, and [kernel replay](Lean-M4/Logs/M4-Replay.log) checked all 132,413 theorem bodies across the eight libraries.
+**M5 verifies [Theorem 1](Paper/main.pdf#page=13) under the classification hypothesis.** For $n\ge 2$ and $d\ge 1$ the bound is $d^{O(\log d)}n^{O(1)}$. Even when the graphs are nonisomorphic, the [output](Lean-M5/Verification/M5Contract.lean) contains both generating sets. A [second interpreter](Lean-M5/Verification/RECOUNT.md) checks the cost of the same program, including memory addresses and the complete input and output.
 
-**The paper is not yet fully formalized in Lean.** The sharper degree factor $d^{O(\log d)}$ and the construction of a generating set for each full automorphism group remain to be formalized.
+The [verification record](Lean-M5/Logs/M5-README.md) covers 18,116 modules in the joint build and a separate kernel replay of the upstream string solver. The [verification guide](Lean-M5/README.md#verification) distinguishes checking the archived evidence from running Lean. The proof uses a different recursion and recovers automorphisms through stabilizer chains. See the [comparison with the paper](Lean-M5/README.md#comparison-with-the-paper).
 
-Some links in the M2 and M3 diagrams refer to the [earlier proof outline](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs). To trace a replaced file, search for its original path in the [reader](Pseudo-Proofs/dependencies.html). The [M4 outline](Lean-M4/Pseudo-Proofs/README.md) is archived with its Lean sources.
+Some links in the M2 and M3 diagrams refer to the [earlier proof outline](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs). To trace a replaced file, search for its original path in the [reader](Pseudo-Proofs/dependencies.html). The [M4 outline](Lean-M4/Pseudo-Proofs/README.md) and [M5 outline](Lean-M5/Pseudo-Proofs/README.md) accompany their respective Lean sources.
 
 Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.edu) (Xuda Ye).
 
@@ -92,7 +93,7 @@ $$
 
 **2026 年 12 月 23 日 · 一般图同构**　[Hajiaghayi 和 JafariRaviz](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf) 将一般图的确定性时间上界改进为 $n^{O(\log n/(\log\log n)^{1/6})}=n^{o(\log n)}$。该界改善了对顶点数 $n$ 的依赖，本身并不推出以最大度数 $d$ 为参数的 FPT。他们在[附录 Z](https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390) 中结合本文定理 1，进一步给出了依赖于度数的判定上界。
 
-论文[第 291 页的时间线](Paper/main.pdf#page=302)记录了 12 月 14 日首稿、16 日给出的更强时间界和两个完整自同构群的生成集，以及后续进展。[12 月 23 日的修订](Paper/PLAN.md)简化了经典证明，主定理和 Lean M4 的验证范围均保持不变。
+**2026 年 12 月 24 日 · Lean M5**　在有限单群分类定理的前提下，[M5](#lean-形式化里程碑) 已验证定理 1 的时间界和全部输出要求。论文[第 291 页的时间线](Paper/main.pdf#page=302)记录了 12 月 14 日的首稿、16 日给出的更强结论和 23 日的[证明简化](Paper/PLAN.md)。
 
 ### 阅读路线
 
@@ -113,7 +114,7 @@ $$
 
 ### Lean 形式化里程碑
 
-四个里程碑均已完成，唯一的显式数学前提是 [`GI.CFSG`](Lean-M4/GITheory/FPT/Classification.lean#L20)，即每个有限单群都同构于指定清单中的某个群。每个里程碑都给出一个适用于所有合法输入的确定性程序，判定两图是否同构，并在同构时返回一个同构映射。
+五个里程碑均已完成，唯一的显式数学前提是 [`GI.CFSG`](Lean-M5/GITheory/FPT/Classification.lean#L20)，即每个有限单群都同构于指定清单中的某个群。每个里程碑都给出一个适用于所有合法输入的确定性程序，判定两图是否同构，并在同构时返回一个同构映射。
 
 | 里程碑 | 完成日期 | 已验证的结论 |
 | --- | --- | --- |
@@ -121,11 +122,12 @@ $$
 | [M2 · 显式的度数依赖](Lean-M2/README.md) | [2026-12-16](Lean-M2/Verification/M2/Evidence/ProofRun.log) | [`GI.quartic_joint_of_cfsg`](Lean-M2/Isomorphism/Quartic/OfCFSG.lean#L109) 给出时间界 $2^{a d^4}(n+2)^b$。图问题的规格与比特 RAM 解释器的实际运行使用同一程序和同一组绝对常数 $a,b$。 |
 | [M3 · 枚举界](Lean-M3/README.md) | [2026-12-17](Lean-M3/Logs/README.md) | [`GI.enumeration_joint_of_cfsg`](Lean-M3/Isomorphism/Enumeration/OfCFSG.lean#L60) 给出时间界 $2^{a d\lceil\log(d+2)\rceil}(n+2)^b$，其中对数以 2 为底，$a,b$ 为绝对常数。该界计入读取输入、执行计算和写出答案的全部开销。 |
 | [M4 · 单指数界](Lean-M4/README.md) | [2026-12-19](Lean-M4/Logs/README.md) | [`GI.single_exponential_joint_of_cfsg`](Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61) 给出时间界 $T(n,d)\le 2^{a d}(n+2)^b$。对任意公共度数上界和实际最大度数，同一程序和同一组绝对常数 $a,b$ 均适用。 |
+| [M5 · 度数上的拟多项式界](Lean-M5/README.md) | [2026-12-24](Lean-M5/Logs/M5-Summary.json) | [`GI.log_squared_full_joint_of_cfsg`](Lean-M5/Integration/LogSquared/Main.lean#L30) 给出 $T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b$，并在所有合法输入上分别给出两个完整自同构群的生成集。 |
 
-M4 在同构判定和同构映射构造上达到了[定理 16.14](Paper/main.pdf#page=226) 的度数依赖。[清空项目缓存后的全量编译](Lean-M4/Logs/M4-Build.log)覆盖 11,370 个模块，[495 项检查](Lean-M4/Logs/M4-Check.log)全部通过。[内核重放](Lean-M4/Logs/M4-Replay.log)核验了八个库中的全部 132,413 个定理证明体。
+**在上述分类假设下，M5 已验证[定理 1](Paper/main.pdf#page=13) 的完整结论。** 当 $n\ge 2$ 且 $d\ge 1$ 时，时间界为 $d^{O(\log d)}n^{O(1)}$。即使两图不同构，[输出](Lean-M5/Verification/M5Contract.lean)中仍包含两个生成集。[第二个解释器](Lean-M5/Verification/RECOUNT.md)独立复核同一程序的比特开销，计入访存地址和完整的输入输出。
 
-**论文尚未完全通过 Lean 形式化验证。** 更强的度数因子 $d^{O(\log d)}$ 和两个完整自同构群的生成集构造，仍有待形式化。
+[验证记录](Lean-M5/Logs/M5-README.md)覆盖联合构建的 18,116 个模块，并包含对上游串同构程序的单独内核重放。[验证指南](Lean-M5/README.md#verification)分别说明如何核对归档记录和实际运行 Lean。形式化证明采用了不同的递归切分，并通过稳定子链恢复自同构群，详见[与论文的对照](Lean-M5/README.md#comparison-with-the-paper)。
 
-M2 和 M3 依赖图中的部分链接指向[旧版证明提纲](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs)。如文件已被替换，可在[阅读页](Pseudo-Proofs/dependencies.html?lang=zh)搜索原路径。[M4 的证明提纲](Lean-M4/Pseudo-Proofs/README.md)随 Lean 源码一同归档。
+M2 和 M3 依赖图中的部分链接指向[旧版证明提纲](https://github.com/xuda-ye-math/Graph-Isomorphism/tree/e7fc1aa5eb2e1f59f4165cc1ca47feee7c6e3ccc/Pseudo-Proofs)。如文件已被替换，可在[阅读页](Pseudo-Proofs/dependencies.html?lang=zh)搜索原路径。[M4](Lean-M4/Pseudo-Proofs/README.md) 和 [M5](Lean-M5/Pseudo-Proofs/README.md) 的证明提纲分别随对应的 Lean 源码归档。
 
 如果您对本项目感兴趣或有修正建议，请联系 Xuda Ye（[ye481@purdue.edu](mailto:ye481@purdue.edu)）。

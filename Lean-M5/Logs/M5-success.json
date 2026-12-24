@@ -1,0 +1,26 @@
+{
+  "tools": {
+    "Verification/M5Replay.lean": "ea3987a958d67ac24ff89743d348764b96939dde42ab8941cdcc8f820b9a7625",
+    "Verification/m5_replay.py": "8c2a91637545b75e3d3504af1c7ca64d88889cdc09fc6a513d8d9318941c29de",
+    "Verification/guard": "abbb6c7ad05330d907e5eede5b32ca0e784bb45db40caebc6a790af78f9abbd6",
+    "Verification/m5_receipt.py": "b7307a2405e8ad03483189968094afe6ed08722e3925d71f9728175fc6c7f822",
+    "Verification/audit_log.py": "811dec7470ad3a9a2afa2e806c178d171bb5722e4792ec398385dbd6df8c5ef1",
+    "Verification/lean_source.py": "6eb730feb3573a75c8b3b89213fae7e129a859c021632b164d2369bfac1f77bf",
+    "Integration/LogSquared/check-m5": "b475dc309a9c3bbe87d932fed93012e793646b173b7466ce23ffa40bc6030a05",
+    "Integration/LogSquared/module_adapter.py": "519ee6cd7a8782f9f60c5d209a82aac6412a11033b0d834edc9a3eabfcb733a9"
+  },
+  "checked": "2026-12-24T20:11:42+00:00",
+  "modules": 18116,
+  "reused": 18094,
+  "evidence": {
+    "environment.json": "9e513f70fe9acd1776ee42e791ba7236af5e56ba5d8fea738315d7d848e6ddf9",
+    "sources.tsv": "e2591e3e5f04793c55ea0ad28d513e90e8537871b953e9ee2f0b471df2419569",
+    "modules.txt": "526581d60ef73aedf39d9f72dd98ac08253cc3e5a4d78e0bfbb6895a961fff7c",
+    "graph.json": "1b3e8a9b251e702dfac95cc5c75b136670b6e62b30c14bb5954432af8fa3c06f",
+    "foundation.sha256": "8baf43521984e26ba7582eaf5ca00a041cef94850fa6c5fd9ffb390f4f028498",
+    "foundation-ir.sha256": "52243724dde6a3ab56d0bd1872091074310f5cedef9ffb84a580d1ddbf8c6723"
+  },
+  "roots": {
+    "Verification.M5Audit": "a0591168f5cdfb3b8e05816d9d23995e88446d41fe2d3b2f6211fbdcebeab631"
+  }
+}

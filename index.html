@@ -33,7 +33,7 @@
            {"@type":"Person","name":"Deming Chu","affiliation":"Purdue University"},
            {"@type":"Person","name":"Guang Lin","affiliation":"Purdue University"}],
  "datePublished":"2026-12-14",
- "dateModified":"2026-12-23",
+ "dateModified":"2026-12-24",
  "inLanguage":"en",
  "description":"A deterministic graph isomorphism algorithm with quasipolynomial dependence on the maximum degree. It returns a generating set for each graph’s full automorphism group.",
  "encoding":{"@type":"MediaObject","contentUrl":"https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf","encodingFormat":"application/pdf"},
@@ -61,7 +61,7 @@ window.MathJax = {
 
 <header>
   <div class="top">
-    <span>Preprint · Revised 23 December 2026</span>
+    <span>Preprint · Revised 24 December 2026</span>
     <a href="index-zh.html" lang="zh-CN"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>中文</a>
   </div>
   <div class="intro">
@@ -79,7 +79,7 @@ window.MathJax = {
     <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 319 pages</small></a>
     <a class="poster" href="Poster/poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M8 6h8M8 10h3v4H8zM14 10h2m-2 4h2M8 18h8"/></svg>Poster <small>PDF · A0</small></a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof outline</a>
-    <a href="Lean-M4/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M4 proof</a>
+    <a href="Lean-M5/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M5 proof</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
   <p class="fine">Related paper · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/">Graph Isomorphism with an Excluded Topological Minor</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude">Repository</a></p>
@@ -94,8 +94,8 @@ window.MathJax = {
 </section>
 
 <section class="status" aria-labelledby="formal">
-  <h2 class="label" id="formal">Lean 4 · M4 complete <a href="#lean">Verify M4 ↓</a></h2>
-  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies the single-exponential bound $T(n,d)\le 2^{a d}(n+2)^b$ of <a href="Paper/main.pdf#page=226">Theorem 16.14</a> for deciding isomorphism and finding a witness. <strong>The sharper bound of Theorem 1 and the construction of a generating set for each full automorphism group remain to be formalized.</strong></p>
+  <h2 class="label" id="formal">Lean 4 · M5 complete <a href="#lean">Verify M5 ↓</a></h2>
+  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies <a href="Paper/main.pdf#page=301">all of Theorem 1</a>, including the $d^{O(\log d)}n^{O(1)}$ bit bound, the decision and an isomorphism whenever one exists. <strong>Even on a negative answer, the program returns both generating sets.</strong></p>
 </section>
 
 <section class="recent" aria-labelledby="recent">
@@ -107,6 +107,10 @@ window.MathJax = {
   <div>
     <time datetime="2026-12-23">23 Dec 2026</time>
     <p><strong>Unrestricted graphs.</strong> <a href="https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf">Hajiaghayi and JafariRaviz</a> give a deterministic $n^{o(\log n)}$ algorithm. The exponent is $O(\log n/(\log\log n)^{1/6})$. This general bound alone does not imply FPT in $d$. Their <a href="https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390">Appendix Z</a> combines it with our Theorem 1 to obtain a degree-sensitive decision bound.</p>
+  </div>
+  <div>
+    <time datetime="2026-12-24">24 Dec 2026</time>
+    <p><strong>Lean M5.</strong> A second interpreter counts transitions, data bits and address bits separately. Lean proves that both interpreters charge the same total for the same run. <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/README.md#comparison-with-the-paper">Comparison with the paper</a>.</p>
   </div>
 </section>
 
@@ -176,46 +180,40 @@ window.MathJax = {
     <img src="assets/proof-graph.webp?v=20261223" width="936" height="622" alt="Proof reader with a searchable index and links to the paper" loading="lazy">
     <div><strong>Interactive proof outline</strong><span>Search 424 mathematical entries and 35 references by title, tag or page. All 70 numbered files are available offline.</span></div>
   </a>
-  <a class="card" href="Lean-M4/dependencies.html#proof/Main">
-    <img src="assets/lean-graph.webp?v=m4" width="936" height="622" alt="Dependency graph of the Lean M4 proof" loading="lazy">
-    <div><strong>Lean M4 proof</strong><span>Follow 42 proof steps from the classification hypothesis to the bit cost, or explore imports across 10,675 modules.</span></div>
+  <a class="card" href="Lean-M5/dependencies.html#proof/Main">
+    <img src="assets/lean-graph.webp?v=m5" width="936" height="622" alt="Dependency graph of the Lean M5 proof" loading="lazy">
+    <div><strong>Lean M5 proof</strong><span>Follow 41 proof steps through the algorithm and its bit cost, or explore imports across 18,116 modules.</span></div>
   </a>
 </div>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Poster/poster.tex">Poster source</a> · <a href="#cite">BibTeX</a></p>
 
-<h2 id="lean">Verify Lean M4</h2>
-<p>The only mathematical hypothesis of <code>GI.single_exponential_joint_of_cfsg</code> is <code>GI.CFSG</code>. It says that every finite simple group is isomorphic to a group on the specified list. The same program and absolute constants $a,b$ work for both the graph specification and the bit RAM interpreter.</p>
-<p>The program reads only the two adjacency lists. It returns an isomorphism if one exists and a single zero bit otherwise. The total bit cost of input, execution and output satisfies $T(n,d)\le 2^{a d}(n+2)^b$ both for any common degree bound $d$ and for the largest row length across the two graphs.</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean#L61">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/GITheory/FPT/Classification.lean#L20">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Isomorphism/SingleExponential/Evaluator.lean">Bit RAM specification</a></p>
-<p>With Elan installed, run these commands from the repository root. The project pins Lean 4.36.0. On a fresh checkout, the second command fetches the Mathlib cache.</p>
-<pre class="verify-commands">cd Lean-M4
-lake exe cache get
-LEAN_NUM_THREADS=2 lake --wfail build \
-  Isomorphism.SingleExponential.OfCFSG
-lake env lean -j2 -DwarningAsError=true \
-  --stdin &lt;&lt;'LEAN'
-<code class="language-lean"><span class="kw">import</span> <span class="name">Isomorphism.SingleExponential.OfCFSG</span>
-<span class="kw">#check</span> <span class="name">GI.single_exponential_joint_of_cfsg</span>
-<span class="kw">#print</span> <span class="name">GI.CFSG</span>
-<span class="kw">#print axioms</span> <span class="name">GI.single_exponential_joint_of_cfsg</span></code>
-LEAN</pre>
-<p>Look for <code>(h : GI.CFSG)</code> in the type printed by <code>#check</code>. The next command expands this hypothesis. The final command lists <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Explicit theorem arguments do not appear in that list.</p>
-<p>The clean build compiled all 11,370 modules. All 495 audits passed, and the Lean kernel rechecked all 132,413 theorem bodies.</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Verification/Expected.log">Expected output</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/README.md#verification">Full verification</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Logs/M4-Build.log">Build log</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Logs/M4-Replay.log">Kernel replay</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M4/Logs/README.md">All records</a></p>
+<h2 id="lean">Verify Lean M5</h2>
+<p>The only mathematical premise of <code>GI.log_squared_full_joint_of_cfsg</code> is <code>GI.CFSG</code>. Every finite simple group must be isomorphic to a group on the specified list. One bit RAM program reads the graph order and the two adjacency tables. For every valid input, the same absolute constants bound the total cost of reading, execution and output.</p>
+<p class="eq">\[T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b.\]</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Integration/LogSquared/Main.lean#L30">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Verification/M5Contract.lean">Expanded statement</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/GITheory/FPT/Classification.lean#L20">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Verification/RECOUNT.md">Cost audit</a></p>
+<p><strong>Check the archive.</strong> This offline check compares 18,116 sources, their adapted copies and the import graph with the archived records. It needs no Lean installation. Run it from the repository root on Linux with Python 3.11 or later and GNU <code>sha256sum</code>.</p>
+<pre class="verify-commands">cd Lean-M5
+python3 Verification/verify-m5</pre>
+<p><strong>Run Lean.</strong> To compile the joint audit and replay the project proofs, install Elan and <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/README.md#preparing-the-libraries">prepare the external libraries</a>. Set <code>M5_NATIVE</code> to the absolute path of the compiled libraries. On Linux x86-64 with a working <code>systemd-run --user</code> session, continue in <code>Lean-M5</code>.</p>
+<pre class="verify-commands">lake exe cache get
+Integration/LogSquared/check-m5 "$M5_NATIVE" \
+  --work .lake/m5 --jobs 2 --resume --replay</pre>
+<p>The project pins Lean 4.36.0. This replay covers 17,796 project modules. Separate kernel runs checked 320 bundled modules and 2,453 upstream solver modules. The classification remains an explicit premise.</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Logs/M5-Interface.log">Lean output</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Logs/M5-Axioms.log">Axiom reports</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Logs/M5-README.md">All records</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/README.md#verification">Verification guide</a></p>
 
 <h2 id="cite">Cite</h2>
 <pre>@misc{YeChuLin2026,
   author = {Ye, Xuda and Chu, Deming and Lin, Guang},
   title  = {Graph Isomorphism at Bounded Maximum Degree is {FPT}},
   year   = {2026},
-  note   = {Preprint, revised 23 December 2026},
+  note   = {Preprint, revised 24 December 2026},
   url    = {https://xuda-ye-math.github.io/Graph-Isomorphism/}
 }</pre>
 <p>Questions and corrections go to Xuda Ye, <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a>.</p>
 
 </main>
 
-<footer>Xuda Ye, Deming Chu and Guang Lin · Purdue University · Updated 23 December 2026</footer>
+<footer>Xuda Ye, Deming Chu and Guang Lin · Purdue University · Updated 24 December 2026</footer>
 
 </body>
 </html>

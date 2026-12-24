@@ -1,0 +1,11 @@
+{
+  "build": "57d37da17514040cabe506dc8f332dae6deb31afc6e8de1c412d095a27c9c8b4",
+  "checked": "2026-12-24T20:45:06+00:00",
+  "checker": "a90984c383647423e0c3b230bca1729e0a4c55cb0c146ac1e3da663f3c637705",
+  "modules": 65177,
+  "replay": "06f69a322da23dcfcd6354414ac524fc24ff3cd57257b03c941dde34ba5e9a3d",
+  "sources": {
+    "archives": "aa3a73f2bac4dbd247493ba1deb6653f3d1b7e01f4b1dcb9b904169516c5efd1",
+    "solver": "66e5d27732ca9f1339dc69f29dfac0239ba152957da87bbc64ab7f501515a891"
+  }
+}

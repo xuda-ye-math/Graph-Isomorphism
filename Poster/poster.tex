@@ -174,7 +174,7 @@
   From \(s\) points we recurse only on sets of at most \(s^{3/4}\) points.
   We solve larger cases directly. The total number of calls is polynomial in \(s\).}
 
-% 3. Degree factors in Chapters 16 and 24, for the same output in Theorem 12.10.
+% 3. Degree factors in Chapters 16 and 24, for the same output in Theorem 1.
 \centered{682}{884}{\sizept{78}{78}%
   \({\color{Teal}2^{O(d)}}\;\longrightarrow\;{\color{Ochre}d^{O(\log d)}}\)}
 \stepheading{568}{934}{3}{Lower the local cost}
@@ -183,18 +183,18 @@
   Refine the coordinates to work in smaller matrix groups.
   Use string isomorphism on small sets.}
 
-% Lean-M4/Isomorphism/SingleExponential/OfCFSG.lean, GI.single_exponential_joint_of_cfsg.
+% Lean-M5/Integration/LogSquared/Main.lean, GI.log_squared_full_joint_of_cfsg.
 \fill[Deep] (0,1080) rectangle (841,1189);
-\lefttext{46}{1110}{\caps{32}\color{Gold}LEAN 4\enspace\textperiodcentered\enspace M4}
+\lefttext{46}{1110}{\caps{32}\color{Gold}\href{\Site\#lean}{LEAN 4\enspace\textperiodcentered\enspace M5}}
 \copyat{46}{1133}{402}{38}{47}{\color{white}%
   Assuming the classification of finite simple groups, Lean verifies\\
-  \(T(n,d)\leqslant 2^{a d}(n+2)^b\) for decision and a witness, with absolute \(a,b\).\\
-  The sharper bound and the generating sets await formalization.}
+  that \(d^{O(\log d)}n^{O(1)}\) bit operations suffice to find both generating sets\\
+  and to find an isomorphism or determine that none exists.}
 \lefttext{475}{1110}{\caps{32}\color{Gold}\href{\Site}{PROJECT}}
 \lefttext{475}{1137}{\sans{40}\color{white}%
   \href{\Site Paper/main.pdf}{Paper}\enspace\textperiodcentered\enspace
   \href{\Site Pseudo-Proofs/dependencies.html}{Proof outline}\enspace\textperiodcentered\enspace
-  \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M4}{Lean code}}
+  \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean-M5}{Lean code}}
 \lefttext{475}{1163}{\sans{40}\color{Mint}\href{mailto:ye481@purdue.edu}{ye481@purdue.edu}}
 \fill[white] (719,1096) rectangle (795,1172);
 \node at (757,1134) {\color{black}\qrcode[height=58mm,level=M]{https://xuda-ye-math.github.io/Graph-Isomorphism/}};
