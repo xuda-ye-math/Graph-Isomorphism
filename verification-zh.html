@@ -32,18 +32,20 @@ window.MathJax = {
  <div class="top"><a href="index-zh.html">← 项目主页</a><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean/">Lean 源码 ↗</a><a class="language" lang="en" href="verification.html">English</a></div></div>
  <div class="mast"><div><span class="over">Lean 4.36.0 · 形式化验证</span>
  <h1>图同构的 Lean 形式化</h1><p>最大度数有界的图同构是固定参数可解的</p></div>
- <div class="signature"><a href="Paper/main.pdf#page=302">论文验证说明 · 第 291 页 ↗</a><a href="Lean/Build.log">编译日志 ↗</a></div></div>
+ <div class="signature"><a href="Paper/main.pdf#page=302">论文验证说明 · 第 291 页 ↗</a><a href="Lean/GI.log">GI.log ↗</a><a href="Lean/CFSG.log">CFSG.log ↗</a></div></div>
 </header>
 <main class="layout">
- <nav class="contents" aria-label="本页目录"><a href="#theorem"><b>01</b>主定理</a><a href="#classification"><b>02</b>分类前提</a><a href="#words"><b>03</b>输入与输出</a><a href="#machine"><b>04</b>计算模型</a><a href="#cost"><b>05</b>开销复算</a><a href="#interfaces"><b>06</b>定理接口</a><a href="#build"><b>07</b>编译与审计</a></nav>
+ <nav class="contents" aria-label="本页目录"><a href="#theorem"><b>01</b>主定理</a><a href="#classification"><b>02</b>分类衔接</a><a href="#words"><b>03</b>输入与输出</a><a href="#machine"><b>04</b>计算模型</a><a href="#cost"><b>05</b>开销复算</a><a href="#interfaces"><b>06</b>定理接口</a><a href="#build"><b>07</b>编译与审计</a></nav>
  <article>
- <section id="theorem"><h2><small>01</small>Lean 证明了什么</h2>
- <p>在<a href="#classification">有限单群分类定理</a>的前提下，同一个确定性程序处理任意两个顶点数相同的简单无向图。它判定两图是否同构，同构时给出一个同构映射。无论结果如何，程序都为<strong>每个图的完整自同构群给出一个生成集</strong>。</p>
+ <section id="theorem"><h2><small>01</small>使用 GI.CFSG 证明图同构定理</h2>
+ <p class="premise"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">图同构证明</a>显式假设 <code>GI.CFSG</code>。<a href="#classification">单独的 Lean 模块</a>从 <strong><a href="https://github.com/AxiomMath/CFSG">AxiomMath</a></strong> 证明的有限单群分类定理推出这一假设。</p>
+ <p>同一个确定性程序适用于任意两张顶点数相同的简单无向图的合法邻接表编码。它判定两图是否同构，同构时给出一个同构映射。无论结果如何，程序都为<strong>每个图的完整自同构群给出一个生成集</strong>。</p>
  <div class="result"><span class="over">定理 1 · 最坏情形比特开销</span>
  <p class="eq">\[T(n,d)\le 2^{a\lceil\log_2(d+2)\rceil^2}(n+2)^b.\]</p>
  <p>先固定程序和常数 $a,b$，再任取 $n$、$d$ 和两张图。输入中只有图的信息。</p></div>
  <p>每个图有 $n$ 个顶点，$d$ 是两图最大度数的共同上界。当 $n\ge 2$ 且 $d\ge 1$ 时，得到 $d^{O(\log d)}n^{O(1)}$。精确表达式也适用于空图和无边图。</p>
- <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.log_squared_full_joint_of_cfsg</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Integration/LogSquared/Main.lean · 30–43 ↗</a></div><p class="source-note">这个文件汇总图同构算法的结论。主定理先固定一个程序和两个常数，要求它们适用于所有图对。第二个分句直接用两张邻接表中的最大行长给出时间界。</p><pre tabindex="0"><code>public theorem log_squared_full_joint_of_cfsg (h : GI.CFSG) :
+ <p>定理中的存在量词取遍有限的比特 RAM 程序。这里给出的是经典数学意义下的存在性证明，未提取独立可执行文件，也未规定程序如何拒绝非法编码。</p>
+ <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.log_squared_full_joint_of_cfsg</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Integration/LogSquared/Main.lean · 30–43 ↗</a></div><p class="source-note">本文件显式保留分类前提，便于独立阅读图同构证明。主定理先固定一个程序和两个常数，要求它们适用于所有图对。第二个分句直接用两张邻接表中的最大行长给出时间界。</p><pre tabindex="0"><code>public theorem log_squared_full_joint_of_cfsg (h : GI.CFSG) :
     ∃ (p : RAM.Program) (a b : ℕ),
       (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : Bits),
         DegreeBound G d → DegreeBound H d → GraphEncoding G H input →
@@ -84,15 +86,27 @@ window.MathJax = {
   obtain ⟨p,a,b,hp,_,count,rc⟩ := log_squared_recount_of_cfsg (classification_iff.mp h)
   exact ⟨p,a,b,literal_iff.mp hp,count,rc⟩</code></pre></details>
  </section>
- <section id="classification"><h2><small>02</small>有限单群分类假设</h2>
- <p>唯一显式数学前提是 <code>GI.CFSG</code>。对任意有限单群，要求它与下列族中的某个群同构。这是分类定理的覆盖方向，各族之间允许重合。</p>
+ <section id="classification"><h2><small>02</small>从 AxiomMath 到 GI.CFSG</h2>
+ <p><a href="https://github.com/AxiomMath/CFSG/blob/b78a4e29973b8eaa19bd9f951f597338d80ff356/CFSG/Certified/Classification.lean#L4615-L4617">AxiomMath 的分类定理</a>给出任意有限单群与 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L54-L64">Tau Ceti 列表</a>中某个群之间的同构。图算法对若干族采用了不同的具体模型。因此，必须从上游给出的同构构造出符合本项目定义的同构。</p>
+ <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.axiomMath · classification</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Classification.lean#L19-L24">Equivalence/Classification.lean · 19–24 ↗</a></div><p class="source-note">第一条定理直接调用 AxiomMath 的证明。第二条将逐族对应的结果应用于该定理，得到 GI.CFSG。</p><pre tabindex="0"><code>public theorem axiomMath : TauCeti.ClassificationStatement.{0} :=
+  TauCeti.classificationStatement_iff.mpr fun T _ _ _ =&gt;
+    _root_.CFSG.Certified.classification_finite_simple_groups T
+
+/-- A closed proof of the exact classification proposition used by GI. -/
+public theorem classification : GI.CFSG := of_classification axiomMath</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.of_classification</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Families.lean#L67-L68">Equivalence/Families.lean · 67–68 ↗</a></div><p class="source-note">这里将上游的分类陈述作为变量，独立证明所需的蕴含关系。对每个群，先把索引转为分类条目，再构造本地定义所要求的见证。</p><pre tabindex="0"><code>theorem of_classification (h : TauCeti.ClassificationStatement.{0}) : GI.CFSG :=
+  cfsg_iff_listed.mpr fun T _ _ _ =&gt; listed_of_catalog (catalog h T)</code></pre></details>
+ <h3>逐族核对的内容</h3>
+ <p><code>GI.CFSG</code> 要求每个有限单群都与下列某个群同构。各族可以重叠，证明只需这一方向的覆盖性。</p>
  <ul>
- <li>素数阶循环群和次数至少为五的交错群。</li>
- <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Estimate.lean#L22">经典群</a>，包括射影线性、辛、酉和正交群。</li>
- <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Suzuki/Root.lean#L59">Suzuki</a> 群、<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Ree/Order.lean#L33">小</a>与<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Wilson/Order.lean#L80">大</a> Ree 群，以及其余<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Explicit.lean#L27-L40">例外型群族</a>。</li>
- <li>26 个散在群，采用 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Presentation.lean">Tau Ceti 的群表示</a>。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Coverage.lean">循环群、交错群与散在群</a>。前两类直接沿用上游同构。对包括 Monster 群在内的 26 个散在群，证明将同构转到由 Tau Ceti 的生成元和关系定义的群。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Classical.lean">典型群</a>。分别处理线性群、辛群、酉群和正交群，并转到本项目使用的射影模型。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Split.lean">分裂型群</a>与<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Twist.lean">图自同构扭转型群</a>。对 $G_2,F_4,E_6,E_7,E_8$ 比较根算子，对 ${}^3D_4$ 和 ${}^2E_6$ 还需核对图自同构和域自同构的作用。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Suzuki.lean">Suzuki 群</a>。重新参数化环面后，逐一对应两边的矩阵生成元。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Ree/Small.lean">小 Ree 群</a>。通过坐标变换，核对七维模型中的生成元。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Ree/Large.lean">大 Ree 群与 Tits 群</a>。将不动点子群与 Wilson 的 26 维矩阵群对应起来，并处理二元域上的导群。</li>
  </ul>
- <p>该前提不提供群阶估计或算法。全局审计独立写出各族，用定义相等性证明两种表述等价。图同构定理显式接受这一假设作为参数。</p>
+ <p>该命题没有提供群阶上界或算法。下方全局审计中的定义相等性只核对本地列表的两种写法。从上游定理推出本地命题的数学论证见 <code>Equivalence/Families.lean</code>。</p>
  <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.CFSG</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24-L31">GITheory/FPT/Classification.lean · 24–31 ↗</a></div><p class="source-note">这个文件定义全篇采用的分类前提。给定任意有限单群，下面的析取式列出它可能所属的同构类型。前提中没有算法或运行时间的假设。</p><pre tabindex="0"><code>def CFSG : Prop :=
   ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
     (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
@@ -110,6 +124,18 @@ window.MathJax = {
     (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))
 
 theorem classification_iff : Classification ↔ GI.CFSG := Iff.rfl</code></pre></details>
+ <h3>将分类证明代入图同构定理</h3>
+ <p>把 <code>GI.CFSG</code> 的证明代入第一部分的定理，得到的结论不再带有分类前提。<a href="Lean/CFSG.log">补充日志</a>列出了直接证明依赖，<a href="#build">编译与审计</a>汇总了两次验证的范围。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.graph_isomorphism</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Main.lean#L25-L34">Equivalence/Main.lean · 25–34 ↗</a></div><p class="source-note">本文件把 GI.CFSG 的证明代入图同构定理。同构映射、两个生成集和两种比特开销计数都对应同一程序和同一对常数。</p><pre tabindex="0"><code>public theorem graph_isomorphism :
+    ∃ (p : RAM.Program) (a b : ℕ),
+      FullBound p a b ∧ Measured p a b ∧
+      Advertised p a b ∧ LogSquared.PolynomialWindow p a b ∧
+      Literal p a b ∧ Recount.Recounted p a b ∧
+      Recount.Receipt p (fun n d =&gt; 2^(a * (Nat.clog 2 (d+2))^2) * (n+2)^b) := by
+  obtain ⟨p, a, b, hp, hm⟩ := GI.log_squared_full_joint_of_cfsg classification
+  obtain ⟨ha, hw⟩ := ranges hp
+  exact ⟨p, a, b, hp, hm, ha, hw, literal_iff.mp hp, (Recount.recount_iff p a b).mp hp,
+    Recount.squared hp⟩</code></pre></details>
  </section>
  <section id="words"><h2><small>03</small>从两张图到一个输出字</h2>
  <p>顶点编号从 $0$ 到 $n-1$。每行按任意顺序列出全部邻点，各出现一次。两张邻接表的最大行长给出实际最大度数。定理覆盖所有合法的行内排列，包括图不连通的情况。它对非法编码没有要求。</p>
@@ -317,8 +343,8 @@ theorem sameRun (f : ℕ) (c : Config) :
       w.length + x.ticks + x.reads + x.writes + x.addressBits + (final.reg 1).length ≤ bound n d ∧
       rawReply G H (final.reg 1)</code></pre></details>
  </section>
- <section id="interfaces"><h2><small>06</small>审计覆盖的八项定理</h2>
- <p>前四项定理描述图同构程序和运行开销，后四项给出显式群作用及向量上的算法接口。每个名称都链接到源码中的对应陈述。</p>
+ <section id="interfaces"><h2><small>06</small>图算法的八项接口</h2>
+ <p>这些陈述保留了显式参数 <code>GI.CFSG</code>。前四项定理描述图同构程序和运行开销，后四项给出显式群作用及向量上的算法接口。每个名称都链接到源码中的对应陈述。</p>
  <div class="theorems"><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30"><code>GI.log_squared_full_joint_of_cfsg</code> ↗</a><p>同一个程序同时满足任意合法度数上界和实际最大度数对应的界。</p></div>
 <div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L47"><code>GI.log_squared_recount_of_cfsg</code> ↗</a><p>同一程序、同一对常数下的原始计费与独立复算。</p></div>
 <div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L59"><code>GI.log_squared_ranges_of_cfsg</code> ↗</a><p>对外使用的简洁界，以及 $d\le 2^{O(\sqrt{\log n})}$ 时的多项式时间结论。</p></div>
@@ -329,7 +355,7 @@ theorem sameRun (f : ℕ) (c : Config) :
 <div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L80"><code>GI.log_squared_all_vectors_of_cfsg</code> ↗</a><p>任意两向量之间的完整输运集合，允许零向量和空答案。</p></div>
 </div>
  <h3>字符串同构算法如何接入</h3>
- <p>证明使用 Hajiaghayi 和 JafariRaviz 的短字符串同构算法。这个算法的 Lean 形式化通过 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L7-L24">外部库</a> 引用 AxiomMath 的有限群论结果，采用 Tau Ceti 中的分类表述。图同构定理仍单独接受 <code>GI.CFSG</code> 作为参数。全局审计验证的是这一条件定理。</p>
+ <p>Hajiaghayi 和 JafariRaviz 的短字符串同构算法也通过<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L37-L39">自己的 Lean 接口</a>使用 AxiomMath 的分类定理。图同构定理所需的 <code>GI.CFSG</code> 由<a href="#classification">上面的逐族证明</a>独立给出。</p>
  <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.strings_iff</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringInterface.lean#L17-L18">Integration/LogSquared/StringInterface.lean · 17–18 ↗</a></div><p class="source-note">这个文件把本项目的字符串同构规格与外部库定理逐项对齐。Iff.rfl 表明，对任意给定的程序和指数，两份陈述按定义就是同一个命题。</p><pre tabindex="0"><code>public theorem strings_iff (P : Lang.Program) (f : ℕ) :
     Strings P f ↔ Degree.StringSolver P f := Iff.rfl</code></pre></details>
  <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.provider</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringProvider.lean#L18-L19">Integration/LogSquared/StringProvider.lean · 18–19 ↗</a></div><p class="source-note">这个文件借助上面的等价性调用外部定理，得到满足本项目规格的字符串算法及其时间指数。因此图同构定理无需另行假设存在字符串同构算法。</p><pre tabindex="0"><code>public theorem provider : ∃ (P : Lang.Program) (f : ℕ), Strings P f :=
@@ -369,17 +395,18 @@ def Uniform : Prop := ∃ (p : RAM.Program) (a b : ℕ), Bound p a b</code></pre
  <p class="caption"><a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">排除拓扑子图的论文</a>用到这些接口。此处的形式化审计范围为上面列出的 Lean 定理。</p>
  </section>
  <section id="build"><h2><small>07</small>编译与审计范围</h2>
- <p>本次使用 Lean 4.36.0 从源码编译了 <strong>22,915 个模块</strong>。构建程序核对了每个模块的实际导入和源码声明，再按名称逐一比对日志与两类编译产物。</p>
+ <p>Lean 4.36.0 从源码编译了图算法证明的 <strong>22,915 个模块</strong>。另一次运行核对原构建记录后，从源码编译了 <strong>37 个新增模块</strong>。第二次运行复用原图算法的编译产物，并核对了这些产物前后保持不变。</p>
  <table><thead><tr><th>源码与输入</th><th>处理方式</th><th>模块数</th></tr></thead><tbody>
  <tr><td>项目与全局审计</td><td>源码编译</td><td>17,794</td></tr>
  <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/README.md">外部库</a></td><td>源码编译</td><td>5,121</td></tr>
+ <tr><td>分类衔接及其应用</td><td>单独从源码编译</td><td>37</td></tr>
  <tr><td>Mathlib</td><td>固定版本缓存</td><td>8,713</td></tr>
  <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/README.md">AxiomMath · CFSG</a></td><td>外部输入</td><td>48,958</td></tr>
  <tr><td>Certificates</td><td>外部输入</td><td>11,824</td></tr>
  </tbody></table>
- <p>只有前两行计入源码编译总数。Mathlib 的八个前置库均从源码编译。构建过程核对了外部输入文件的联合 SHA-256。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Imports.md">166 个直接导入的接口</a>均可对照上游原文。有限单群分类仍为显式前提。</p>
- <p>全局审计汇总了八项定理传递依赖的公理。每项都只使用 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。完整日志保留了两个外部库的编译警告，构建退出码为 0。</p>
- <details class="source"><summary><span>查看公理报告与最终状态</span></summary><pre tabindex="0"><code>GI.log_squared_full_joint_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+ <p><strong>外部文件的信任边界。</strong>前两行合计为原构建的源码编译数，包括 Mathlib 的八个前置库。Mathlib 缓存以及 CFSG 和 Certificates 是预编译输入。SHA-256 校验可以确认文件与记录一致，无法证明二进制文件的生成过程。可查阅 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Imports.md">166 个直接导入的接口源码</a>。</p>
+ <p>图算法审计覆盖八项定理。补充审计核对七项定理和所要求的直接证明依赖，包括对 AxiomMath 的调用。Lean 汇总的传递公理依赖只有 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。这项核对使用导入的元数据，没有从源码重放全部上游证明。</p>
+ <details class="source"><summary>GI.log · 图同构定理与全局审计</summary><pre tabindex="0"><code>GI.log_squared_full_joint_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
 GI.log_squared_recount_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
 GI.log_squared_ranges_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
 GI.log_squared_explicit_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
@@ -390,7 +417,25 @@ GI.Verification.GlobalAudit.checked depends on axioms [propext, Classical.choice
 Global axiom audit passed for 8 theorems.
 2026-12-25T02:05:28+00:00 [22915/22915] OK Verification.GlobalAudit (2.53s)
 2026-12-25T02:05:32+00:00 Exit code: 0 elapsed seconds: 8071.3</code></pre></details>
- <div class="doclinks"><a href="Lean/Build.log">完整编译日志 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">复验指南 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean">全局审计 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/guard">构建程序 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Inputs.md">AxiomMath 输入清单 ↗</a></div>
+ <details class="source"><summary><span>CFSG.log · 证明依赖与公理报告</span></summary><pre tabindex="0"><code>GI.Equivalence.catalog depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.exceptional depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.listed_of_catalog depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.of_classification depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.axiomMath -&gt; CFSG.Certified.classification_finite_simple_groups
+GI.Equivalence.axiomMath depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.classification -&gt; GI.Equivalence.of_classification
+Proof dependency GI.Equivalence.classification -&gt; GI.Equivalence.axiomMath
+GI.Equivalence.classification depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.Equivalence.classification
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.log_squared_full_joint_of_cfsg
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.Verification.GlobalAudit.literal_iff
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.LogSquared.Recount.squared
+GI.Equivalence.graph_isomorphism depends on axioms [propext, Classical.choice, Quot.sound]
+Classification and graph audit passed for 7 theorems.
+2026-12-25T03:57:00+00:00 [37/37] OK Equivalence.Audit (7.53s)
+2026-12-25T03:57:18+00:00 All supplemental sources, products, proof dependencies and axioms verified.
+2026-12-25T03:57:18+00:00 Exit code: 0 elapsed seconds: 281.8</code></pre></details>
+ <div class="doclinks"><a href="Lean/GI.log">GI.log ↗</a><a href="Lean/CFSG.log">CFSG.log ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">复验指南 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean">全局审计 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Audit.lean">分类审计 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/guard">构建程序 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Inputs.md">AxiomMath 输入清单 ↗</a></div>
  </section>
  </article>
 </main>

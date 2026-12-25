@@ -2,7 +2,7 @@
 
 This table lists the external libraries used in the Lean proof of graph isomorphism at bounded maximum degree. It identifies the authors of each formalization, links to the original GitHub repository, and explains where the proof uses their work. Follow a library name to find the local sources, the exact upstream revision, the license, and any changes made for this project.
 
-The proof uses two distinct ingredients from finite group theory. **Tau Ceti** supplies concrete presentations of the 26 sporadic groups. **AxiomMath** supplies results used by the string isomorphism solver and the proof of Maróti’s bound. The graph isomorphism theorem still assumes [`GI.CFSG`](../GITheory/FPT/Classification.lean), which says that every finite simple group is isomorphic to a group in one of the listed families.
+**AxiomMath** proves the classification of finite simple groups using **Tau Ceti**’s indexed list. The [family comparisons](../Equivalence/Families.lean#L67-L68) transport this result to the precise [`GI.CFSG`](../GITheory/FPT/Classification.lean#L24) statement that the graph proof takes as input. Tau Ceti also supplies the 26 sporadic presentations. The string isomorphism solver and the proof of Maróti’s bound use AxiomMath results independently.
 
 | Library and local source | Authors and contributors | GitHub repository | Role |
 |---|---|---|---|
@@ -15,6 +15,6 @@ The proof uses two distinct ingredients from finite group theory. **Tau Ceti** s
 
 ## What the build verifies
 
-The [build](../Verification/guard) compiles 22,915 modules from source, including 17,794 project modules and 5,121 modules from the libraries above. The [global audit](../Verification/GlobalAudit.lean) checks the theorem statements and their axioms. It leaves the classification hypothesis explicit.
+The [graph build](../GI.log) compiled 22,915 modules from source, including 17,794 project modules and 5,121 modules from the libraries above. The [global audit](../Verification/GlobalAudit.lean) checks the statements with their classification hypothesis explicit. The [supplemental build](../CFSG.log) compiled 37 additional modules, including the [application of AxiomMath’s theorem](../Equivalence/Classification.lean#L19-L24) and the [final graph theorem](../Equivalence/Main.lean#L25-L34). Both runs used the same [driver interface](../README.md#verification) for checking external inputs.
 
 The [AxiomMath import map](cfsg/Imports.md) links each of the 166 directly imported modules to its original source and to the files that use it here. These sources are included for inspection. The build checks the supplied `CFSG` and `Certificates` files separately and excludes them from the compilation count.

@@ -14,6 +14,7 @@ import resource
 import signal
 import subprocess as sp
 import sys
+import tempfile
 import time
 import tomllib
 
@@ -24,8 +25,18 @@ math = Path('.lake/packages/mathlib')
 objects = Path('.lake/build/lib/lean')
 mlib = math / objects
 inputs = ext / 'cfsg' / objects
-log = Path('Build.log')
+log = Path('GI.log')
+supplement = Path('CFSG.log')
 target = 'Verification.GlobalAudit'
+second_target = 'Equivalence.Audit'
+second_total = 37
+second_sha = '860e0b94e375c66676ccb12e38acf09bea0276e8b0f8efffb889aeda66bf46dc'
+core_sha = 'c4847e2f913e80397d318c1ce049dc739213c7462eef2ebaf8569c4f5da21c6e'
+math_sha = '7fc920e589d7fe29ee6261e15333c9c757ee339ff4fefdd06031e91108b3d05a'
+# The recorded graph build predates the optional Lake target. Check every
+# source against that inventory as well, substituting only its Lakefile digest.
+original_lake = '626bf255b312a8123368837ef48054a224b573bc81f0c25b4be50006b33652da'
+original_core = '9481a19517486a296c34afb107633ddf68340787da94328ac93e7adcac7cf5a5'
 mathrev = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
 cfsgrev = 'b78a4e29973b8eaa19bd9f951f597338d80ff356'
 cfsgsum = 'dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1'
@@ -130,6 +141,30 @@ def close(roots,graph):
             todo.extend(graph[n])
     return seen
 
+def bridge_sources(core, interfaces, std, visible):
+    directory=Path('Equivalence')
+    require(directory.is_dir() and not directory.is_symlink(),'Missing or linked Equivalence directory')
+    files=sorted(tree(directory))
+    require(all(p in visible and p.suffix=='.lean' for p in files),'Unexpected or ignored bridge file')
+    src={module(p,Path('.')):p for p in files}
+    require(len(files)==len(src)==second_total and not set(src)&set(core),'Wrong bridge inventory')
+    sums=hashlib.sha256()
+    graph={}
+    for n,p in src.items():
+        sums.update((str(p)+'\t'+digest(p)+'\n').encode())
+        graph[n]=set()
+        for dep,line in imports(p.read_text()):
+            if dep in src:
+                graph[n].add(dep)
+            else:
+                check_import(p,line,dep,core,interfaces,std)
+    require(sums.hexdigest()==second_sha,'Unreviewed supplemental source')
+    require(close([second_target],graph)==set(src),'Orphaned supplemental source')
+    order=list(graphlib.TopologicalSorter(graph).static_order())
+    require(order[-1]==second_target and len(order)==second_total,'Invalid supplemental order')
+    print('Separate Equivalence source closure:',len(order),'modules. SHA-256:',second_sha,flush=True)
+    return src,order
+
 def audit(clean=True):
     require(Path('lean-toolchain').read_text().strip()=='leanprover/lean4:v4.36.0','Wrong toolchain')
     prefix=Path(output('lean','--print-prefix'))
@@ -170,6 +205,9 @@ def audit(clean=True):
             key=entry['name']
             require(key not in libs,f'Duplicate namespace {key}')
             libs[key]=d
+    require(libs.pop('Equivalence',None)==Path('.') and
+            [l.get('roots') for l in config['lean_lib'] if l['name']=='Equivalence']==[[second_target]],
+            'Missing or duplicate supplemental target')
     require(set(libs)==set(expected),'Unexpected or missing Lean library declaration')
     require({p for p in ext.iterdir() if p.is_dir()}=={Path(v) for v in dirs.values() if v}|{libs['GraphIso']},
             'Undeclared external directory')
@@ -179,12 +217,12 @@ def audit(clean=True):
     for d in trees:
         files.update(tree(d))
     require(not (files-visible),f'Ignored source or metadata: {sorted(files-visible)[:3]}')
-    require({p for p in visible if p.suffix=='.lean'}=={p for p in files if p.suffix=='.lean'},
-            'Source outside declared packages')
-    sources={}; interfaces={}; digests=hashlib.sha256()
+    sources={}; interfaces={}; digests=hashlib.sha256(); previous=hashlib.sha256()
     for p in sorted(files):
         if p.suffix=='.md' or p==Path('Verification/guard'):continue
-        digests.update((str(p)+'\t'+digest(p)+'\n').encode())
+        sha=digest(p)
+        digests.update((str(p)+'\t'+sha+'\n').encode())
+        previous.update((str(p)+'\t'+(original_lake if p==Path('lakefile.toml') else sha)+'\n').encode())
         if p.suffix!='.lean':continue
         base=ext/p.parts[1] if p.parts[0]=='External' else Path('.')
         n=module(p,base)
@@ -196,6 +234,10 @@ def audit(clean=True):
         sources[n]=p
     require(collections.Counter(map(namespace,interfaces))=={'CFSG':159,'Certificates':7},
             'Classification interface inventory mismatch')
+    supplement_sources,order2=bridge_sources(sources,interfaces,std,visible)
+    require({p for p in visible if p.suffix=='.lean'}==
+            set(sources.values())|set(interfaces.values())|set(supplement_sources.values()),
+            'Source outside declared packages')
     graph={}; used=set()
     for n,p in sources.items():
         deps=set()
@@ -226,14 +268,18 @@ def audit(clean=True):
     order=list(graphlib.TopologicalSorter(graph).static_order())
     require(len(order)==total and set(order)==live,'Invalid module order')
     fingerprint=digests.hexdigest()
+    require(fingerprint==core_sha and previous.hexdigest()==original_core,
+            'Core inventory differs beyond the reviewed Lake configuration')
+    require(mh.hexdigest()==math_sha,'Unexpected Mathlib cache')
     print('Sources SHA-256:',fingerprint,'Mathlib objects SHA-256:',mh.hexdigest(),flush=True)
+    print('Same core files with original Lakefile SHA-256',original_lake,'give',original_core,flush=True)
     print('Checked source declarations, Git visibility, direct imports and closure:',len(graph),
           'modules plus',len(interfaces),'input interfaces.',flush=True)
     for name,num in expected.items():
         print('Source',name,num,libs[name],flush=True)
     print('Only cached package: mathlib',mathrev,len(cache),'modules.')
-    print('External input: CFSG',cfsgrev,'and Certificates. The theorem assumes GI.CFSG.')
-    return lean,libs,sources,graph,(deps,tau,live-deps-tau),fingerprint,mh.hexdigest()
+    print('External input: CFSG',cfsgrev,'and Certificates. The core theorem assumes GI.CFSG.')
+    return lean,libs,sources,graph,(deps,tau,live-deps-tau),supplement_sources,order2,fingerprint,mh.hexdigest()
 
 def check_inputs():
     print(now(),'Verifying the isolated CFSG and Certificates input.',flush=True)
@@ -257,13 +303,9 @@ def check_inputs():
 def build(jobs,cg):
     runner=digest(Path(__file__))
     print('Build driver SHA-256:',runner,flush=True)
-    lean,libs,src,graph,phases,start,mc=audit()
+    lean,libs,src,graph,phases,_,_,start,mc=audit()
     print('Compiler:',output(lean,'--version'),flush=True)
     print('Initial project and third-party source products: 0. Compiler slots:',jobs,flush=True)
-    require(start=='9481a19517486a296c34afb107633ddf68340787da94328ac93e7adcac7cf5a5',
-            'Source tree differs from the reviewed release')
-    require(mc=='7fc920e589d7fe29ee6261e15333c9c757ee339ff4fefdd06031e91108b3d05a',
-            'Unexpected Mathlib cache')
     objects.mkdir(parents=True,exist_ok=False)
     completed=set()
     order=list(graphlib.TopologicalSorter(graph).static_order())
@@ -340,13 +382,107 @@ def build(jobs,cg):
         require({module(p,objects) for p in objects.rglob(extn)}==completed,'Unexpected outputs: '+extn)
     require(digest(Path(__file__))==runner,'Build driver changed')
     require(audit(clean=False)[-2:]==(start,mc),'Sources or Mathlib changed during verification')
-    records=re.findall(r'^\S+ \[(\d+)/(\d+)\] OK (\S+)',log.read_text(),re.M)
-    require(len(records)==total and {n for _,_,n in records}==completed and
-            all((i,int(d))==(int(k),total) for i,(k,d,_) in enumerate(records,1)),
-            'Log coverage mismatch')
+    checked_records(log,completed)
     print(now(),'All source modules, outputs, external inputs and global theorem audit verified.',flush=True)
 
-def worker(jobs):
+def checked_records(path, names):
+    body=path.read_bytes().decode()
+    rows=re.findall(r'^\S+ \[(\d+)/(\d+)\] OK (\S+)',body,re.M)
+    count=len(names)
+    require(len(rows)==count and {n for _,_,n in rows}==set(names) and
+            all((int(k),int(d))==(i,count) for i,(k,d,_) in enumerate(rows,1)),
+            'Incomplete, duplicated or inconsistent records in '+str(path))
+    require(f'[0/{count}] START' in body.splitlines()[0] and
+            '\x1b' not in body and '\r' not in body,
+            'Unexpected progress format in '+str(path))
+    return body
+
+def checked_products(base, sources):
+    require(not any(p.is_symlink() for p in [base,*base.parents]),'Linked product directory')
+    suffixes=('.olean','.olean.private','.olean.server','.ir','.ir.sig','.ilean')
+    h=hashlib.sha256()
+    count=0
+    for f in base.rglob('*'):
+        require(not f.is_symlink(),f'Linked module product: {f}')
+        if not f.is_dir():
+            count+=1
+    require(count==len(sources)*len(suffixes),'Unexpected product inventory under '+str(base))
+    for n,p in sorted(sources.items()):
+        stem=n.replace('.','/')
+        files=[base/(stem+s) for s in suffixes]
+        require(all(f.is_file() for f in files),'Missing compiler product for '+n)
+        with files[-1].open('rb') as f:
+            buf=f.read(16384)
+            if b'],"module":"'+n.encode()+b'"' not in buf:
+                buf+=f.read()
+            require(b'],"module":"'+n.encode()+b'"' in buf,'Wrong compiler module name for '+n)
+        require(read_ilean(files[-1])=={dep for dep,_ in imports(p.read_text())},
+                'Compiled and declared imports differ for '+n)
+        h.update((n+'\t'+'\t'.join(map(digest,files))+'\n').encode())
+    print(now(),'Verified six products, names and imports for',len(sources),
+          'modules. Products SHA-256:',h.hexdigest(),flush=True)
+    return h.hexdigest()
+
+def build_equivalence(cg, dest):
+    """Check a separate extension of the recorded graph build. Never rebuild or edit it."""
+    driver=digest(Path(__file__))
+    print('Driver SHA-256:',driver,flush=True)
+    lean,_,core,_,_,src,order,start,mc=audit(clean=False)
+    print('Compiler:',output(lean,'--version'),flush=True)
+    require(log.is_file() and not log.is_symlink(),'Missing regular GI.log')
+    body=checked_records(log,core)
+    receipt=digest(log)
+    require('Global axiom audit passed for 8 theorems.' in body and
+            'All source modules, outputs, external inputs and global theorem audit verified.' in body and
+            'Exit code: 0 ' in body.splitlines()[-1] and
+            any('Sources SHA-256: '+sha in body for sha in (original_core,core_sha)) and
+            'Mathlib objects SHA-256: '+mc in body and
+            'Verified CFSG input SHA-256: '+cfsgsum in body,
+            'The completed graph build and the supplied inputs do not match')
+    print('Prior graph build: GI.log SHA-256:',receipt,flush=True)
+    print('Checking the graph build as a prerequisite. Its modules are outside the supplemental count.',flush=True)
+    products=checked_products(objects,core)
+    check_inputs()
+    require(dest.parent==Path('.lake') and dest.name.startswith('equivalence-') and
+            not dest.is_symlink() and not any(dest.iterdir()),'Expected an empty isolated output tree')
+    env['LEAN_PATH']=os.pathsep.join(str(d.resolve()) for d in (dest,objects,mlib,inputs))
+    print(now(),'Initial supplemental compiler products: 0. Compiling Equivalence from source.',flush=True)
+    completed=set()
+    for n in order:
+        begin=time.monotonic()
+        source=src[n]
+        deps={d for d,_ in imports(source.read_text())}
+        require((deps & src.keys())<=completed,'Dependency order mismatch: '+n)
+        obj=dest/(n.replace('.','/')+'.olean')
+        obj.parent.mkdir(parents=True,exist_ok=True)
+        require(not obj.exists(),'Existing supplemental product for '+n)
+        info=obj.with_suffix('.ilean')
+        cmd=['/bin/bash','-ec','echo "$$" > "$1"; shift; exec "$@"','guard',
+             cg/'lean0'/'cgroup.procs',lean,'-j2','-s131072','-DwarningAsError=true',
+             '-R','.', '-o',obj,'-i',info,source]
+        run=sp.run(cmd,env=env,text=True,errors='replace',stdout=sp.PIPE,stderr=sp.STDOUT)
+        out=run.stdout.rstrip()
+        if out:print(out,flush=True)
+        require(run.returncode==0 and not re.search(r'declaration uses .sorry.|sorryAx|^.*: error:',out,re.M),
+                f'{n} returned {run.returncode} or reported a proof error')
+        require(obj.is_file() and info.is_file() and read_ilean(info)==deps,'Incomplete output for '+n)
+        if n==second_target:
+            require('Classification and graph audit passed for 7 theorems.' in out and
+                    out.count('depends on axioms')==7 and
+                    'GI.Equivalence.axiomMath -> CFSG.Certified.classification_finite_simple_groups' in out and
+                    'GI.Equivalence.graph_isomorphism -> GI.log_squared_full_joint_of_cfsg' in out,
+                    'Incomplete supplemental theorem audit')
+        completed.add(n)
+        print(now(),f'[{len(completed)}/{second_total}] OK {n} ({time.monotonic()-begin:.2f}s)',flush=True)
+    require(completed==set(src),'Supplemental build coverage mismatch')
+    checked_records(supplement,src)
+    checked_products(dest,src)
+    require(checked_products(objects,core)==products,'Graph compiler products changed')
+    require(audit(clean=False)[-2:]==(start,mc),'Sources or Mathlib changed')
+    require(digest(log)==receipt and digest(Path(__file__))==driver,'Driver or GI.log changed')
+    print(now(),'All supplemental sources, products, proof dependencies and axioms verified.',flush=True)
+
+def worker(jobs,dest=None):
     resource.setrlimit(resource.RLIMIT_STACK,(gib,resource.getrlimit(resource.RLIMIT_STACK)[1]))
     leaf=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split('::')[1].lstrip('/')
     require(leaf.name=='driver' and (leaf.parent/'memory.max').exists(),'No delegated memory cgroup')
@@ -361,12 +497,17 @@ def worker(jobs):
         slot.mkdir()
         (slot/'memory.max').write_text(str(12*gib))
         (slot/'memory.high').write_text(str(10*gib))
-    build(jobs,cg)
+    if dest is None:
+        build(jobs,cg)
+    else:
+        build_equivalence(cg,dest)
 
-def launch():
-    jobs=int(os.getenv('GI_JOBS','12'))
+def launch(dest=None):
+    extra=dest is not None
+    report=supplement if extra else log
+    jobs=1 if extra else int(os.getenv('GI_JOBS','12'))
     require(1<=jobs<=16,'Invalid worker count')
-    cap=min(30,int(available()/gib)-12)
+    cap=min(16 if extra else 30,int(available()/gib)-12)
     require(cap>=13,'Insufficient free memory for the host reserve')
     unit='gi-source-'+str(os.getpid())
     cmd=['systemd-run','--user','--quiet','--wait','--pipe','--collect','--unit='+unit,
@@ -377,12 +518,19 @@ def launch():
          '--',sys.executable,'-u',str(Path(__file__).resolve()),'--worker',str(jobs)]
     with Path(__file__).open() as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        require(not Path('.lake/build').exists(),'Clean output directory required')
+        if extra:
+            require((objects/'Verification/GlobalAudit.olean').is_file(),'Complete the graph build first')
+            cmd.append(str(dest))
+        else:
+            require(not Path('.lake/build').exists(),'Clean output directory required')
         def stop(sig,frame): raise InterruptedError(signal.Signals(sig).name)
         for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGHUP):signal.signal(sig,stop)
         began=time.monotonic()
-        with log.open('x',buffering=1) as out:
-            print(now(),f'[0/{total}] START   Mathlib prerequisites 407   TauCeti 1941   Maroti 95   Workspace 2379   GraphIso 299   GI 17794',file=out)
+        with report.open('x',buffering=1) as out:
+            if extra:
+                print(now(),f'[0/{second_total}] START   Equivalence   supplemental source build and audit',file=out)
+            else:
+                print(now(),f'[0/{total}] START   Mathlib prerequisites 407   TauCeti 1941   Maroti 95   Workspace 2379   GraphIso 299   GI 17794',file=out)
             print('Limits:',jobs,'slots, 12 GiB per worker,',cap,'GiB total, 12 GiB host reserve.',file=out)
             code=1
             proc=None
@@ -399,14 +547,20 @@ def launch():
                 print(now(),'Exit code:',code,'elapsed seconds:',round(time.monotonic()-began,1),file=out)
                 out.flush()
                 os.fsync(out.fileno())
+                if extra and code:
+                    print(report.read_text()[-5000:],file=sys.stderr,flush=True)
+                    report.unlink()
         return code
 
 if __name__=='__main__':
     if sys.argv[1:]==['--audit']:
         audit(clean=not (objects/('Verification/GlobalAudit.olean')).is_file())
-    elif len(sys.argv)==3 and sys.argv[1]=='--worker':
-        worker(int(sys.argv[2]))
+    elif sys.argv[1:]==['--cfsg']:
+        with tempfile.TemporaryDirectory(dir='.lake',prefix='equivalence-') as temp:
+            sys.exit(launch(Path(temp).resolve().relative_to(root)))
+    elif len(sys.argv) in (3,4) and sys.argv[1]=='--worker':
+        worker(int(sys.argv[2]),Path(sys.argv[3]) if len(sys.argv)==4 else None)
     elif not sys.argv[1:]:
         sys.exit(launch())
     else:
-        sys.exit('Usage: Verification/guard [--audit]')
+        sys.exit('Usage: Verification/guard [--audit | --cfsg]')

@@ -1,0 +1,179 @@
+2026-12-25T03:52:37+00:00 [0/37] START   Equivalence   supplemental source build and audit
+Limits: 1 slots, 12 GiB per worker, 16 GiB total, 12 GiB host reserve.
+Driver SHA-256: c97429c132bf77374be319b65714d5b91b2b48c80a3c0ce4014d32f317aab508
+Separate Equivalence source closure: 37 modules. SHA-256: 860e0b94e375c66676ccb12e38acf09bea0276e8b0f8efffb889aeda66bf46dc
+Sources SHA-256: c4847e2f913e80397d318c1ce049dc739213c7462eef2ebaf8569c4f5da21c6e Mathlib objects SHA-256: 7fc920e589d7fe29ee6261e15333c9c757ee339ff4fefdd06031e91108b3d05a
+Same core files with original Lakefile SHA-256 626bf255b312a8123368837ef48054a224b573bc81f0c25b4be50006b33652da give 9481a19517486a296c34afb107633ddf68340787da94328ac93e7adcac7cf5a5
+Checked source declarations, Git visibility, direct imports and closure: 22915 modules plus 166 input interfaces.
+Source Cli 3 External/Cli
+Source Batteries 187 External/batteries
+Source Qq 14 External/Qq
+Source Aesop 132 External/aesop
+Source ProofWidgets 16 External/proofwidgets
+Source LeanSearchClient 4 External/LeanSearchClient
+Source Plausible 13 External/plausible
+Source ImportGraph 38 External/importGraph
+Source TauCeti 1941 External/tau-ceti
+Source Maroti 95 External/MarotiOrdersOfPrimitiveGroups
+Source Workspace 2379 External/GraphIsomorphismLog2
+Source GraphIso 299 External/graph-iso-lean
+Source GIModel 16 .
+Source GITheory 2812 .
+Source GIMachine 1531 .
+Source GIReduce 5374 .
+Source Isomorphism 8048 .
+Source Integration 12 .
+Source Verification 1 .
+Only cached package: mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 8713 modules.
+External input: CFSG b78a4e29973b8eaa19bd9f951f597338d80ff356 and Certificates. The core theorem assumes GI.CFSG.
+Compiler: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Prior graph build: GI.log SHA-256: 6129ec184f5baa34719d818104fed5c6b7d0134b46caa570a3a04230fd0eaec4
+Checking the graph build as a prerequisite. Its modules are outside the supplemental count.
+2026-12-25T03:52:53+00:00 Verified six products, names and imports for 22915 modules. Products SHA-256: 1afd40f4ac8f0f45d3bc0e26ceedd8815c451bc3ff87669aa6bb86af924a76c0
+2026-12-25T03:52:53+00:00 Verifying the isolated CFSG and Certificates input.
+Checked supplied input: CFSG 48958 modules
+Checked supplied input: Certificates 11824 modules
+Verified CFSG input SHA-256: dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1
+2026-12-25T03:54:36+00:00 Initial supplemental compiler products: 0. Compiling Equivalence from source.
+2026-12-25T03:54:38+00:00 [1/37] OK Equivalence.Coverage (2.70s)
+2026-12-25T03:54:41+00:00 [2/37] OK Equivalence.Classical (2.95s)
+2026-12-25T03:54:44+00:00 [3/37] OK Equivalence.Roots (3.11s)
+2026-12-25T03:54:47+00:00 [4/37] OK Equivalence.Suzuki (2.65s)
+2026-12-25T03:54:50+00:00 [5/37] OK Equivalence.Strings (2.91s)
+2026-12-25T03:54:53+00:00 [6/37] OK Equivalence.Positive (3.46s)
+2026-12-25T03:54:57+00:00 [7/37] OK Equivalence.Negative (3.22s)
+2026-12-25T03:54:59+00:00 [8/37] OK Equivalence.Adjoint (2.90s)
+2026-12-25T03:55:22+00:00 [9/37] OK Equivalence.Split (22.46s)
+2026-12-25T03:55:25+00:00 [10/37] OK Equivalence.Diagram (2.98s)
+2026-12-25T03:55:28+00:00 [11/37] OK Equivalence.Ree.Rows (2.81s)
+2026-12-25T03:55:30+00:00 [12/37] OK Equivalence.Fields (2.83s)
+2026-12-25T03:55:33+00:00 [13/37] OK Equivalence.Ree.Frame (2.84s)
+2026-12-25T03:55:36+00:00 [14/37] OK Equivalence.Twist (2.98s)
+2026-12-25T03:55:40+00:00 [15/37] OK Equivalence.Ree.Edges (3.24s)
+2026-12-25T03:55:42+00:00 [16/37] OK Equivalence.Ree.Words (2.89s)
+2026-12-25T03:55:45+00:00 [17/37] OK Equivalence.Ree.Mirror (2.43s)
+2026-12-25T03:55:49+00:00 [18/37] OK Equivalence.Ree.Generation (4.29s)
+2026-12-25T03:55:52+00:00 [19/37] OK Equivalence.Ree.LargePins (3.19s)
+2026-12-25T03:55:55+00:00 [20/37] OK Equivalence.Ree.SmallPins (2.73s)
+2026-12-25T03:55:58+00:00 [21/37] OK Equivalence.Ree.LargeFrame (2.95s)
+2026-12-25T03:56:01+00:00 [22/37] OK Equivalence.Ree.SmallFrame (2.57s)
+2026-12-25T03:56:05+00:00 [23/37] OK Equivalence.Ree.LargeOperators (3.94s)
+2026-12-25T03:56:08+00:00 [24/37] OK Equivalence.Ree.SmallOperators (3.08s)
+2026-12-25T03:56:12+00:00 [25/37] OK Equivalence.Ree.LargeWeyl (3.94s)
+2026-12-25T03:56:15+00:00 [26/37] OK Equivalence.Ree.SmallWeyl (3.11s)
+2026-12-25T03:56:18+00:00 [27/37] OK Equivalence.Ree.LargeMatrices (2.92s)
+2026-12-25T03:56:21+00:00 [28/37] OK Equivalence.Ree.SmallMatrices (3.62s)
+2026-12-25T03:56:24+00:00 [29/37] OK Equivalence.Ree.LargeGeneration (3.05s)
+2026-12-25T03:56:30+00:00 [30/37] OK Equivalence.Ree.SmallUnipotent (5.35s)
+2026-12-25T03:56:32+00:00 [31/37] OK Equivalence.Ree.Large (2.48s)
+2026-12-25T03:56:35+00:00 [32/37] OK Equivalence.Ree.SmallGeneration (2.86s)
+2026-12-25T03:56:38+00:00 [33/37] OK Equivalence.Ree.Small (3.05s)
+2026-12-25T03:56:41+00:00 [34/37] OK Equivalence.Families (2.57s)
+2026-12-25T03:56:49+00:00 [35/37] OK Equivalence.Classification (8.74s)
+2026-12-25T03:56:53+00:00 [36/37] OK Equivalence.Main (3.55s)
+GI.Equivalence.of_classification (h : TauCeti.ClassificationStatement) : CFSG
+GI.Equivalence.axiomMath : TauCeti.ClassificationStatement
+GI.Equivalence.classification : CFSG
+GI.Equivalence.graph_isomorphism :
+  ∃ p a b,
+    FullBound p a b ∧
+      LogSquared.Measured p a b ∧
+        LogSquared.Advertised p a b ∧
+          LogSquared.PolynomialWindow p a b ∧
+            Verification.GlobalAudit.Literal p a b ∧
+              LogSquared.Recount.Recounted p a b ∧
+                LogSquared.Recount.Receipt p fun n d => 2 ^ (a * Nat.clog 2 (d + 2) ^ 2) * (n + 2) ^ b
+def GI.CFSG : Prop :=
+∀ (T : Type) [inst : Group T] [Finite T] [IsSimpleGroup T],
+  (∃ p, Nat.Prime p ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n, 5 ≤ n ∧ Nonempty (T ≃* ↥(alternatingGroup (Fin n)))) ∨
+      Simple.ClassicalFamily T ∨
+        Simple.SuzukiFamily T ∨
+          Simple.SmallRee T ∨
+            Simple.LargeRee T ∨ Simple.SplitExceptional T ∨ Simple.DiagramExceptional T ∨ ∃ i, Nonempty (T ≃* i.Group)
+def GI.LogSquared.Advertised : RAM.Program → ℕ → ℕ → Prop :=
+fun p a b =>
+  ∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (w : Bits),
+    2 ≤ n →
+      1 ≤ d →
+        DegreeBound G d →
+          DegreeBound H d → GraphEncoding G H w → FullAnswers p G H w (d ^ (2 * a * Nat.log 2 d) * n ^ (8 * a + 2 * b))
+def GI.Verification.GlobalAudit.Literal : RAM.Program → ℕ → ℕ → Prop :=
+fun p a b =>
+  ∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+    (∀ (i : Fin n), (G.neighborSet i).ncard ≤ d) →
+      (∀ (i : Fin n), (H.neighborSet i).ncard ≤ d) →
+        (∀ (i : Fin n), (r i).Nodup ∧ ∀ (j : Fin n), j ∈ r i ↔ G.Adj i j) →
+          (∀ (i : Fin n), (s i).Nodup ∧ ∀ (j : Fin n), j ∈ s i ↔ H.Adj i j) →
+            have w := encodeInput r s;
+            have L := 2 ^ (a * Nat.clog 2 (d + 2) ^ 2) * (n + 2) ^ b;
+            ∃ c t z,
+              RAM.run L { todo := [p], state := { reg := fun i => if i = 0 then w else [], mem := fun x => false } } =
+                  some (c, t) ∧
+                List.length w + c + List.length (t.reg 1) ≤ L ∧
+                  t.reg 1 = (Codec.fullReply n).put z ∧
+                    (z.1 = none ↔ ¬Nonempty (G ≃g H)) ∧
+                      (∀ (σ : Equiv.Perm (Fin n)), z.1 = some σ → ∀ (i j : Fin n), G.Adj i j ↔ H.Adj (σ i) (σ j)) ∧
+                        z.2.1.length ≤ (n + 1) ^ 2 ∧
+                          (∀ (σ : Equiv.Perm (Fin n)),
+                              σ ∈ Subgroup.closure {g | g ∈ z.2.1} ↔ ∀ (i j : Fin n), G.Adj i j ↔ G.Adj (σ i) (σ j)) ∧
+                            z.2.2.length ≤ (n + 1) ^ 2 ∧
+                              ∀ (σ : Equiv.Perm (Fin n)),
+                                σ ∈ Subgroup.closure {g | g ∈ z.2.2} ↔ ∀ (i j : Fin n), H.Adj i j ↔ H.Adj (σ i) (σ j)
+Proof dependency GI.Equivalence.catalog -> CFSG.RankThree.PartOne.TCB.catalogBridgeFor_all
+GI.Equivalence.catalog depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.split
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.twisted
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.suzuki
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.Ree.small
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.Ree.large
+Proof dependency GI.Equivalence.exceptional -> GI.Equivalence.Ree.tits
+GI.Equivalence.exceptional depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.listed_of_catalog -> GI.Equivalence.classical
+Proof dependency GI.Equivalence.listed_of_catalog -> GI.Equivalence.exceptional
+Proof dependency GI.Equivalence.listed_of_catalog -> GI.Equivalence.sporadic
+GI.Equivalence.listed_of_catalog depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.of_classification -> GI.Equivalence.catalog
+Proof dependency GI.Equivalence.of_classification -> GI.Equivalence.listed_of_catalog
+GI.Equivalence.of_classification depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.axiomMath -> CFSG.Certified.classification_finite_simple_groups
+GI.Equivalence.axiomMath depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.classification -> GI.Equivalence.of_classification
+Proof dependency GI.Equivalence.classification -> GI.Equivalence.axiomMath
+GI.Equivalence.classification depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.graph_isomorphism -> GI.Equivalence.classification
+Proof dependency GI.Equivalence.graph_isomorphism -> GI.log_squared_full_joint_of_cfsg
+Proof dependency GI.Equivalence.graph_isomorphism -> GI.Verification.GlobalAudit.literal_iff
+Proof dependency GI.Equivalence.graph_isomorphism -> GI.LogSquared.Recount.squared
+GI.Equivalence.graph_isomorphism depends on axioms [propext, Classical.choice, Quot.sound]
+Classification and graph audit passed for 7 theorems.
+2026-12-25T03:57:00+00:00 [37/37] OK Equivalence.Audit (7.53s)
+2026-12-25T03:57:00+00:00 Verified six products, names and imports for 37 modules. Products SHA-256: a0a2d0fa93ab26831ad87f4e8cbda56d6daf49ae66c6c382ee141d1766938e55
+2026-12-25T03:57:15+00:00 Verified six products, names and imports for 22915 modules. Products SHA-256: 1afd40f4ac8f0f45d3bc0e26ceedd8815c451bc3ff87669aa6bb86af924a76c0
+Separate Equivalence source closure: 37 modules. SHA-256: 860e0b94e375c66676ccb12e38acf09bea0276e8b0f8efffb889aeda66bf46dc
+Sources SHA-256: c4847e2f913e80397d318c1ce049dc739213c7462eef2ebaf8569c4f5da21c6e Mathlib objects SHA-256: 7fc920e589d7fe29ee6261e15333c9c757ee339ff4fefdd06031e91108b3d05a
+Same core files with original Lakefile SHA-256 626bf255b312a8123368837ef48054a224b573bc81f0c25b4be50006b33652da give 9481a19517486a296c34afb107633ddf68340787da94328ac93e7adcac7cf5a5
+Checked source declarations, Git visibility, direct imports and closure: 22915 modules plus 166 input interfaces.
+Source Cli 3 External/Cli
+Source Batteries 187 External/batteries
+Source Qq 14 External/Qq
+Source Aesop 132 External/aesop
+Source ProofWidgets 16 External/proofwidgets
+Source LeanSearchClient 4 External/LeanSearchClient
+Source Plausible 13 External/plausible
+Source ImportGraph 38 External/importGraph
+Source TauCeti 1941 External/tau-ceti
+Source Maroti 95 External/MarotiOrdersOfPrimitiveGroups
+Source Workspace 2379 External/GraphIsomorphismLog2
+Source GraphIso 299 External/graph-iso-lean
+Source GIModel 16 .
+Source GITheory 2812 .
+Source GIMachine 1531 .
+Source GIReduce 5374 .
+Source Isomorphism 8048 .
+Source Integration 12 .
+Source Verification 1 .
+Only cached package: mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 8713 modules.
+External input: CFSG b78a4e29973b8eaa19bd9f951f597338d80ff356 and Certificates. The core theorem assumes GI.CFSG.
+2026-12-25T03:57:18+00:00 All supplemental sources, products, proof dependencies and axioms verified.
+2026-12-25T03:57:18+00:00 Exit code: 0 elapsed seconds: 281.8

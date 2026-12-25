@@ -2,11 +2,14 @@
 
 **Xuda Ye · Deming Chu · Guang Lin** · Purdue University
 
-[Computation model and interfaces](https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html) · [Joint theorem](Integration/LogSquared/Main.lean#L30) · [Global audit](Verification/GlobalAudit.lean) · [Build log](Build.log)
+[Computation model and interfaces](https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html) · [Verification](#verification) · [GI.log](GI.log) · [CFSG.log](CFSG.log)
 
-The Lean formalization of [Theorem 1](../Paper/main.pdf#page=13) is complete under one explicit mathematical hypothesis, the [covering direction of the classification of finite simple groups](GITheory/FPT/Classification.lean#L24). For two simple undirected graphs on the same number of vertices, one deterministic program decides isomorphism, returns an isomorphism if one exists, and returns a generating set for each full automorphism group on **both** branches.
+The Lean verification of [Theorem 1](../Paper/main.pdf#page=13) has two parts. Each has its own statement, audit and record.
 
-## The theorem
+1. **Graph isomorphism using `GI.CFSG`.** The [graph theorem](Integration/LogSquared/Main.lean#L30-L43) takes the classification of finite simple groups as an explicit hypothesis. For two simple undirected graphs of the same order, one deterministic program decides isomorphism, returns an isomorphism if one exists and returns a generating set for each full automorphism group on **both** branches.
+2. **Deriving `GI.CFSG` from AxiomMath.** The [Equivalence module](Equivalence/Classification.lean#L19-L24) proves the exact hypothesis required in part 1 using [AxiomMath’s classification theorem](https://github.com/AxiomMath/CFSG). The [resulting graph theorem](Equivalence/Main.lean#L25-L34) has no remaining classification parameter. Both parts use the precompiled inputs described under [Verification](#verification).
+
+## 1. Graph isomorphism using GI.CFSG
 
 [GI.log_squared_full_joint_of_cfsg](Integration/LogSquared/Main.lean#L30) chooses a finite bit RAM program $p$ and two natural numbers $a,b$ before the order $n$, the degree bound $d$, the two graphs or their adjacency lists are chosen. For every legal input it proves
 
@@ -18,15 +21,15 @@ For $n\ge 2$ and $d\ge 1$ this gives $d^{O(\log d)}n^{O(1)}$. The exact bound al
 
 The shortest route through the proof statement starts at [GlobalAudit.Literal](Verification/GlobalAudit.lean#L33). It spells out the quantifiers, adjacency tests, initial memory, final register, generated subgroups and bit budget. [GlobalAudit.checked](Verification/GlobalAudit.lean#L92) proves this statement together with a second cost calculation and an explicit description of the output bits.
 
-## The classification hypothesis
+The theorem asserts the existence of a program with finite syntax in classical mathematics. The proof uses `Classical.choice`. It does not extract a standalone executable.
 
-[GI.CFSG](GITheory/FPT/Classification.lean#L24) quantifies over every finite simple group. It asks for an isomorphism to a cyclic group of prime order, an alternating group of degree at least five, a listed classical or exceptional group of Lie type, or one of the 26 sporadic presentations. The alternatives can overlap. The statement only requires coverage of finite simple groups. The [independent expansion](Verification/GlobalAudit.lean#L23) agrees with this proposition by definitional equality.
+### The classification input
 
-[Tau Ceti](External/tau-ceti/) supplies the sporadic presentations. The [external string solver](External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean) uses results supplied by [AxiomMath](https://github.com/AxiomMath/CFSG). The [external library guide](External/README.md) credits the authors and links to the original repositories, licenses and pinned revisions. This build leaves the classification premise explicit.
+[GI.CFSG](GITheory/FPT/Classification.lean#L24) asks for an isomorphism from each finite simple group to a cyclic group of prime order, an alternating group of degree at least five, a listed classical or exceptional group of Lie type, or one of the 26 sporadic presentations. The alternatives may overlap. No order estimate or algorithm is assumed. The [independent expansion](Verification/GlobalAudit.lean#L23-L31) checks two ways of writing this same local proposition by definitional equality.
 
-## Input and output
+### Input and output
 
-Vertices have labels $0,\ldots,n-1$. A [legal presentation](GIModel/Encoding.lean#L21) lists every neighbor of each vertex exactly once, in any order. The graphs may be disconnected. The guarantee covers all such encodings.
+Vertices have labels $0,\ldots,n-1$. A [legal presentation](GIModel/Encoding.lean#L21) lists every neighbor of each vertex exactly once, in any order. The graphs may be disconnected. The guarantee covers all such encodings. No behavior is specified for malformed words or pairs of unequal order.
 
 The [bit encoding](Isomorphism/Enumeration/Evaluator.lean#L23) writes a natural number $k$ as $k$ one bits followed by a zero. Each list begins with its length. A vertex $i$ is encoded as the natural number $i+1$. The input is the order followed by two lists of $n$ rows. Each row is itself a list of vertex labels.
 
@@ -34,7 +37,7 @@ The [output](Isomorphism/LogSquared/Words.lean#L27) starts with one bit. A one i
 
 [GeneratesAut](GIModel/FullReply.lean#L25) requires each list to have at most $(n+1)^2$ entries. A permutation lies in its generated subgroup **if and only if** it preserves adjacency. This checks both the correctness of every generator and the completeness of the group.
 
-## Computation model
+### Computation model
 
 The [machine](GIModel/Program.lean) starts with the input in register 0, every other register empty and all memory bits zero. Register 1 holds the final output. Registers contain stacks of bits. An address is a whole finite bit string. A program is a finite syntax tree with fixed register indices.
 
@@ -53,24 +56,54 @@ $$
 
 Here $w$ and $y$ are the complete input and output words. The address term sums the lengths of the addresses immediately before each load or store. The [second interpreter](Isomorphism/LogSquared/Recount.lean) keeps the four execution counters separately. Its equivalence proof identifies the final state and the total of these counters with those of the original evaluator. The [receipt](Isomorphism/LogSquared/Receipt.lean#L15) adds both word lengths and checks the answer as bits.
 
+## 2. Deriving GI.CFSG from AxiomMath
+
+[AxiomMath’s certified theorem](https://github.com/AxiomMath/CFSG/blob/b78a4e29973b8eaa19bd9f951f597338d80ff356/CFSG/Certified/Classification.lean#L4615-L4617) uses [Tau Ceti’s classification statement](External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L54-L64). It provides an index and an isomorphism to the corresponding group. The graph proof uses different concrete models for several families. It needs the implication from the upstream statement to the local one. The proof constructs the required witnesses without requiring a bijection between the two lists.
+
+| Declaration in `GI.Equivalence` | What Lean checks |
+| --- | --- |
+| [axiomMath](Equivalence/Classification.lean#L19-L21) | Apply `CFSG.Certified.classification_finite_simple_groups` to obtain `TauCeti.ClassificationStatement.{0}`. |
+| [of_classification](Equivalence/Families.lean#L67-L68) | Given that statement as a variable, convert each index to a catalogue entry and construct a local witness. |
+| [classification](Equivalence/Classification.lean#L24) | Apply this implication to `axiomMath` to prove `GI.CFSG`. |
+| [graph_isomorphism](Equivalence/Main.lean#L25-L34) | Supply `classification` to `GI.log_squared_full_joint_of_cfsg` and derive both degree bounds, the expanded statement and the independent count for the same program. |
+
+The [catalogue conversion](Equivalence/Coverage.lean) applies AxiomMath’s `catalogBridgeFor_all`. The [case split](Equivalence/Families.lean) then constructs the witnesses below.
+
+| Family | Mathematical step |
+| --- | --- |
+| [Prime cyclic, alternating and sporadic](Equivalence/Coverage.lean) | Use the first two witnesses directly. For each sporadic index, compose the isomorphism with one to its Tau Ceti presentation, including the Monster case. |
+| [Classical](Equivalence/Classical.lean) | Compare linear, symplectic, unitary and three orthogonal cases with the projective models used by the graph proof. |
+| [Split exceptional](Equivalence/Split.lean) | Match the root data and adjoint operators for $G_2,F_4,E_6,E_7,E_8$. |
+| [Diagram twists](Equivalence/Twist.lean) | Intertwine the diagram and Frobenius actions for ³D₄ and ²E₆ and pass to the fixed groups. |
+| [Suzuki](Equivalence/Suzuki.lean) | Reparametrize the torus to identify the matrix generators. |
+| [Small Ree](Equivalence/Ree/Small.lean) | Match generators [in both directions](Equivalence/Ree/SmallGeneration.lean) in dimension seven and transport the derived central quotient for the admissible field sizes. |
+| [Large Ree and Tits](Equivalence/Ree/Large.lean) | Identify the [fixed group](Equivalence/Ree/LargeGeneration.lean#L109) with Wilson’s 26-dimensional model and take the derived central quotient, including the field of order two. |
+
+The [external string solver](External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L37-L39) uses the AxiomMath theorem independently. The [external library guide](External/README.md) gives the original repositories, contributors, licenses and pinned revisions.
+
 ## Verification
 
-The [build log](Build.log) records a successful Lean 4.36.0 build. Its last module is [Verification.GlobalAudit](Verification/GlobalAudit.lean). The eight audited theorems use only the standard axioms of propositional extensionality, classical choice and quotient soundness. The classification is a hypothesis of the theorem and remains visible in its type.
+[GI.log](GI.log) ends with [Verification.GlobalAudit](Verification/GlobalAudit.lean). [CFSG.log](CFSG.log) checks that run’s log and compiler products, then builds the [Equivalence](Equivalence/) source tree in an empty temporary directory. It ends with [Equivalence.Audit](Equivalence/Audit.lean). Both runs use Lean 4.36.0. The second run uses the existing graph build and counts only the additional sources.
 
-| Evidence | Coverage |
-| --- | ---: |
-| Project modules compiled from source, including the audit | 17,794 |
-| Third-party modules compiled from source | 5,121 |
-| Total compiled modules | **22,915** |
-| Cached Mathlib modules, counted separately | 8,713 |
-| Supplied CFSG modules | 48,958 |
-| Supplied Certificates modules | 11,824 |
+| Run | Sources compiled | Audited theorems | Elapsed | Exit code |
+| --- | ---: | ---: | ---: | ---: |
+| [GI.log](GI.log) | 17,794 project + 5,121 third-party = **22,915** | 8 | 8,071.3 s | 0 |
+| [CFSG.log](CFSG.log) | **37** additional modules | 7 | 281.8 s | 0 |
 
-The [166 original interface sources](External/cfsg/Imports.md) correspond to the direct imports of 68 compiled modules. They are included for inspection. Their complete supplied input inventory is verified separately. Neither these inputs nor Mathlib contributes to the 22,915 source compilations.
+### Trust in external inputs
 
-The build ran for 8,071.3 seconds and exited with status 0. The log retains compiler warnings from two upstream libraries. Its final report reconciles the sources, products, input identities, theorem audit and ordered module records.
+| Precompiled input | Inventory | What the driver checks |
+| --- | ---: | --- |
+| [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) | 8,713 modules | Pinned revision, named `.olean` digests and import metadata. All eight prerequisite packages build from source. |
+| [AxiomMath/CFSG and Certificates](External/cfsg/Inputs.md) | 48,958 + 11,824 modules | A joint SHA-256 inventory over five files per module, checked against the pinned input. |
+
+SHA-256 identifies the recorded bytes. It cannot establish how an upstream binary was produced. The two runs rely on the Lean toolchain and the integrity of the supplied inputs. Lean’s `collectAxioms` uses the imported declarations and their metadata. It does not replay the entire upstream classification proof from source. The inventories include all provisioned modules, whether or not a particular theorem depends on them.
+
+The [166 retained upstream interfaces](External/cfsg/Imports.md) are the direct imports of 68 files in the graph build. Two files in the supplemental build import interfaces already in that set. The retained sources are available for inspection and excluded from both source counts.
 
 ### What the audit covers
+
+The [supplemental audit](Equivalence/Audit.lean#L20-L69) checks seven theorems and 19 required direct references in their proof terms, including the call to AxiomMath and the application of the graph theorem. Across both audits the reported transitive axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The [eight declarations](Verification/GlobalAudit.lean#L112-L130) below are the entry points for checking the result. Each takes the classification hypothesis explicitly. The last four describe services used by the [paper on excluded topological minors](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/). The audit here covers those services, leaving their downstream application to that paper.
 
@@ -89,24 +122,28 @@ The [string interface](Integration/LogSquared/StringInterface.lean) connects the
 
 ### Inspect the recorded result
 
-From the repository root, enter `Lean`. The following commands read the existing evidence without starting Lean. The checksum identifies this particular run. A fresh run has different timestamps and can finish independent modules in a different order.
+From the repository root, run these commands to check both recorded runs without starting Lean. A fresh verification will have different timestamps.
 
 ```sh
 cd Lean
-printf '%s  %s\n' 6129ec184f5baa34719d818104fed5c6b7d0134b46caa570a3a04230fd0eaec4 Build.log | sha256sum -c -
-grep -E 'depends on axioms|Global axiom audit passed|22915/22915|All source modules|Exit code:' Build.log
+printf '%s  %s\n' 6129ec184f5baa34719d818104fed5c6b7d0134b46caa570a3a04230fd0eaec4 GI.log | sha256sum -c -
+printf '%s  %s\n' 827852858b54ad99d61eae567e167d54cee753652a5ab5afb2c2a2e72e4714d2 CFSG.log | sha256sum -c -
+grep -E 'depends on axioms|Global axiom audit passed|22915/22915|All source modules|Exit code:' GI.log
+grep -E 'Proof dependency|depends on axioms|Classification and graph audit passed|37/37|All supplemental sources|Exit code:' CFSG.log
 ```
 
-Look for eight axiom reports, the final record for `Verification.GlobalAudit`, the coverage check and exit code zero. The axiom reports describe the logical dependencies of proofs of implications. They do not discharge the hypothesis `GI.CFSG`.
+Look for the final coverage check and exit code zero in each file. The first log records the theorem with the explicit classification hypothesis. In the second log, follow `GI.Equivalence.axiomMath` to `classification` and then `graph_isomorphism`.
+
+`GI.log` is the [original graph build record](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/b7b6d028fd6b50a319d4e50da288f98df69c6cb3/Lean/Build.log) under a new filename, byte for byte. Adding the optional Lake target changed the overall source fingerprint. The current driver checks the core inventory both with the current Lake configuration and with the digest of the [original configuration](https://github.com/xuda-ye-math/Graph-Isomorphism/blob/b7b6d028fd6b50a319d4e50da288f98df69c6cb3/Lean/lakefile.toml). The latter reproduces the source fingerprint in `GI.log`. Each log identifies the driver used for that run.
 
 ### Reproduce the build
 
-Use a fresh Git checkout on x86-64 Linux. The [driver](Verification/guard) expects Python 3.11 or newer, Git, the [pinned Lean 4.36.0 toolchain](lean-toolchain), cgroup v2 and a user systemd manager with delegated memory control. It checks the compiler commit, the source tree, the cache and the supplied inputs. Work in `Lean/` for every step below. The repository contains source files and a recorded log. The following two sets of binary inputs must be provisioned separately.
+Use a fresh Git checkout on x86-64 Linux. The [driver](Verification/guard) expects Python 3.11 or newer, Git, the [pinned Lean 4.36.0 toolchain](lean-toolchain), cgroup v2 and a user systemd manager with delegated memory control. It checks the compiler commit, the source tree, the cache and the supplied inputs. Work in `Lean/` for every step below. The repository contains source files and the two recorded logs. The following two sets of binary inputs must be provisioned separately.
 
 1. **Mathlib.** Put a clean Git checkout of [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) in `.lake/packages/mathlib`. Obtain its matching cache in a separate scratch checkout. Copy the `Mathlib/` directory and `Mathlib.*` files from the scratch checkout’s `.lake/build/lib/lean/` into the corresponding directory in the clean Mathlib checkout. This includes the import metadata in the `.ilean` files. Keep all other packages out of `.lake/packages/`. The eight Mathlib prerequisites are already present as sources under [External](External/).
 2. **AxiomMath.** Follow the [input inventory and preparation instructions](External/cfsg/Inputs.md). Supply the two directories `CFSG/` and `Certificates/` under `External/cfsg/.lake/build/lib/lean/`. They contain the exact 60,782 input modules for the recorded build. The 166 source files in the [import map](External/cfsg/Imports.md) make the interfaces available to read. Those files alone cannot replace the supplied artifacts.
 
-The following checks read both inventories without compiling any modules or writing a log. Compare the two fingerprints printed by the source audit with the opening lines of [Build.log](Build.log). The separate input check reads all five files for each supplied module and checks their joint digest.
+The following checks read both inventories without compiling any modules or writing a log. Compare the fingerprints with the opening lines of [CFSG.log](CFSG.log) and the original core fingerprint in [GI.log](GI.log). The separate input check reads all five files for each supplied module and checks their joint digest.
 
 ```sh
 Verification/guard --audit
@@ -116,24 +153,26 @@ runpy.run_path("Verification/guard")["check_inputs"]()
 PY
 ```
 
-To run a fresh verification, keep the recorded log outside the new build directory. Start with no project output directory and no other compiled dependencies. The driver creates `Build.log` exclusively and compiles each module once its imports are ready.
+To run both stages in a clean checkout, move the recorded logs out of the build tree first. Each stage creates its log exclusively. Leave the new `GI.log` and the graph compiler products in place for the second command.
 
 ```sh
 saved=$(mktemp -d)
-mv Build.log "$saved/Build.log"
-printf 'Original log saved in %s\n' "$saved"
-GI_JOBS=12 Verification/guard
+mv GI.log CFSG.log "$saved/"
+printf 'Original logs saved in %s\n' "$saved"
+GI_JOBS=12 Verification/guard && Verification/guard --cfsg
 ```
 
-Follow the run from another terminal in the same `Lean/` directory.
+From another terminal in `Lean/`, follow the log for the active stage.
 
 ```sh
-tail -n 12 -F Build.log
+tail -n 12 -F GI.log
+# Once the graph build finishes, switch to the supplemental run.
+tail -n 12 -F CFSG.log
 ```
 
-Every completion line names one module. The denominator stays at 22,915 from the first line onward. The recorded run used twelve workers, a 12 GiB limit per worker, a 30 GiB aggregate limit and a 12 GiB host reserve. Set `GI_JOBS` to a smaller positive integer for fewer workers. The driver also enforces a host reserve and requires at least 25 GiB available at launch.
+Every completion line names one module. The denominators are fixed at 22,915 and 37 respectively. The graph run used twelve workers with a 30 GiB aggregate cap. Set `GI_JOBS` lower to use fewer workers. The classification check uses one worker and a 16 GiB aggregate cap. Both runs limit each Lean worker to 12 GiB, reserve 12 GiB for the host and require at least 25 GiB available at launch.
 
-The final check compares the sets of declared sources, successfully compiled modules, generated `.olean` and `.ilean` files and logged module names. It repeats the source and Mathlib checks and requires a successful global theorem audit. Only a completed run with exit code zero verifies the build.
+The graph build reconciles declared sources, successfully compiled modules, generated `.olean` and `.ilean` files and the log. The supplemental build checks the graph record and all six compiler products per graph module before compiling. It compares module names and imports, hashes the products again at the end and checks that the graph build has not changed. The supplemental products are temporary. If the graph build and its log are already present, move only the existing `CFSG.log` aside and run `Verification/guard --cfsg`.
 
 ## Comparison with the paper
 

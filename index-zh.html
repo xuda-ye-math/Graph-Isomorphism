@@ -75,7 +75,8 @@ window.MathJax = {
 
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean 4 形式化已完成 <a href="verification-zh.html">计算模型与定理接口 →</a></h2>
-  <p>在有限单群分类定理（CFSG）的前提下，Lean 已验证<a href="Paper/main.pdf#page=302">定理 1 的完整结论</a>，包括 $d^{O(\log d)}n^{O(1)}$ 的时间界、同构判定和同构映射构造。<strong>即使两图不同构，程序仍分别给出两个完整自同构群的生成集。</strong></p>
+  <p><strong><a href="verification-zh.html#theorem">1. 图同构定理。</a></strong>在 <code>GI.CFSG</code> 前提下，Lean 验证了<a href="Paper/main.pdf#page=13">定理 1</a> 对所有合法输入的运行时间上界和全部输出。</p>
+  <p><strong><a href="verification-zh.html#classification">2. 有限单群分类。</a></strong>单独的 Lean 模块从 <a href="https://github.com/AxiomMath/CFSG">AxiomMath</a> 证明的有限单群分类定理推出 <code>GI.CFSG</code>。</p>
 </section>
 
 <section class="recent" aria-labelledby="recent">
@@ -158,17 +159,17 @@ window.MathJax = {
   </a>
   <a class="card" href="verification-zh.html">
     <img src="assets/lean-verification-zh.webp" width="936" height="622" alt="Lean 形式化证明" loading="lazy">
-    <div><strong>Lean 形式化证明</strong><span>查看定理的唯一数学前提、输入输出编码和逐步计费示例。展开任一接口，直接阅读 Lean 源码。</span></div>
+    <div><strong>Lean 形式化证明</strong><span>查看 AxiomMath 的分类定理如何用于图算法，以及输入输出编码和逐步计费示例。展开任一接口，直接阅读 Lean 源码。</span></div>
   </a>
 </div>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">各章源码与编译说明</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">提纲与论文对照</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Poster/poster.tex">海报源码</a> · <a href="#cite">引用格式</a></p>
 
 <h2 id="lean">Lean 形式化验证</h2>
-<p>在有限单群分类定理的前提下，Lean 已验证定理 1 的全部结论。程序和常数 $a,b$ 在给定图之前固定。输入中不含度数上界 $d$，同一次运行满足所有合法上界，包括两图的实际最大度数。</p>
+<p>程序和常数 $a,b$ 在给定图之前固定。输入中不含度数上界 $d$，同一次运行满足所有合法上界，包括两图的实际最大度数。</p>
 <p class="eq">\[T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b.\]</p>
 <p><a href="verification-zh.html">计算模型与定理接口</a>逐项展示输入、执行和输出的比特开销。第二个解释器独立统计转移次数、读写的数据位和地址位。Lean 证明两个解释器得到相同的终态和总开销。</p>
-<p>本次用 Lean 4.36.0 从源码编译了 22,915 个模块。全局审计核对了八项定理的公理依赖。<a href="verification-zh.html#build">构建与验证范围</a>列出外部输入和缓存的使用情况。</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30">主定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24">分类假设</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L33">全局审计</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">复验指南</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Build.log">完整编译日志</a></p>
+<p>Lean 4.36.0 从源码编译了图同构证明所需的 22,915 个模块，另行编译了分类衔接及其应用的 37 个模块。<a href="verification-zh.html#build">验证记录</a>单独列出 Mathlib 缓存和 AxiomMath 提供的预编译文件。</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Main.lean#L25-L34">最终定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">含分类前提的定理</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Classification.lean#L19-L24">GI.CFSG 的证明</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">复验指南</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GI.log">GI.log</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/CFSG.log">CFSG.log</a></p>
 
 <h2 id="cite">引用</h2>
 <pre>@misc{YeChuLin2026,

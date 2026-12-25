@@ -1,5 +1,5 @@
 # All third-party sources except mathlib live in External/.
-# Verification/guard checks the clean build and writes the single Build.log.
+# Verification/guard writes GI.log. The separate --cfsg check writes CFSG.log.
 # CFSG and Certificates are explicit, separately identified inputs.
 name = "Isomorphism"
 version = "1.0.0"
@@ -95,3 +95,7 @@ globs = ["Integration.+"]
 [[lean_lib]]
 name = "Verification"
 roots = ["Verification.GlobalAudit"]
+
+[[lean_lib]]
+name = "Equivalence"
+roots = ["Equivalence.Audit"]

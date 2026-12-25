@@ -1,6 +1,6 @@
 # AxiomMath input inventory
 
-The [AxiomMath/CFSG repository](https://github.com/AxiomMath/CFSG/tree/b78a4e29973b8eaa19bd9f951f597338d80ff356) supplies the classification and certificate objects used by the external string solver. See the [credits and license](README.md) and the [166 direct imports](Imports.md). The input is separate from the 22,915 modules built from source. The graph theorem retains the explicit [classification hypothesis](../../GITheory/FPT/Classification.lean#L24).
+The [AxiomMath/CFSG repository](https://github.com/AxiomMath/CFSG/tree/b78a4e29973b8eaa19bd9f951f597338d80ff356) supplies the classification and certificate objects used by the external string solver and the [proof of the graph theorem’s classification hypothesis](../../Equivalence/Classification.lean#L19-L24). See the [credits and license](README.md) and the [166 direct imports](Imports.md). These inputs are counted separately from the 22,915 graph modules and the 37 supplemental modules built from source.
 
 ## Identify the input
 
@@ -10,7 +10,7 @@ Use AxiomMath’s [module catalogue for Linux x86-64 and Lean 4.36.0](https://cf
 | --- | --- |
 | `3d9b94948a91d4e99531163b10025b753484a8d7e7781b2d757a5cc06646b67c` | Catalogue bytes |
 | `d79c2374c173d9f27ad9e784689c78f5b965c1b24678f1de4024096cf8f63181` | Sorted module keys, each followed by LF |
-| `dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1` | Joint inventory of the five files per module, as computed by [check_inputs](../../Verification/guard#L238-L255) |
+| `dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1` | Joint inventory of the five files per module, as computed by [check_inputs](../../Verification/guard#L284-L301) |
 
 ## Prepare the input
 

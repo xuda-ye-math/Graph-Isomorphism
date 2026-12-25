@@ -32,18 +32,20 @@ window.MathJax = {
  <div class="top"><a href="index.html">← Project homepage</a><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean/">Lean sources ↗</a><a class="language" lang="zh-CN" href="verification-zh.html">中文</a></div></div>
  <div class="mast"><div><span class="over">Lean 4.36.0 · Formal verification</span>
  <h1>Graph isomorphism in Lean</h1><p>Graph Isomorphism at Bounded Maximum Degree is FPT</p></div>
- <div class="signature"><a href="Paper/main.pdf#page=302">Formal verification · p. 291 ↗</a><a href="Lean/Build.log">Build log ↗</a></div></div>
+ <div class="signature"><a href="Paper/main.pdf#page=302">Formal verification · p. 291 ↗</a><a href="Lean/GI.log">GI.log ↗</a><a href="Lean/CFSG.log">CFSG.log ↗</a></div></div>
 </header>
 <main class="layout">
- <nav class="contents" aria-label="On this page"><a href="#theorem"><b>01</b>Theorem</a><a href="#classification"><b>02</b>Hypothesis</a><a href="#words"><b>03</b>Input and output</a><a href="#machine"><b>04</b>Bit RAM</a><a href="#cost"><b>05</b>Cost accounting</a><a href="#interfaces"><b>06</b>Interfaces</a><a href="#build"><b>07</b>Verification</a></nav>
+ <nav class="contents" aria-label="On this page"><a href="#theorem"><b>01</b>Theorem</a><a href="#classification"><b>02</b>Classification</a><a href="#words"><b>03</b>Input and output</a><a href="#machine"><b>04</b>Bit RAM</a><a href="#cost"><b>05</b>Cost accounting</a><a href="#interfaces"><b>06</b>Interfaces</a><a href="#build"><b>07</b>Verification</a></nav>
  <article>
- <section id="theorem"><h2><small>01</small>What Lean proves</h2>
- <p>Assume the <a href="#classification">classification of finite simple groups</a>. One deterministic program accepts any two simple undirected graphs of the same order. It decides isomorphism, supplies a witness when one exists and returns <strong>a generating set for each full automorphism group</strong> in both cases.</p>
+ <section id="theorem"><h2><small>01</small>Graph isomorphism using GI.CFSG</h2>
+ <p class="premise">The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">graph proof</a> takes <code>GI.CFSG</code> as an explicit hypothesis. A <a href="#classification">separate Lean module</a> derives it from the classification of finite simple groups proved by <strong><a href="https://github.com/AxiomMath/CFSG">AxiomMath</a></strong>.</p>
+ <p>One deterministic program works for every legal adjacency-list encoding of two simple undirected graphs of the same order. It decides isomorphism, supplies a witness when one exists and returns <strong>a generating set for each full automorphism group</strong> in both cases.</p>
  <div class="result"><span class="over">Theorem 1 · Worst-case bit cost</span>
  <p class="eq">\[T(n,d)\le 2^{a\lceil\log_2(d+2)\rceil^2}(n+2)^b.\]</p>
  <p>One program and two constants $a,b$ work for every graph pair and every valid degree bound. The input contains only the graphs.</p></div>
  <p>Here $n$ is the number of vertices in each graph and $d$ bounds both maximum degrees. For $n\ge 2$ and $d\ge 1$ this gives $d^{O(\log d)}n^{O(1)}$. The exact expression also covers empty and edgeless graphs.</p>
- <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.log_squared_full_joint_of_cfsg</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Integration/LogSquared/Main.lean · 30–43 ↗</a></div><p class="source-note">This file states the final graph isomorphism theorem. The joint theorem chooses one program and two constants before it quantifies over the graphs. Its second clause uses the largest row length of the input itself.</p><pre tabindex="0"><code>public theorem log_squared_full_joint_of_cfsg (h : GI.CFSG) :
+ <p>The existential quantifier ranges over finite bit RAM programs. This is a classical existence proof. The verification does not extract a standalone executable or specify how to reject malformed inputs.</p>
+ <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.log_squared_full_joint_of_cfsg</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Integration/LogSquared/Main.lean · 30–43 ↗</a></div><p class="source-note">This file keeps the classification input explicit so the graph proof can be read independently. The joint theorem chooses one program and two constants before it quantifies over the graphs. Its second clause uses the largest row length of the input itself.</p><pre tabindex="0"><code>public theorem log_squared_full_joint_of_cfsg (h : GI.CFSG) :
     ∃ (p : RAM.Program) (a b : ℕ),
       (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : Bits),
         DegreeBound G d → DegreeBound H d → GraphEncoding G H input →
@@ -84,15 +86,27 @@ window.MathJax = {
   obtain ⟨p,a,b,hp,_,count,rc⟩ := log_squared_recount_of_cfsg (classification_iff.mp h)
   exact ⟨p,a,b,literal_iff.mp hp,count,rc⟩</code></pre></details>
  </section>
- <section id="classification"><h2><small>02</small>The classification hypothesis</h2>
- <p>The only explicit mathematical premise is <code>GI.CFSG</code>. For every finite simple group, it asks for an isomorphism to at least one group in the following families. This is the covering direction of classification. The alternatives may overlap.</p>
+ <section id="classification"><h2><small>02</small>From AxiomMath to GI.CFSG</h2>
+ <p><a href="https://github.com/AxiomMath/CFSG/blob/b78a4e29973b8eaa19bd9f951f597338d80ff356/CFSG/Certified/Classification.lean#L4615-L4617">AxiomMath’s certified theorem</a> gives every finite simple group an isomorphism to a group on <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean#L54-L64">Tau Ceti’s indexed list</a>. The graph proof uses different concrete models for several families. To apply it we must turn each such isomorphism into a witness for the corresponding local definition.</p>
+ <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.axiomMath · classification</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Classification.lean#L19-L24">Equivalence/Classification.lean · 19–24 ↗</a></div><p class="source-note">The first theorem invokes AxiomMath directly. The second applies the family-by-family argument to the resulting statement.</p><pre tabindex="0"><code>public theorem axiomMath : TauCeti.ClassificationStatement.{0} :=
+  TauCeti.classificationStatement_iff.mpr fun T _ _ _ =&gt;
+    _root_.CFSG.Certified.classification_finite_simple_groups T
+
+/-- A closed proof of the exact classification proposition used by GI. -/
+public theorem classification : GI.CFSG := of_classification axiomMath</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.of_classification</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Families.lean#L67-L68">Equivalence/Families.lean · 67–68 ↗</a></div><p class="source-note">This implication is proved with the upstream statement as a variable. For each group the proof converts the index to a catalogue entry and then constructs a local witness.</p><pre tabindex="0"><code>theorem of_classification (h : TauCeti.ClassificationStatement.{0}) : GI.CFSG :=
+  cfsg_iff_listed.mpr fun T _ _ _ =&gt; listed_of_catalog (catalog h T)</code></pre></details>
+ <h3>What must be proved for each family</h3>
+ <p>For every finite simple group, <code>GI.CFSG</code> requires an isomorphism to at least one of the groups below. The alternatives may overlap. The proof needs coverage in this direction only.</p>
  <ul>
- <li>Cyclic groups of prime order and alternating groups of degree at least five.</li>
- <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Estimate.lean#L22">Classical groups</a> in the projective linear, symplectic, unitary and orthogonal families.</li>
- <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Suzuki/Root.lean#L59">Suzuki</a> groups, the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Ree/Order.lean#L33">small</a> and <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Wilson/Order.lean#L80">large</a> Ree groups, and the remaining <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Explicit.lean#L27-L40">exceptional families</a>.</li>
- <li>The 26 sporadic groups given by <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Presentation.lean">Tau Ceti presentations</a>.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Coverage.lean">Cyclic, alternating and sporadic groups</a>. The first two cases pass through directly. For all 26 sporadic groups the proof transports the isomorphism to the corresponding Tau Ceti presentation, including the Monster.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Classical.lean">Classical groups</a>. The proof treats the linear, symplectic, unitary and orthogonal cases, passing to the local projective models.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Split.lean">Split groups</a> and <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Twist.lean">diagram twists</a>. The proof compares root operators for $G_2,F_4,E_6,E_7,E_8$ and checks the diagram and field actions for ${}^3D_4$ and ${}^2E_6$.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Suzuki.lean">Suzuki groups</a>. Reparametrizing the torus identifies the matrix generators.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Ree/Small.lean">Small Ree groups</a>. A change of coordinates identifies the generators in the seven-dimensional model.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Ree/Large.lean">Large Ree and Tits groups</a>. The proof identifies the fixed subgroup with Wilson’s 26-dimensional matrix group and handles the derived subgroup at field order two.</li>
  </ul>
- <p>The premise supplies no group-order estimate or algorithm. The audit writes out the same families independently and proves equivalence by definitional equality. The proof of the graph theorem takes this hypothesis as an argument.</p>
+ <p>The statement supplies no order bound or algorithm. The definitional equality in the global audit below checks two ways of writing the local list. The implication from the upstream theorem is the separate argument in <code>Equivalence/Families.lean</code>.</p>
  <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.CFSG</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24-L31">GITheory/FPT/Classification.lean · 24–31 ↗</a></div><p class="source-note">This file states the classification hypothesis used throughout the proof. For an arbitrary finite simple group, the disjunction lists the possible isomorphism types. No running time or algorithm appears in the premise.</p><pre tabindex="0"><code>def CFSG : Prop :=
   ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
     (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
@@ -110,6 +124,18 @@ window.MathJax = {
     (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))
 
 theorem classification_iff : Classification ↔ GI.CFSG := Iff.rfl</code></pre></details>
+ <h3>Applying the classification proof</h3>
+ <p>Supplying the proof of <code>GI.CFSG</code> to the first theorem removes its classification parameter. The <a href="Lean/CFSG.log">supplemental log</a> records the direct proof dependencies and both audits are summarized <a href="#build">below</a>.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Equivalence.graph_isomorphism</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Main.lean#L25-L34">Equivalence/Main.lean · 25–34 ↗</a></div><p class="source-note">This file applies the graph theorem to the proof of GI.CFSG. The witness, both generating sets and both bit counts refer to the same program and constants.</p><pre tabindex="0"><code>public theorem graph_isomorphism :
+    ∃ (p : RAM.Program) (a b : ℕ),
+      FullBound p a b ∧ Measured p a b ∧
+      Advertised p a b ∧ LogSquared.PolynomialWindow p a b ∧
+      Literal p a b ∧ Recount.Recounted p a b ∧
+      Recount.Receipt p (fun n d =&gt; 2^(a * (Nat.clog 2 (d+2))^2) * (n+2)^b) := by
+  obtain ⟨p, a, b, hp, hm⟩ := GI.log_squared_full_joint_of_cfsg classification
+  obtain ⟨ha, hw⟩ := ranges hp
+  exact ⟨p, a, b, hp, hm, ha, hw, literal_iff.mp hp, (Recount.recount_iff p a b).mp hp,
+    Recount.squared hp⟩</code></pre></details>
  </section>
  <section id="words"><h2><small>03</small>From two graphs to one answer word</h2>
  <p>The vertices are numbered from $0$ to $n-1$. Each row lists all neighbors once, in any order. The largest row length across both tables gives the actual degree. The theorem covers every valid ordering, including disconnected graphs. It makes no promise about malformed words.</p>
@@ -317,8 +343,8 @@ theorem sameRun (f : ℕ) (c : Config) :
       w.length + x.ticks + x.reads + x.writes + x.addressBits + (final.reg 1).length ≤ bound n d ∧
       rawReply G H (final.reg 1)</code></pre></details>
  </section>
- <section id="interfaces"><h2><small>06</small>The eight audited theorems</h2>
- <p>The first four statements describe the graph program and its cost. The last four expose operations on explicit group actions and vectors. Each declaration below links to its exact statement in the source tree.</p>
+ <section id="interfaces"><h2><small>06</small>The eight graph interfaces</h2>
+ <p>These statements retain the explicit <code>GI.CFSG</code> parameter. The first four statements describe the graph program and its cost. The last four expose operations on explicit group actions and vectors. Each declaration below links to its exact statement in the source tree.</p>
  <div class="theorems"><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30"><code>GI.log_squared_full_joint_of_cfsg</code> ↗</a><p>One program for every promised degree bound and the actual maximum degree.</p></div>
 <div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L47"><code>GI.log_squared_recount_of_cfsg</code> ↗</a><p>The original and recomputed costs, with the same program and constants.</p></div>
 <div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L59"><code>GI.log_squared_ranges_of_cfsg</code> ↗</a><p>The public bound and polynomial time when $d\le 2^{O(\sqrt{\log n})}$.</p></div>
@@ -329,7 +355,7 @@ theorem sameRun (f : ℕ) (c : Config) :
 <div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L80"><code>GI.log_squared_all_vectors_of_cfsg</code> ↗</a><p>The complete transporter between two vectors, including zero vectors and empty answers.</p></div>
 </div>
  <h3>How the string algorithm enters the proof</h3>
- <p>The proof uses the short-string algorithm of Hajiaghayi and JafariRaviz. Its Lean implementation imports finite group results from AxiomMath through <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L7-L24">the external library</a>. That library uses the classification statement in Tau Ceti. The graph theorem separately takes <code>GI.CFSG</code> as an argument. The audit checks the resulting conditional theorem.</p>
+ <p>The short-string algorithm of Hajiaghayi and JafariRaviz also uses AxiomMath’s theorem through its <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L37-L39">own Lean interface</a>. The graph theorem obtains its proof of <code>GI.CFSG</code> independently through the <a href="#classification">family comparisons above</a>.</p>
  <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.strings_iff</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringInterface.lean#L17-L18">Integration/LogSquared/StringInterface.lean · 17–18 ↗</a></div><p class="source-note">This file matches the local specification to the theorem in the external library. The proof by Iff.rfl shows that the two statements reduce to the same proposition for each program and exponent.</p><pre tabindex="0"><code>public theorem strings_iff (P : Lang.Program) (f : ℕ) :
     Strings P f ↔ Degree.StringSolver P f := Iff.rfl</code></pre></details>
  <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.provider</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringProvider.lean#L18-L19">Integration/LogSquared/StringProvider.lean · 18–19 ↗</a></div><p class="source-note">This file applies the external theorem through that equivalence. It obtains a program and an exponent satisfying the local specification, so the graph theorem needs no extra hypothesis about string isomorphism.</p><pre tabindex="0"><code>public theorem provider : ∃ (P : Lang.Program) (f : ℕ), Strings P f :=
@@ -369,17 +395,18 @@ def Uniform : Prop := ∃ (p : RAM.Program) (a b : ℕ), Bound p a b</code></pre
  <p class="caption">These interfaces support the <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/">excluded topological minor paper</a>. The audit here concerns the exported Lean statements listed above.</p>
  </section>
  <section id="build"><h2><small>07</small>What the build checked</h2>
- <p>The build compiled <strong>22,915 modules from source</strong> using Lean 4.36.0. It checked each module’s actual imports against the source declarations, then matched the module names to the log and to both sets of generated files.</p>
+ <p>Lean 4.36.0 compiled <strong>22,915 modules</strong> for the graph proof. A separate run checked the recorded graph build and compiled <strong>37 additional modules</strong> from source. It reused the graph build’s products and verified that they were unchanged.</p>
  <table><thead><tr><th>Source or input</th><th>Treatment</th><th>Modules</th></tr></thead><tbody>
  <tr><td>Project and global audit</td><td>Compiled from source</td><td>17,794</td></tr>
  <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/README.md">External libraries</a></td><td>Compiled from source</td><td>5,121</td></tr>
+ <tr><td>Classification and application</td><td>Separate source build</td><td>37</td></tr>
  <tr><td>Mathlib</td><td>Pinned cache</td><td>8,713</td></tr>
  <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/README.md">AxiomMath · CFSG</a></td><td>Supplied input</td><td>48,958</td></tr>
  <tr><td>Certificates</td><td>Supplied input</td><td>11,824</td></tr>
  </tbody></table>
- <p>Only the first two rows contribute to the source count. All eight prerequisites of Mathlib were built locally. The build checked the joint SHA-256 of the supplied input files. The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Imports.md">166 direct interfaces</a> are available for inspection. The classification remains an explicit assumption.</p>
- <p>The global audit collected the transitive axioms of all eight theorems. Each uses only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The complete compiler log includes warnings from two external libraries. The build exited with status 0.</p>
- <details class="source"><summary><span>Read the axiom reports and final status</span></summary><pre tabindex="0"><code>GI.log_squared_full_joint_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+ <p><strong>Trust in external files.</strong> The first two rows form the original source build, including all eight Mathlib prerequisites. The Mathlib cache and the supplied CFSG and Certificates files are precompiled inputs. SHA-256 checks identify the recorded files. They cannot establish how the binaries were produced. The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Imports.md">166 directly imported interfaces</a> are provided for inspection.</p>
+ <p>The graph audit checks eight theorems. The supplemental audit checks seven theorems and their required direct proof dependencies, including the call to AxiomMath. Lean’s transitive axiom reports list only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. These reports use imported metadata and do not replay all upstream proofs from source.</p>
+ <details class="source"><summary>GI.log · Graph theorem and global audit</summary><pre tabindex="0"><code>GI.log_squared_full_joint_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
 GI.log_squared_recount_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
 GI.log_squared_ranges_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
 GI.log_squared_explicit_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
@@ -390,7 +417,25 @@ GI.Verification.GlobalAudit.checked depends on axioms [propext, Classical.choice
 Global axiom audit passed for 8 theorems.
 2026-12-25T02:05:28+00:00 [22915/22915] OK Verification.GlobalAudit (2.53s)
 2026-12-25T02:05:32+00:00 Exit code: 0 elapsed seconds: 8071.3</code></pre></details>
- <div class="doclinks"><a href="Lean/Build.log">Full build log ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">Verification guide ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean">Global audit ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/guard">Build driver ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Inputs.md">AxiomMath input inventory ↗</a></div>
+ <details class="source"><summary><span>CFSG.log · Proof dependencies and axiom reports</span></summary><pre tabindex="0"><code>GI.Equivalence.catalog depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.exceptional depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.listed_of_catalog depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Equivalence.of_classification depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.axiomMath -&gt; CFSG.Certified.classification_finite_simple_groups
+GI.Equivalence.axiomMath depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.classification -&gt; GI.Equivalence.of_classification
+Proof dependency GI.Equivalence.classification -&gt; GI.Equivalence.axiomMath
+GI.Equivalence.classification depends on axioms [propext, Classical.choice, Quot.sound]
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.Equivalence.classification
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.log_squared_full_joint_of_cfsg
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.Verification.GlobalAudit.literal_iff
+Proof dependency GI.Equivalence.graph_isomorphism -&gt; GI.LogSquared.Recount.squared
+GI.Equivalence.graph_isomorphism depends on axioms [propext, Classical.choice, Quot.sound]
+Classification and graph audit passed for 7 theorems.
+2026-12-25T03:57:00+00:00 [37/37] OK Equivalence.Audit (7.53s)
+2026-12-25T03:57:18+00:00 All supplemental sources, products, proof dependencies and axioms verified.
+2026-12-25T03:57:18+00:00 Exit code: 0 elapsed seconds: 281.8</code></pre></details>
+ <div class="doclinks"><a href="Lean/GI.log">GI.log ↗</a><a href="Lean/CFSG.log">CFSG.log ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">Verification guide ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean">Global audit ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Audit.lean">Classification audit ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/guard">Build driver ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Inputs.md">AxiomMath input inventory ↗</a></div>
  </section>
  </article>
 </main>

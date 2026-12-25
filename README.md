@@ -45,9 +45,12 @@ The [proof outline](Pseudo-Proofs/README.md#reading-order) has 70 numbered files
 
 ### Lean verification
 
-**The Lean 4 formalization of [Theorem 1](Paper/main.pdf#page=13) is complete under [the classification of finite simple groups](Lean/GITheory/FPT/Classification.lean#L24).** One deterministic bit RAM program works for every valid pair of adjacency lists. The [theorem](Lean/Integration/LogSquared/Main.lean#L30) covers the running time, the decision, an isomorphism when one exists, and both generating sets on either answer.
+The Lean 4 verification of [Theorem 1](Paper/main.pdf#page=13) has two parts.
 
-The [computation model and theorem interfaces](https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html) show how the words are encoded and how each bit operation is charged. The [global audit](Lean/Verification/GlobalAudit.lean) checks the expanded statement and a second count of the same execution. The [verification guide](Lean/README.md) explains the external inputs and how to check the [build record](Lean/Build.log).
+1. **Graph isomorphism using `GI.CFSG`.** The [graph theorem](Lean/Integration/LogSquared/Main.lean#L30-L43) verifies the time bound and all outputs for every legal adjacency-list encoding of two graphs of the same order. [GI.log](Lean/GI.log)
+2. **Deriving `GI.CFSG` from AxiomMath.** The [Equivalence module](Lean/Equivalence/Classification.lean#L19-L24) derives the exact classification hypothesis from [AxiomMath/CFSG](https://github.com/AxiomMath/CFSG). It supplies that proof to obtain the [final theorem](Lean/Equivalence/Main.lean#L25-L34). [CFSG.log](Lean/CFSG.log)
+
+The [verification page](https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html) explains the computation model, the independent bit count and the group models. The [verification guide](Lean/README.md) describes how to reproduce both checks and identifies the precompiled Mathlib and AxiomMath inputs.
 
 Questions and corrections are welcome at [ye481@purdue.edu](mailto:ye481@purdue.edu) (Xuda Ye).
 
@@ -92,8 +95,11 @@ $$
 
 ### Lean 形式化验证
 
-**在[有限单群分类定理](Lean/GITheory/FPT/Classification.lean#L24)的前提下，[定理 1](Paper/main.pdf#page=13) 的 Lean 4 形式化已完成。** [主定理](Lean/Integration/LogSquared/Main.lean#L30)给出同一个确定性比特 RAM 程序，适用于任意合法的邻接表输入。它验证了时间上界、同构判定和同构映射的构造。即使两图不同构，程序也会给出两个完整自同构群各自的生成集。
+[定理 1](Paper/main.pdf#page=13) 的 Lean 4 验证分为两部分。
 
-[计算模型与定理接口](https://xuda-ye-math.github.io/Graph-Isomorphism/verification-zh.html)展示输入输出编码和每项操作的计费方式。[全局审计](Lean/Verification/GlobalAudit.lean)展开定理陈述，并对同一次执行独立复算开销。[验证指南](Lean/README.md)说明了所需外部输入和[编译记录](Lean/Build.log)的核对方法。
+1. **使用 `GI.CFSG` 证明图同构定理。** [图同构证明](Lean/Integration/LogSquared/Main.lean#L30-L43)验证了任意两张同阶图在合法邻接表编码下的运行时间上界和全部输出。[GI.log](Lean/GI.log)
+2. **从 AxiomMath 的分类定理推出 `GI.CFSG`。** [Equivalence 模块](Lean/Equivalence/Classification.lean#L19-L24)从 [AxiomMath/CFSG](https://github.com/AxiomMath/CFSG) 的定理推导出第一部分所需的分类前提，代入后得到[最终定理](Lean/Equivalence/Main.lean#L25-L34)。[CFSG.log](Lean/CFSG.log)
+
+[验证页面](https://xuda-ye-math.github.io/Graph-Isomorphism/verification-zh.html)说明了计算模型、独立的比特开销复算及各族群模型的对应关系。[验证指南](Lean/README.md)列出了两次复验的步骤和使用的 Mathlib 与 AxiomMath 预编译输入。
 
 如果您对本项目感兴趣或有修正建议，请联系 Xuda Ye（[ye481@purdue.edu](mailto:ye481@purdue.edu)）。

@@ -7,9 +7,9 @@ The [AxiomMath project](https://cfsg.axiommath.ai/) credits Dean Cureton, Vasily
 
 [Direct import map](Imports.md) · [Supplied input inventory](Inputs.md) · [License](LICENSE) · [Checksums](UPSTREAM.sha256)
 
-This directory preserves 159 CFSG modules and 7 certificate modules imported directly by 68 files in the source build. They are the original upstream files, with their theorem statements and proofs intact. Their further imports belong to the supplied input. The local package declares no compilation target for them.
+This directory preserves 159 CFSG modules and 7 certificate modules imported directly by 68 files in the graph build. Two modules in the supplemental build use interfaces already in that set. These are the original upstream files, with their theorem statements and proofs intact. Their further imports belong to the supplied input. The local package declares no compilation target for them.
 
-The [GI classification premise](../../GITheory/FPT/Classification.lean) asks whether every finite simple group belongs to one of the stated families. The [global theorem](../../Verification/GlobalAudit.lean) takes this proposition as an explicit hypothesis.
+The [graph theorem](../../Integration/LogSquared/Main.lean#L30) takes [`GI.CFSG`](../../GITheory/FPT/Classification.lean#L24) as an explicit hypothesis. [Equivalence.Classification](../../Equivalence/Classification.lean#L19-L24) invokes [AxiomMath’s certified theorem](CFSG/Certified/Classification.lean#L4615-L4617) and uses the [family comparisons](../../Equivalence/Families.lean#L67-L68) to prove that exact hypothesis. [Equivalence.Main](../../Equivalence/Main.lean#L25-L34) applies the graph theorem to this proof.
 
 The [external solver](../GraphIsomorphismLog2/Workspace/Cited/Facts.lean) also imports results from [AxiomMath/CFSG](https://github.com/AxiomMath/CFSG/tree/b78a4e29973b8eaa19bd9f951f597338d80ff356). This build accepts two supplied namespaces, CFSG (48,958 modules) and Certificates (11,824 modules). It does not recompile them or count them as locally proved. Their joint SHA-256 inventory is `dbe98ac18bfe3dc2e9dca842316bd5171132b6702659ddd7004f639af1f57cd1`.
 

@@ -95,7 +95,8 @@ window.MathJax = {
 
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean 4 verification complete <a href="verification.html">Computation model and theorem interfaces →</a></h2>
-  <p>Assuming the classification of finite simple groups (CFSG), Lean verifies <a href="Paper/main.pdf#page=302">all of Theorem 1</a>, including the $d^{O(\log d)}n^{O(1)}$ bit bound, the decision and an isomorphism whenever one exists. <strong>Even on a negative answer, the program returns both generating sets.</strong></p>
+  <p><strong><a href="verification.html#theorem">1. Graph isomorphism.</a></strong> Assuming <code>GI.CFSG</code>, Lean verifies the running time and all outputs of <a href="Paper/main.pdf#page=13">Theorem 1</a> for every legal input.</p>
+  <p><strong><a href="verification.html#classification">2. Classification.</a></strong> A separate Lean module derives <code>GI.CFSG</code> from the classification of finite simple groups proved by <a href="https://github.com/AxiomMath/CFSG">AxiomMath</a>.</p>
 </section>
 
 <section class="recent" aria-labelledby="recent">
@@ -178,17 +179,17 @@ window.MathJax = {
   </a>
   <a class="card" href="verification.html">
     <img src="assets/lean-verification.webp" width="936" height="622" alt="The Lean proof" loading="lazy">
-    <div><strong>The Lean proof</strong><span>Read the classification hypothesis and the exact input and output formats. Step through a bit RAM example and inspect the corresponding Lean definitions.</span></div>
+    <div><strong>The Lean proof</strong><span>Follow the proof from AxiomMath’s classification theorem to the graph algorithm. Step through a bit RAM example and inspect the corresponding Lean definitions.</span></div>
   </a>
 </div>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Poster/poster.tex">Poster source</a> · <a href="#cite">BibTeX</a></p>
 
 <h2 id="lean">Lean verification</h2>
-<p>Lean verifies Theorem 1 under the classification of finite simple groups. The program and the constants $a,b$ are fixed before the graphs are given. The input omits $d$. A single run meets the bound for every valid $d$, including the actual maximum degree of the pair.</p>
+<p>The program and the constants $a,b$ are fixed before the graphs are given. The input omits $d$. A single run meets the bound for every valid $d$, including the actual maximum degree of the pair.</p>
 <p class="eq">\[T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b.\]</p>
 <p>The <a href="verification.html">computation model and theorem interfaces</a> show how the program pays for input, execution and output. A second interpreter counts transitions, data bits and address bits separately. Lean proves that the two interpreters agree on the final state and total cost.</p>
-<p>Lean 4.36.0 compiled 22,915 modules from source. The global audit checked the axioms of eight theorems. The <a href="verification.html#build">build record</a> distinguishes compiled sources, cached Mathlib modules and supplied inputs.</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L33">Global audit</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">Verification guide</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Build.log">Build log</a></p>
+<p>Lean 4.36.0 compiled 22,915 modules for the graph theorem and 37 further modules for the classification proof and its application. The <a href="verification.html#build">verification records</a> distinguish these source builds from the Mathlib cache and the supplied AxiomMath artifacts.</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Main.lean#L25-L34">Final theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Theorem with explicit hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Equivalence/Classification.lean#L19-L24">Proof of GI.CFSG</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">Verification guide</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GI.log">GI.log</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/CFSG.log">CFSG.log</a></p>
 
 <h2 id="cite">Cite</h2>
 <pre>@misc{YeChuLin2026,
