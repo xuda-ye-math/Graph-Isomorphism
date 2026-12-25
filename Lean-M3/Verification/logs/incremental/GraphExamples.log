@@ -1,5 +1,0 @@
-'GI.Verification.GraphExamples.same_colors_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.GraphExamples.repeated_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.GraphExamples.shared_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.graph_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Request.answerCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

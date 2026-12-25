@@ -1,6 +1,0 @@
-'GI.Faithful.Window.Bridge.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Window.Bridge.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Window.Bridge.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.payload_of_structural' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Window.Closed.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Window.Closed.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

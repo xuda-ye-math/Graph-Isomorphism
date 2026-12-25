@@ -1,3 +1,0 @@
-All compile slots are idle. Checking the archive manifest and the current compilation inputs.
-Verifying every generated cache file against the archived bytes.
-PRE-CLEAN PASSED. {'confirmed': '2026-12-17T04:30:01.255919+00:00', 'archive': '/data/backup/Isomorphism/M3/Before-clean-20261217T042651Z', 'source_count': 9788, 'cached_files': 81328, 'bytes': 30654984309}

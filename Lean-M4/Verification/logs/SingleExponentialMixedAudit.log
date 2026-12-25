@@ -1,6 +1,0 @@
-'_private.Verification.SingleExponentialMixedAudit.0.GI.RAM.First.Quartic.Inflation.Affine.Mixed.SingleExponential.Audit.mixedReply' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'_private.Verification.SingleExponentialMixedAudit.0.GI.RAM.First.Quartic.Inflation.Affine.Terminal.SingleExponential.Audit.projected' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

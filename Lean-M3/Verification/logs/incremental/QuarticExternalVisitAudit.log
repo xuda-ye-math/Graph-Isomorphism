@@ -1,6 +1,0 @@
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.small' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.handles' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Cut.answer' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph isomorphism in Lean · Formal verification</title>
+<meta name="description" content="One deterministic bit RAM program, two complete automorphism groups and a degree-sensitive bound.">
+<link rel="icon" type="image/png" href="assets/icon-32.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism/verification-zh.html">
+<link rel="stylesheet" href="assets/page.css?v=20261223">
+<link rel="stylesheet" href="assets/verification.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+<script defer src="assets/verification.js"></script>
+</head>
+<body class="proof">
+<header>
+ <div class="top"><a href="index.html">← Project homepage</a><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean/">Lean sources ↗</a><a class="language" lang="zh-CN" href="verification-zh.html">中文</a></div></div>
+ <div class="mast"><div><span class="over">Lean 4.36.0 · Formal verification</span>
+ <h1>Graph isomorphism in Lean</h1><p>Graph Isomorphism at Bounded Maximum Degree is FPT</p></div>
+ <div class="signature"><a href="Paper/main.pdf#page=302">Formal verification · p. 291 ↗</a><a href="Lean/Build.log">Build log ↗</a></div></div>
+</header>
+<main class="layout">
+ <nav class="contents" aria-label="On this page"><a href="#theorem"><b>01</b>Theorem</a><a href="#classification"><b>02</b>Hypothesis</a><a href="#words"><b>03</b>Input and output</a><a href="#machine"><b>04</b>Bit RAM</a><a href="#cost"><b>05</b>Cost accounting</a><a href="#interfaces"><b>06</b>Interfaces</a><a href="#build"><b>07</b>Verification</a></nav>
+ <article>
+ <section id="theorem"><h2><small>01</small>What Lean proves</h2>
+ <p>Assume the <a href="#classification">classification of finite simple groups</a>. One deterministic program accepts any two simple undirected graphs of the same order. It decides isomorphism, supplies a witness when one exists and returns <strong>a generating set for each full automorphism group</strong> in both cases.</p>
+ <div class="result"><span class="over">Theorem 1 · Worst-case bit cost</span>
+ <p class="eq">\[T(n,d)\le 2^{a\lceil\log_2(d+2)\rceil^2}(n+2)^b.\]</p>
+ <p>One program and two constants $a,b$ work for every graph pair and every valid degree bound. The input contains only the graphs.</p></div>
+ <p>Here $n$ is the number of vertices in each graph and $d$ bounds both maximum degrees. For $n\ge 2$ and $d\ge 1$ this gives $d^{O(\log d)}n^{O(1)}$. The exact expression also covers empty and edgeless graphs.</p>
+ <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.log_squared_full_joint_of_cfsg</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Integration/LogSquared/Main.lean · 30–43 ↗</a></div><p class="source-note">This file states the final graph isomorphism theorem. The joint theorem chooses one program and two constants before it quantifies over the graphs. Its second clause uses the largest row length of the input itself.</p><pre tabindex="0"><code>public theorem log_squared_full_joint_of_cfsg (h : GI.CFSG) :
+    ∃ (p : RAM.Program) (a b : ℕ),
+      (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : Bits),
+        DegreeBound G d → DegreeBound H d → GraphEncoding G H input →
+        FullAnswers p G H input (LogSquaredBudget a b n d)) ∧
+      (∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Rows n),
+        Presents r G → Presents s H →
+        let w := encodeInput r s
+        let limit := LogSquaredBudget a b n (actualDegree r s)
+        ∃ (c : ℕ) (final : RAM.State) (z : FullReply n),
+          RAM.run limit ⟨[p], RAM.State.initial w⟩ = some (c, final) ∧
+          w.length + c + (final.reg 1).length ≤ limit ∧
+          final.reg 1 = (Codec.fullReply n).put z ∧ FullCorrect G H z) :=
+  (complete h).1</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Expanded theorem · Literal</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L33-L51">Verification/GlobalAudit.lean · 33–51 ↗</a></div><p class="source-note">The global audit expands the graph theorem so that the reader can check its assumptions and conclusions directly. In particular, each equivalence involving subgroup closure requires the generators to reach every automorphism.</p><pre tabindex="0"><code>def Literal (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+    (∀ i, (G.neighborSet i).ncard ≤ d) → (∀ i, (H.neighborSet i).ncard ≤ d) →
+    (∀ i, (r i).Nodup ∧ ∀ j, j ∈ r i ↔ G.Adj i j) →
+    (∀ i, (s i).Nodup ∧ ∀ j, j ∈ s i ↔ H.Adj i j) →
+    let w := encodeInput r s
+    let L := 2 ^ (a * (Nat.clog 2 (d+2))^2) * (n+2)^b
+    ∃ (c : ℕ) (t : RAM.State) (z : FullReply n),
+      RAM.run L ⟨[p], ⟨fun i =&gt; if i = 0 then w else [], fun _ =&gt; false⟩⟩ = some (c,t) ∧
+      w.length + c + (t.reg 1).length ≤ L ∧
+      t.reg 1 = (Codec.fullReply n).put z ∧
+      (z.1 = none ↔ ¬ Nonempty (G ≃g H)) ∧
+      (∀ σ, z.1 = some σ → ∀ i j, G.Adj i j ↔ H.Adj (σ i) (σ j)) ∧
+      z.2.1.length ≤ (n+1)^2 ∧
+      (∀ σ : Equiv.Perm (Fin n), σ ∈ Subgroup.closure {g | g ∈ z.2.1} ↔
+        ∀ i j, G.Adj i j ↔ G.Adj (σ i) (σ j)) ∧
+      z.2.2.length ≤ (n+1)^2 ∧
+      (∀ σ : Equiv.Perm (Fin n), σ ∈ Subgroup.closure {g | g ∈ z.2.2} ↔
+        ∀ i j, H.Adj i j ↔ H.Adj (σ i) (σ j))</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Verification.GlobalAudit.checked</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L92-L98">Verification/GlobalAudit.lean · 92–98 ↗</a></div><p class="source-note">The final check brings three guarantees together for the same program and constants. It checks the expanded statement, a separate count of the machine operations and the exact bits of the reply.</p><pre tabindex="0"><code>public theorem checked (h : Classification) :
+    ∃ (p : RAM.Program) (a b : ℕ),
+      Literal p a b ∧
+      Recount.Recounted p a b ∧
+      Recount.Receipt p (fun n d =&gt; 2^(a*(Nat.clog 2 (d+2))^2)*(n+2)^b) := by
+  obtain ⟨p,a,b,hp,_,count,rc⟩ := log_squared_recount_of_cfsg (classification_iff.mp h)
+  exact ⟨p,a,b,literal_iff.mp hp,count,rc⟩</code></pre></details>
+ </section>
+ <section id="classification"><h2><small>02</small>The classification hypothesis</h2>
+ <p>The only explicit mathematical premise is <code>GI.CFSG</code>. For every finite simple group, it asks for an isomorphism to at least one group in the following families. This is the covering direction of classification. The alternatives may overlap.</p>
+ <ul>
+ <li>Cyclic groups of prime order and alternating groups of degree at least five.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Estimate.lean#L22">Classical groups</a> in the projective linear, symplectic, unitary and orthogonal families.</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Suzuki/Root.lean#L59">Suzuki</a> groups, the <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Ree/Order.lean#L33">small</a> and <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Wilson/Order.lean#L80">large</a> Ree groups, and the remaining <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Explicit.lean#L27-L40">exceptional families</a>.</li>
+ <li>The 26 sporadic groups given by <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Presentation.lean">Tau Ceti presentations</a>.</li>
+ </ul>
+ <p>The premise supplies no group-order estimate or algorithm. The audit writes out the same families independently and proves equivalence by definitional equality. The proof of the graph theorem takes this hypothesis as an argument.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.CFSG</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24-L31">GITheory/FPT/Classification.lean · 24–31 ↗</a></div><p class="source-note">This file states the classification hypothesis used throughout the proof. For an arbitrary finite simple group, the disjunction lists the possible isomorphism types. No running time or algorithm appears in the premise.</p><pre tabindex="0"><code>def CFSG : Prop :=
+  ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
+    (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n : ℕ, 5 ≤ n ∧ Nonempty (T ≃* alternatingGroup (Fin n))) ∨
+    ClassicalFamily T ∨
+    SuzukiFamily.{0,0} T ∨ SmallRee.{0,0} T ∨ LargeRee.{0,0} T ∨
+    SplitExceptional.{0,0} T ∨ DiagramExceptional.{0,0} T ∨
+    (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Classification ↔ GI.CFSG</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L23-L31">Verification/GlobalAudit.lean · 23–31 ↗</a></div><p class="source-note">The audit writes the classification statement out again. The one-line proof by Iff.rfl checks that this version agrees by definition with the hypothesis of the main theorem.</p><pre tabindex="0"><code>def Classification : Prop :=
+  ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
+    (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n : ℕ, 5 ≤ n ∧ Nonempty (T ≃* alternatingGroup (Fin n))) ∨
+    ClassicalFamily T ∨ SuzukiFamily.{0,0} T ∨ SmallRee.{0,0} T ∨ LargeRee.{0,0} T ∨
+    SplitExceptional.{0,0} T ∨ DiagramExceptional.{0,0} T ∨
+    (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))
+
+theorem classification_iff : Classification ↔ GI.CFSG := Iff.rfl</code></pre></details>
+ </section>
+ <section id="words"><h2><small>03</small>From two graphs to one answer word</h2>
+ <p>The vertices are numbered from $0$ to $n-1$. Each row lists all neighbors once, in any order. The largest row length across both tables gives the actual degree. The theorem covers every valid ordering, including disconnected graphs. It makes no promise about malformed words.</p>
+ <div class="example-panel" id="graphs">
+ <div class="controls"><strong>Two inputs on four vertices</strong><div role="group" aria-label="Choose a pair">
+ <button type="button" data-case="yes" aria-pressed="true">Isomorphic</button><button type="button" data-case="no" aria-pressed="false">Nonisomorphic</button></div></div>
+ <div id="drawings"></div>
+ <div class="case-answer" aria-live="polite"><p id="answer"></p><p id="groups"></p></div>
+ <details class="bits"><summary>Inspect the input and output bits</summary><div id="binary"></div></details>
+ <p class="caption">These examples exhibit valid replies. The theorem permits any correct witness and generating lists within the size bound.</p>
+ </div>
+ <h3>The input word</h3>
+ <p>Write $U(k)=1^k0$. A list starts with its length encoded by $U$. Each vertex $i$ is written as $U(i+1)$. The input begins with $U(n)$, followed by two adjacency tables. Each table again starts with $U(n)$ and contains $n$ rows. For example, the row $[0,2]$ is <code>110 10 1110</code>. Spaces only mark field boundaries.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Presents</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Encoding.lean#L21-L22">GIModel/Encoding.lean · 21–22 ↗</a></div><p class="source-note">This file relates an abstract simple graph to its adjacency lists. In each row, Nodup excludes repeated labels and the equivalence requires exactly the neighbors of that vertex.</p><pre tabindex="0"><code>def Presents (r : Rows n) (G : SimpleGraph (Fin n)) : Prop :=
+  ∀ i, (r i).Nodup ∧ ∀ j, j ∈ r i ↔ G.Adj i j</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>field · labels · rows · wire</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/Enumeration/Evaluator.lean#L23-L32">Isomorphism/Enumeration/Evaluator.lean · 23–32 ↗</a></div><p class="source-note">The evaluator spells out the input one field at a time. Following field, labels, rows and wire in order gives the bit string for a number, a row, a table and finally the entire pair of graphs.</p><pre tabindex="0"><code>def field (n : ℕ) : List Bool := List.replicate n true ++ [false]
+
+def labels {n : ℕ} (l : List (Fin n)) : List Bool :=
+  field l.length ++ l.flatMap fun i =&gt; field (i.val + 1)
+
+def rows {n : ℕ} (r : Fin n → List (Fin n)) : List Bool :=
+  field n ++ (List.ofFn r).flatMap labels
+
+def wire {n : ℕ} (r s : Fin n → List (Fin n)) : List Bool :=
+  field n ++ (rows r ++ rows s)</code></pre></details>
+ <h3>The output word</h3>
+ <p>The first bit says whether an isomorphism exists. A one is followed by the list of images of the vertices under one such permutation. A zero omits that field. Both branches then give two lists of permutations, first for $G$ and then for $H$. Each permutation is itself a length-prefixed list of $n$ images.</p>
+ <p>Each list has at most $(n+1)^2$ entries. For each graph $X$ the list $S_X$ must satisfy $\langle S_X\rangle=\mathrm{Aut}(X)$. The reverse inclusion is essential. Every automorphism must be a product of the listed permutations and their inverses.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>FullReply · GeneratesAut · FullCorrect · FullAnswers</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/FullReply.lean#L17-L38">GIModel/FullReply.lean · 17–38 ↗</a></div><p class="source-note">This file specifies what constitutes a complete answer. Only the witness is optional. Both generator lists must satisfy the length and subgroup conditions, and the program must write their encoding within the budget.</p><pre tabindex="0"><code>abbrev FullReply (n : ℕ) :=
+  Option (Equiv.Perm (Fin n)) ×
+    List (Equiv.Perm (Fin n)) × List (Equiv.Perm (Fin n))
+
+def Codec.fullReply (n : ℕ) : Codec (FullReply n) :=
+  (Codec.answer n).pair
+    ((Codec.permutation n).list.pair (Codec.permutation n).list)
+
+def GeneratesAut {n : ℕ} (G : SimpleGraph (Fin n))
+    (l : List (Equiv.Perm (Fin n))) : Prop :=
+  l.length ≤ (n + 1)^2 ∧
+    ∀ σ : Equiv.Perm (Fin n),
+      σ ∈ Subgroup.closure {g | g ∈ l} ↔
+        ∀ i j, G.Adj i j ↔ G.Adj (σ i) (σ j)
+
+def FullCorrect {n : ℕ} (G H : SimpleGraph (Fin n)) (z : FullReply n) : Prop :=
+  Correct G H z.1 ∧ GeneratesAut G z.2.1 ∧ GeneratesAut H z.2.2
+
+def FullAnswers {n : ℕ} (p : RAM.Program) (G H : SimpleGraph (Fin n))
+    (input : Bits) (limit : ℕ) : Prop :=
+  ∃ z : FullReply n, FullCorrect G H z ∧
+    RAM.RunsIn p input ((Codec.fullReply n).put z) limit</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>generators · rawGroup · rawReply</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Words.lean#L20-L33">Isomorphism/LogSquared/Words.lean · 20–33 ↗</a></div><p class="source-note">This file describes the answer directly as bits. The two branches of rawReply show precisely where the witness appears and why both lists of generators remain present after a negative decision.</p><pre tabindex="0"><code>def generators (l : List (Equiv.Perm (Fin n))) : Bits :=
+  field l.length ++ l.flatMap fun (p : Equiv.Perm (Fin n)) =&gt; labels (List.ofFn p)
+
+def rawGroup (G : SimpleGraph (Fin n)) (l : List (Equiv.Perm (Fin n))) : Prop :=
+  l.length ≤ (n+1)^2 ∧ ∀ p : Equiv.Perm (Fin n),
+    p ∈ Subgroup.closure {a | a ∈ l} ↔ ∀ i j, G.Adj i j ↔ G.Adj (p i) (p j)
+
+def rawReply (G H : SimpleGraph (Fin n)) (w : Bits) : Prop :=
+  ∃ l r, rawGroup G l ∧ rawGroup H r ∧
+    ((w = false :: (generators l ++ generators r) ∧
+      ∀ p : Equiv.Perm (Fin n), ¬ (∀ i j, G.Adj i j ↔ H.Adj (p i) (p j))) ∨
+    ∃ p : Equiv.Perm (Fin n),
+      w = true :: (labels (List.ofFn p) ++ (generators l ++ generators r)) ∧
+      ∀ i j, G.Adj i j ↔ H.Adj (p i) (p j))</code></pre></details>
+ </section>
+ <section id="machine"><h2><small>04</small>The deterministic bit RAM</h2>
+ <p>A program is a finite syntax tree. Register indices are constants in the program. Each register holds a stack of bits, with the first bit on top. Register 0 starts with the complete input word, all other registers start empty, and memory initially contains zero at every finite bit-string address. On termination register 1 holds the entire reply.</p>
+ <table><thead><tr><th>Instruction</th><th>One transition</th><th>Cost</th></tr></thead><tbody>
+ <tr><td><code>skip</code> · <code>seq</code></td><td>Advance to the next command or expand a sequence.</td><td>$1$</td></tr>
+ <tr><td><code>branch</code> · <code>loop</code></td><td>Test emptiness, nonemptiness or the top bit. Each loop test counts.</td><td>$1$</td></tr>
+ <tr><td><code>push</code> · <code>pop</code></td><td>Push a fixed bit or remove the first bit. Popping an empty stack leaves it empty.</td><td>$1$</td></tr>
+ <tr><td><code>load</code></td><td>At the address in the first register operand, read one bit and push it onto the destination stack.</td><td>$k+2$</td></tr>
+ <tr><td><code>store</code></td><td>At that address, write the source top bit. An empty stack supplies zero.</td><td>$k+2$</td></tr>
+ </tbody></table>
+ <p>Here $k$ is the address length immediately before the access. Each access costs one control step, one data bit and all $k$ address bits. The evaluator uses a fuel limit to bound the number of transitions it simulates. The program cannot read that limit. If fuel runs out with commands pending, the evaluator returns no result.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>State · State.initial</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L23-L28">GIModel/Program.lean · 23–28 ↗</a></div><p class="source-note">The machine definition separates registers, which hold bit strings, from memory, which holds a single bit at each address. The initial state places the complete input in register 0.</p><pre tabindex="0"><code>structure State where
+  reg : Nat → Bits
+  mem : Bits → Bool
+
+def State.initial (input : Bits) : State :=
+  ⟨fun i =&gt; if i = 0 then input else [], fun _ =&gt; false⟩</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Test · Op · Op.apply · Op.cost</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L45-L70">GIModel/Program.lean · 45–70 ↗</a></div><p class="source-note">The instruction definitions specify the effect and charge of each primitive operation. For a load or store, the cost uses the length of the address register before the instruction changes the state.</p><pre tabindex="0"><code>inductive Test
+  | empty (i : Nat)
+  | nonempty (i : Nat)
+  | top (i : Nat)
+
+def Test.eval (s : State) : Test → Bool
+  | .empty i =&gt; (s.reg i).isEmpty
+  | .nonempty i =&gt; !(s.reg i).isEmpty
+  | .top i =&gt; (s.reg i).headD false
+
+inductive Op
+  | push (i : Nat) (b : Bool)
+  | pop (i : Nat)
+  | load (addr dst : Nat)
+  | store (addr src : Nat)
+
+def Op.apply (s : State) : Op → State
+  | .push i b =&gt; s.set i (b :: s.reg i)
+  | .pop i =&gt; s.set i (s.reg i).tail
+  | .load a i =&gt; s.set i (s.mem (s.reg a) :: s.reg i)
+  | .store a i =&gt;
+    { s with mem := fun w =&gt; if w = s.reg a then (s.reg i).headD false else s.mem w }
+
+def Op.cost (s : State) : Op → Nat
+  | .push .. | .pop .. =&gt; 1
+  | .load a _ | .store a _ =&gt; (s.reg a).length + 2</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Program · Config · step</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L75-L93">GIModel/Program.lean · 75–93 ↗</a></div><p class="source-note">This part of the machine file gives the control rules. One transition takes the next instruction from the pending list and returns both its cost and the next configuration. A loop queues its own test again after its body.</p><pre tabindex="0"><code>inductive Program
+  | skip
+  | op (action : Op)
+  | seq (first second : Program)
+  | branch (test : Test) (yes no : Program)
+  | loop (test : Test) (body : Program)
+
+/-- The pending commands are control information. A loop reuses its code. -/
+structure Config where
+  todo : List Program
+  state : State
+
+def step (p : Program) (k : List Program) (s : State) : Nat × Config :=
+  match p with
+  | .skip =&gt; (1, ⟨k, s⟩)
+  | .op a =&gt; (a.cost s, ⟨k, a.apply s⟩)
+  | .seq p q =&gt; (1, ⟨p :: q :: k, s⟩)
+  | .branch t y n =&gt; (1, ⟨(if t.eval s then y else n) :: k, s⟩)
+  | .loop t b =&gt; (1, ⟨if t.eval s then b :: .loop t b :: k else k, s⟩)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.RAM.run</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L101-L106">GIModel/Program.lean · 101–106 ↗</a></div><p class="source-note">The evaluator iterates the transition rule and adds the individual charges. It checks for an empty instruction list before checking fuel, so a computation that halts on the last allowed step succeeds.</p><pre tabindex="0"><code>def run : Nat → Config → Option (Nat × State)
+  | _, ⟨[], s⟩ =&gt; some (0, s)
+  | 0, ⟨_ :: _, _⟩ =&gt; none
+  | fuel + 1, ⟨p :: k, s⟩ =&gt;
+    let (c, next) := step p k s
+    (run fuel next).map fun r =&gt; (c + r.1, r.2)</code></pre></details>
+ </section>
+ <section id="cost"><h2><small>05</small>Where every bit is charged</h2>
+ <p>For the input $w$ and output $y$, the execution counters are added to both word lengths. Each memory access contributes to three counters, once for the transition, once for its data bit and once for the length of the address.</p>
+ <div class="formula">\[ |w|+N_{\rm steps}+N_{\rm read}+N_{\rm write}+B_{\rm addr}+|y| \]</div>
+ <div class="demo" id="trace">
+ <h3>A five-step program</h3>
+ <p>Take the input word itself as an address. Push one into register 2, store it at that address, then load the bit into register 1. The two sequence nodes also cost one step each. This small program illustrates the machine rules.</p>
+ <div class="slider"><label for="width">Address length <output for="width" id="width-label">4</output> bits</label><input type="range" min="0" max="16" step="1" value="4" id="width"><code id="addr">1010</code></div>
+ <table class="steps"><thead><tr><th>Step</th><th>Operation</th><th>Charge</th><th>Running cost</th></tr></thead>
+ <tbody id="steps"></tbody></table>
+ <div id="bill" aria-live="polite"></div>
+ <div class="actions"><button id="restart" type="button">Reset</button><button id="forward" type="button">Next step</button><button id="finish" type="button">Run to end</button></div>
+ </div>
+ <p>The second evaluator recomputes the counters directly from each instruction. The proof of <code>sameRun</code> identifies both the final state and the total charge for every program, configuration and fuel value. The graph theorem then checks this count against the same bound with the actual maximum row length.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Counts · record · advance · replay</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Recount.lean#L21-L47">Isomorphism/LogSquared/Recount.lean · 21–47 ↗</a></div><p class="source-note">The second evaluator records transitions, reads, writes and address bits in separate counters. The definition of replay advances the configuration and records charges without calling the original cost function.</p><pre tabindex="0"><code>structure Counts where
+  ticks : ℕ
+  reads : ℕ
+  writes : ℕ
+  addressBits : ℕ
+
+def Counts.total (x : Counts) := x.ticks + x.reads + x.writes + x.addressBits
+
+def record (p : Program) (s : State) (x : Counts) : Counts :=
+  match p with
+  | .op (.load a _) =&gt; ⟨x.ticks + 1, x.reads + 1, x.writes, x.addressBits + (s.reg a).length⟩
+  | .op (.store a _) =&gt; ⟨x.ticks + 1, x.reads, x.writes + 1, x.addressBits + (s.reg a).length⟩
+  | _ =&gt; { x with ticks := x.ticks + 1 }
+
+def advance (p : Program) (k : List Program) (s : State) : Config :=
+  match p with
+  | .skip =&gt; ⟨k, s⟩
+  | .op a =&gt; ⟨k, a.apply s⟩
+  | .seq v w =&gt; ⟨v :: w :: k, s⟩
+  | .branch t y n =&gt; ⟨(if t.eval s then y else n) :: k, s⟩
+  | .loop t b =&gt; ⟨if t.eval s then b :: p :: k else k, s⟩
+
+def replay : ℕ → Config → Option (Counts × State)
+  | _, ⟨[], s⟩ =&gt; some (⟨0, 0, 0, 0⟩, s)
+  | 0, ⟨_ :: _, _⟩ =&gt; none
+  | fuel + 1, ⟨p :: k, s⟩ =&gt;
+    (replay fuel (advance p k s)).map fun r =&gt; (record p s r.1, r.2)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>sameCost · sameRun</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Recount.lean#L64-L86">Isomorphism/LogSquared/Recount.lean · 64–86 ↗</a></div><p class="source-note">This file first proves agreement for one transition. Induction on the fuel then shows that replay and run agree on success, final state and total cost for every initial configuration.</p><pre tabindex="0"><code>theorem sameCost (p : Program) (k : List Program) (s : State) (x : Counts) :
+    (record p s x).total = (step p k s).1 + x.total := by
+  cases p with
+  | op o =&gt; cases o &lt;;&gt; simp only [record, step, Counts.total, Op.cost] &lt;;&gt; omega
+  | _ =&gt; simp only [record, step, Counts.total]; omega
+
+theorem sameRun (f : ℕ) (c : Config) :
+    (replay f c).map (fun r =&gt; (r.1.total, r.2)) = run f c := by
+  induction f generalizing c with
+  | zero =&gt; rcases c with ⟨_ | _, _⟩ &lt;;&gt; rfl
+  | succ f ih =&gt;
+    rcases c with ⟨_ | ⟨p,k⟩,s⟩
+    · rfl
+    rw [replay, run, sameNext]
+    have price := sameCost p k s
+    cases he : step p k s with
+    | mk cost cfg =&gt;
+      rw [he] at price
+      dsimp only
+      rw [← ih]
+      cases replay f cfg with
+      | none =&gt; rfl
+      | some r =&gt; simp only [Option.map_some, price]</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.LogSquared.Recount.Receipt</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Receipt.lean#L15-L24">Isomorphism/LogSquared/Receipt.lean · 15–24 ↗</a></div><p class="source-note">This file applies the independent count to graph inputs. Its last two lines charge both word lengths and require the contents of register 1 to satisfy the bit-level answer specification.</p><pre tabindex="0"><code>def Receipt (p : Program) (bound : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+    (∀ i, (r i).Nodup ∧ ∀ j, j ∈ r i ↔ G.Adj i j) →
+    (∀ i, (s i).Nodup ∧ ∀ j, j ∈ s i ↔ H.Adj i j) →
+    let w := wire r s
+    let d := max (Finset.univ.sup fun i =&gt; (r i).length) (Finset.univ.sup fun i =&gt; (s i).length)
+    ∃ x final, replay (bound n d) ⟨[p], ⟨fun i =&gt; if i = 0 then w else [],fun _ =&gt; false⟩⟩ =
+        some (x, final) ∧
+      w.length + x.ticks + x.reads + x.writes + x.addressBits + (final.reg 1).length ≤ bound n d ∧
+      rawReply G H (final.reg 1)</code></pre></details>
+ </section>
+ <section id="interfaces"><h2><small>06</small>The eight audited theorems</h2>
+ <p>The first four statements describe the graph program and its cost. The last four expose operations on explicit group actions and vectors. Each declaration below links to its exact statement in the source tree.</p>
+ <div class="theorems"><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30"><code>GI.log_squared_full_joint_of_cfsg</code> ↗</a><p>One program for every promised degree bound and the actual maximum degree.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L47"><code>GI.log_squared_recount_of_cfsg</code> ↗</a><p>The original and recomputed costs, with the same program and constants.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L59"><code>GI.log_squared_ranges_of_cfsg</code> ↗</a><p>The public bound and polynomial time when $d\le 2^{O(\sqrt{\log n})}$.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L92"><code>GI.Verification.GlobalAudit.checked</code> ↗</a><p>The expanded classification and graph statement, together with both accounts.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L70"><code>GI.log_squared_explicit_of_cfsg</code> ↗</a><p>Coset intersection, compatible tables and string transport on a presented quotient.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L57"><code>GI.log_squared_services_of_cfsg</code> ↗</a><p>The explicit program together with the leaf operations for each fixed slot exponent.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L74"><code>GI.log_squared_vectors_of_cfsg</code> ↗</a><p>Vector transport under the composition and slot hypotheses in the request.</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L80"><code>GI.log_squared_all_vectors_of_cfsg</code> ↗</a><p>The complete transporter between two vectors, including zero vectors and empty answers.</p></div>
+</div>
+ <h3>How the string algorithm enters the proof</h3>
+ <p>The proof uses the short-string algorithm of Hajiaghayi and JafariRaviz. Its Lean implementation imports finite group results from AxiomMath through <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L7-L24">the external library</a>. That library uses the classification statement in Tau Ceti. The graph theorem separately takes <code>GI.CFSG</code> as an argument. The audit checks the resulting conditional theorem.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.strings_iff</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringInterface.lean#L17-L18">Integration/LogSquared/StringInterface.lean · 17–18 ↗</a></div><p class="source-note">This file matches the local specification to the theorem in the external library. The proof by Iff.rfl shows that the two statements reduce to the same proposition for each program and exponent.</p><pre tabindex="0"><code>public theorem strings_iff (P : Lang.Program) (f : ℕ) :
+    Strings P f ↔ Degree.StringSolver P f := Iff.rfl</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.provider</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringProvider.lean#L18-L19">Integration/LogSquared/StringProvider.lean · 18–19 ↗</a></div><p class="source-note">This file applies the external theorem through that equivalence. It obtains a program and an exponent satisfying the local specification, so the graph theorem needs no extra hypothesis about string isomorphism.</p><pre tabindex="0"><code>public theorem provider : ∃ (P : Lang.Program) (f : ℕ), Strings P f :=
+  ⟨_, _, (strings_iff _ _).mpr Degree.stringSolver_final⟩</code></pre></details>
+ <h3>What a downstream proof may assume</h3>
+ <p>For explicit actions only the quotient must meet the composition-factor bound. For $t\ge 5$ the size is $N=\max(16,t,v,m,B)$, where the cover acts on $v$ points, the request has $m$ rows and its complete bit string has length $B$. One program handles all three request types in $2^{O(\log^2(t+2))}N^{O(1)}$ time. The answer describes the full preimage on the cover. The vector programs are quantified separately for each fixed slot exponent $k$.</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Explicit.size · Bound · Uniform</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIReduce/LogSquared/Explicit/Program.lean#L51-L61">GIReduce/LogSquared/Explicit/Program.lean · 51–61 ↗</a></div><p class="source-note">The explicit-action interface defines the size parameter and the three-task guarantee. The order of quantifiers in Uniform and Bound makes the program and its exponents independent of the request.</p><pre tabindex="0"><code>def size (t : ℕ) (c : Cover (Fin v)) (q : Request c) : ℕ :=
+  max 16 (max t (max v (max q.rows (input t c q).length)))
+
+/-- GI Corollary 24.12. Only the quotient has the composition bound.
+The same RAM program and exponents serve all three tags. -/
+def Bound (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ (t v : ℕ) (c : Cover (Fin v)) (q : Request c), 5 ≤ t → GammaHat t c.denote →
+    ∃ r : Reply c, Complete c q.solutions r ∧
+      RAM.RunsIn p (input t c q) (output c r) (LogSquaredBudget a b (size t c q) t)
+
+def Uniform : Prop := ∃ (p : RAM.Program) (a b : ℕ), Bound p a b</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>LeafPlay.Programs</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/LeafRAM/Programs.lean#L58-L66">Isomorphism/LogSquared/LeafRAM/Programs.lean · 58–66 ↗</a></div><p class="source-note">The leaf algorithms share a coordinate system. This record collects the programs for constructing labels and projections, sampling powers and transporting data, together with the guarantee that the coordinates distinguish the points.</p><pre tabindex="0"><code>structure Programs (k : ℕ) : Prop where
+  labels : Executes (fun x : Leaf k =&gt; x.d) Leaf.body
+    (fun x =&gt; layout (x.chart main c pol))
+  projections : Executes (fun r : Projection k =&gt; r.x.d)
+    (Projection.packet main c pol) (Projection.output main c pol)
+  separates : ∀ x : Leaf k, Function.Injective (coordinates (x.chart main c pol))
+  powers : Executes (fun r : Sample k =&gt; r.x.d) Sample.packet (Sample.output main c pol)
+  transport : Executes (fun r : Arrow k main c pol =&gt; r.x.d) Arrow.packet Arrow.output
+  lines : LineBound main c pol k</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>VectorTransport</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/LeafRAM/Transport.lean#L47-L50">Isomorphism/LogSquared/LeafRAM/Transport.lean · 47–50 ↗</a></div><p class="source-note">This file packages the vector transport problem as a machine input. For each fixed slot exponent, a single program must produce a valid reply to every admissible request within the stated bit bound.</p><pre tabindex="0"><code>def VectorTransport (k : ℕ) : Prop :=
+  ∃ (p : Program) (a b : ℕ), ∀ t : Ticket k,
+    ∃ z : t.x.N.Raw, t.q.Good z ∧ RunsIn p t.input (Solvable.reply t.x.act z)
+      (LogSquaredBudget a b t.input.length t.x.d)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>AllVectors</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/LeafRAM/AllVectors.lean#L49-L54">Isomorphism/LogSquared/LeafRAM/AllVectors.lean · 49–54 ↗</a></div><p class="source-note">This file states the guarantee for an arbitrary pair of vectors. The set equality requires the answer to describe exactly the group elements carrying the first vector to the second, even when that set is empty.</p><pre tabindex="0"><code>def AllVectors (k : ℕ) : Prop :=
+  ∃ (p : Program) (a b : ℕ), ∀ u : Pair k,
+    ∃ z : u.x.N.Clipped,
+      answers z.data = {g | u.x.N.action.act g u.v = u.w} ∧
+      RunsIn p u.input (Solvable.reply u.x.act z.data)
+        (LogSquaredBudget a b u.input.length u.x.d)</code></pre></details>
+ <p class="caption">These interfaces support the <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/">excluded topological minor paper</a>. The audit here concerns the exported Lean statements listed above.</p>
+ </section>
+ <section id="build"><h2><small>07</small>What the build checked</h2>
+ <p>The build compiled <strong>22,915 modules from source</strong> using Lean 4.36.0. It checked each module’s actual imports against the source declarations, then matched the module names to the log and to both sets of generated files.</p>
+ <table><thead><tr><th>Source or input</th><th>Treatment</th><th>Modules</th></tr></thead><tbody>
+ <tr><td>Project and global audit</td><td>Compiled from source</td><td>17,794</td></tr>
+ <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/README.md">External libraries</a></td><td>Compiled from source</td><td>5,121</td></tr>
+ <tr><td>Mathlib</td><td>Pinned cache</td><td>8,713</td></tr>
+ <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/README.md">AxiomMath · CFSG</a></td><td>Supplied input</td><td>48,958</td></tr>
+ <tr><td>Certificates</td><td>Supplied input</td><td>11,824</td></tr>
+ </tbody></table>
+ <p>Only the first two rows contribute to the source count. All eight prerequisites of Mathlib were built locally. The build checked the joint SHA-256 of the supplied input files. The <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Imports.md">166 direct interfaces</a> are available for inspection. The classification remains an explicit assumption.</p>
+ <p>The global audit collected the transitive axioms of all eight theorems. Each uses only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The complete compiler log includes warnings from two external libraries. The build exited with status 0.</p>
+ <details class="source"><summary><span>Read the axiom reports and final status</span></summary><pre tabindex="0"><code>GI.log_squared_full_joint_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_recount_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_ranges_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_explicit_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_services_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_vectors_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_all_vectors_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Verification.GlobalAudit.checked depends on axioms [propext, Classical.choice, Quot.sound]
+Global axiom audit passed for 8 theorems.
+2026-12-25T02:05:28+00:00 [22915/22915] OK Verification.GlobalAudit (2.53s)
+2026-12-25T02:05:32+00:00 Exit code: 0 elapsed seconds: 8071.3</code></pre></details>
+ <div class="doclinks"><a href="Lean/Build.log">Full build log ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">Verification guide ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean">Global audit ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/guard">Build driver ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Inputs.md">AxiomMath input inventory ↗</a></div>
+ </section>
+ </article>
+</main>
+<footer><a href="index.html">← Project homepage</a><a href="#theorem">Back to theorem ↑</a></footer>
+</body></html>

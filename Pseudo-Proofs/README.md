@@ -5,7 +5,7 @@
 Given two simple undirected graphs $G,H$ of order $n$, how much remains to be learned after finding one isomorphism? Every other match is obtained by composing it with an automorphism. The [main theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives a deterministic algorithm that returns **a generating set for each full automorphism group**, even when the two graphs are not isomorphic. It also gives the decision bit and, on success, one isomorphism. For maximum degree at most $d$ its worst-case bit cost is
 
 $$
-             T(n,d)\le C\,2^{a\lceil\log(d+2)\rceil^2}(n+2)^b
+             T(n,d)\le C 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b
                    \qquad (n,d\ge0).
 $$
 
@@ -34,7 +34,7 @@ $$
         \operatorname{Iso}(G,H)
                  =\operatorname{Aut}(G)\sigma=\sigma\operatorname{Aut}(H).
 $$
-A [rooted trial](12_graph/1_main.md#12_graph/1_main::lem::root) on two copies gives the point stabilizer. Moving the image of that one root supplies [the other cosets](12_graph/1_main.md#12_graph/1_main::lem::connected). On repeated components the internal groups move vertices inside the copies and [adjacent exchanges](12_graph/1_main.md#12_graph/1_main::lem::copies) generate every permutation of equal copies. For example, three independent edges and three isolated vertices have $2^3\,3!\,3!=288$ automorphisms. Four independent edges and one isolated vertex have $2^4\,4!=384$. The two graphs have the same order and maximum degree, yet different component multiplicities. A negative comparison must still return both groups.
+A [rooted trial](12_graph/1_main.md#12_graph/1_main::lem::root) on two copies gives the point stabilizer. Moving the image of that one root supplies [the other cosets](12_graph/1_main.md#12_graph/1_main::lem::connected). On repeated components the internal groups move vertices inside the copies and [adjacent exchanges](12_graph/1_main.md#12_graph/1_main::lem::copies) generate every permutation of equal copies. For example, three independent edges and three isolated vertices have $2^3\cdot 3!\cdot 3!=288$ automorphisms. Four independent edges and one isolated vertex have $2^4\cdot 4!=384$. The two graphs have the same order and maximum degree, yet different component multiplicities. A negative comparison must still return both groups.
 
 **The Petersen graph.** With indices modulo five label its vertices by the two-element sets
 $$
@@ -44,7 +44,7 @@ All ten pairs occur. The pairs disjoint from $u_i$ are $u_{i-1},u_{i+1},v_i$ and
 
 The five stars of pairs containing a specified letter are exactly the independent sets of size four. Indeed, given two intersecting pairs $\{a,b\},\{a,c\}$, a third meeting both and avoiding $a$ must be $\{b,c\}$. Only the three pairs of this triangle meet all three. Thus any four have a common letter. Every automorphism permutes the five stars, and the intersection of two stars recovers their unique vertex. Conversely every permutation of the letters induces an automorphism. This proves that the group is $S_5$ acting on the pairs.
 
-The maps induced by $(0\,1)$ and $(0\,1\,2\,3\,4)$ generate the group, since conjugating the transposition by powers of the cycle supplies the adjacent transpositions. A root stabilizer has order $2!\,3!=12$, and there are ten possible root images. One map between two drawings therefore represents all 120 isomorphisms with these generators. On the second drawing use $\sigma^{-1}g\sigma$ for each source generator $g$.
+The maps induced by $(0,1)$ and $(0,1,2,3,4)$ generate the group, since conjugating the transposition by powers of the cycle supplies the adjacent transpositions. A root stabilizer has order $2!\cdot 3!=12$, and there are ten possible root images. One map between two drawings therefore represents all 120 isomorphisms with these generators. On the second drawing use $\sigma^{-1}g\sigma$ for each source generator $g$.
 
 ## One restriction at a time
 

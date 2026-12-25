@@ -1,5 +1,0 @@
-'GI.Verification.FirstSchreierAudit.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.cellSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstSchreierAudit.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstSchreierAudit.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstSchreierAudit.direction' depends on axioms: [propext, Classical.choice, Quot.sound]

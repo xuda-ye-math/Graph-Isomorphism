@@ -1,7 +1,0 @@
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.present' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Mixed.Span.target' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,0 @@
-'GI.Faithful.Linked.Linkage.grouped_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Linked.Linkage.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Linked.Linkage.stage_log' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Linked.Input.linked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Linked.Input.linked_short' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Linked.Input.linked_priced' depends on axioms: [propext, Classical.choice, Quot.sound]

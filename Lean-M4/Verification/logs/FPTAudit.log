@@ -1,5 +1,0 @@
-'GI.UniformQuarticGI.fpt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.uniform_fpt_iff_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.uniform_fpt_of_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FPT.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FPT.ofQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]

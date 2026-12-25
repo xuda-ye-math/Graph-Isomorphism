@@ -1,7 +1,0 @@
-'GI.Verification.RadicalAudit.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RadicalAudit.any_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RadicalAudit.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RadicalAudit.same_marking' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RadicalAudit.Orientation.odd_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Tables.Fixed.Joint.OrderLocator.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Tables.Fixed.Joint.OrderLocator.fourth_shape' depends on axioms: [propext, Classical.choice, Quot.sound]

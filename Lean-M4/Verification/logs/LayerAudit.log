@@ -1,7 +1,0 @@
-'GI.Verification.LayerAudit.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.LayerAudit.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.LayerAudit.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.LargeProjection.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.LargeProjection.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Layer.Slice.representatives_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Position.Equalizer.bounded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

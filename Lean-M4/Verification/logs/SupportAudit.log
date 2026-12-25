@@ -1,1 +1,0 @@
-'GI.SupportAudit.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]

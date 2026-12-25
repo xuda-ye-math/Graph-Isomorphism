@@ -1,4 +1,0 @@
-'GI.Position.Batches.Domain.select' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Position.Batches.Domain.next_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Position.Batches.Domain.all_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SelectionAudit.selection' depends on axioms: [propext, Classical.choice, Quot.sound]

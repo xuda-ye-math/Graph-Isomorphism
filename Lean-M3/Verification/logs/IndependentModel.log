@@ -1,8 +1,0 @@
-'GI.IndependentModel.evaluator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.IndependentModel.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.IndependentModel.memory_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.IndependentModel.copy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.IndependentModel.repeated_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.IndependentModel.changing_reply' does not depend on any axioms
-'GI.Query.Within.substitute' depends on axioms: [propext, Quot.sound]
-'GI.Query.validTrace_bind_iff' does not depend on any axioms

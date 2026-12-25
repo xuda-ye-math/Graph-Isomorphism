@@ -1,3 +1,0 @@
-'GI.Verification.OrthogonalAudit.action' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.OrthogonalAudit.characteristic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Orthogonal.paired' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,0 @@
-'GI.Quartic.Model.Reduced.Installed.realized_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticReducedInstalledAudit.no_tariff_input' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.Verification.QuarticReducedInstalledAudit.fpt' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,0 @@
-Proof states { closed: 31, conditional: 10, hypothesis: 1 } with 58 upward links.
-Checked 170 proof layouts without card overlap. Full bounds { x: -3151.5, y: -33, w: 3697, h: 808 } maximum row length 14
-Every displayed module is reachable by imports from the main module.
-10675 verified modules, 21793 import arrows, 18648 after transitive reduction.

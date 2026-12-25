@@ -1,2 +1,0 @@
-'GI.Verification.FiniteRAM.replay_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FiniteRAM.finite_run' depends on axioms: [propext, Classical.choice, Quot.sound]

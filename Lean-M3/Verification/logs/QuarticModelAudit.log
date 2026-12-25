@@ -1,7 +1,0 @@
-'GI.Verification.QuarticModelAudit.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticModelAudit.step' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticModelAudit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.Exact.from_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.Exact.Model.expansion_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.Exact.Model.expansion_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.Exact.Model.charged' depends on axioms: [propext, Classical.choice, Quot.sound]

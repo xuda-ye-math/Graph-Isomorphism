@@ -1,5 +1,0 @@
-'GI.Verify.HeightSchedule.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.HeightSchedule.descends' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.HeightSchedule.numbering' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.HeightSchedule.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.factorTransport' depends on axioms: [propext, Classical.choice, Quot.sound]

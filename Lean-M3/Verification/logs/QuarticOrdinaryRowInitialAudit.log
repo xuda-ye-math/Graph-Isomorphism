@@ -1,1 +1,0 @@
-'GI.Verification.QuarticOrdinaryRowInitialAudit.first' depends on axioms: [propext, Classical.choice, Quot.sound]

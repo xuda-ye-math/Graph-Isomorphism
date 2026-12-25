@@ -1,6 +1,0 @@
-'GI.Vector.Affine.Frame.Chief.search' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Chief.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.QuarticChief.search' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.QuarticChief.counters' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.QuarticChief.all_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.QuarticChief.ticket' depends on axioms: [propext, Classical.choice, Quot.sound]

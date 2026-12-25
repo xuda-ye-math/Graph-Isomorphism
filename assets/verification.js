@@ -1,0 +1,122 @@
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const zh = document.documentElement.lang.startsWith('zh');
+  const t = (en,cn) => zh ? cn : en;
+  // Only the displayed Lean excerpts on this page. Keep whitespace and copied text literal.
+  const words = new Set(('public private protected noncomputable unsafe scoped def abbrev theorem ' +
+    'lemma structure inductive where deriving instance variable universe section namespace ' +
+    'by have show from with let in fun if then else match do return end open at as for ' +
+    'exact apply using simpa intro refine constructor cases rw simp rfl').split(' '));
+  const declarations = new Set(['def','abbrev','theorem','lemma','structure','inductive']);
+  const token = /\/-[\s\S]*?-\/|--[^\n]*|"(?:\\.|[^"\\])*"|[\p{L}_][\p{L}\p{N}_'₀-₉]*[?!]?|\d+|:=|=>|->|[∀∃→↔∧∨¬∈∉⊆⊂λ×≤≥≠=∣∑∏∪∩∘↦↪≃≅∅]/gu;
+  function leanCode(block) {
+    const raw = block.textContent;
+    if (!/^\s*(?:public\s+|private\s+)?(?:def|abbrev|theorem|structure|inductive|lemma)\b/m.test(raw)) return;
+    const fragment = document.createDocumentFragment();
+    let offset = 0, name = false;
+    for (const m of raw.matchAll(token)) {
+      const s = m[0];
+      let kind = '';
+      if (s.startsWith('--') || s.startsWith('/-')) kind = 'comment';
+      else if (s[0] === '"') kind = 'string';
+      else if (name) kind = 'name';
+      else if (words.has(s)) kind = 'keyword';
+      else if (/^(?:\d+|true|false|none|some)$/.test(s)) kind = 'value';
+      else if (/^[\p{Lu}ℕℤℝℚ]/u.test(s)) kind = 'type';
+      else if (!/^[\p{L}_]/u.test(s)) kind = 'operator';
+      name = declarations.has(s);
+      if (!kind) continue;
+      fragment.append(raw.slice(offset, m.index));
+      const span = document.createElement('span');
+      span.className = 'lean-' + kind;
+      span.textContent = s;
+      fragment.append(span);
+      offset = m.index + s.length;
+    }
+    fragment.append(raw.slice(offset));
+    block.replaceChildren(fragment);
+  }
+  document.querySelectorAll('body.proof .source pre > code').forEach(leanCode);
+  const language = document.querySelector('.language');
+  const alternate = language.getAttribute('href');
+  const syncLanguage = () => language.setAttribute('href', alternate + location.hash);
+  syncLanguage();
+  addEventListener('hashchange',syncLanguage);
+  const sectionLinks = [...document.querySelectorAll('.contents a')];
+  let active = '';
+  function highlight() {
+    const latest = sectionLinks.filter(a => byId(a.hash.slice(1)).getBoundingClientRect().top <= 115).pop() || sectionLinks[0];
+    if (latest.hash === active) return;
+    active = latest.hash;
+    sectionLinks.forEach(a => a === latest ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+    const bar = latest.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = latest.offsetLeft - bar.offsetLeft - 12;
+  }
+  addEventListener('scroll',highlight,{passive:true});
+  addEventListener('resize',highlight);
+  highlight();
+
+  // A word is assembled as in EnumerationEvaluator.wire and LogSquared.rawReply.
+  const field = n => '1'.repeat(n) + '0';
+  const labels = xs => field(xs.length) + xs.map(i => field(i+1)).join('');
+  const lists = rows => field(rows.length) + rows.map(labels).join('');
+  const first = [[1],[0,2],[1,3],[2]];
+  const reverse = [3,2,1,0];
+  function drawing(name,order,closed) {
+    const color = ['gold','blue','green','rust'];
+    const pts = [[36,88],[36,22],[152,22],[152,88]];
+    const labels = order.map((v,j) => '<g class="'+color[closed ? j : name==='G' ? v : [0,2,1,3][v]]+'" transform="translate('+pts[j].join(' ')+')"><circle r="14"/><text y="5">'+v+'</text></g>').join('');
+    const label = name+' · '+(closed ? t('cycle','环') : t('path','路径'))+' '+order.join('–')+(closed ? '–'+order[0] : '');
+    return '<figure><svg viewBox="0 0 188 111" role="img" aria-label="'+label+'"><path d="M36 88V22H152V88"/>'+(closed?'<path d="M152 88H36" class="closing"/>':'')+labels+'</svg><figcaption>'+label+'</figcaption></figure>';
+  }
+  function draw(yes) {
+    const other = yes ? [[2],[2,3],[0,1],[1]] : [[1,3],[0,2],[1,3],[0,2]];
+    const iso = [0,2,1,3];
+    const right = yes ? [reverse] : [[1,2,3,0],[0,3,2,1]];
+    document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.case==='yes') === yes)));
+    byId('drawings').innerHTML = drawing('G',[0,1,2,3],false) + '<span aria-hidden="true">'+(yes?'≅':'≇')+'</span>' + drawing('H',yes ? iso : [0,1,2,3],!yes);
+    byId('answer').innerHTML = yes ?
+      t('<b>1 · Isomorphic.</b> Swap 1 and 2, fixing 0 and 3. Each edge of G maps to an edge of H.','<b>1 · 同构。</b> 交换 1 和 2，固定 0 和 3。G 的每条边都映到 H 的一条边。') :
+      t('<b>0 · Nonisomorphic.</b> The path has two vertices of degree one. The cycle has none. The witness field is absent.','<b>0 · 不同构。</b> 路径有两个度为 1 的顶点，环上没有。输出中省去同构映射。');
+    byId('groups').innerHTML = yes ?
+      t('Both groups have order 2. Each is generated by <code>(0 3)(1 2)</code>.','两图的自同构群阶均为 2，均由 <code>(0 3)(1 2)</code> 生成。') :
+      t('G has 2 symmetries, generated by <code>(0 3)(1 2)</code>. H has 8, generated by <code>(0 1 2 3)</code> and <code>(1 3)</code>.','G 有 2 个自同构，由 <code>(0 3)(1 2)</code> 生成。H 有 8 个，由 <code>(0 1 2 3)</code> 和 <code>(1 3)</code> 生成。');
+    const input = [field(4),lists(first),lists(other)];
+    const output = [yes ? '1' : '0',...(yes ? [labels(iso)] : []),lists([reverse]),lists(right)];
+    const word = (title,xs,names) => '<div><b>'+title+' · '+xs.join('').length+t(' bits',' 位')+'</b>'+xs.map((v,i)=>'<p><span>'+names[i]+'</span><code>'+v+'</code></p>').join('')+'</div>';
+    byId('binary').innerHTML = word(t('Input','输入'),input,['n','G','H'])+
+      word(t('Output','输出'),output,[t('Bit','判定位'),...(yes?['σ']:[]),'Aut(G)','Aut(H)']);
+  }
+  document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click',()=>draw(b.dataset.case==='yes')));
+  draw(true);
+
+  // The two seq nodes of seq (push 2 true) (seq (store 0 2) (load 0 1)) each take one tick.
+  const slider = byId('width');
+  let through = 0;
+  function trace() {
+    const k = Number(slider.value);
+    const steps = ['seq','push 2 true','seq','store 0 2','load 0 1'];
+    byId('width-label').textContent = k;
+    byId('addr').textContent = '10'.repeat(8).slice(0,k) || 'ε';
+    let running=0;
+    byId('steps').innerHTML = steps.map((op,i)=>{
+      const price = i<3 ? 1 : k+2;
+      running += price;
+      return '<tr class="'+(i>=through?'pending':i===through-1?'now':'done')+'"><td>'+(i+1)+'</td><td><code>'+op+'</code></td><td>'+(i<3?'1':k+' + 2')+'</td><td>'+(i>=through?'—':running)+'</td></tr>';
+    }).join('');
+    const writes = Number(through >= 4), reads = Number(through >= 5);
+    const exec = through + (writes+reads)*(k+1);
+    const count=t('Execution','执行开销')+' = '+through+' + '+reads+' + '+writes+' + '+(k*(writes+reads))+' = <strong>'+exec+'</strong>';
+    byId('bill').innerHTML='<div>'+count+'</div><div>'+(through===5?
+      t('Input + execution + output','输入 + 执行 + 输出')+' = '+k+' + '+exec+' + 1 = <strong>'+(k+exec+1)+'</strong>' :
+      t('Steps completed','已执行步数')+' · '+through+'/5'+t(' · Cost at halt',' · 停机总开销')+' = 3 × '+k+' + 8 = <strong>'+(3*k+8)+'</strong>')+'</div>';
+    byId('forward').disabled=byId('finish').disabled=through===5;
+    byId('restart').disabled=through===0;
+  }
+  slider.addEventListener('input',trace);
+  byId('restart').onclick=()=>{through=0;trace();};
+  byId('forward').onclick=()=>{through=Math.min(5,through+1);trace();};
+  byId('finish').onclick=()=>{through=5;trace();};
+  trace();
+})();

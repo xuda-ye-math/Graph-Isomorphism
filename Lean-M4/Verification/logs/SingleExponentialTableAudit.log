@@ -1,6 +1,0 @@
-'_private.Verification.SingleExponentialTableAudit.0.GI.Verification.SingleExponentialTable.choose_letters' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.Quartic.TableRAM.Lifted.Link.runAtWork' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.SingleExponential.Table.Examples.all_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.TableRAM.Lifted.Link.pricedAtWork' depends on axioms: [propext, Classical.choice, Quot.sound]

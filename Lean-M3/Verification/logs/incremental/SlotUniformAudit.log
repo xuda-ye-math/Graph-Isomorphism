@@ -1,3 +1,0 @@
-'GI.Vector.Affine.Frame.SlotMatrix.extend_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.SelectedSlot.uniform_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SlotUniformAudit.tensor_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]

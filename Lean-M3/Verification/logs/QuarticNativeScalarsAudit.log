@@ -1,7 +1,0 @@
-'GI.Vector.Affine.Frame.Chief.scalars_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Chief.scalarBasis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Chief.scalarDegree_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.Quartic.Nonunit.Visible.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Data.scalarBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Data.scalarMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Data.scalarEval' depends on axioms: [propext, Classical.choice, Quot.sound]

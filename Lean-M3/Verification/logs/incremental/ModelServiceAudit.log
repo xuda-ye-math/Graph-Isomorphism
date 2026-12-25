@@ -1,3 +1,0 @@
-'GI.Verification.ModelServiceAudit.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ModelServiceAudit.result' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.main_of_models_and_services' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,2 +1,0 @@
-'GI.Quartic.Model.Reduced.Installed.rows_of_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticStartsAudit.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,7 +1,0 @@
-'GI.Verification.NormalizationAudit.on_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.NormalizationAudit.product' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Normalization.Data.select' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Normalization.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.NormalizationAudit.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Normalization.Packet.build' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.NormalizationAudit.trial' depends on axioms: [propext, Classical.choice, Quot.sound]

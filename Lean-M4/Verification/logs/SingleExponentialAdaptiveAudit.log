@@ -1,6 +1,0 @@
-'_private.Verification.SingleExponentialAdaptiveAudit.0.GI.RAM.Auxiliary.SingleExponential.Adaptive.Audit.actualList' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'_private.Verification.SingleExponentialAdaptiveAudit.0.GI.RAM.Auxiliary.SingleExponential.Adaptive.Audit.compiled' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

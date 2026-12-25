@@ -1,4 +1,0 @@
-'GI.Verification.SymplecticAudit.action' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SymplecticAudit.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SymplecticAudit.five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Simple.LargeSimpleAut.aut' depends on axioms: [propext, Classical.choice, Quot.sound]

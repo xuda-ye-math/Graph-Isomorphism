@@ -1,5 +1,0 @@
-'GI.Verification.ClassifiedAudit.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassifiedAudit.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassifiedAudit.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassifiedAudit.result' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.main_of_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

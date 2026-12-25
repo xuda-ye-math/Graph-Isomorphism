@@ -1,9 +1,0 @@
-'GI.Faithful.Ordinary.Frame.Raised.TopService.reserve_sized' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Raised.TopService.reserve_retained' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.Faithful.Ordinary.Frame.Raised.TopService.reserve_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Raised.TopService.installPlans' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Raised.TopService.installShort' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Raised.TopService.installSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.RaisedTopSlots.installed' depends on axioms: [propext, Classical.choice, Quot.sound]

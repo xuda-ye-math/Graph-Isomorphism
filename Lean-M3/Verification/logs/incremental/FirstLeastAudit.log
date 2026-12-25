@@ -1,5 +1,0 @@
-'GI.Verification.FirstLeastAudit.exact_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstLeastAudit.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstLeastAudit.firstTie' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstLeastAudit.last' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstLeastAudit.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]

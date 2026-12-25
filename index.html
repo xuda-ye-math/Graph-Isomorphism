@@ -78,8 +78,8 @@ window.MathJax = {
   <nav class="links" aria-label="Project resources">
     <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 320 pages</small></a>
     <a class="poster" href="Poster/poster.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M8 6h8M8 10h3v4H8zM14 10h2m-2 4h2M8 18h8"/></svg>Poster <small>PDF · A0</small></a>
+    <a href="verification.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean proof</a>
     <a href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof outline</a>
-    <a href="Lean-M5/dependencies.html#proof/Main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Lean M5 proof</a>
     <a href="https://github.com/xuda-ye-math/Graph-Isomorphism"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
   </nav>
   <p class="fine">Related paper · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/">Graph Isomorphism with an Excluded Topological Minor</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism-Exclude">Repository</a></p>
@@ -89,12 +89,12 @@ window.MathJax = {
 <section class="thm" aria-labelledby="statement">
   <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=13">Theorem 1 · p. 2</a> <a href="Paper/main.pdf#page=289">Proof · p. 278</a></span></h2>
   <p>Suppose two simple undirected graphs each have $n$ vertices and maximum degree at most $d$. Our deterministic algorithm decides whether the graphs are isomorphic and returns one isomorphism if they are. In either case, it returns <strong>a generating set for each graph’s full automorphism group</strong>. For $n\ge 2$ and $d\ge 1$, the worst-case number of bit operations satisfies</p>
-  <p class="eq">\[T(n,d) \le d^{O(\log d)}\,n^{O(1)}.\]</p>
+  <p class="eq">\[T(n,d) \le d^{O(\log d)}n^{O(1)}.\]</p>
   <p>The two graphs are the only inputs. The exponent of $n$ is independent of $d$, so $d\le 2^{O(\sqrt{\log n})}$ suffices for <a href="Paper/main.pdf#page=15">polynomial time</a>. The algorithm also works for disconnected graphs.</p>
 </section>
 
 <section class="status" aria-labelledby="formal">
-  <h2 class="label" id="formal">Lean 4 · M5 complete <a href="#lean">Verify M5 ↓</a></h2>
+  <h2 class="label" id="formal">Lean 4 verification complete <a href="verification.html">Computation model and theorem interfaces →</a></h2>
   <p>Assuming the classification of finite simple groups (CFSG), Lean verifies <a href="Paper/main.pdf#page=302">all of Theorem 1</a>, including the $d^{O(\log d)}n^{O(1)}$ bit bound, the decision and an isomorphism whenever one exists. <strong>Even on a negative answer, the program returns both generating sets.</strong></p>
 </section>
 
@@ -107,10 +107,6 @@ window.MathJax = {
   <div>
     <time datetime="2026-12-23">23 Dec 2026</time>
     <p><strong>Unrestricted graphs.</strong> <a href="https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf">Hajiaghayi and JafariRaviz</a> give a deterministic $n^{o(\log n)}$ algorithm. The exponent is $O(\log n/(\log\log n)^{1/6})$. This general bound alone does not imply FPT in $d$. Their <a href="https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.tex#L32353-L32390">Appendix Z</a> combines it with our Theorem 1 to obtain a degree-sensitive decision bound.</p>
-  </div>
-  <div>
-    <time datetime="2026-12-24">24 Dec 2026</time>
-    <p><strong>Lean M5.</strong> A second interpreter counts transitions, data bits and address bits separately. Lean proves that both interpreters charge the same total for the same run. <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/README.md#comparison-with-the-paper">Comparison with the paper</a>.</p>
   </div>
 </section>
 
@@ -168,7 +164,7 @@ window.MathJax = {
   <tr><td>Babai, Kantor and Luks · Babai and Luks, 1983</td><td class="b">$n^{O(d/\log d)}$</td></tr>
   <tr><td>Grohe, Neuen and Schweitzer, 2023</td><td class="b">$n^{O((\log d)^c)}$</td></tr>
   <tr><td><a href="https://arxiv.org/abs/2611.01399v2">Hajiaghayi and JafariRaviz, 2026 preprint (v2)</a></td><td class="b">$n^{O(\log d)}$</td></tr>
-  <tr class="ours"><td><a href="Paper/main.pdf#page=13">Theorem 1</a></td><td class="b">$d^{O(\log d)}\,n^{O(1)}$</td></tr>
+  <tr class="ours"><td><a href="Paper/main.pdf#page=13">Theorem 1</a></td><td class="b">$d^{O(\log d)}n^{O(1)}$</td></tr>
   </tbody>
 </table>
 <p class="fine">On small domains, the last step uses the <a href="https://arxiv.org/pdf/2611.01399v2#page=24">string isomorphism algorithm in Proposition 7.2</a> of the preprint. The graph bound from that preprint appears here for comparison. See <a href="Paper/main.pdf#page=56">Proposition 4.15</a> for the string algorithm we use and <a href="Paper/main.pdf#page=290">§24.8</a> for the remaining gap to polynomial time on unrestricted graphs.</p>
@@ -180,26 +176,19 @@ window.MathJax = {
     <img src="assets/proof-graph.webp?v=20261224" width="936" height="622" alt="Proof reader with a searchable index and links to the paper" loading="lazy">
     <div><strong>Interactive proof outline</strong><span>Search 425 mathematical entries and 35 references by title, tag or page. All 70 numbered files are available offline.</span></div>
   </a>
-  <a class="card" href="Lean-M5/dependencies.html#proof/Main">
-    <img src="assets/lean-graph.webp?v=m5" width="936" height="622" alt="Dependency graph of the Lean M5 proof" loading="lazy">
-    <div><strong>Lean M5 proof</strong><span>Follow 41 proof steps through the algorithm and its bit cost, or explore imports across 18,116 modules.</span></div>
+  <a class="card" href="verification.html">
+    <img src="assets/lean-verification.webp" width="936" height="622" alt="The Lean proof" loading="lazy">
+    <div><strong>The Lean proof</strong><span>Read the classification hypothesis and the exact input and output formats. Step through a bit RAM example and inspect the corresponding Lean definitions.</span></div>
   </a>
 </div>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Paper/README.md">Chapter sources and build instructions</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Pseudo-Proofs/README.md">Outline by topic</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Poster/poster.tex">Poster source</a> · <a href="#cite">BibTeX</a></p>
 
-<h2 id="lean">Verify Lean M5</h2>
-<p>The only mathematical premise of <code>GI.log_squared_full_joint_of_cfsg</code> is <code>GI.CFSG</code>. Every finite simple group must be isomorphic to a group on the specified list. One bit RAM program reads the graph order and the two adjacency tables. For every valid input, the same absolute constants bound the total cost of reading, execution and output.</p>
+<h2 id="lean">Lean verification</h2>
+<p>Lean verifies Theorem 1 under the classification of finite simple groups. The program and the constants $a,b$ are fixed before the graphs are given. The input omits $d$. A single run meets the bound for every valid $d$, including the actual maximum degree of the pair.</p>
 <p class="eq">\[T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b.\]</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Integration/LogSquared/Main.lean#L30">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Verification/M5Contract.lean">Expanded statement</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/GITheory/FPT/Classification.lean#L20">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Verification/RECOUNT.md">Cost audit</a></p>
-<p><strong>Check the archive.</strong> This offline check compares 18,116 sources, their adapted copies and the import graph with the archived records. It needs no Lean installation. Run it from the repository root on Linux with Python 3.11 or later and GNU <code>sha256sum</code>.</p>
-<pre class="verify-commands">cd Lean-M5
-python3 Verification/verify-m5</pre>
-<p><strong>Run Lean.</strong> To compile the joint audit and replay the project proofs, install Elan and <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/README.md#preparing-the-libraries">prepare the external libraries</a>. Set <code>M5_NATIVE</code> to the absolute path of the compiled libraries. On Linux x86-64 with a working <code>systemd-run --user</code> session, continue in <code>Lean-M5</code>.</p>
-<pre class="verify-commands">lake exe cache get
-Integration/LogSquared/check-m5 "$M5_NATIVE" \
-  --work .lake/m5 --jobs 2 --resume --replay</pre>
-<p>The project pins Lean 4.36.0. This replay covers 17,796 project modules. Separate kernel runs checked 320 bundled modules and 2,453 upstream solver modules. The classification remains an explicit premise.</p>
-<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Logs/M5-Interface.log">Lean output</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Logs/M5-Axioms.log">Axiom reports</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/Logs/M5-README.md">All records</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean-M5/README.md#verification">Verification guide</a></p>
+<p>The <a href="verification.html">computation model and theorem interfaces</a> show how the program pays for input, execution and output. A second interpreter counts transitions, data bits and address bits separately. Lean proves that the two interpreters agree on the final state and total cost.</p>
+<p>Lean 4.36.0 compiled 22,915 modules from source. The global audit checked the axioms of eight theorems. The <a href="verification.html#build">build record</a> distinguishes compiled sources, cached Mathlib modules and supplied inputs.</p>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30">Joint theorem</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24">Classification hypothesis</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L33">Global audit</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">Verification guide</a> · <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Build.log">Build log</a></p>
 
 <h2 id="cite">Cite</h2>
 <pre>@misc{YeChuLin2026,

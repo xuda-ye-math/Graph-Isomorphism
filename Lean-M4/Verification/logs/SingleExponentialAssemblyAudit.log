@@ -1,8 +1,0 @@
-'GI.RAM.SingleExponentialWindow.small_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.SingleExponential.Table.caller' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.SingleExponential.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.SingleExponential.of_ordinary_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.QuarticProjection.SingleExponential.Inflation.Affine.solver' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.SingleExponential.of_ordinary_auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]

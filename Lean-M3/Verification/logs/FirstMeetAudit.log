@@ -1,7 +1,0 @@
-'GI.Verification.FirstMeetAudit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Orbits.Meet.build' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Orbits.Meet.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Meet.extends_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Meet.ask_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Meet.recover_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Meet.compact_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图同构的 Lean 形式化 · 形式化验证</title>
+<meta name="description" content="一个确定性比特 RAM 程序，两个完整自同构群，以及关于最大度数的时间界。">
+<link rel="icon" type="image/png" href="assets/icon-32.png">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Isomorphism/verification-zh.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Isomorphism/verification-zh.html">
+<link rel="stylesheet" href="assets/page.css?v=20261223">
+<link rel="stylesheet" href="assets/verification.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+<script defer src="assets/verification.js"></script>
+</head>
+<body class="proof">
+<header>
+ <div class="top"><a href="index-zh.html">← 项目主页</a><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/tree/main/Lean/">Lean 源码 ↗</a><a class="language" lang="en" href="verification.html">English</a></div></div>
+ <div class="mast"><div><span class="over">Lean 4.36.0 · 形式化验证</span>
+ <h1>图同构的 Lean 形式化</h1><p>最大度数有界的图同构是固定参数可解的</p></div>
+ <div class="signature"><a href="Paper/main.pdf#page=302">论文验证说明 · 第 291 页 ↗</a><a href="Lean/Build.log">编译日志 ↗</a></div></div>
+</header>
+<main class="layout">
+ <nav class="contents" aria-label="本页目录"><a href="#theorem"><b>01</b>主定理</a><a href="#classification"><b>02</b>分类前提</a><a href="#words"><b>03</b>输入与输出</a><a href="#machine"><b>04</b>计算模型</a><a href="#cost"><b>05</b>开销复算</a><a href="#interfaces"><b>06</b>定理接口</a><a href="#build"><b>07</b>编译与审计</a></nav>
+ <article>
+ <section id="theorem"><h2><small>01</small>Lean 证明了什么</h2>
+ <p>在<a href="#classification">有限单群分类定理</a>的前提下，同一个确定性程序处理任意两个顶点数相同的简单无向图。它判定两图是否同构，同构时给出一个同构映射。无论结果如何，程序都为<strong>每个图的完整自同构群给出一个生成集</strong>。</p>
+ <div class="result"><span class="over">定理 1 · 最坏情形比特开销</span>
+ <p class="eq">\[T(n,d)\le 2^{a\lceil\log_2(d+2)\rceil^2}(n+2)^b.\]</p>
+ <p>先固定程序和常数 $a,b$，再任取 $n$、$d$ 和两张图。输入中只有图的信息。</p></div>
+ <p>每个图有 $n$ 个顶点，$d$ 是两图最大度数的共同上界。当 $n\ge 2$ 且 $d\ge 1$ 时，得到 $d^{O(\log d)}n^{O(1)}$。精确表达式也适用于空图和无边图。</p>
+ <details class="source" open><summary><span><span class="leanmark">Lean</span><code>GI.log_squared_full_joint_of_cfsg</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30-L43">Integration/LogSquared/Main.lean · 30–43 ↗</a></div><p class="source-note">这个文件汇总图同构算法的结论。主定理先固定一个程序和两个常数，要求它们适用于所有图对。第二个分句直接用两张邻接表中的最大行长给出时间界。</p><pre tabindex="0"><code>public theorem log_squared_full_joint_of_cfsg (h : GI.CFSG) :
+    ∃ (p : RAM.Program) (a b : ℕ),
+      (∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (input : Bits),
+        DegreeBound G d → DegreeBound H d → GraphEncoding G H input →
+        FullAnswers p G H input (LogSquaredBudget a b n d)) ∧
+      (∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Rows n),
+        Presents r G → Presents s H →
+        let w := encodeInput r s
+        let limit := LogSquaredBudget a b n (actualDegree r s)
+        ∃ (c : ℕ) (final : RAM.State) (z : FullReply n),
+          RAM.run limit ⟨[p], RAM.State.initial w⟩ = some (c, final) ∧
+          w.length + c + (final.reg 1).length ≤ limit ∧
+          final.reg 1 = (Codec.fullReply n).put z ∧ FullCorrect G H z) :=
+  (complete h).1</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>展开的定理陈述 · Literal</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L33-L51">Verification/GlobalAudit.lean · 33–51 ↗</a></div><p class="source-note">全局审计文件把图同构定理展开，方便逐项核对假设和结论。尤其要看最后两处关于子群闭包的双向蕴含，它们要求生成集覆盖每一个自同构。</p><pre tabindex="0"><code>def Literal (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ (n d : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+    (∀ i, (G.neighborSet i).ncard ≤ d) → (∀ i, (H.neighborSet i).ncard ≤ d) →
+    (∀ i, (r i).Nodup ∧ ∀ j, j ∈ r i ↔ G.Adj i j) →
+    (∀ i, (s i).Nodup ∧ ∀ j, j ∈ s i ↔ H.Adj i j) →
+    let w := encodeInput r s
+    let L := 2 ^ (a * (Nat.clog 2 (d+2))^2) * (n+2)^b
+    ∃ (c : ℕ) (t : RAM.State) (z : FullReply n),
+      RAM.run L ⟨[p], ⟨fun i =&gt; if i = 0 then w else [], fun _ =&gt; false⟩⟩ = some (c,t) ∧
+      w.length + c + (t.reg 1).length ≤ L ∧
+      t.reg 1 = (Codec.fullReply n).put z ∧
+      (z.1 = none ↔ ¬ Nonempty (G ≃g H)) ∧
+      (∀ σ, z.1 = some σ → ∀ i j, G.Adj i j ↔ H.Adj (σ i) (σ j)) ∧
+      z.2.1.length ≤ (n+1)^2 ∧
+      (∀ σ : Equiv.Perm (Fin n), σ ∈ Subgroup.closure {g | g ∈ z.2.1} ↔
+        ∀ i j, G.Adj i j ↔ G.Adj (σ i) (σ j)) ∧
+      z.2.2.length ≤ (n+1)^2 ∧
+      (∀ σ : Equiv.Perm (Fin n), σ ∈ Subgroup.closure {g | g ∈ z.2.2} ↔
+        ∀ i j, H.Adj i j ↔ H.Adj (σ i) (σ j))</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Verification.GlobalAudit.checked</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L92-L98">Verification/GlobalAudit.lean · 92–98 ↗</a></div><p class="source-note">这是全局审计文件的最后一步。它把展开的定理、对机器操作的另一次计数和逐位输出规格合在一起，确保三者使用同一个程序和同一对常数。</p><pre tabindex="0"><code>public theorem checked (h : Classification) :
+    ∃ (p : RAM.Program) (a b : ℕ),
+      Literal p a b ∧
+      Recount.Recounted p a b ∧
+      Recount.Receipt p (fun n d =&gt; 2^(a*(Nat.clog 2 (d+2))^2)*(n+2)^b) := by
+  obtain ⟨p,a,b,hp,_,count,rc⟩ := log_squared_recount_of_cfsg (classification_iff.mp h)
+  exact ⟨p,a,b,literal_iff.mp hp,count,rc⟩</code></pre></details>
+ </section>
+ <section id="classification"><h2><small>02</small>有限单群分类假设</h2>
+ <p>唯一显式数学前提是 <code>GI.CFSG</code>。对任意有限单群，要求它与下列族中的某个群同构。这是分类定理的覆盖方向，各族之间允许重合。</p>
+ <ul>
+ <li>素数阶循环群和次数至少为五的交错群。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Estimate.lean#L22">经典群</a>，包括射影线性、辛、酉和正交群。</li>
+ <li><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Suzuki/Root.lean#L59">Suzuki</a> 群、<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Ree/Order.lean#L33">小</a>与<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Wilson/Order.lean#L80">大</a> Ree 群，以及其余<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/Group/Classification/Explicit.lean#L27-L40">例外型群族</a>。</li>
+ <li>26 个散在群，采用 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/tau-ceti/TauCeti/GroupTheory/SpecificGroups/CFSG/Sporadic/Presentation.lean">Tau Ceti 的群表示</a>。</li>
+ </ul>
+ <p>该前提不提供群阶估计或算法。全局审计独立写出各族，用定义相等性证明两种表述等价。图同构定理显式接受这一假设作为参数。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.CFSG</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GITheory/FPT/Classification.lean#L24-L31">GITheory/FPT/Classification.lean · 24–31 ↗</a></div><p class="source-note">这个文件定义全篇采用的分类前提。给定任意有限单群，下面的析取式列出它可能所属的同构类型。前提中没有算法或运行时间的假设。</p><pre tabindex="0"><code>def CFSG : Prop :=
+  ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
+    (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n : ℕ, 5 ≤ n ∧ Nonempty (T ≃* alternatingGroup (Fin n))) ∨
+    ClassicalFamily T ∨
+    SuzukiFamily.{0,0} T ∨ SmallRee.{0,0} T ∨ LargeRee.{0,0} T ∨
+    SplitExceptional.{0,0} T ∨ DiagramExceptional.{0,0} T ∨
+    (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Classification ↔ GI.CFSG</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L23-L31">Verification/GlobalAudit.lean · 23–31 ↗</a></div><p class="source-note">审计文件独立写出分类命题。末行使用 Iff.rfl，说明这份表述与主定理的假设按定义相同。</p><pre tabindex="0"><code>def Classification : Prop :=
+  ∀ (T : Type) [Group T] [Finite T] [IsSimpleGroup T],
+    (∃ p : ℕ, p.Prime ∧ Nonempty (T ≃* Multiplicative (ZMod p))) ∨
+    (∃ n : ℕ, 5 ≤ n ∧ Nonempty (T ≃* alternatingGroup (Fin n))) ∨
+    ClassicalFamily T ∨ SuzukiFamily.{0,0} T ∨ SmallRee.{0,0} T ∨ LargeRee.{0,0} T ∨
+    SplitExceptional.{0,0} T ∨ DiagramExceptional.{0,0} T ∨
+    (∃ i : TauCeti.SporadicName, Nonempty (T ≃* i.Group))
+
+theorem classification_iff : Classification ↔ GI.CFSG := Iff.rfl</code></pre></details>
+ </section>
+ <section id="words"><h2><small>03</small>从两张图到一个输出字</h2>
+ <p>顶点编号从 $0$ 到 $n-1$。每行按任意顺序列出全部邻点，各出现一次。两张邻接表的最大行长给出实际最大度数。定理覆盖所有合法的行内排列，包括图不连通的情况。它对非法编码没有要求。</p>
+ <div class="example-panel" id="graphs">
+ <div class="controls"><strong>两个四顶点输入</strong><div role="group" aria-label="选择图对">
+ <button type="button" data-case="yes" aria-pressed="true">同构</button><button type="button" data-case="no" aria-pressed="false">不同构</button></div></div>
+ <div id="drawings"></div>
+ <div class="case-answer" aria-live="polite"><p id="answer"></p><p id="groups"></p></div>
+ <details class="bits"><summary>查看输入与输出的逐位编码</summary><div id="binary"></div></details>
+ <p class="caption">示例给出满足规格的答案。定理允许程序选择任意正确的同构映射和满足长度限制的生成列表。</p>
+ </div>
+ <h3>输入字</h3>
+ <p>记 $U(k)=1^k0$。列表先写用 $U$ 编码的长度，顶点 $i$ 写成 $U(i+1)$。输入先写 $U(n)$，再写两张邻接表。每张表都以 $U(n)$ 开头，后接 $n$ 行。例如 $[0,2]$ 这一行写成 <code>110 10 1110</code>。空格只用于标明字段边界。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.Presents</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Encoding.lean#L21-L22">GIModel/Encoding.lean · 21–22 ↗</a></div><p class="source-note">这个文件建立抽象简单图与邻接表之间的对应关系。每一行中，Nodup 排除重复标签，双向蕴含保证这一行恰好列出该顶点的所有邻点。</p><pre tabindex="0"><code>def Presents (r : Rows n) (G : SimpleGraph (Fin n)) : Prop :=
+  ∀ i, (r i).Nodup ∧ ∀ j, j ∈ r i ↔ G.Adj i j</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>field · labels · rows · wire</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/Enumeration/Evaluator.lean#L23-L32">Isomorphism/Enumeration/Evaluator.lean · 23–32 ↗</a></div><p class="source-note">这个文件从最小的字段开始构造输入。依次读 field、labels、rows 和 wire，就能看到一个数、一行邻接表、一张表和整对图分别如何写成比特串。</p><pre tabindex="0"><code>def field (n : ℕ) : List Bool := List.replicate n true ++ [false]
+
+def labels {n : ℕ} (l : List (Fin n)) : List Bool :=
+  field l.length ++ l.flatMap fun i =&gt; field (i.val + 1)
+
+def rows {n : ℕ} (r : Fin n → List (Fin n)) : List Bool :=
+  field n ++ (List.ofFn r).flatMap labels
+
+def wire {n : ℕ} (r s : Fin n → List (Fin n)) : List Bool :=
+  field n ++ (rows r ++ rows s)</code></pre></details>
+ <h3>输出字</h3>
+ <p>第一位表示是否存在同构。若为 1，随后按顶点顺序列出一个同构映射的所有像。若为 0，则省去这一字段。两种情况随后都要输出两份置换列表，分别对应 $G$ 和 $H$。每个置换都写成含长度前缀的 $n$ 个像。</p>
+ <p>每份列表最多含 $(n+1)^2$ 个置换。对每张图 $X$，列表 $S_X$ 须满足 $\langle S_X\rangle=\mathrm{Aut}(X)$。反向包含至关重要。每个自同构都必须能由列表中的置换及其逆复合得到。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>FullReply · GeneratesAut · FullCorrect · FullAnswers</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/FullReply.lean#L17-L38">GIModel/FullReply.lean · 17–38 ↗</a></div><p class="source-note">这个文件规定什么样的答案才算完整。只有同构映射可以缺省。两份生成列表都须满足长度限制和子群条件，程序还须在预算内写出整个答案的编码。</p><pre tabindex="0"><code>abbrev FullReply (n : ℕ) :=
+  Option (Equiv.Perm (Fin n)) ×
+    List (Equiv.Perm (Fin n)) × List (Equiv.Perm (Fin n))
+
+def Codec.fullReply (n : ℕ) : Codec (FullReply n) :=
+  (Codec.answer n).pair
+    ((Codec.permutation n).list.pair (Codec.permutation n).list)
+
+def GeneratesAut {n : ℕ} (G : SimpleGraph (Fin n))
+    (l : List (Equiv.Perm (Fin n))) : Prop :=
+  l.length ≤ (n + 1)^2 ∧
+    ∀ σ : Equiv.Perm (Fin n),
+      σ ∈ Subgroup.closure {g | g ∈ l} ↔
+        ∀ i j, G.Adj i j ↔ G.Adj (σ i) (σ j)
+
+def FullCorrect {n : ℕ} (G H : SimpleGraph (Fin n)) (z : FullReply n) : Prop :=
+  Correct G H z.1 ∧ GeneratesAut G z.2.1 ∧ GeneratesAut H z.2.2
+
+def FullAnswers {n : ℕ} (p : RAM.Program) (G H : SimpleGraph (Fin n))
+    (input : Bits) (limit : ℕ) : Prop :=
+  ∃ z : FullReply n, FullCorrect G H z ∧
+    RAM.RunsIn p input ((Codec.fullReply n).put z) limit</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>generators · rawGroup · rawReply</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Words.lean#L20-L33">Isomorphism/LogSquared/Words.lean · 20–33 ↗</a></div><p class="source-note">这个文件直接用比特描述输出。rawReply 的两个分支给出同构映射在输出字中的位置，也明确了判定为不同构时仍须写出两份生成列表。</p><pre tabindex="0"><code>def generators (l : List (Equiv.Perm (Fin n))) : Bits :=
+  field l.length ++ l.flatMap fun (p : Equiv.Perm (Fin n)) =&gt; labels (List.ofFn p)
+
+def rawGroup (G : SimpleGraph (Fin n)) (l : List (Equiv.Perm (Fin n))) : Prop :=
+  l.length ≤ (n+1)^2 ∧ ∀ p : Equiv.Perm (Fin n),
+    p ∈ Subgroup.closure {a | a ∈ l} ↔ ∀ i j, G.Adj i j ↔ G.Adj (p i) (p j)
+
+def rawReply (G H : SimpleGraph (Fin n)) (w : Bits) : Prop :=
+  ∃ l r, rawGroup G l ∧ rawGroup H r ∧
+    ((w = false :: (generators l ++ generators r) ∧
+      ∀ p : Equiv.Perm (Fin n), ¬ (∀ i j, G.Adj i j ↔ H.Adj (p i) (p j))) ∨
+    ∃ p : Equiv.Perm (Fin n),
+      w = true :: (labels (List.ofFn p) ++ (generators l ++ generators r)) ∧
+      ∀ i j, G.Adj i j ↔ H.Adj (p i) (p j))</code></pre></details>
+ </section>
+ <section id="machine"><h2><small>04</small>确定性比特 RAM</h2>
+ <p>程序是一棵有限语法树，寄存器编号在程序中固定。每个寄存器保存一个比特栈，首位为栈顶。初始时寄存器 0 保存完整输入，其余寄存器为空。内存以有限比特串寻址，所有地址初值均为 0。停机时寄存器 1 保存完整输出。</p>
+ <table><thead><tr><th>指令</th><th>一次状态转移</th><th>开销</th></tr></thead><tbody>
+ <tr><td><code>skip</code> · <code>seq</code></td><td>继续执行或展开顺序组合。</td><td>$1$</td></tr>
+ <tr><td><code>branch</code> · <code>loop</code></td><td>判断栈空、非空或栈顶位。每次循环测试均计费。</td><td>$1$</td></tr>
+ <tr><td><code>push</code> · <code>pop</code></td><td>压入一个固定位或弹出首位。空栈弹出后仍为空。</td><td>$1$</td></tr>
+ <tr><td><code>load</code></td><td>以第一个操作数指定的寄存器内容为地址，读一位并压入目标栈。</td><td>$k+2$</td></tr>
+ <tr><td><code>store</code></td><td>向该地址写入源栈顶的比特，源栈为空时写入 0。</td><td>$k+2$</td></tr>
+ </tbody></table>
+ <p>这里的 $k$ 是访存前地址的长度。一次访存计一次控制转移、一个数据位和全部 $k$ 个地址位。解释器使用步数上限来限制模拟长度，程序本身读不到这个上限。若限额用尽而仍有待执行指令，解释器不返回成功结果。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>State · State.initial</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L23-L28">GIModel/Program.lean · 23–28 ↗</a></div><p class="source-note">计算模型在这里区分寄存器与内存。每个寄存器保存一个比特串，每个内存地址只存一个比特。初态将整个输入放在寄存器 0 中。</p><pre tabindex="0"><code>structure State where
+  reg : Nat → Bits
+  mem : Bits → Bool
+
+def State.initial (input : Bits) : State :=
+  ⟨fun i =&gt; if i = 0 then input else [], fun _ =&gt; false⟩</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Test · Op · Op.apply · Op.cost</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L45-L70">GIModel/Program.lean · 45–70 ↗</a></div><p class="source-note">这一段规定每种基本操作的效果和开销。执行读取或写入时，计费使用操作改变状态之前地址寄存器中的比特串长度。</p><pre tabindex="0"><code>inductive Test
+  | empty (i : Nat)
+  | nonempty (i : Nat)
+  | top (i : Nat)
+
+def Test.eval (s : State) : Test → Bool
+  | .empty i =&gt; (s.reg i).isEmpty
+  | .nonempty i =&gt; !(s.reg i).isEmpty
+  | .top i =&gt; (s.reg i).headD false
+
+inductive Op
+  | push (i : Nat) (b : Bool)
+  | pop (i : Nat)
+  | load (addr dst : Nat)
+  | store (addr src : Nat)
+
+def Op.apply (s : State) : Op → State
+  | .push i b =&gt; s.set i (b :: s.reg i)
+  | .pop i =&gt; s.set i (s.reg i).tail
+  | .load a i =&gt; s.set i (s.mem (s.reg a) :: s.reg i)
+  | .store a i =&gt;
+    { s with mem := fun w =&gt; if w = s.reg a then (s.reg i).headD false else s.mem w }
+
+def Op.cost (s : State) : Op → Nat
+  | .push .. | .pop .. =&gt; 1
+  | .load a _ | .store a _ =&gt; (s.reg a).length + 2</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Program · Config · step</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L75-L93">GIModel/Program.lean · 75–93 ↗</a></div><p class="source-note">这一段规定控制流。每次转移从待执行列表取出一条指令，返回这一步的成本和下一配置。若循环条件成立，循环体执行完后还要再次检查条件。</p><pre tabindex="0"><code>inductive Program
+  | skip
+  | op (action : Op)
+  | seq (first second : Program)
+  | branch (test : Test) (yes no : Program)
+  | loop (test : Test) (body : Program)
+
+/-- The pending commands are control information. A loop reuses its code. -/
+structure Config where
+  todo : List Program
+  state : State
+
+def step (p : Program) (k : List Program) (s : State) : Nat × Config :=
+  match p with
+  | .skip =&gt; (1, ⟨k, s⟩)
+  | .op a =&gt; (a.cost s, ⟨k, a.apply s⟩)
+  | .seq p q =&gt; (1, ⟨p :: q :: k, s⟩)
+  | .branch t y n =&gt; (1, ⟨(if t.eval s then y else n) :: k, s⟩)
+  | .loop t b =&gt; (1, ⟨if t.eval s then b :: .loop t b :: k else k, s⟩)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.RAM.run</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIModel/Program.lean#L101-L106">GIModel/Program.lean · 101–106 ↗</a></div><p class="source-note">这个执行器反复应用转移规则并累加每一步的开销。它先检查指令列表是否为空，再检查剩余步数，因此恰好在最后一步停机也算成功。</p><pre tabindex="0"><code>def run : Nat → Config → Option (Nat × State)
+  | _, ⟨[], s⟩ =&gt; some (0, s)
+  | 0, ⟨_ :: _, _⟩ =&gt; none
+  | fuel + 1, ⟨p :: k, s⟩ =&gt;
+    let (c, next) := step p k s
+    (run fuel next).map fun r =&gt; (c + r.1, r.2)</code></pre></details>
+ </section>
+ <section id="cost"><h2><small>05</small>每个比特如何计费</h2>
+ <p>设输入为 $w$，输出为 $y$。执行开销由四项计数器相加得到，再加上首尾两个字的长度。每次访存都会计一次转移、一个读或写的数据位，以及完整的地址长度。</p>
+ <div class="formula">\[ |w|+N_{\rm steps}+N_{\rm read}+N_{\rm write}+B_{\rm addr}+|y| \]</div>
+ <div class="demo" id="trace">
+ <h3>一个五步程序</h3>
+ <p>把输入字本身用作地址。在寄存器 2 压入 1，将其写到这个地址，再从该地址读一位压入寄存器 1。两个顺序组合节点各花一步。这个小程序只演示机器的计费规则。</p>
+ <div class="slider"><label for="width">地址长度 <output for="width" id="width-label">4</output> 位</label><input type="range" min="0" max="16" step="1" value="4" id="width"><code id="addr">1010</code></div>
+ <table class="steps"><thead><tr><th>步骤</th><th>操作</th><th>开销</th><th>执行累计</th></tr></thead>
+ <tbody id="steps"></tbody></table>
+ <div id="bill" aria-live="polite"></div>
+ <div class="actions"><button id="restart" type="button">重置</button><button id="forward" type="button">下一步</button><button id="finish" type="button">执行到结束</button></div>
+ </div>
+ <p>第二个解释器直接从每条指令复算开销。对任意程序、初始配置和步数上限，<code>sameRun</code> 证明两种执行方式的终态与总开销一致。图同构定理再用实际最大行长核对同一时间界。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Counts · record · advance · replay</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Recount.lean#L21-L47">Isomorphism/LogSquared/Recount.lean · 21–47 ↗</a></div><p class="source-note">第二个执行器分别记录转移次数、读取次数、写入次数和地址总位数。replay 推进配置并记录开销，计数过程不调用原来的费用函数。</p><pre tabindex="0"><code>structure Counts where
+  ticks : ℕ
+  reads : ℕ
+  writes : ℕ
+  addressBits : ℕ
+
+def Counts.total (x : Counts) := x.ticks + x.reads + x.writes + x.addressBits
+
+def record (p : Program) (s : State) (x : Counts) : Counts :=
+  match p with
+  | .op (.load a _) =&gt; ⟨x.ticks + 1, x.reads + 1, x.writes, x.addressBits + (s.reg a).length⟩
+  | .op (.store a _) =&gt; ⟨x.ticks + 1, x.reads, x.writes + 1, x.addressBits + (s.reg a).length⟩
+  | _ =&gt; { x with ticks := x.ticks + 1 }
+
+def advance (p : Program) (k : List Program) (s : State) : Config :=
+  match p with
+  | .skip =&gt; ⟨k, s⟩
+  | .op a =&gt; ⟨k, a.apply s⟩
+  | .seq v w =&gt; ⟨v :: w :: k, s⟩
+  | .branch t y n =&gt; ⟨(if t.eval s then y else n) :: k, s⟩
+  | .loop t b =&gt; ⟨if t.eval s then b :: p :: k else k, s⟩
+
+def replay : ℕ → Config → Option (Counts × State)
+  | _, ⟨[], s⟩ =&gt; some (⟨0, 0, 0, 0⟩, s)
+  | 0, ⟨_ :: _, _⟩ =&gt; none
+  | fuel + 1, ⟨p :: k, s⟩ =&gt;
+    (replay fuel (advance p k s)).map fun r =&gt; (record p s r.1, r.2)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>sameCost · sameRun</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Recount.lean#L64-L86">Isomorphism/LogSquared/Recount.lean · 64–86 ↗</a></div><p class="source-note">这个文件先证明两种计费对一次转移给出相同结果，再对允许的步数作归纳，证明从任意配置出发，两种执行方式在成功与否、终态和总开销上都一致。</p><pre tabindex="0"><code>theorem sameCost (p : Program) (k : List Program) (s : State) (x : Counts) :
+    (record p s x).total = (step p k s).1 + x.total := by
+  cases p with
+  | op o =&gt; cases o &lt;;&gt; simp only [record, step, Counts.total, Op.cost] &lt;;&gt; omega
+  | _ =&gt; simp only [record, step, Counts.total]; omega
+
+theorem sameRun (f : ℕ) (c : Config) :
+    (replay f c).map (fun r =&gt; (r.1.total, r.2)) = run f c := by
+  induction f generalizing c with
+  | zero =&gt; rcases c with ⟨_ | _, _⟩ &lt;;&gt; rfl
+  | succ f ih =&gt;
+    rcases c with ⟨_ | ⟨p,k⟩,s⟩
+    · rfl
+    rw [replay, run, sameNext]
+    have price := sameCost p k s
+    cases he : step p k s with
+    | mk cost cfg =&gt;
+      rw [he] at price
+      dsimp only
+      rw [← ih]
+      cases replay f cfg with
+      | none =&gt; rfl
+      | some r =&gt; simp only [Option.map_some, price]</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>GI.LogSquared.Recount.Receipt</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/Receipt.lean#L15-L24">Isomorphism/LogSquared/Receipt.lean · 15–24 ↗</a></div><p class="source-note">这个文件把独立计数用于图同构输入。最后两行把读入和输出的字长都计入总成本，并要求寄存器 1 中的比特串满足完整的答案规格。</p><pre tabindex="0"><code>def Receipt (p : Program) (bound : ℕ → ℕ → ℕ) : Prop :=
+  ∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (r s : Fin n → List (Fin n)),
+    (∀ i, (r i).Nodup ∧ ∀ j, j ∈ r i ↔ G.Adj i j) →
+    (∀ i, (s i).Nodup ∧ ∀ j, j ∈ s i ↔ H.Adj i j) →
+    let w := wire r s
+    let d := max (Finset.univ.sup fun i =&gt; (r i).length) (Finset.univ.sup fun i =&gt; (s i).length)
+    ∃ x final, replay (bound n d) ⟨[p], ⟨fun i =&gt; if i = 0 then w else [],fun _ =&gt; false⟩⟩ =
+        some (x, final) ∧
+      w.length + x.ticks + x.reads + x.writes + x.addressBits + (final.reg 1).length ≤ bound n d ∧
+      rawReply G H (final.reg 1)</code></pre></details>
+ </section>
+ <section id="interfaces"><h2><small>06</small>审计覆盖的八项定理</h2>
+ <p>前四项定理描述图同构程序和运行开销，后四项给出显式群作用及向量上的算法接口。每个名称都链接到源码中的对应陈述。</p>
+ <div class="theorems"><div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L30"><code>GI.log_squared_full_joint_of_cfsg</code> ↗</a><p>同一个程序同时满足任意合法度数上界和实际最大度数对应的界。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L47"><code>GI.log_squared_recount_of_cfsg</code> ↗</a><p>同一程序、同一对常数下的原始计费与独立复算。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L59"><code>GI.log_squared_ranges_of_cfsg</code> ↗</a><p>对外使用的简洁界，以及 $d\le 2^{O(\sqrt{\log n})}$ 时的多项式时间结论。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean#L92"><code>GI.Verification.GlobalAudit.checked</code> ↗</a><p>展开分类前提和图同构结论，核对两种计费。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Main.lean#L70"><code>GI.log_squared_explicit_of_cfsg</code> ↗</a><p>给定商群表示下的陪集求交、相容表匹配和字符串输运。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L57"><code>GI.log_squared_services_of_cfsg</code> ↗</a><p>显式作用程序以及每个固定槽位指数下的叶节点操作。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L74"><code>GI.log_squared_vectors_of_cfsg</code> ↗</a><p>在请求中规定的合成因子和槽位条件下进行向量输运。</p></div>
+<div><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/Exports.lean#L80"><code>GI.log_squared_all_vectors_of_cfsg</code> ↗</a><p>任意两向量之间的完整输运集合，允许零向量和空答案。</p></div>
+</div>
+ <h3>字符串同构算法如何接入</h3>
+ <p>证明使用 Hajiaghayi 和 JafariRaviz 的短字符串同构算法。这个算法的 Lean 形式化通过 <a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/GraphIsomorphismLog2/Workspace/Cited/Facts.lean#L7-L24">外部库</a> 引用 AxiomMath 的有限群论结果，采用 Tau Ceti 中的分类表述。图同构定理仍单独接受 <code>GI.CFSG</code> 作为参数。全局审计验证的是这一条件定理。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.strings_iff</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringInterface.lean#L17-L18">Integration/LogSquared/StringInterface.lean · 17–18 ↗</a></div><p class="source-note">这个文件把本项目的字符串同构规格与外部库定理逐项对齐。Iff.rfl 表明，对任意给定的程序和指数，两份陈述按定义就是同一个命题。</p><pre tabindex="0"><code>public theorem strings_iff (P : Lang.Program) (f : ℕ) :
+    Strings P f ↔ Degree.StringSolver P f := Iff.rfl</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>HJ.provider</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Integration/LogSquared/StringProvider.lean#L18-L19">Integration/LogSquared/StringProvider.lean · 18–19 ↗</a></div><p class="source-note">这个文件借助上面的等价性调用外部定理，得到满足本项目规格的字符串算法及其时间指数。因此图同构定理无需另行假设存在字符串同构算法。</p><pre tabindex="0"><code>public theorem provider : ∃ (P : Lang.Program) (f : ℕ), Strings P f :=
+  ⟨_, _, (strings_iff _ _).mpr Degree.stringSolver_final⟩</code></pre></details>
+ <h3>其他证明可以直接调用什么</h3>
+ <p>显式作用接口只对商群施加合成因子限制。设 $t\ge 5$，覆盖群作用在 $v$ 个点上，请求有 $m$ 行，完整输入长 $B$ 比特，规模取 $N=\max(16,t,v,m,B)$。同一程序可在 $2^{O(\log^2(t+2))}N^{O(1)}$ 时间内处理三类请求。答案描述覆盖群中的完整原像。向量接口则对每个固定的槽位指数 $k$ 分别给出程序。</p>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>Explicit.size · Bound · Uniform</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/GIReduce/LogSquared/Explicit/Program.lean#L51-L61">GIReduce/LogSquared/Explicit/Program.lean · 51–61 ↗</a></div><p class="source-note">显式作用接口在这里定义规模参数以及三类任务共有的保证。Uniform 和 Bound 中的量词顺序确保程序及其指数不随具体请求改变。</p><pre tabindex="0"><code>def size (t : ℕ) (c : Cover (Fin v)) (q : Request c) : ℕ :=
+  max 16 (max t (max v (max q.rows (input t c q).length)))
+
+/-- GI Corollary 24.12. Only the quotient has the composition bound.
+The same RAM program and exponents serve all three tags. -/
+def Bound (p : RAM.Program) (a b : ℕ) : Prop :=
+  ∀ (t v : ℕ) (c : Cover (Fin v)) (q : Request c), 5 ≤ t → GammaHat t c.denote →
+    ∃ r : Reply c, Complete c q.solutions r ∧
+      RAM.RunsIn p (input t c q) (output c r) (LogSquaredBudget a b (size t c q) t)
+
+def Uniform : Prop := ∃ (p : RAM.Program) (a b : ℕ), Bound p a b</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>LeafPlay.Programs</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/LeafRAM/Programs.lean#L58-L66">Isomorphism/LogSquared/LeafRAM/Programs.lean · 58–66 ↗</a></div><p class="source-note">叶节点上的算法共用一套坐标。这个文件汇集构造标签和投影、采样幂及输运数据所需的程序，并要求这些坐标能够区分不同的点。</p><pre tabindex="0"><code>structure Programs (k : ℕ) : Prop where
+  labels : Executes (fun x : Leaf k =&gt; x.d) Leaf.body
+    (fun x =&gt; layout (x.chart main c pol))
+  projections : Executes (fun r : Projection k =&gt; r.x.d)
+    (Projection.packet main c pol) (Projection.output main c pol)
+  separates : ∀ x : Leaf k, Function.Injective (coordinates (x.chart main c pol))
+  powers : Executes (fun r : Sample k =&gt; r.x.d) Sample.packet (Sample.output main c pol)
+  transport : Executes (fun r : Arrow k main c pol =&gt; r.x.d) Arrow.packet Arrow.output
+  lines : LineBound main c pol k</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>VectorTransport</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/LeafRAM/Transport.lean#L47-L50">Isomorphism/LogSquared/LeafRAM/Transport.lean · 47–50 ↗</a></div><p class="source-note">这个文件把向量输运问题写成机器可接收的输入。每固定一个槽位指数，就要有同一个程序在规定的比特开销内回答所有符合条件的请求。</p><pre tabindex="0"><code>def VectorTransport (k : ℕ) : Prop :=
+  ∃ (p : Program) (a b : ℕ), ∀ t : Ticket k,
+    ∃ z : t.x.N.Raw, t.q.Good z ∧ RunsIn p t.input (Solvable.reply t.x.act z)
+      (LogSquaredBudget a b t.input.length t.x.d)</code></pre></details>
+ <details class="source"><summary><span><span class="leanmark">Lean</span><code>AllVectors</code></span></summary><div class="srcbar"><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Isomorphism/LogSquared/LeafRAM/AllVectors.lean#L49-L54">Isomorphism/LogSquared/LeafRAM/AllVectors.lean · 49–54 ↗</a></div><p class="source-note">这个文件给出任意一对向量的输运保证。集合等式要求答案恰好描述所有将第一个向量送到第二个向量的群元素，也覆盖输运集合为空的情形。</p><pre tabindex="0"><code>def AllVectors (k : ℕ) : Prop :=
+  ∃ (p : Program) (a b : ℕ), ∀ u : Pair k,
+    ∃ z : u.x.N.Clipped,
+      answers z.data = {g | u.x.N.action.act g u.v = u.w} ∧
+      RunsIn p u.input (Solvable.reply u.x.act z.data)
+        (LogSquaredBudget a b u.input.length u.x.d)</code></pre></details>
+ <p class="caption"><a href="https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/index-zh.html">排除拓扑子图的论文</a>用到这些接口。此处的形式化审计范围为上面列出的 Lean 定理。</p>
+ </section>
+ <section id="build"><h2><small>07</small>编译与审计范围</h2>
+ <p>本次使用 Lean 4.36.0 从源码编译了 <strong>22,915 个模块</strong>。构建程序核对了每个模块的实际导入和源码声明，再按名称逐一比对日志与两类编译产物。</p>
+ <table><thead><tr><th>源码与输入</th><th>处理方式</th><th>模块数</th></tr></thead><tbody>
+ <tr><td>项目与全局审计</td><td>源码编译</td><td>17,794</td></tr>
+ <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/README.md">外部库</a></td><td>源码编译</td><td>5,121</td></tr>
+ <tr><td>Mathlib</td><td>固定版本缓存</td><td>8,713</td></tr>
+ <tr><td><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/README.md">AxiomMath · CFSG</a></td><td>外部输入</td><td>48,958</td></tr>
+ <tr><td>Certificates</td><td>外部输入</td><td>11,824</td></tr>
+ </tbody></table>
+ <p>只有前两行计入源码编译总数。Mathlib 的八个前置库均从源码编译。构建过程核对了外部输入文件的联合 SHA-256。<a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Imports.md">166 个直接导入的接口</a>均可对照上游原文。有限单群分类仍为显式前提。</p>
+ <p>全局审计汇总了八项定理传递依赖的公理。每项都只使用 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。完整日志保留了两个外部库的编译警告，构建退出码为 0。</p>
+ <details class="source"><summary><span>查看公理报告与最终状态</span></summary><pre tabindex="0"><code>GI.log_squared_full_joint_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_recount_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_ranges_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_explicit_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_services_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_vectors_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.log_squared_all_vectors_of_cfsg depends on axioms [propext, Classical.choice, Quot.sound]
+GI.Verification.GlobalAudit.checked depends on axioms [propext, Classical.choice, Quot.sound]
+Global axiom audit passed for 8 theorems.
+2026-12-25T02:05:28+00:00 [22915/22915] OK Verification.GlobalAudit (2.53s)
+2026-12-25T02:05:32+00:00 Exit code: 0 elapsed seconds: 8071.3</code></pre></details>
+ <div class="doclinks"><a href="Lean/Build.log">完整编译日志 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/README.md#verification">复验指南 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/GlobalAudit.lean">全局审计 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/Verification/guard">构建程序 ↗</a><a href="https://github.com/xuda-ye-math/Graph-Isomorphism/blob/main/Lean/External/cfsg/Inputs.md">AxiomMath 输入清单 ↗</a></div>
+ </section>
+ </article>
+</main>
+<footer><a href="index-zh.html">← 项目主页</a><a href="#theorem">返回定理 ↑</a></footer>
+</body></html>

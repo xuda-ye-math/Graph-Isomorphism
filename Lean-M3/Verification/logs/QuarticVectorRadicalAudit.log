@@ -1,8 +1,0 @@
-'GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical.Orbit.Given.kernel' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical.Step.solvable' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.Quartic.Large.Linear.Jobs.VectorRAM.Radical.Input.result' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticVectorRadicalAudit.visible_services' depends on axioms: [propext, Classical.choice, Quot.sound]

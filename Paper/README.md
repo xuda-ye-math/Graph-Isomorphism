@@ -48,7 +48,9 @@ The 320-page PDF opens with the title page and abstract, a [preface](main.pdf#pa
 
 ## Formal verification
 
-The [verification note](main.pdf#page=302) on p. 291 describes [Lean M5](../Lean-M5/README.md#verification), completed on 24 December 2026. Assuming the [covering direction of the classification of finite simple groups](../Lean-M5/GITheory/FPT/Classification.lean#L20), the [joint theorem](../Lean-M5/Integration/LogSquared/Main.lean#L30) verifies [Theorem 1](main.pdf#page=13) with $T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b$. One deterministic program returns a generating set for each full automorphism group on every valid input and an isomorphism whenever one exists. The [cost audit](../Lean-M5/Verification/RECOUNT.md) checks the same run with a second interpreter. The [timeline](main.pdf#page=303) on p. 292 records the milestones.
+The [Lean 4 formalization](../Lean/README.md) of [Theorem 1](main.pdf#page=13) is complete under the [covering direction of the classification of finite simple groups](../Lean/GITheory/FPT/Classification.lean#L24). The [joint theorem](../Lean/Integration/LogSquared/Main.lean#L30) proves $T(n,d)\le 2^{a\lceil\log(d+2)\rceil^2}(n+2)^b$ for one deterministic program. It returns both generating sets on every valid input and an isomorphism whenever one exists.
+
+The [verification note](main.pdf#page=302) on p. 291 compares the two proofs. The [computation model and theorem interfaces](https://xuda-ye-math.github.io/Graph-Isomorphism/verification.html) give the precise bit charges and output specification. The [global audit](../Lean/Verification/GlobalAudit.lean) checks the expanded statement, a second count of the same execution and the axioms of the exported theorems. See the [build log](../Lean/Build.log) and the [timeline](main.pdf#page=303) on p. 292.
 
 ## Building the paper
 

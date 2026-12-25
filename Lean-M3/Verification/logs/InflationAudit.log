@@ -1,6 +1,0 @@
-'GI.Verification.InflationAudit.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.InflationAudit.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.InflationAudit.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Inflated.projection_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Layer.PerfectStep.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Inflated.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]

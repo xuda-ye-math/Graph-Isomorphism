@@ -1,5 +1,0 @@
-'GI.Faithful.Ordinary.Frame.Quartic.Model.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Quartic.Model.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Quartic.Model.ordinary_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Faithful.Ordinary.Frame.Quartic.Model.ordinary_priced' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticInstalledAudit.charged' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,7 +1,0 @@
-'GI.Height.OuterBudget.Quad.Sylows.transfer_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Height.OuterBudget.Quad.Sylows.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Height.OuterBudget.Quad.Sylows.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Height.OuterBudget.Quad.Sylows.index_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Height.OuterBudget.Quad.Sylows.index_three_map' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SylowTransferAudit.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SylowTransferAudit.count' depends on axioms: [propext, Classical.choice, Quot.sound]

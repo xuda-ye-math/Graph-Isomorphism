@@ -1,7 +1,0 @@
-'GI.RAM.First.Parent.rows_word' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.rows_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Parent.preserve_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.Choice.select_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.Choice.price' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstPrepareAudit.run' depends on axioms: [propext, Classical.choice, Quot.sound]

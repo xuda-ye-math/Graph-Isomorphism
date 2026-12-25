@@ -1,5 +1,0 @@
-'GI.RAM.Stacks.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.Stacks.Compiler.external_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.Stacks.Compiler.internal_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.Window.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,8 +1,0 @@
-'GI.RAM.First.Compiler.input_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Compiler.io' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Compiler.decode_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Compiler.feed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Compiler.actual_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.relocate_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstCompilerAudit.bit_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstCompilerAudit.shift' depends on axioms: [propext, Classical.choice, Quot.sound]

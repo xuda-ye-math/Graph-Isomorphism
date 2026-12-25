@@ -1,4 +1,0 @@
-'GI.Quartic.Large.Linear.Jobs.VectorRAM.Split.splits' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.Large.Linear.Jobs.VectorRAM.Split.Input.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Quartic.Large.Linear.Jobs.VectorRAM.Split.Input.table' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.QuarticSplitRAMAudit.physical' depends on axioms: [propext, Classical.choice, Quot.sound]

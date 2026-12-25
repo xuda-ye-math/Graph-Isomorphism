@@ -1,6 +1,0 @@
-'GI.RAM.WindowInput.Pair.grid_run' depends on axioms: [propext, Quot.sound]
-'GI.RAM.WindowInput.Pair.emit_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.WindowInput.Pair.original' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.WindowInput.Pair.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.WindowInput.paired_run' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.WindowPairAudit.packet' depends on axioms: [propext, Classical.choice, Quot.sound]

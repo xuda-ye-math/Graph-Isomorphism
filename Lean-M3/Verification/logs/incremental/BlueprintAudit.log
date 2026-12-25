@@ -1,2 +1,0 @@
-Checked three explicit inputs to the blueprint reduction and the local comparisons.
-'GI.CFSG.factors_of_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]

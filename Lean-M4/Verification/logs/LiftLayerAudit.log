@@ -1,9 +1,0 @@
-'GI.Verification.LiftLayerAudit.next_power' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Radical.Layer.Lifts.Current.spatial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Radical.Layer.Lifts.Current.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Radical.Layer.Lifts.Current.coefficient_descent' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.Auxiliary.Radical.Layer.remove_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Radical.Layer.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Auxiliary.Radical.Actions.ext' depends on axioms: [propext, Classical.choice, Quot.sound]

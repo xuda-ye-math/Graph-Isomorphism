@@ -1,4 +1,0 @@
-'GI.Verification.PositionAudit.marking' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.PositionAudit.every_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.PositionAudit.root_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.PositionAudit.leaf_marks' depends on axioms: [propext, Classical.choice, Quot.sound]

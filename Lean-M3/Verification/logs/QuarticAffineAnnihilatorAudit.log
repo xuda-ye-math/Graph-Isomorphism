@@ -1,8 +1,0 @@
-'GI.RAM.First.Quartic.Inflation.Affine.Annihilator.evaluations' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Annihilator.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Annihilator.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Quartic.Inflation.Affine.Annihilator.Audit.transported' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

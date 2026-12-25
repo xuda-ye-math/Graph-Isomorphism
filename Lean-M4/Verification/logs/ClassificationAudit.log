@@ -1,6 +1,0 @@
-'GI.Verification.ClassificationAudit.suzuki' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassificationAudit.ree' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassificationAudit.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassificationAudit.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.ClassificationAudit.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Simple.SizeCase.of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

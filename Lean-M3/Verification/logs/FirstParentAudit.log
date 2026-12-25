@@ -1,7 +1,0 @@
-'GI.Verification.FirstParentAudit.checked_example' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Parent.locate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.RAM.First.Parent.Data.program_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.parent_image' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.parent_header' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.FirstPlans.Frame.Layers.parent_program' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.FirstParentAudit.run' depends on axioms: [propext, Classical.choice, Quot.sound]

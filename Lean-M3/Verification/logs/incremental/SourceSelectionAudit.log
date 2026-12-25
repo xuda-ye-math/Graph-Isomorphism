@@ -1,8 +1,0 @@
-'GI.Verification.SourceSelectionAudit.computed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.SourceSelectionAudit.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Source.Selection.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Source.Selection.Series.inners_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Selection.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Selection.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.SelectionTrace.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.chain_selection' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,8 +1,0 @@
-'GI.Verification.RootedControllerAudit.caller' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RootedControllerAudit.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Controller.uniform_of_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Greedy.Matching.insert_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Greedy.budget_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Greedy.budget_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Rooted.Pair.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Graph.Rooted.Pair.input_ready' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,0 @@
-'GI.rawProgram_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.main_of_models_and_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RawAssemblyAudit.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verification.RawAssemblyAudit.budget' depends on axioms: [propext, Classical.choice, Quot.sound]

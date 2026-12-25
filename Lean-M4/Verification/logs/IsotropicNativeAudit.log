@@ -1,7 +1,0 @@
-'GI.Vector.Coordinates.Isotropic.Chief.scalar_character' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Coordinates.Isotropic.character_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Coordinates.Isotropic.profile_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Coordinates.Isotropic.isotropic_plane_native' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Coordinates.Isotropic.isotropic_plane_over' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Chief.intrinsic_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Vector.Affine.Frame.Chief.native_lines_over' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,1 +1,0 @@
-'GI.payload_of_matchingFrames' depends on axioms: [propext, Classical.choice, Quot.sound]

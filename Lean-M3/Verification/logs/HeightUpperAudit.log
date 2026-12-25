@@ -1,4 +1,0 @@
-'GI.Verify.HeightUpper.first' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.HeightUpper.second' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.HeightUpper.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GI.Verify.HeightUpper.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
